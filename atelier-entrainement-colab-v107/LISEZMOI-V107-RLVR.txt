@@ -1,0 +1,85 @@
+================================================================================
+TRIADE — L'ÉTAPE RLVR v107 (LA BOUCLE AU JUGE) — LE PAS-À-PAS DU NOTEBOOK
+================================================================================
+
+LA SUITE de l'Entrée 470 : le plan v107 GELÉ sur la commande du maître (« ok
+pour la suite » — PLAN-V107-RLVR.md, sha256 f9de8914e851fc950cc60a809833c82d
+4650507a6baa0f2b0fc8d493e6c33d21, le commit git b60ae23359 AVANT toute mesure).
+L'OBJET : pousser le modèle entraîné (le run v1066) AU-DELÀ de la ligne qu'il
+mesure — la batterie POST a tenu LA LIGNE EXACTE DE LA PRÉ (17/18 · 14/18 ·
+64/128) : l'affinage a appris la NOTATION sans déplacer les lignes. LES DEUX
+SOMMETS (le plan gelé § 2) : CIB-ADD-STRUC ≥ 15/18 (la ligne 14/18 — les
+pointeurs 02/05/07/13 refusés : l'immédiat rendu en CHAÎNE, FORME-INVALIDE) ·
+CIB-EDIT-AMORTI ≤ 150 (la ligne 539,8).
+
+LES PIÈCES AU /livrables :
+  Entrainement-Colab-v107-RLVR-VIVANTE.ipynb   LE NOTEBOOK (le run + la batterie v108)
+  TRIADE_kit_entrainement_v107.zip              LE KIT (les 11 pièces v1063 byte-byte
+                                               + le plan gelé + l'amendement RLVR)
+
+--------------------------------------------------------------------------------
+§ 1 — LA VOIE DU MAÎTRE (le navigateur, le compte du GPU gratuit)
+--------------------------------------------------------------------------------
+
+  1. OUVREZ le notebook au Colab (Fichier → Importer le notebook, OU copiez-le
+     à votre Drive puis double-clic → Ouvrir avec Colab) ;
+  2. Exécution → Changer le type d'exécution → T4 GPU ;
+  3. LES CELLULES DANS L'ORDRE (aucun autre geste) :
+     1 · LE BORD            — le verdict GPU/RAM/disque (le refus vient AVANT la marche)
+     2 · LA ROUTE COFFRE    — le sélecteur s'ouvre UNE FOIS : déposez
+                              oauth_token_relais.json (extrait du zip de passation au
+                              coffre : passation-cron-20261128 / triade-bac-20261128.zip /
+                              triade/oauth_token_relais.json) ; le kit v102 (le juge) et
+                              la pièce lora (la base) se tirent du coffre, recoupés byte-byte
+     3 · LA GÉNÉALOGIE      — la pièce F16 → adapter-dpo-v1/ (le continu, numpy pur)
+     4 · LES SCRIPTS        — les QUATRE byte-byte + triade_rlvr.py + lanceur.sh, la
+                              RECOUPE des sha256 fail-closed
+     5 · LE JETON HF        — OPTIONNEL (le modèle téléchargé authentifié : collez le
+                              jeton HF ou laissez vide — jamais bloquant)
+     6 · LE VEILLEUR        — la sauvegarde au fil du run (le Drive du maître par l'API)
+     7 · LE LANCEMENT       — le bash détaché naît ; puis LA VIGIE (la garde)
+  4. LA BATTERIE v108 (APRÈS le run — la VIGIE dit LA MARCHE EST CLOSE) :
+     8 · LE SERVING POST-RLVR — la pièce v107 tirée AU COFFRE (le manifeste du retour),
+                              bartowski Q6_K + --lora, la porte de parole
+     9 · LA BATTERIE 0 CLIC  — les SIX étapes du plan gelé (le kit v102 INTACT)
+    10 · LE RETOUR           — le zip au /test + LA COMPARAISON AUX TROIS LIGNES
+    11 · LE BILAN            — l'horloge, le serving tué, le run clos
+
+  LE BUDGET : ~15-19 min (le modèle, moindres avec le jeton HF) + ~1-2 h (l'étape
+  RLVR : la génération 36 tâches × 2 rondes × K=4 au gré + les pas courts) +
+  ~3-5 min (la pièce au /test) + ~30-60 min (la batterie). LA FENÊTRE GPU : le
+  T4 gratuit a coupé à ~2 h 52 le 28/11 — le VEILLEUR porte chaque pièce close :
+  une coupe ne perd rien (LA REPRISE finit au run suivant).
+
+--------------------------------------------------------------------------------
+§ 2 — LA VOIE DU PILOTE (le labo, 0 clic — la voie éprouvée à la POST v1067)
+--------------------------------------------------------------------------------
+
+  Le pilote du bac (google-colab-cli, l'authentification adc) conduit le MÊME
+  notebook cellule par cellule au bord détaché — la loi 0 clic tenue. Le labo
+  ouvre la marche, la surveille au journal, renouvelle le bail.
+
+--------------------------------------------------------------------------------
+§ 3 — CE QUE LE KIT v107 PORTE
+--------------------------------------------------------------------------------
+
+  Les ONZE pièces du v1063 BYTE-BYTE (le plan d'entraînement v106 gelé, les
+  trois amendements terrain 11/12/13, le LISEZMOI, les recettes GYM SFT/DPO/
+  RLVR, le dataset v2.1 : train/dev/test + les cartes) ; LE PLAN GELÉ v107 ;
+  L'AMENDEMENT RLVR (la boucle au juge : K=4 au gré, le plus court gagnant,
+  les paires nées du juge, la génalogie de la base, le séquenceur évolué nommé,
+  les gardes reconduites). L'OVERLAP EST NOMMÉ (le plan gelé § 3) : les 36
+  tâches d'éval SONT le corpus RLVR — l'affinage apprend la NOTATION, l'éval
+  mesure les ÉDITS ; la batterie v108 suit sur le MÊME instrument.
+
+--------------------------------------------------------------------------------
+§ 4 — LA LOI DE LA LECTURE (le plan gelé § 5)
+--------------------------------------------------------------------------------
+
+  Une cible manquée sera consignée MANQUÉE, jamais habillée. La comparaison aux
+  TROIS lignes (la PRÉ 105 · la POST v1067 · le v107) rendra la mesure lisible
+  d'un coup. LA SUITE (la chaîne § 6) : la consignation (l'entrée au worklog,
+  les preuves au /test), la montée du modèle au repo HuggingFace (v2 — le
+  continu), la fusion + les GGUF à LA COMMANDE DU MAÎTRE (l'ETAPE-3 absente du
+  v107, nommée : la fusion nomme ses sorties de l'identité du run v1066).
+================================================================================
