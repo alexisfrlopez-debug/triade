@@ -1,0 +1,14 @@
+ATELIER W30MEMOIRE — L'AXE 4 : LES 58 OBLIGATIONS À LA COUCHE INDUCTIVE NON BORNÉE
+================================================================================
+
+LES 58 relus : CADRE 24 · CTX 23 · OS 11 (la distribution exacte de l'évaluation)
+LE REJEU : 58/58 certificats d'antan UNSAT aux DEUX passes (verdicts identiques — la reproductibilité mesurée)
+LES OBLIGATIONS : 174/174 UNSAT sur entiers NON BORNÉS — init/step/safe par site
+LA FALSIFICATION : 232/232 mutants ATTRAPÉS (SAT — chaque preuve cassée est vue par le controleur)
+LE TCB : TCB-W30MEMOIRE.md — chaque obligation liée à son hypothèse (CADRE la loi du layout · CTX et OS les HYPOTHÈSES nommées)
+LA DETTE : l'alias hors de portée (l'analyse linéaire reconduite) ; les hypothèses caller/OS demeurent des hypothèses
+
+CE QUE LA COUCHE AJOUTE sur le certificat spatial d'antan : (i) la dimension TEMPORELLE — l'invariant
+prouvé à Init, préservé par Next, donc VIVANT À TOUT PAS (l'antan prouvait l'accès isolé) ; (ii) les ENTIERS
+NON BORNÉS (l'antan vivait aux BitVec 64 — le tour de mot n'existe plus en Int) ; (iii) le TCB publié.
+CE QU'ELLE N'AJOUTE PAS : l'alias inter-sites, la preuve des contrats d'appelant et d'OS — nommés, jamais habillés.
