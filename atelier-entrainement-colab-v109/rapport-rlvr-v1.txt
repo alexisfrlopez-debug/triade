@@ -1,0 +1,50 @@
+==============================================================================
+TRIADE — RAPPORT RLVR v109 (la boucle au juge VISÉE aux deux cibles manquées)
+(Colab T4 · la graine RLVR 20261130 · 2026-11-30 17:22:06 UTC)
+==============================================================================
+
+1. LA BASE (le continu v107, PAS la base nue)
+   identifiant : Qwen/Qwen2.5-Coder-7B-Instruct
+   l'adaptateur : adapter-rlvr-v1 (le continu du run v107 — la génalogie
+             GGUF F16 → PEFT, les témoins à l'écart 0.0 contre la pièce v107)
+   les témoins : 6 vus, écart max 0.0 · down_proj L0 lora_a 8.9e-03 · lora_b 2.0e-03
+
+2. LES RONDES (générer → juger → récompenser — le ciblage v109)
+   les QUATRE nommés ['pointeur-02', 'pointeur-05', 'pointeur-07', 'pointeur-13'] : K=8 au gré d'évasion
+   1.0, 2 passes, le poids SFT ×2 ; les 32 autres à la lettre (K=4, 0.8, 1 passe)
+   RONDE 1 : 32/36 tâches gagnantes · 32 exemples SFT · paires nées du juge : 25 (24 de brièveté · 1 de refus)
+      les refus par classe : {'POINTEUR-INCONNU': 1, 'FORME-INVALIDE': 43, 'SCHÉMA-VIOLÉ': 5}
+      SFT : 32 exemples · perte 0.008467 → 0.041613 · 74 s
+   RONDE 2 : 32/36 tâches gagnantes · 32 exemples SFT · paires nées du juge : 12 (12 de brièveté · 0 de refus)
+      les refus par classe : {'FORME-INVALIDE': 47, 'SCHÉMA-VIOLÉ': 1}
+      SFT : 32 exemples · perte 0.055495 → 0.01809 · 78 s
+
+3. LES CONTRE-EXEMPLES (les paires nées du juge — le raffinage)
+   12 paires · β = 0.1 · lr 5.0e-05
+   perte 0.694046 → 0.533315 · marge moyenne 0.148166 · préférences 8/12
+
+4. LA MESURE AU BORD (TELLE QUELLE)
+   GPU : Tesla T4
+   mémoire max du bord : 8.21 Gio alloués / 14.56 Gio
+   durée totale : 1558 s
+
+5. CE QUE CE RAPPORT N'EST PAS
+   Ce n'est pas la mesure AU JUGE de la batterie : la batterie v109 (le kit
+   v102 INTACT, le serving bartowski Q6_K + --lora de la pièce v109) suit au bord ;
+   la comparaison aux QUATRE lignes (la PRÉ 105 · la POST v1067 · le v107 · le
+   v109) rendra la mesure lisible d'un coup. L'OVERLAP est NOMMÉ (le plan gelé
+   § 3) : les 36 tâches d'éval sont le corpus RLVR — l'affinage apprend la
+   NOTATION, l'éval mesure les ÉDITS. LE PLANCHER DE L'AMORTI est NOMMÉ (le
+   prompt ~381 est l'instrument, la complétion ~45 la seule partie mobile) :
+   la cible ≤ 150 demeure la loi, le verdict sera consigné TEL QUEL.
+
+L'HORLOGE DE LA BATTERIE v109 (les six étapes du plan gelé) :
+  1 · Vérifier le kit (le manifeste) — 0.0 min
+  2 · Le gate (la sonde du décodeur client) — 0.0 min
+  3 · LA SONDE DES DEUX ENVELOPPES (l'Entrée 451 — BORD-MUET le refus nommé) — 0.5 min
+  4 · Le canari (la violation ordonnée refusée) — 0.0 min
+  5 · LA CAMPAGNE (éditer 18 + ajouter 18 + la seconde famille) — 3.0 min
+  6 · Le zip de preuves — 0.0 min
+
+LE ZIP DE PREUVES : preuves-campagne-20261130T174505Z.zip (33236 o)
+sha256 : 959615e7c26629963831b6f67729781bc4e5349457ad9707e7b11347f2cf7a67

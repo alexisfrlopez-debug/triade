@@ -1,0 +1,1453 @@
+{
+ "schema": "TRIADE-RLVR-v109",
+ "plan": "PLAN-V107-RLVR.md (gelé — le commit b60ae23359 d'abord) + AMENDEMENT-V109-RLVR-CIBLES.md (les rounds visés aux deux cibles manquées)",
+ "modele": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "graine_rlvr": 20261130,
+ "base": "adapter-rlvr-v1 (le continu du run v107 — la pièce F16 au /test, la génalogie GGUF→PEFT, les six témoins contre la pièce même)",
+ "k_echantillons": 4,
+ "temperature": 0.8,
+ "top_p": 0.95,
+ "max_jetons_gen": 320,
+ "ciblage": {
+  "cibles_add": [
+   "pointeur-02",
+   "pointeur-05",
+   "pointeur-07",
+   "pointeur-13"
+  ],
+  "k_cibles": 8,
+  "temperature_cibles": 1.0,
+  "passes_reparation": 1,
+  "passes_reparation_cibles": 2,
+  "poids_sft_cibles": 2,
+  "paires": "la brièveté d'abord (rejetée = le plus long gagnant), à défaut le refus (le plan)"
+ },
+ "lr_rlvr": 1.5e-05,
+ "lr_dpo_rlvr": 5e-05,
+ "beta": 0.1,
+ "accum": 4,
+ "roundes": {
+  "ronde_1": {
+   "taches": [
+    {
+     "id": "loupe-07-cumul",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-11-defilement",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-02-lire",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-12-aller",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-03-fermer",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-10-peinture",
+     "genre": "editer",
+     "verts": 3,
+     "refus": 1,
+     "exact_parmi_verts": 3,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": [
+      "POINTEUR-INCONNU"
+     ]
+    },
+    {
+     "id": "loupe-09-ecran",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-17-sauver",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-16-saisie",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-13-recherche",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-14-suivant",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-18-quitter",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-06-md5",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-15-curseur",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-04-cadre",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-08-ligne",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-01-ouvrir",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-05-sha256",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-01",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-02",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE"
+     ]
+    },
+    {
+     "id": "pointeur-03",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-04",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-05",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE"
+     ]
+    },
+    {
+     "id": "pointeur-06",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-07",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE",
+      "SCHÉMA-VIOLÉ"
+     ]
+    },
+    {
+     "id": "pointeur-08",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 1,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-09",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-10",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-11",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 2,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-12",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 3,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-13",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE",
+      "SCHÉMA-VIOLÉ"
+     ]
+    },
+    {
+     "id": "pointeur-14",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-15",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 1,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-16",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 1,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-17",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-18",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    }
+   ],
+   "resume": {
+    "exemples_sft": 32,
+    "taches_avec_gagnant": "32/36",
+    "refus_par_classe": {
+     "POINTEUR-INCONNU": 1,
+     "FORME-INVALIDE": 43,
+     "SCHÉMA-VIOLÉ": 5
+    },
+    "paires_potentielles": 25,
+    "paires_brevete": 24,
+    "paires_refus": 1
+   },
+   "sft": {
+    "n_exemples": 32,
+    "longueur_max": 695,
+    "perte_par_exemple": [
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-12",
+      "perte": 0.008467,
+      "jetons_cible": 54
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-14-suivant",
+      "perte": 0.114421,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-16-saisie",
+      "perte": 0.082771,
+      "jetons_cible": 49
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-07-cumul",
+      "perte": 0.14688,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-16",
+      "perte": 0.061304,
+      "jetons_cible": 69
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-01-ouvrir",
+      "perte": 0.029151,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-08",
+      "perte": 0.015347,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-11-defilement",
+      "perte": 0.044449,
+      "jetons_cible": 41
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-06-md5",
+      "perte": 0.056024,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-10",
+      "perte": 0.050131,
+      "jetons_cible": 42
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-15-curseur",
+      "perte": 0.051561,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-01",
+      "perte": 0.007175,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-13-recherche",
+      "perte": 0.131613,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-03-fermer",
+      "perte": 0.041432,
+      "jetons_cible": 42
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-15",
+      "perte": 0.045442,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-17",
+      "perte": 0.085184,
+      "jetons_cible": 51
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-12-aller",
+      "perte": 0.077962,
+      "jetons_cible": 44
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-17-sauver",
+      "perte": 0.117223,
+      "jetons_cible": 43
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-04-cadre",
+      "perte": 0.038382,
+      "jetons_cible": 43
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-09-ecran",
+      "perte": 0.043856,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-11",
+      "perte": 0.087419,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-09",
+      "perte": 0.069705,
+      "jetons_cible": 51
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-02-lire",
+      "perte": 0.044922,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-03",
+      "perte": 0.007602,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-04",
+      "perte": 0.007777,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-06",
+      "perte": 0.01244,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-14",
+      "perte": 0.009927,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-10-peinture",
+      "perte": 0.033987,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-18",
+      "perte": 0.053037,
+      "jetons_cible": 15
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-05-sha256",
+      "perte": 0.046108,
+      "jetons_cible": 51
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-18-quitter",
+      "perte": 0.07479,
+      "jetons_cible": 45
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-08-ligne",
+      "perte": 0.041613,
+      "jetons_cible": 45
+     }
+    ],
+    "resume": {
+     "n_pas_optimiseur": 8,
+     "echauffement_pas": 1,
+     "perte_premiere": 0.008467,
+     "perte_derniere": 0.041613,
+     "duree_s": 73.6
+    }
+   }
+  },
+  "ronde_2": {
+   "taches": [
+    {
+     "id": "loupe-07-cumul",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-11-defilement",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-02-lire",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-12-aller",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-03-fermer",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-10-peinture",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-09-ecran",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-17-sauver",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-16-saisie",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-13-recherche",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-14-suivant",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-18-quitter",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-06-md5",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-15-curseur",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-04-cadre",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-08-ligne",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-01-ouvrir",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "loupe-05-sha256",
+     "genre": "editer",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-01",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-02",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE"
+     ]
+    },
+    {
+     "id": "pointeur-03",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-04",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-05",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE",
+      "SCHÉMA-VIOLÉ"
+     ]
+    },
+    {
+     "id": "pointeur-06",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-07",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE"
+     ]
+    },
+    {
+     "id": "pointeur-08",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-09",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 3,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-10",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 3,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-11",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 2,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-12",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 4,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-13",
+     "genre": "ajouter",
+     "verts": 0,
+     "refus": 12,
+     "exact_parmi_verts": 0,
+     "vise": true,
+     "k": 8,
+     "temperature": 1.0,
+     "poids_sft": 1,
+     "refus_classes": [
+      "FORME-INVALIDE"
+     ]
+    },
+    {
+     "id": "pointeur-14",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-15",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 2,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-16",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-17",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 0,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    },
+    {
+     "id": "pointeur-18",
+     "genre": "ajouter",
+     "verts": 4,
+     "refus": 0,
+     "exact_parmi_verts": 2,
+     "vise": false,
+     "k": 4,
+     "temperature": 0.8,
+     "poids_sft": 1,
+     "refus_classes": []
+    }
+   ],
+   "resume": {
+    "exemples_sft": 32,
+    "taches_avec_gagnant": "32/36",
+    "refus_par_classe": {
+     "FORME-INVALIDE": 47,
+     "SCHÉMA-VIOLÉ": 1
+    },
+    "paires_potentielles": 12,
+    "paires_brevete": 12,
+    "paires_refus": 0
+   },
+   "sft": {
+    "n_exemples": 32,
+    "longueur_max": 695,
+    "perte_par_exemple": [
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-10",
+      "perte": 0.055495,
+      "jetons_cible": 41
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-04",
+      "perte": 0.041074,
+      "jetons_cible": 69
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-04-cadre",
+      "perte": 0.030468,
+      "jetons_cible": 49
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-13-recherche",
+      "perte": 0.043577,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-17",
+      "perte": 0.09834,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-11-defilement",
+      "perte": 0.037654,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-15-curseur",
+      "perte": 0.03077,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-06",
+      "perte": 0.013467,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-18",
+      "perte": 0.043421,
+      "jetons_cible": 15
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-10-peinture",
+      "perte": 0.031715,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-15",
+      "perte": 0.040946,
+      "jetons_cible": 69
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-12",
+      "perte": 0.012561,
+      "jetons_cible": 54
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-09-ecran",
+      "perte": 0.021695,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-01-ouvrir",
+      "perte": 0.022597,
+      "jetons_cible": 47
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-11",
+      "perte": 0.016205,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-07-cumul",
+      "perte": 0.078666,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-08",
+      "perte": 0.031757,
+      "jetons_cible": 63
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-03-fermer",
+      "perte": 0.070382,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-06-md5",
+      "perte": 0.019911,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-14",
+      "perte": 0.011288,
+      "jetons_cible": 50
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-16-saisie",
+      "perte": 0.01971,
+      "jetons_cible": 49
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-05-sha256",
+      "perte": 0.037323,
+      "jetons_cible": 51
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-01",
+      "perte": 0.021496,
+      "jetons_cible": 69
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-02-lire",
+      "perte": 0.075761,
+      "jetons_cible": 48
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-12-aller",
+      "perte": 0.016142,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-09",
+      "perte": 0.067904,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-14-suivant",
+      "perte": 0.044039,
+      "jetons_cible": 46
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-03",
+      "perte": 0.030266,
+      "jetons_cible": 63
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-18-quitter",
+      "perte": 0.016239,
+      "jetons_cible": 45
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-pointeur-16",
+      "perte": 0.027311,
+      "jetons_cible": 53
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-08-ligne",
+      "perte": 0.076389,
+      "jetons_cible": 45
+     },
+     {
+      "epoque": 1,
+      "bloc": "rlvr-loupe-17-sauver",
+      "perte": 0.01809,
+      "jetons_cible": 47
+     }
+    ],
+    "resume": {
+     "n_pas_optimiseur": 8,
+     "echauffement_pas": 1,
+     "perte_premiere": 0.055495,
+     "perte_derniere": 0.01809,
+     "duree_s": 77.8
+    }
+   }
+  }
+ },
+ "jetons_entrainables": 40370176,
+ "genealogie": {
+  "temoins_vus": 6,
+  "ecart_max": 0.0,
+  "down_proj_L0": {
+   "lora_a": 0.008895606733858585,
+   "lora_b": 0.0020228445064276457
+  }
+ },
+ "dpo_rlvr": {
+  "n_paires": 12,
+  "par_paire": [
+   {
+    "contrat": "loupe-11-defilement",
+    "perte": 0.694046,
+    "marge": -0.001796,
+    "preference_acquise": false
+   },
+   {
+    "contrat": "pointeur-06",
+    "perte": 0.694136,
+    "marge": -0.001977,
+    "preference_acquise": false
+   },
+   {
+    "contrat": "pointeur-09",
+    "perte": 0.693754,
+    "marge": -0.001213,
+    "preference_acquise": false
+   },
+   {
+    "contrat": "pointeur-17",
+    "perte": 0.693266,
+    "marge": -0.000237,
+    "preference_acquise": false
+   },
+   {
+    "contrat": "pointeur-11",
+    "perte": 0.605331,
+    "marge": 0.184094,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "pointeur-10",
+    "perte": 0.60132,
+    "marge": 0.192946,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "pointeur-18",
+    "perte": 0.612246,
+    "marge": 0.168928,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "loupe-02-lire",
+    "perte": 0.667354,
+    "marge": 0.052269,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "pointeur-14",
+    "perte": 0.503397,
+    "marge": 0.424141,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "pointeur-12",
+    "perte": 0.530399,
+    "marge": 0.357232,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "loupe-07-cumul",
+    "perte": 0.666785,
+    "marge": 0.053439,
+    "preference_acquise": true
+   },
+   {
+    "contrat": "pointeur-16",
+    "perte": 0.533315,
+    "marge": 0.350164,
+    "preference_acquise": true
+   }
+  ],
+  "resume": {
+   "n_pas_optimiseur": 3,
+   "perte_premiere": 0.694046,
+   "perte_derniere": 0.533315,
+   "marge_moyenne": 0.148166,
+   "preferences_acquises": "8/12",
+   "duree_s": 58.9
+  }
+ },
+ "duree_totale_s": 1558.5,
+ "memoire_max_gio": 8.21
+}

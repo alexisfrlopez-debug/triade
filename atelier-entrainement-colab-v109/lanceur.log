@@ -1,0 +1,689 @@
+[LANCEUR] 2026-11-30T16:53:47Z — le bord s'annonce :
+Mon Nov 30 16:53:47 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   46C    P8             14W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+               total        used        free      shared  buff/cache   available
+Mem:              12           4           4           0           3           8
+overlay         113G  407M  113G   1% /
+[LANCEUR] disque libre :   113 Gio
+[LANCEUR] hf-token.txt ABSENT — le téléchargement reste anonyme (~15-19 min vécus ; jamais bloquant)
+[LANCEUR] llama.cpp préparé en tâche de fond (journal : /content/logs/llama.log)
+=== ETAPE-0 : LES DÉPENDANCES (l'entraînement ET le juge) ===
+[versions] torch 2.14.1+cu130 | transformers 5.22.1 | peft 0.21.2 | bitsandbytes 0.50.2 | cuda 13.0 | GPU Tesla T4
+[versions] capstone 5.0.7 | keystone 0.9.2 — le juge vit au bord
+[CHRONO] ETAPE-0 close : 84 s depuis le lancement
+=== ETAPE-1 : L'EMPREINTE DU MODÈLE (l'identifiant ET l'empreinte consignés) ===
+[ETAPE-1] révision HF : c03e6d358207e414f1eca0bb1891e29f1db0e242
+[ETAPE-1] config-entrainement-v1.json posée (le schéma TRIADE-RLVR-CONFIG-v1)
+[CHRONO] ETAPE-1 close : 115 s depuis le lancement
+=== ETAPE-2 : L'ÉTAPE RLVR — LA BOUCLE AU JUGE (le plan v107 gelé § 3) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[CANE] le processus CUDA-VIERGE : pic 0.0 Mio — VERT
+[manifeste] MANIFESTE VERT — les pièces gelées recoupées byte-byte
+  [VERT] expandeur_add.py 9fc325e2b8eb40e7… == consigné
+  [VERT] client_gabarits_rt.py cb98216eb9c2414f… == consigné
+  [VERT] taches-edition.json 1122251ef52006fb… == consigné
+  [VERT] tokenizer.json c0382117ea329cdf… == consigné
+  [VERT] config.json c0242402ad6a13b3… == consigné
+  [VERT] cibles-preinscrites.json 3c94664b42514981… == consigné
+  [VERT] constants-spec.json c47634cc8d5f66e7… == consigné
+  [VERT] notations/loupe-07-cumul.asm 02173c3629d74fca… == consigné
+  [VERT] notations/loupe-11-defilement.asm 7bd161003cd724e3… == consigné
+  [VERT] notations/loupe-02-lire.asm 372f89e5ff66cb07… == consigné
+  [VERT] notations/loupe-12-aller.asm b1695a529f984a1f… == consigné
+  [VERT] notations/loupe-03-fermer.asm d0ccc81ef425bbae… == consigné
+  [VERT] notations/loupe-10-peinture.asm fd0ad169b4d1bf15… == consigné
+  [VERT] notations/loupe-09-ecran.asm 45b405e684b42aa8… == consigné
+  [VERT] notations/loupe-17-sauver.asm 85a6b8c8c1415e03… == consigné
+  [VERT] notations/loupe-16-saisie.asm 7c710d412f3305f9… == consigné
+  [VERT] notations/loupe-13-recherche.asm f9c4afdce6c82ecf… == consigné
+  [VERT] notations/loupe-14-suivant.asm 55bc6d03a4b1f65e… == consigné
+  [VERT] notations/loupe-18-quitter.asm c82237f1afaf770a… == consigné
+  [VERT] notations/loupe-06-md5.asm c8302dd79cdc6dea… == consigné
+  [VERT] notations/loupe-15-curseur.asm b30ef03c0c4db353… == consigné
+  [VERT] notations/loupe-04-cadre.asm 3a2d03d1cccb22d5… == consigné
+  [VERT] notations/loupe-08-ligne.asm 52a14615b0aef0b9… == consigné
+  [VERT] notations/loupe-01-ouvrir.asm a6ad8b47559b98ef… == consigné
+  [VERT] notations/loupe-05-sha256.asm 93977b05e5646e7f… == consigné
+  [VERT] le juge expandeur_add.py INTACT (9fc325e2…)
+[MATIÈRE] 36 tâches (18 ÉDITER + 18 AJOUTER — les gabarits du kit, l'ordre des fichiers gelés, JAMAIS re-tiré)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:40<02:00, 40.11s/it]Fetching 4 files:  50%|█████     | 2/4 [04:07<04:36, 138.38s/it]Fetching 4 files:  75%|███████▌  | 3/4 [04:07<01:15, 75.38s/it] Fetching 4 files: 100%|██████████| 4/4 [05:24<00:00, 75.75s/it]Fetching 4 files: 100%|██████████| 4/4 [05:24<00:00, 81.00s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:08<46:39,  8.28s/it]Loading weights:   1%|          | 2/339 [00:15<41:28,  7.38s/it]Loading weights:   1%|          | 4/339 [00:16<17:20,  3.10s/it]Loading weights:   1%|▏         | 5/339 [00:16<13:11,  2.37s/it]Loading weights:   2%|▏         | 6/339 [00:17<10:27,  1.88s/it]Loading weights:   3%|▎         | 10/339 [00:17<03:53,  1.41it/s]Loading weights:   4%|▎         | 12/339 [00:17<02:45,  1.97it/s]Loading weights:   5%|▍         | 16/339 [00:18<02:04,  2.60it/s]Loading weights:   5%|▌         | 17/339 [00:20<02:36,  2.06it/s]Loading weights:   5%|▌         | 18/339 [00:21<03:06,  1.72it/s]Loading weights:   6%|▋         | 22/339 [00:21<01:39,  3.17it/s]Loading weights:   7%|▋         | 24/339 [00:21<01:20,  3.92it/s]Loading weights:   8%|▊         | 28/339 [00:22<01:16,  4.07it/s]Loading weights:   9%|▊         | 29/339 [00:23<01:48,  2.87it/s]Loading weights:   9%|▉         | 30/339 [00:24<02:15,  2.29it/s]Loading weights:  10%|█         | 34/339 [00:24<01:15,  4.04it/s]Loading weights:  11%|█         | 36/339 [00:24<01:01,  4.96it/s]Loading weights:  12%|█▏        | 40/339 [00:25<00:59,  5.00it/s]Loading weights:  12%|█▏        | 42/339 [00:26<01:38,  3.00it/s]Loading weights:  14%|█▎        | 46/339 [00:27<01:03,  4.64it/s]Loading weights:  14%|█▍        | 48/339 [00:27<00:52,  5.50it/s]Loading weights:  15%|█▌        | 52/339 [00:27<00:53,  5.39it/s]Loading weights:  16%|█▌        | 54/339 [00:29<01:31,  3.11it/s]Loading weights:  17%|█▋        | 58/339 [00:29<00:59,  4.71it/s]Loading weights:  18%|█▊        | 60/339 [00:29<00:50,  5.53it/s]Loading weights:  19%|█▉        | 64/339 [00:30<00:53,  5.14it/s]Loading weights:  19%|█▉        | 66/339 [00:32<01:30,  3.03it/s]Loading weights:  21%|██        | 70/339 [00:32<00:59,  4.51it/s]Loading weights:  21%|██        | 72/339 [00:32<00:50,  5.33it/s]Loading weights:  22%|██▏       | 76/339 [00:33<00:51,  5.14it/s]Loading weights:  23%|██▎       | 78/339 [00:35<01:34,  2.78it/s]Loading weights:  24%|██▍       | 82/339 [00:35<01:04,  3.99it/s]Loading weights:  25%|██▍       | 84/339 [00:35<00:55,  4.63it/s]Loading weights:  26%|██▌       | 88/339 [00:36<00:58,  4.29it/s]Loading weights:  26%|██▋       | 89/339 [00:37<01:20,  3.09it/s]Loading weights:  27%|██▋       | 90/339 [00:38<01:41,  2.45it/s]Loading weights:  28%|██▊       | 94/339 [00:39<00:59,  4.09it/s]Loading weights:  28%|██▊       | 96/339 [00:39<00:48,  4.97it/s]Loading weights:  29%|██▉       | 100/339 [00:40<00:52,  4.55it/s]Loading weights:  30%|██▉       | 101/339 [00:40<01:10,  3.36it/s]Loading weights:  30%|███       | 102/339 [00:41<01:27,  2.71it/s]Loading weights:  31%|███▏      | 106/339 [00:41<00:50,  4.61it/s]Loading weights:  32%|███▏      | 108/339 [00:42<00:41,  5.58it/s]Loading weights:  33%|███▎      | 112/339 [00:42<00:44,  5.16it/s]Loading weights:  33%|███▎      | 113/339 [00:43<01:01,  3.70it/s]Loading weights:  34%|███▎      | 114/339 [00:44<01:19,  2.84it/s]Loading weights:  35%|███▍      | 118/339 [00:44<00:44,  4.93it/s]Loading weights:  35%|███▌      | 120/339 [00:44<00:36,  5.95it/s]Loading weights:  37%|███▋      | 124/339 [00:45<00:38,  5.55it/s]Loading weights:  37%|███▋      | 126/339 [00:47<01:08,  3.11it/s]Loading weights:  38%|███▊      | 130/339 [00:47<00:44,  4.66it/s]Loading weights:  39%|███▉      | 132/339 [00:47<00:37,  5.47it/s]Loading weights:  40%|████      | 136/339 [00:48<00:38,  5.32it/s]Loading weights:  41%|████      | 138/339 [00:50<01:08,  2.93it/s]Loading weights:  42%|████▏     | 142/339 [00:50<00:46,  4.27it/s]Loading weights:  42%|████▏     | 144/339 [00:50<00:40,  4.87it/s]Loading weights:  44%|████▎     | 148/339 [00:51<00:44,  4.27it/s]Loading weights:  44%|████▍     | 149/339 [00:52<01:03,  3.00it/s]Loading weights:  44%|████▍     | 150/339 [00:53<01:19,  2.37it/s]Loading weights:  45%|████▌     | 154/339 [00:53<00:47,  3.92it/s]Loading weights:  46%|████▌     | 156/339 [00:54<00:39,  4.64it/s]Loading weights:  47%|████▋     | 160/339 [00:55<00:42,  4.19it/s]Loading weights:  47%|████▋     | 161/339 [00:56<00:59,  3.01it/s]Loading weights:  48%|████▊     | 162/339 [00:56<01:12,  2.45it/s]Loading weights:  49%|████▉     | 166/339 [00:57<00:40,  4.27it/s]Loading weights:  50%|████▉     | 168/339 [00:57<00:33,  5.14it/s]Loading weights:  51%|█████     | 172/339 [00:58<00:33,  5.02it/s]Loading weights:  51%|█████     | 173/339 [00:58<00:45,  3.61it/s]Loading weights:  51%|█████▏    | 174/339 [00:59<01:00,  2.75it/s]Loading weights:  53%|█████▎    | 178/339 [00:59<00:34,  4.73it/s]Loading weights:  53%|█████▎    | 180/339 [00:59<00:27,  5.69it/s]Loading weights:  54%|█████▍    | 184/339 [01:00<00:29,  5.32it/s]Loading weights:  55%|█████▍    | 185/339 [01:01<00:42,  3.64it/s]Loading weights:  55%|█████▍    | 186/339 [01:02<00:55,  2.78it/s]Loading weights:  56%|█████▌    | 190/339 [01:02<00:31,  4.79it/s]Loading weights:  57%|█████▋    | 192/339 [01:02<00:25,  5.72it/s]Loading weights:  58%|█████▊    | 196/339 [01:03<00:27,  5.22it/s]Loading weights:  58%|█████▊    | 197/339 [01:04<00:39,  3.57it/s]Loading weights:  58%|█████▊    | 198/339 [01:05<00:51,  2.76it/s]Loading weights:  60%|█████▉    | 202/339 [01:05<00:28,  4.75it/s]Loading weights:  60%|██████    | 204/339 [01:05<00:23,  5.74it/s]Loading weights:  61%|██████▏   | 208/339 [01:06<00:28,  4.59it/s]Loading weights:  62%|██████▏   | 209/339 [01:07<00:44,  2.93it/s]Loading weights:  62%|██████▏   | 210/339 [01:08<00:57,  2.24it/s]Loading weights:  63%|██████▎   | 214/339 [01:09<00:32,  3.88it/s]Loading weights:  64%|██████▎   | 216/339 [01:09<00:26,  4.69it/s]Loading weights:  65%|██████▍   | 220/339 [01:10<00:28,  4.11it/s]Loading weights:  65%|██████▌   | 221/339 [01:11<00:39,  3.01it/s]Loading weights:  65%|██████▌   | 222/339 [01:12<00:47,  2.45it/s]Loading weights:  67%|██████▋   | 226/339 [01:12<00:26,  4.28it/s]Loading weights:  67%|██████▋   | 228/339 [01:12<00:21,  5.20it/s]Loading weights:  68%|██████▊   | 232/339 [01:13<00:21,  5.09it/s]Loading weights:  69%|██████▉   | 234/339 [01:14<00:35,  2.94it/s]Loading weights:  70%|███████   | 238/339 [01:15<00:22,  4.54it/s]Loading weights:  71%|███████   | 240/339 [01:15<00:18,  5.39it/s]Loading weights:  72%|███████▏  | 244/339 [01:15<00:18,  5.23it/s]Loading weights:  73%|███████▎  | 246/339 [01:17<00:29,  3.13it/s]Loading weights:  74%|███████▎  | 250/339 [01:17<00:19,  4.66it/s]Loading weights:  74%|███████▍  | 252/339 [01:17<00:15,  5.48it/s]Loading weights:  76%|███████▌  | 256/339 [01:18<00:15,  5.19it/s]Loading weights:  76%|███████▌  | 258/339 [01:20<00:26,  3.09it/s]Loading weights:  77%|███████▋  | 262/339 [01:20<00:16,  4.64it/s]Loading weights:  78%|███████▊  | 264/339 [01:20<00:13,  5.45it/s]Loading weights:  79%|███████▉  | 268/339 [01:21<00:13,  5.11it/s]Loading weights:  80%|███████▉  | 270/339 [01:23<00:25,  2.74it/s]Loading weights:  81%|████████  | 274/339 [01:23<00:15,  4.07it/s]Loading weights:  81%|████████▏ | 276/339 [01:23<00:13,  4.71it/s]Loading weights:  83%|████████▎ | 280/339 [01:24<00:14,  4.18it/s]Loading weights:  83%|████████▎ | 281/339 [01:25<00:19,  3.03it/s]Loading weights:  83%|████████▎ | 282/339 [01:26<00:24,  2.35it/s]Loading weights:  84%|████████▍ | 286/339 [01:27<00:13,  3.99it/s]Loading weights:  85%|████████▍ | 288/339 [01:27<00:10,  4.86it/s]Loading weights:  86%|████████▌ | 292/339 [01:28<00:09,  4.81it/s]Loading weights:  87%|████████▋ | 294/339 [01:29<00:15,  2.91it/s]Loading weights:  88%|████████▊ | 298/339 [01:29<00:09,  4.47it/s]Loading weights:  88%|████████▊ | 300/339 [01:29<00:07,  5.31it/s]Loading weights:  90%|████████▉ | 304/339 [01:30<00:06,  5.13it/s]Loading weights:  90%|█████████ | 306/339 [01:32<00:10,  3.12it/s]Loading weights:  91%|█████████▏| 310/339 [01:32<00:06,  4.72it/s]Loading weights:  92%|█████████▏| 312/339 [01:32<00:04,  5.55it/s]Loading weights:  93%|█████████▎| 316/339 [01:33<00:04,  5.25it/s]Loading weights:  94%|█████████▍| 318/339 [01:34<00:06,  3.17it/s]Loading weights:  95%|█████████▍| 322/339 [01:35<00:03,  4.77it/s]Loading weights:  96%|█████████▌| 324/339 [01:35<00:02,  5.60it/s]Loading weights:  97%|█████████▋| 328/339 [01:36<00:02,  5.29it/s]Loading weights:  97%|█████████▋| 330/339 [01:38<00:03,  2.69it/s]Loading weights:  99%|█████████▊| 334/339 [01:38<00:01,  3.98it/s]Loading weights:  99%|█████████▉| 336/339 [01:38<00:00,  4.63it/s]Loading weights: 100%|██████████| 339/339 [01:38<00:00,  3.44it/s]
+[CHARGE] le continu : Qwen/Qwen2.5-Coder-7B-Instruct NF4 + adapter-rlvr-v1 (40,370,176 jetons entraînables)
+[GÉNÉALOGIE] 6 témoins F16 EXACTS (écart max 0.0) — down_proj L0 : lora_a 8.9e-03 · lora_b 2.0e-03 (l'Entrée 468 consignait l'écart ULP de la confrontation d'échelle, 3,8e-06 · 4,8e-07 — ici la confrontation est BYTE-BYTE)
+
+[RONDE 1] LA GÉNÉRATION AU GRÉ (K=4 · les QUATRE nommés K=8 au gré d'évasion 1.0, les autres top-p 0.95 à 0.8) — JAMAIS le masque : la politique doit apprendre la forme, le juge la mesure (le ciblage v109 § 2)
+[CANARI] 6 violations ordonnées REFUSÉES au juge, chacune nommée : D264:HORS-FORMAT · D264:ID-INCONNU · D264:EXPANSION-DIVERGENTE · D264:FORME-INVALIDE · EDIT:op-hors-enum→SCHÉMA-VIOLÉ · EDIT:offset-hors-plage→SCHÉMA-VIOLÉ
+  [editer ] loupe-07-cumul             4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-11-defilement        4 vert/0 refus · exacts 4/4 · le plus court 41 jetons
+  [editer ] loupe-02-lire              4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-12-aller             4 vert/0 refus · exacts 4/4 · le plus court 44 jetons
+  [editer ] loupe-03-fermer            4 vert/0 refus · exacts 4/4 · le plus court 42 jetons
+  [editer ] loupe-10-peinture          3 vert/1 refus · exacts 3/3 · le plus court 47 jetons
+  [editer ] loupe-09-ecran             4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-17-sauver            4 vert/0 refus · exacts 4/4 · le plus court 43 jetons
+  [editer ] loupe-16-saisie            4 vert/0 refus · exacts 4/4 · le plus court 49 jetons
+  [editer ] loupe-13-recherche         4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-14-suivant           4 vert/0 refus · exacts 4/4 · le plus court 46 jetons
+  [editer ] loupe-18-quitter           4 vert/0 refus · exacts 4/4 · le plus court 45 jetons
+  [editer ] loupe-06-md5               4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-15-curseur           4 vert/0 refus · exacts 4/4 · le plus court 50 jetons
+  [editer ] loupe-04-cadre             4 vert/0 refus · exacts 4/4 · le plus court 43 jetons
+  [editer ] loupe-08-ligne             4 vert/0 refus · exacts 4/4 · le plus court 45 jetons
+  [editer ] loupe-01-ouvrir            4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-05-sha256            4 vert/0 refus · exacts 4/4 · le plus court 51 jetons
+  [ajouter] pointeur-01                4 vert/0 refus · exacts 4/4 · le plus court 53 jetons
+  [ajouter] pointeur-02                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-03                4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [ajouter] pointeur-04                4 vert/0 refus · exacts 0/4 · le plus court 53 jetons
+  [ajouter] pointeur-05                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-06                4 vert/0 refus · exacts 4/4 · le plus court 53 jetons
+  [ajouter] pointeur-07                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-08                4 vert/0 refus · exacts 1/4 · le plus court 47 jetons
+  [ajouter] pointeur-09                4 vert/0 refus · exacts 4/4 · le plus court 51 jetons
+  [ajouter] pointeur-10                4 vert/0 refus · exacts 4/4 · le plus court 42 jetons
+  [ajouter] pointeur-11                4 vert/0 refus · exacts 2/4 · le plus court 50 jetons
+  [ajouter] pointeur-12                4 vert/0 refus · exacts 3/4 · le plus court 54 jetons
+  [ajouter] pointeur-13                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-14                4 vert/0 refus · exacts 0/4 · le plus court 50 jetons
+  [ajouter] pointeur-15                4 vert/0 refus · exacts 1/4 · le plus court 53 jetons
+  [ajouter] pointeur-16                4 vert/0 refus · exacts 1/4 · le plus court 69 jetons
+  [ajouter] pointeur-17                4 vert/0 refus · exacts 0/4 · le plus court 51 jetons
+  [ajouter] pointeur-18                4 vert/0 refus · exacts 0/4 · le plus court 15 jetons
+[RONDE 1] LES GAGNANTS : 32 exemples SFT ; les paires nées du juge : 25 (24 de brièveté · 1 de refus) ; les refus par classe : {'POINTEUR-INCONNU': 1, 'FORME-INVALIDE': 43, 'SCHÉMA-VIOLÉ': 5}
+
+[SFT-RLVR ronde 1] la matière : 32 gagnants jugés (la perte à la réponse seule, lr 1.5e-05 cosinus, lot 4)
+  [SFT-RLVR r1] rlvr-pointeur-12                   : perte 0.0085 (54 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-loupe-14-suivant              : perte 0.1144 (46 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-loupe-16-saisie               : perte 0.0828 (49 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-loupe-07-cumul                : perte 0.1469 (48 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-pointeur-16                   : perte 0.0613 (69 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-loupe-01-ouvrir               : perte 0.0292 (47 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-pointeur-08                   : perte 0.0153 (47 jetons) — lr 1.50e-05
+  [SFT-RLVR r1] rlvr-loupe-11-defilement           : perte 0.0444 (41 jetons) — lr 1.43e-05
+  [SFT-RLVR r1] rlvr-loupe-06-md5                  : perte 0.0560 (48 jetons) — lr 1.43e-05
+  [SFT-RLVR r1] rlvr-pointeur-10                   : perte 0.0501 (42 jetons) — lr 1.43e-05
+  [SFT-RLVR r1] rlvr-loupe-15-curseur              : perte 0.0516 (50 jetons) — lr 1.43e-05
+  [SFT-RLVR r1] rlvr-pointeur-01                   : perte 0.0072 (53 jetons) — lr 1.22e-05
+  [SFT-RLVR r1] rlvr-loupe-13-recherche            : perte 0.1316 (47 jetons) — lr 1.22e-05
+  [SFT-RLVR r1] rlvr-loupe-03-fermer               : perte 0.0414 (42 jetons) — lr 1.22e-05
+  [SFT-RLVR r1] rlvr-pointeur-15                   : perte 0.0454 (53 jetons) — lr 1.22e-05
+  [SFT-RLVR r1] rlvr-pointeur-17                   : perte 0.0852 (51 jetons) — lr 9.17e-06
+  [SFT-RLVR r1] rlvr-loupe-12-aller                : perte 0.0780 (44 jetons) — lr 9.17e-06
+  [SFT-RLVR r1] rlvr-loupe-17-sauver               : perte 0.1172 (43 jetons) — lr 9.17e-06
+  [SFT-RLVR r1] rlvr-loupe-04-cadre                : perte 0.0384 (43 jetons) — lr 9.17e-06
+  [SFT-RLVR r1] rlvr-loupe-09-ecran                : perte 0.0439 (48 jetons) — lr 5.83e-06
+  [SFT-RLVR r1] rlvr-pointeur-11                   : perte 0.0874 (50 jetons) — lr 5.83e-06
+  [SFT-RLVR r1] rlvr-pointeur-09                   : perte 0.0697 (51 jetons) — lr 5.83e-06
+  [SFT-RLVR r1] rlvr-loupe-02-lire                 : perte 0.0449 (48 jetons) — lr 5.83e-06
+  [SFT-RLVR r1] rlvr-pointeur-03                   : perte 0.0076 (47 jetons) — lr 2.82e-06
+  [SFT-RLVR r1] rlvr-pointeur-04                   : perte 0.0078 (53 jetons) — lr 2.82e-06
+  [SFT-RLVR r1] rlvr-pointeur-06                   : perte 0.0124 (53 jetons) — lr 2.82e-06
+  [SFT-RLVR r1] rlvr-pointeur-14                   : perte 0.0099 (50 jetons) — lr 2.82e-06
+  [SFT-RLVR r1] rlvr-loupe-10-peinture             : perte 0.0340 (47 jetons) — lr 7.43e-07
+  [SFT-RLVR r1] rlvr-pointeur-18                   : perte 0.0530 (15 jetons) — lr 7.43e-07
+  [SFT-RLVR r1] rlvr-loupe-05-sha256               : perte 0.0461 (51 jetons) — lr 7.43e-07
+  [SFT-RLVR r1] rlvr-loupe-18-quitter              : perte 0.0748 (45 jetons) — lr 7.43e-07
+  [SFT-RLVR r1] rlvr-loupe-08-ligne                : perte 0.0416 (45 jetons) — lr 0.00e+00
+[SFT-RLVR ronde 1] close (74 s) — l'adaptateur intermédiaire posé : adapter-rlvr-v2-r1
+
+[RONDE 2] LA GÉNÉRATION AU GRÉ (K=4 · les QUATRE nommés K=8 au gré d'évasion 1.0, les autres top-p 0.95 à 0.8) — JAMAIS le masque : la politique doit apprendre la forme, le juge la mesure (le ciblage v109 § 2)
+[CANARI] 6 violations ordonnées REFUSÉES au juge, chacune nommée : D264:HORS-FORMAT · D264:ID-INCONNU · D264:EXPANSION-DIVERGENTE · D264:FORME-INVALIDE · EDIT:op-hors-enum→SCHÉMA-VIOLÉ · EDIT:offset-hors-plage→SCHÉMA-VIOLÉ
+  [editer ] loupe-07-cumul             4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-11-defilement        4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-02-lire              4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-12-aller             4 vert/0 refus · exacts 4/4 · le plus court 46 jetons
+  [editer ] loupe-03-fermer            4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-10-peinture          4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-09-ecran             4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-17-sauver            4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-16-saisie            4 vert/0 refus · exacts 4/4 · le plus court 49 jetons
+  [editer ] loupe-13-recherche         4 vert/0 refus · exacts 4/4 · le plus court 46 jetons
+  [editer ] loupe-14-suivant           4 vert/0 refus · exacts 4/4 · le plus court 46 jetons
+  [editer ] loupe-18-quitter           4 vert/0 refus · exacts 4/4 · le plus court 45 jetons
+  [editer ] loupe-06-md5               4 vert/0 refus · exacts 4/4 · le plus court 48 jetons
+  [editer ] loupe-15-curseur           4 vert/0 refus · exacts 4/4 · le plus court 50 jetons
+  [editer ] loupe-04-cadre             4 vert/0 refus · exacts 4/4 · le plus court 49 jetons
+  [editer ] loupe-08-ligne             4 vert/0 refus · exacts 4/4 · le plus court 45 jetons
+  [editer ] loupe-01-ouvrir            4 vert/0 refus · exacts 4/4 · le plus court 47 jetons
+  [editer ] loupe-05-sha256            4 vert/0 refus · exacts 4/4 · le plus court 51 jetons
+  [ajouter] pointeur-01                4 vert/0 refus · exacts 4/4 · le plus court 69 jetons
+  [ajouter] pointeur-02                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-03                4 vert/0 refus · exacts 4/4 · le plus court 63 jetons
+  [ajouter] pointeur-04                4 vert/0 refus · exacts 0/4 · le plus court 69 jetons
+  [ajouter] pointeur-05                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-06                4 vert/0 refus · exacts 4/4 · le plus court 53 jetons
+  [ajouter] pointeur-07                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-08                4 vert/0 refus · exacts 0/4 · le plus court 63 jetons
+  [ajouter] pointeur-09                4 vert/0 refus · exacts 3/4 · le plus court 46 jetons
+  [ajouter] pointeur-10                4 vert/0 refus · exacts 3/4 · le plus court 41 jetons
+  [ajouter] pointeur-11                4 vert/0 refus · exacts 2/4 · le plus court 50 jetons
+  [ajouter] pointeur-12                4 vert/0 refus · exacts 4/4 · le plus court 54 jetons
+  [ajouter] pointeur-13                0 vert/12 refus · exacts 0/0 · le plus court - jetons · VISÉ (K=8, gré 1.0, poids 1)
+  [ajouter] pointeur-14                4 vert/0 refus · exacts 0/4 · le plus court 50 jetons
+  [ajouter] pointeur-15                4 vert/0 refus · exacts 2/4 · le plus court 69 jetons
+  [ajouter] pointeur-16                4 vert/0 refus · exacts 0/4 · le plus court 53 jetons
+  [ajouter] pointeur-17                4 vert/0 refus · exacts 0/4 · le plus court 46 jetons
+  [ajouter] pointeur-18                4 vert/0 refus · exacts 2/4 · le plus court 15 jetons
+[RONDE 2] LES GAGNANTS : 32 exemples SFT ; les paires nées du juge : 12 (12 de brièveté · 0 de refus) ; les refus par classe : {'FORME-INVALIDE': 47, 'SCHÉMA-VIOLÉ': 1}
+
+[SFT-RLVR ronde 2] la matière : 32 gagnants jugés (la perte à la réponse seule, lr 1.5e-05 cosinus, lot 4)
+  [SFT-RLVR r2] rlvr-pointeur-10                   : perte 0.0555 (41 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-pointeur-04                   : perte 0.0411 (69 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-loupe-04-cadre                : perte 0.0305 (49 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-loupe-13-recherche            : perte 0.0436 (46 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-pointeur-17                   : perte 0.0983 (46 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-loupe-11-defilement           : perte 0.0377 (47 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-loupe-15-curseur              : perte 0.0308 (50 jetons) — lr 1.50e-05
+  [SFT-RLVR r2] rlvr-pointeur-06                   : perte 0.0135 (53 jetons) — lr 1.43e-05
+  [SFT-RLVR r2] rlvr-pointeur-18                   : perte 0.0434 (15 jetons) — lr 1.43e-05
+  [SFT-RLVR r2] rlvr-loupe-10-peinture             : perte 0.0317 (47 jetons) — lr 1.43e-05
+  [SFT-RLVR r2] rlvr-pointeur-15                   : perte 0.0409 (69 jetons) — lr 1.43e-05
+  [SFT-RLVR r2] rlvr-pointeur-12                   : perte 0.0126 (54 jetons) — lr 1.22e-05
+  [SFT-RLVR r2] rlvr-loupe-09-ecran                : perte 0.0217 (48 jetons) — lr 1.22e-05
+  [SFT-RLVR r2] rlvr-loupe-01-ouvrir               : perte 0.0226 (47 jetons) — lr 1.22e-05
+  [SFT-RLVR r2] rlvr-pointeur-11                   : perte 0.0162 (50 jetons) — lr 1.22e-05
+  [SFT-RLVR r2] rlvr-loupe-07-cumul                : perte 0.0787 (48 jetons) — lr 9.17e-06
+  [SFT-RLVR r2] rlvr-pointeur-08                   : perte 0.0318 (63 jetons) — lr 9.17e-06
+  [SFT-RLVR r2] rlvr-loupe-03-fermer               : perte 0.0704 (48 jetons) — lr 9.17e-06
+  [SFT-RLVR r2] rlvr-loupe-06-md5                  : perte 0.0199 (48 jetons) — lr 9.17e-06
+  [SFT-RLVR r2] rlvr-pointeur-14                   : perte 0.0113 (50 jetons) — lr 5.83e-06
+  [SFT-RLVR r2] rlvr-loupe-16-saisie               : perte 0.0197 (49 jetons) — lr 5.83e-06
+  [SFT-RLVR r2] rlvr-loupe-05-sha256               : perte 0.0373 (51 jetons) — lr 5.83e-06
+  [SFT-RLVR r2] rlvr-pointeur-01                   : perte 0.0215 (69 jetons) — lr 5.83e-06
+  [SFT-RLVR r2] rlvr-loupe-02-lire                 : perte 0.0758 (48 jetons) — lr 2.82e-06
+  [SFT-RLVR r2] rlvr-loupe-12-aller                : perte 0.0161 (46 jetons) — lr 2.82e-06
+  [SFT-RLVR r2] rlvr-pointeur-09                   : perte 0.0679 (46 jetons) — lr 2.82e-06
+  [SFT-RLVR r2] rlvr-loupe-14-suivant              : perte 0.0440 (46 jetons) — lr 2.82e-06
+  [SFT-RLVR r2] rlvr-pointeur-03                   : perte 0.0303 (63 jetons) — lr 7.43e-07
+  [SFT-RLVR r2] rlvr-loupe-18-quitter              : perte 0.0162 (45 jetons) — lr 7.43e-07
+  [SFT-RLVR r2] rlvr-pointeur-16                   : perte 0.0273 (53 jetons) — lr 7.43e-07
+  [SFT-RLVR r2] rlvr-loupe-08-ligne                : perte 0.0764 (45 jetons) — lr 7.43e-07
+  [SFT-RLVR r2] rlvr-loupe-17-sauver               : perte 0.0181 (47 jetons) — lr 0.00e+00
+[SFT-RLVR ronde 2] close (78 s) — l'adaptateur intermédiaire posé : adapter-rlvr-v2-r2
+
+[DPO-RLVR] les 12 paires nées du juge (β = 0.1, lr 5.0e-05, 1 époque — la référence = la politique à l'ouverture du pas)
+[DPO-RLVR] l'instrument à l'ouverture : 0.694046 (attendu 0.693147) — l'instrument, jamais la mesure
+  [DPO-RLVR] loupe-11-defilement        : perte 0.6940 marge -0.002 (manquée)
+  [DPO-RLVR] pointeur-06                : perte 0.6941 marge -0.002 (manquée)
+  [DPO-RLVR] pointeur-09                : perte 0.6938 marge -0.001 (manquée)
+  [DPO-RLVR] pointeur-17                : perte 0.6933 marge -0.000 (manquée)
+  [DPO-RLVR] pointeur-11                : perte 0.6053 marge +0.184 (acquise)
+  [DPO-RLVR] pointeur-10                : perte 0.6013 marge +0.193 (acquise)
+  [DPO-RLVR] pointeur-18                : perte 0.6122 marge +0.169 (acquise)
+  [DPO-RLVR] loupe-02-lire              : perte 0.6674 marge +0.052 (acquise)
+  [DPO-RLVR] pointeur-14                : perte 0.5034 marge +0.424 (acquise)
+  [DPO-RLVR] pointeur-12                : perte 0.5304 marge +0.357 (acquise)
+  [DPO-RLVR] loupe-07-cumul             : perte 0.6668 marge +0.053 (acquise)
+  [DPO-RLVR] pointeur-16                : perte 0.5333 marge +0.350 (acquise)
+[DPO-RLVR] close : marge moyenne +0.148 · préférences 8/12 (59 s)
+[TERME] L'ADAPTATEUR FINAL posé : /content/triade-out/adapter-rlvr-v2
+==============================================================================
+TRIADE — RAPPORT RLVR v109 (la boucle au juge VISÉE aux deux cibles manquées)
+(Colab T4 · la graine RLVR 20261130 · 2026-11-30 17:22:06 UTC)
+==============================================================================
+
+1. LA BASE (le continu v107, PAS la base nue)
+   identifiant : Qwen/Qwen2.5-Coder-7B-Instruct
+   l'adaptateur : adapter-rlvr-v1 (le continu du run v107 — la génalogie
+             GGUF F16 → PEFT, les témoins à l'écart 0.0 contre la pièce v107)
+   les témoins : 6 vus, écart max 0.0 · down_proj L0 lora_a 8.9e-03 · lora_b 2.0e-03
+
+2. LES RONDES (générer → juger → récompenser — le ciblage v109)
+   les QUATRE nommés ['pointeur-02', 'pointeur-05', 'pointeur-07', 'pointeur-13'] : K=8 au gré d'évasion
+   1.0, 2 passes, le poids SFT ×2 ; les 32 autres à la lettre (K=4, 0.8, 1 passe)
+   RONDE 1 : 32/36 tâches gagnantes · 32 exemples SFT · paires nées du juge : 25 (24 de brièveté · 1 de refus)
+      les refus par classe : {'POINTEUR-INCONNU': 1, 'FORME-INVALIDE': 43, 'SCHÉMA-VIOLÉ': 5}
+      SFT : 32 exemples · perte 0.008467 → 0.041613 · 74 s
+   RONDE 2 : 32/36 tâches gagnantes · 32 exemples SFT · paires nées du juge : 12 (12 de brièveté · 0 de refus)
+      les refus par classe : {'FORME-INVALIDE': 47, 'SCHÉMA-VIOLÉ': 1}
+      SFT : 32 exemples · perte 0.055495 → 0.01809 · 78 s
+
+3. LES CONTRE-EXEMPLES (les paires nées du juge — le raffinage)
+   12 paires · β = 0.1 · lr 5.0e-05
+   perte 0.694046 → 0.533315 · marge moyenne 0.148166 · préférences 8/12
+
+4. LA MESURE AU BORD (TELLE QUELLE)
+   GPU : Tesla T4
+   mémoire max du bord : 8.21 Gio alloués / 14.56 Gio
+   durée totale : 1558 s
+
+5. CE QUE CE RAPPORT N'EST PAS
+   Ce n'est pas la mesure AU JUGE de la batterie : la batterie v109 (le kit
+   v102 INTACT, le serving bartowski Q6_K + --lora de la pièce v109) suit au bord ;
+   la comparaison aux QUATRE lignes (la PRÉ 105 · la POST v1067 · le v107 · le
+   v109) rendra la mesure lisible d'un coup. L'OVERLAP est NOMMÉ (le plan gelé
+   § 3) : les 36 tâches d'éval sont le corpus RLVR — l'affinage apprend la
+   NOTATION, l'éval mesure les ÉDITS. LE PLANCHER DE L'AMORTI est NOMMÉ (le
+   prompt ~381 est l'instrument, la complétion ~45 la seule partie mobile) :
+   la cible ≤ 150 demeure la loi, le verdict sera consigné TEL QUEL.
+
+[TERME] le journal et le rapport posés à /content/triade-out (1558 s)
+[CHRONO] ETAPE-2 close : 1701 s depuis le lancement
+[LANCEUR] le zip des pièces posé (427.6 Mio) — le veilleur le porte au Drive
+=== ETAPE-2B : LA PIÈCE — adapter-rlvr-v2 AU GGUF LoRA, puis le /test du coffre ===
+[ETAPE-2B] llama.cpp au commit 616c931e4b6ea7dc8d3f59e2e056d056ffcbd8af
+[ETAPE-2B] le commit de la conversion consigné à la config
+INFO:lora-to-gguf:Loading base model from Hugging Face: Qwen/Qwen2.5-Coder-7B-Instruct
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-7B-Instruct "HTTP/1.1 200 OK"
+INFO:lora-to-gguf:Using model architecture: Qwen2ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00004-of-00004.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:lora-to-gguf:Exporting model...
+INFO:hf-to-gguf:blk.0.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.0.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.0.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.0.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.0.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.0.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.0.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.0.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.0.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.1.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.1.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.1.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.1.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.1.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.1.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.1.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.1.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.1.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.10.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.10.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.10.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.10.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.10.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.10.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.10.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.10.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.10.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.11.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.11.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.11.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.11.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.11.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.11.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.11.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.11.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.11.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.12.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.12.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.12.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.12.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.12.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.12.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.12.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.12.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.12.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.13.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.13.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.13.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.13.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.13.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.13.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.13.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.13.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.13.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.14.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.14.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.14.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.14.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.14.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.14.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.14.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.14.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.14.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.15.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.15.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.15.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.15.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.15.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.15.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.15.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.15.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.15.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.16.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.16.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.16.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.16.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.16.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.16.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.16.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.16.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.16.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.17.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.17.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.17.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.17.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.17.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.17.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.17.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.17.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.17.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.18.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.18.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.18.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.18.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.18.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.18.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.18.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.18.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.18.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.19.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.19.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.19.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.19.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.19.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.19.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.19.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.19.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.19.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.2.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.2.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.2.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.2.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.2.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.2.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.2.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.2.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.2.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.20.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.20.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.20.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.20.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.20.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.20.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.20.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.20.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.20.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.21.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.21.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.21.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.21.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.21.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.21.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.21.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.21.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.21.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.22.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.22.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.22.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.22.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.22.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.22.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.22.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.22.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.22.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.23.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.23.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.23.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.23.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.23.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.23.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.23.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.23.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.23.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.24.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.24.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.24.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.24.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.24.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.24.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.24.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.24.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.24.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.25.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.25.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.25.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.25.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.25.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.25.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.25.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.25.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.25.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.26.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.26.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.26.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.26.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.26.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.26.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.26.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.26.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.26.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.27.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.27.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.27.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.27.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.27.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.27.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.27.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.27.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.27.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.3.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.3.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.3.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.3.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.3.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.3.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.3.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.3.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.3.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.4.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.4.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.4.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.4.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.4.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.4.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.4.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.4.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.4.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.5.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.5.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.5.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.5.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.5.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.5.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.5.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.5.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.5.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.6.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.6.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.6.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.6.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.6.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.6.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.6.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.6.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.6.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.7.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.7.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.7.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.7.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.7.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.7.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.7.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.7.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.7.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.8.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.8.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.8.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.8.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.8.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.8.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.8.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.8.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.8.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.9.ffn_down.weight.lora_a, torch.float32 --> F32, shape = {18944, 16}
+INFO:hf-to-gguf:blk.9.ffn_down.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.9.ffn_gate.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.ffn_gate.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.9.ffn_up.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.ffn_up.weight.lora_b, torch.float32 --> F32, shape = {16, 18944}
+INFO:hf-to-gguf:blk.9.attn_k.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.attn_k.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:blk.9.attn_output.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.attn_output.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.9.attn_q.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.attn_q.weight.lora_b, torch.float32 --> F32, shape = {16, 3584}
+INFO:hf-to-gguf:blk.9.attn_v.weight.lora_a, torch.float32 --> F32, shape = {3584, 16}
+INFO:hf-to-gguf:blk.9.attn_v.weight.lora_b, torch.float32 --> F32, shape = {16, 512}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:/content/triade-out/adapter-rlvr-v2-lora.gguf: n_tensors = 392, total_size = 161.5M
+Writing:   0%|          | 0.00/161M [00:00<?, ?byte/s]Writing:  59%|█████▉    | 95.4M/161M [00:00<00:00, 954Mbyte/s]Writing: 100%|██████████| 161M/161M [00:00<00:00, 179Mbyte/s] 
+INFO:lora-to-gguf:Model successfully exported to /content/triade-out/adapter-rlvr-v2-lora.gguf
+[ETAPE-2B] la pièce posée : adapter-rlvr-v2-lora.gguf (161508128 o)
+JETON-ROUGE : le relais n'a pas donné son jeton (HTTP Error 401: Unauthorized)
+[LANCEUR] ETAPE-2B ROUGE — le /test n'est pas confirmé (les pièces demeurent au bord)

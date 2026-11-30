@@ -1,0 +1,37 @@
+RLVR v109 — LE RUN CLOS CONSIGNÉ, LES ROUNDS VISÉS COURUS, LA MESURE AUX QUATRE LIGNES TELLE QUELLE, LES DEUX CIBLES DEMEURENT MANQUÉES (l'Entrée 475 — sur la parole du maître : « run v109 clos »)
+
+Le run v109 couru par la main du maître au Colab (le T4 vivant, le
+lanceur né 16:53:47Z, les rondes RLVR visées close 1701 s, la pièce
+161 508 128 o, la batterie aux six étapes du plan gelé, la campagne
+3,0 min). LA MESURE RENDUE TELLE QUELLE (la comparaison aux QUATRE
+lignes — la PRÉ 105 · la POST v1067 · le v107/v108 · le présent) :
+ÉDITER 18/18 TENUE (la médiane 41,5 — la plus fine des quatre) ;
+AJOUTER 14/18 — CIB-ADD-STRUC MANQUÉE (les quatre pointeurs 2 · 5 ·
+7 · 13 refusés tour 3 : le ciblage K=8 à deux passes et poids doublé
+n'atteint pas l'éval — l'overlap nommé au plan §3) ; l'amorti 426,6
+— CIB-EDIT-AMORTI MANQUÉE (le plancher nommé : le prompt ~381
+l'instrument + la complétion ~45 la seule partie mobile, la cible
+≤ 150 ~2,8× loin) ; la famille 64/128 (MD5 T 64/64 — TENUE) ; le
+canari refusé fail-closed ; le gate GATE-VERT ; la sonde SONDE-VERTE.
+
+LES RONDES : la base = le continu v107 (adapter-rlvr-v1, la génalogie
+GGUF F16 → PEFT, six témoins à l'écart 0.0) ; ronde 1 : 32/36, 25
+paires nées du juge (24 de brièveté · 1 de refus) ; ronde 2 : 32/36,
+12 paires de brièveté ; les contre-exemples : 12 paires, β 0,1, la
+perte 0,694 → 0,533, les préférences 8/12 ; 1558,5 s, 8,21/14,56 Gio.
+
+LE ROUGE NOMMÉ : ETAPE-2B au relais 401 Unauthorized au premier
+tirage (« le /test n'est pas confirmé, les pièces demeurent au bord »)
+— la pièce atteignit le /test néanmoins (17:34:39Z), le manifeste la
+nomme, et elle fut RECOUPÉE BYTE-BYTE au labo : 161 508 128 o relus,
+sha256 659a673e…, md5 95fb9fb3… — les empreintes exactes. Les pièces
+au /test du coffre : le zip de preuves (33 236 o, sha256 959615e7…,
+recoupé byte-byte), le rapport du poste, la comparaison, la pièce
+rlvr-v2. L'exécuté du notebook n'est pas au coffre (le record Colab
+demeure chez le maître, nommé).
+
+La suite à la commande du maître : la montée du modèle au repo
+HuggingFace (v2 — le continu, la première nommée à la clôture du
+notebook), les exigences 1 (packs v0.34.x), la montée TRIADE-TRAIN
+v1.1.0 — ou d'autres rounds visés (l'attracteur fort nommé, et
+l'évidence du v109 contre : le ciblage n'atteint pas l'éval).

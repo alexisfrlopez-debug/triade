@@ -1,0 +1,19 @@
+{
+ "schema": "TRIADE-RLVR-CONFIG-v1",
+ "horodatage_utc": "2026-11-30T16:55:39Z",
+ "modele": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "revision_hf": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+ "base": "adapter-rlvr-v1 (le continu du run v107 — la génalogie GGUF F16 → PEFT, la cellule du notebook)",
+ "plan": "PLAN-V107-RLVR.md (gelé — le commit b60ae23359 d'abord) + AMENDEMENT-V109-RLVR-CIBLES.md (les rounds visés aux deux cibles manquées)",
+ "gpu": "Tesla T4",
+ "vram_gio": 14.6,
+ "ram_gio_totale": "12",
+ "python": "3.13.16",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.50.2"
+ },
+ "canal": "google-colab-cli (colab.pa.googleapis.com, le compte de service du projet)"
+}
