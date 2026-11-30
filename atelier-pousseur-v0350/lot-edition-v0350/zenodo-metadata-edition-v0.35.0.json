@@ -1,0 +1,35 @@
+{
+ "titre": "TRIADE: Enabling LLM Agents to Write Native Code by Hand Under Signed-Intent Governance (Academic Edition v0.35.0) — manuscript, data tables, complete sources and verification evidence",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE v0.35.0 — the wave-30 edition (the six evaluation axes lived, 1 December 2026).</strong> No measured value changed. The three reconducted pieces byte for byte (manuscript v0.33.0, specification v0.15.18, Book v1.17); the proofs and the presentation regenerated — they carry the integral gap since v0.34.0: the six pre-registered axes lived to their targets (Axe 4: 174/174 z3 obligations UNSAT on unbounded integers, 232/232 mutants caught, the TCB published; Axe 6: the CAVP gate 20/20 and the mutant refused, the real gain −2.7% at 610.5 ns median, CIB-AES-512 still missed at 1.16× notation-vs-C, the out-of-order v3 published as a negative result; Axe 5 closed on the multi-machine battery — no N=200 spike on the three machines, H1 corroborated by the shape, H2 unresolved, H3 contradicted twice, the marginal arm64 signal published as-is; Axe 1: the autonomous replication kit — the M0'-M2' under-five-days guide, the M3-HTTP target application, the self-tested kappa calculator; Axe 2: the cross-family harness and the closed 18×2 campaign — standard 17/18 greens against compressed 7/18, Fisher p=0.000945: the standard remains the production prompt; Axe 3: the first amortisation lever measured, 105 tokens melted per call with its published trade-off), the participation pack v1.3.0 assembled (the five kits, the replication kit and the named-and-closed complement), the developer kit v1.4.0 and the training pack v1.1.0 at their own mintings, and THE ARCHIVE GAP CLOSED: the complete pack now carries what the v0.34.0 archive alone lacked — the wave-20 linter and its transparency anchoring, the intention seal and its fourteen trees, the provenance register sources, the waiting statuses, the RFC 3161 witness of the v0.34.0 era and the bascule kit. The complete pack carries the integral trace since v0.33.1 (the 1,516 entries of v0.34.0 grown to 3,222). The generation gate ran zero red (V1..V7 + thirty-two classes; twenty-three mutations refused) and the RFC 3161 witness of this edition is anchored (freetsa.org).</p>",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence du v0.31.0 reconduite)",
+ "type": "publication-article",
+ "version": "v0.35.0",
+ "fichiers": [
+  {
+   "nom": "TRIADE_soumission_v0.35.0.zip",
+   "octets": 298948,
+   "sha256": "ad118f3597d92797e7f39d52dbf2d2639e9ede2dc463d6225f85a7d2d811df84"
+  },
+  {
+   "nom": "TRIADE_presentation_v0350.zip",
+   "octets": 2243571,
+   "sha256": "2ec3e11cd2df9f6574a12044e541342afb3de46533ee32ef375b8a9955437b04"
+  },
+  {
+   "nom": "TRIADE_complet_v0.35.0.zip",
+   "octets": 62261991,
+   "sha256": "22fcfef63af2d1dc55e10e79b0db4f0fc668fb8c402c25ba85d36428bef42d87"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24367343",
+ "record_v0310": "10.5281/zenodo.24545339",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et packs PRÉPARÉS à la session du pousseur mis à jour du 01/12/2026 (l'Entrée 485 — la commande du maître « fait un pousseur mis à jour avec la v0.35 et le minting participation ») : l'édition v0.35.0 GÉNÉRÉE sur la porte VERTE (V1..V7 + L1..L32 zéro rouge, 23/23 mutations refusées), l'ancre RFC 3161 v0.35.0 posée (freetsa.org, vérifiée hors ligne), les trois packs assemblés au dépôt (depot-zenodo-v0350/) et au bac download/ ; LE PARENT v0.34.0 est RÉSOLU AU BORD par le moteur (jamais un numéro inventé — la relecture du concept 24367343, l'attente nommée si le pousseur suite n'a pas encore publié) ; l'API Zenodo frappée au 403 IP depuis le bac (le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE. L'ÉCART DU COMPLET v0.34.0 CLOS : les 233 pièces du complément (le linter vague20, la sceau-I et ses quatorze arbres, les sources du registre de provenance, STATUTS-EN-ATTENTE.md, le témoin RFC 3161 de l'époque, kit_bascule.py) vivent AU PACK MÊME — vérifié au manifeste du complément, 233/233."
+}

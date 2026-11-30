@@ -1,0 +1,98 @@
+LIVRABLES POUR ÉVALUATION — TRIADE v0.35.0 (l'édition de LA VAGUE 30 CLOSE AUX SIX
+AXES — l'évaluation vécue aux cibles pré-enregistrées, la campagne cross-famille
+close, l'écart du complet CLOS, 1er décembre 2026)
+====================================================================================
+COURANTS (cette édition)
+- TRIADE_manuscrit_v0.33.0.pdf (RECONDUIT byte-byte — le patron v0.23.4 : les pièces
+  aux sources inchangées ne bougent pas d'un octet ; le cœur IMRAD 16 pages)
+- Protocole_TRIADE_v0.15.18_Specification.pdf (RECONDUIT byte-byte)
+- Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf (RECONDUIT byte-byte)
+- TRIADE_preuves_et_calculs_v0.35.0.pdf (RÉGÉNÉRÉE : elle lit les rapports de
+  L'ÉCART verbatim — la vague 30 aux six axes vécue (l'Axe 4 : 174/174 obligations
+  z3 UNSAT aux entiers non bornés, 232/232 mutants attrapés, le TCB publié · l'Axe 6 :
+  la porte CAVP 20/20, le gain −2,7 % réel, l'écart notation-vs-C 1,16× · l'Axe 5 clos
+  au rapport multi-machines : aucun pic N=200 aux trois machines, H1 corroborée, H3
+  contredite deux fois · l'Axe 1 : le kit de réplication autonome · l'Axe 2 : le harnais
+  cross-famille et le bras GLM mesuré · l'Axe 3 : le levier 1 mesuré avec son
+  arbitrage), LA CAMPAGNE CROSS-FAMILLE 18×2 CLOSE (le Fisher p = 0,000945 — le standard
+  demeure le prompt de production), les kits à jour (le kit dev v1.4.0, la participation
+  v1.3.0 assemblée, le train v1.1.0) ET L'ÉCART DU COMPLET v0.34.0 NOMMÉ ET CLOS ;
+  32 classes au linter, l'ancre RFC 3161 v0.35.0 posée)
+- TRIADE_presentation_v0350.pdf (RÉGÉNÉRÉE : les diapos portant les six axes vécus, la
+  campagne close sur le Fisher, les kits à jour, l'écart du complet clos, le socle
+  demeuré)
+- empreintes_livrables_v0.35.0.txt · rapport_verification_v0.35.0.txt
+- TRIADE_soumission_v0.35.0.zip · TRIADE_presentation_v0350.zip · TRIADE_complet_v0.35.0.zip
+- TRIADE_participer_v1.3.0.zip (assemblé à l'Entrée 484 — LE MINTING AU POSTE DU MAÎTRE)
+  · TRIADE_kit_developpement_v1.4.0.zip (assemblé à l'Entrée 479 — LE MINTING AU POSTE
+  DU MAÎTRE) · TRIADE_train_v1.1.0.zip (assemblé à l'Entrée 476 — LE MINTING AU POSTE
+  DU MAÎTRE)
+- les modèles publiés : aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 et
+  aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (HuggingFace, les
+  pièces recoupées byte-byte au bord public)
+
+CE QUE PORTE CETTE ÉDITION — L'ÉCART INTÉGRAL depuis v0.34.0 (la dernière PRODUITE ;
+les Entrées 477 à 485 du worklog) :
+- LA VAGUE 30 VÉCUE AUX SIX AXES (le plan gelé PLAN-W30AXES.md, sha256 8f65fb7a…, le
+  commit 76da65c AVANT toute mesure) : L'AXE 4 (atelier-w30memoire) — le rejeu 58/58
+  d'antan aux deux passes, 174/174 obligations UNSAT sur entiers non bornés, 232/232
+  mutants attrapés, LE TCB PUBLIÉ (la loi du manifeste-52) ; L'AXE 6
+  (atelier-w30vaes512opt) — la frontière asm/C supprimée (la repli entièrement inlinée),
+  LA FAUTE DE PASSE nommée (la porte CAVP la refusa 0/20), LA PORTE 20/20 CAVP + le
+  mutant refusé, la mesure entrelacée (610,5 ns médiane, le gain −2,7 % RÉEL, l'écart
+  notation-vs-C 1,16×), CIB-AES-512 demeurée MANQUÉE, le v3 hors-ordre résultat
+  négatif publié ; L'AXE 5 CLOS AU RAPPORT MULTI-MACHINES (le commit 3d01053, le run
+  GitHub 46514105025 COMPLETED SUCCESS) — la batterie aux TROIS machines (le bac VM, le
+  runner x86-64, le runner ARM64), AUCUN pic N=200, H1 corroborée par la forme, H2 non
+  séparée, H3 contredite deux fois, le signal marginal arm64 publié tel quel ; L'AXE 1
+  (atelier-w30replication) — LE KIT DE RÉPLICATION AUTONOME (le guide M0'-M2', l'oracle
+  à l'empreinte c82fa518… recoupé, le κ autotesté) ; L'AXE 2 (atelier-w30famille) — le
+  harnais cross-famille, le bras GLM mesuré (89 appels, le plancher structurel 366
+  tokens CONFIRMÉ) ; L'AXE 3 (atelier-w30cout) — le levier 1 mesuré (366→261, −29 %)
+  avec son arbitrage publié.
+- LA CAMPAGNE CROSS-FAMILLE 18×2 CLOSE PAR LA SESSION NEUVE (l'Entrée 481, la graine
+  20261117) : STANDARD 17/18 verts (loupe-17-sauver ROUGE à SCHÉMA-VIOLÉ) · médiane
+  compl. 75,0 · le plancher par appel 364,5 tenu (30 appels) · amorti/verte 743,4, IC
+  95 % [568,4 ; 1 002,7] ; COMPRIMÉ 7/18 verts · prompt par appel 286 (−21,5 %) ·
+  amorti 2 167,0, IC [1 246,3 ; 5 478,7] ; LE FISHER : p = 0,000945 — la perte de
+  faisabilité du levier 1 est SIGNIFICATIVE : le standard demeure le prompt de
+  production (S>Perf>Opt>Coût), le comprimé un résultat négatif publié tel quel.
+- LES KITS À JOUR : le kit développeur v1.4.0 (38 pièces, la base v1.3.0 inchangée
+  byte-byte + les outils des six axes) ; LA PARTICIPATION v1.3.0 ASSEMBLÉE ET ÉPROUVÉE
+  (l'Entrée 484 : les cinq kits recoupés byte-byte + le kit de réplication autonome +
+  le complément v0340 — l'écart du complet nommé et comblé au pack participation) ; le
+  train v1.1.0 préparé (l'Entrée 476).
+- L'ÉCART DU COMPLET v0.34.0 NOMMÉ ET CLOS (l'Entrée 484) : l'archive du complet
+  v0.34.0 n'emportait NI le linter vague20 (sa propre porte l'importe), NI la sceau-I
+  et ses quatorze arbres d'intention, NI les sources du registre de provenance, NI
+  STATUTS-EN-ATTENTE.md, NI le témoin RFC 3161 de l'époque, NI kit_bascule.py — LE
+  COMPLET v0.35.0 LES PORTE (la clôture au pack même).
+- LA CLÔTURE DE LA VAGUE : les instructions archivées (ARCHIVE/instructions_
+  vague30_20261130/), le jeton relais refrappé neuf (l'Entrée 483), les mintings au
+  poste du maître (l'édition v0.34.0 → le train v1.1.0 → le kit dev v1.4.0 — le lot
+  pousseur suite ; la présente édition v0.35.0 ET la participation v1.3.0 au POUSSEUR
+  MIS À JOUR — les deux flux au même clic).
+- LES PACKS v0.35.0 (la présente édition) : la porte de génération V1..V7 + L1..L32 à
+  zéro rouge, 23/23 mutations refusées, l'ancre RFC 3161 v0.35.0 posée (freetsa.org,
+  vérifiée hors ligne).
+
+DOI (les derniers mintés ; les éditions v0.32.0, v0.33.0, v0.33.1 ET v0.34.0 NON
+mintées — les mintings au poste du maître en cours au lot pousseur suite ; l'API Zenodo
+FRAPPÉE AU 403 IP depuis le bac — le bloc est l'IP, pas le jeton — LE MINTING AU POSTE
+DU MAÎTRE : le pousseur mis à jour préparé au labo, les DEUX flux au même clic —
+l'édition v0.35.0 et la participation v1.3.0)
+- protocole v0.31.0 : 10.5281/zenodo.24545339 (concept 10.5281/zenodo.24367343 —
+  l'édition v0.34.0 au minting en cours, la v0.35.0 au pousseur mis à jour)
+- pack de participation v1.2.0 : 10.5281/zenodo.24545356 (concept 10.5281/zenodo.24497299 —
+  la v1.3.0 au pousseur mis à jour)
+- kit développeur v1.3.0 : 10.5281/zenodo.24499840 (concept 10.5281/zenodo.24457514 —
+  la v1.4.0 au minting en cours)
+- corpus v2.1 : 10.5281/zenodo.24479882 (inchangé) · entraînement v1.0.0 :
+  10.5281/zenodo.24495492 (la montée v1.1.0 au minting en cours)
+
+SUPERSÉDÉS (conservés pour l'histoire ; l'édition courante est ci-dessus)
+- le set v0.34.0 — jamais minté à l'heure de cette génération, supersédé par la
+  présente (la chaîne demeurant au dépôt : depot-zenodo-v0340/ — l'écart du complet
+  nommé à l'Entrée 484, comblé au pack participation v1.3.0, CLOS au présent complet)
+- le set v0.33.1 — jamais minté, supersédé par la v0.34.0 (depot-zenodo-v0331/)
+- le set v0.31.0 — la v0.31.0 publiée demeure sur Zenodo (record 24545339)

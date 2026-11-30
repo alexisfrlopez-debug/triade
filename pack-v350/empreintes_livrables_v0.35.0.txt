@@ -1,0 +1,8 @@
+LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.35.0 (l'édition de la vague 30 close aux six axes, 1er décembre 2026)
+(chaque empreinte RECALCULÉE du fichier même — les trois pièces reconduites byte-byte de v0.34.0, la preuves et la présentation régénérées : elles portent l'écart intégral depuis v0.34.0 — la vague 30 ET la clôture de l'écart du complet)
+
+4479f2a3d9c715586556d4f5e78e06bc8fd88389d711eed79b656bbef7e5b472  TRIADE_manuscrit_v0.33.0.pdf
+49eb38dcde1b7b143fc171c9d2b11c28fe9a2230429091caca093017aed17707  Protocole_TRIADE_v0.15.18_Specification.pdf
+396574e435797aedbb6f0cfadc5d3d4f33c0883dcaba2ea2554829154a8a5ccd  Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf
+62a79c51baef837adbfebfb62cfc2bde528e290b013e1f41fb9527fb7fc028cd  TRIADE_preuves_et_calculs_v0.35.0.pdf
+0ffcd6a83738704361c7792a23231ede2e390eb698875c1cc2f960c155a0ee27  TRIADE_presentation_v0350.pdf

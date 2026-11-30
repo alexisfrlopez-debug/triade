@@ -1,0 +1,103 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS — MIS À JOUR (l'édition v0.35.0 + le minting participation)
+====================================================================================
+Le 01/12/2026 au soir tard, à la commande du maître : « fait un pousseur mis à jour
+avec la v0.35 et le minting participation ». La vague 30 est CLOSE (la campagne
+cross-famille 18×2 close par la session neuve, les instructions archivées) —
+l'édition v0.35.0 fut GÉNÉRÉE sur la porte VERTE à l'instant (V1..V7 + L1..L32 zéro
+rouge, 23/23 mutations refusées, l'ancre RFC 3161 v0.35.0 posée à freetsa.org et
+vérifiée hors ligne) — LES DEUX MINTINGS AU MÊME CLIC.
+
+TON GESTE — UN CLIC
+--------------------------------------------------------------------------------
+1. POSE TON JETON : le fichier token-zenodo.txt À CÔTÉ du moteur (dans ce dossier) —
+   le même jeton que le pousseur suite. LE LABO NE COPIE JAMAIS LE JETON : c'est TOI
+   qui le poses. Le moteur le lit au chargement, ne l'affiche jamais, ne l'écrit
+   nulle part ailleurs.
+2. DÉZIPPE PUSHER-ZENODO-WINDOWS-V0350.zip, double-clique PUSHER-V0350.bat (ou :
+   powershell -NoProfile -ExecutionPolicy Bypass -File moteur_v0350.ps1 ; -DryRun
+   pour tout voir sans toucher au bord ; -ParentEdition <n> pour forcer le numéro du
+   parent v0.34.0 si la relecture automatique hésitait).
+3. L'ANCIEN POUSSEUR SUITE : tu peux le LAISSER FINIR ou l'interrompre — si la
+   v0.34.0 n'est pas encore publiée quand tu lances CE moteur, il ATTEND (30 s par
+   lecture du concept, au plus 40 min : le journal dit ce qu'il attend et pourquoi),
+   puis prend le parent v0.34.0 AU BORD — jamais un numéro inventé.
+
+CE QUE ÇA PUBLIE (l'ordre, chacun idempotent — un flux échoué n'arrête pas les suivants)
+--------------------------------------------------------------------------------
+1. ÉDITION v0.35.0 — le concept 10.5281/zenodo.24367343 : LE PARENT v0.34.0 RÉSOLU
+   AU BORD (la relecture du concept — la v0.34.0 du pousseur suite une fois publiée) ;
+   les TROIS packs — soumission 298 948 o · présentation 2 243 571 o · complet
+   62 261 991 o (chaque empreinte vérifiée au manifeste au chargement ; le brouillon
+   vivant repris, ses pièces sautées si conformes). L'ÉCART DU COMPLET v0.34.0 EST
+   CLOS : le complet v0.35.0 porte les 233 pièces du complément (le linter vague20,
+   la sceau-I et ses quatorze arbres d'intention, les sources du registre de
+   provenance, STATUTS-EN-ATTENTE.md, le témoin RFC 3161 de l'époque v0.34.0,
+   kit_bascule.py) — vérifié au manifeste du complément, 233/233.
+2. PARTICIPATION v1.3.0 — le concept 10.5281/zenodo.24497299 par newversion du
+   record 24545356 (v1.2.0, le 26/11) : TRIADE_participer_v1.3.0.zip (56 723 890 o,
+   sha256 dd7c26dd…) — les cinq kits + le kit de réplication autonome + le
+   complément v0340 ; l'ancienne pièce du parent RETIRÉE (le nettoyage), les
+   métadonnées LUES du json du lot.
+
+LA GARDE UTC COMMUNE : publication_date = 2026-12-01 aux DEUX flux — si tu lances
+avant 01:00 Paris, le moteur attend minuit UTC (comme l'ancien pousseur) puis
+ENCHAÎNE les deux publications la même minute ; après 01:00 Paris (ou un autre
+jour), tout passe d'emblée. Les brouillons vivent, rien ne se perd.
+
+CE QUE ÇA NE TOUCHE PAS : le train v1.1.0 et le kit développeur v1.4.0 (AU POUSSEUR
+SUITE — l'autre lot, à ses gestes propres) ; le corpus v2.1 et la participation
+v1.2.0 (inchangés — la doctrine : aucune version creuse, jamais un DOI minté sans
+la commande explicite).
+
+LE MOTEUR — l'édition g du 26/11 reconduite trait pour trait (la voie des QUATRE
+formes de creators éprouvée une à une, la gagnante vérifiée par relecture brute ;
+l'idempotence entière ; les reprises 5xx à six essais ; TLS 1.2) + TROIS
+durcissements propres au présent lot :
+  1. LE PARENT RÉSOLU AU BORD : la v0.35.0 n'a pas de parent fixe d'antan — le
+     moteur le lit au concept, l'attend s'il n'est pas publié, le prend à
+     -ParentEdition s'il le faut ;
+  2. LES MÉTADONNÉES LUES des json des DEUX lots (aucune transcription à la main,
+     la source unique — le durcissement de la suite étendu à l'édition et à la
+     participation) ;
+  3. L'ATTENTE NOMMÉE : le journal dit toujours ce que le moteur attend et pourquoi.
+
+LE JOURNAL ATTENDU (si le bord tient creators — une des quatre formes) :
+  [lot] les quatre pièces — empreintes OK
+  [concept 24367343] le bord vit v0.34.0 — le minting v0.35.0 suivra
+  [parent] le concept résout la v0.34.0 au record … — LE PARENT TROUVÉ AU BORD
+  [newversion] brouillon …
+  [nettoyage] TRIADE_participer_v1.2.0.zip retiré du brouillon (pièce hors du lot)
+  [fichier] … déposé (… o)
+  [metadata] posées — creators VIVANT au bord (forme <la gagnante>, PUT HTTP 200)
+  [PUBLISH] record … — DOI 10.5281/…
+  RESULTAT|edition|VERT|<doi>|<record>   (puis RESULTAT|participation|…)
+  [vérification] VERT — les md5 du bord == le lot, pièce à pièce
+SI LE PARENT N'EST PAS ENCORE AU BORD : [parent] le concept vit v0.31.0 — ATTENTE…
+  puis RESULTAT|edition|ROUGE|parent-v0340-absent|— ET LA PARTICIPATION SUIT quand
+  même ; RELANCE plus tard ce moteur (idempotent — il reprendra au parent publié).
+SI LE BORD REFUSE LES QUATRE FORMES : RESULTAT|<flux>|ROUGE|creators-non-posables|—
+→ RENVOIE LE JOURNAL TEL QUEL (les diagnostiques porteront les métadonnées des deux
+portes — le geste suivant se décidera sur des faits).
+
+LE CONTENU DU LOT
+--------------------------------------------------------------------------------
+PUSHER-V0350.bat ............. le clic unique
+gui_v0350.ps1 ................ la fenêtre : la table du lot aux empreintes, les deux cibles, le journal en direct
+moteur_v0350.ps1 ............. le moteur V0350 (l'édition g + les deux flux + le parent résolu au bord)
+MANIFESTE-LOT-V0350.json ..... les quatre empreintes (vérifiées au chargement)
+LISEZMOI-PUSHER-V0350.txt ... le présent texte
+lot-edition-v0350\ : les TROIS packs v0.35.0 + MANIFESTE-PACKS-v0.35.0.json + rapport_verification_v0.35.0.txt + zenodo-metadata-edition-v0.35.0.json
+lot-participation-v130\ : TRIADE_participer_v1.3.0.zip + zenodo-metadata-participation-v130.json + LISEZMOI-MINTING-V130.txt
+[TON JETON] token-zenodo.txt . À POSER PAR TOI — DONNÉE SENSIBLE, jamais copiée par le labo
+
+APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl, les
+livrables du /livrables du coffre, l'OU-TROUVER, les supersédés, les miroirs, le
+worklog) — la chaîne de l'Entrée 436 reconduite pour chacun des deux records ; les
+bras Colab open-weights de la campagne cross-famille restent au geste du maître
+(le kit livré, le Fisher contre le présent bras GLM : 17/18 · 743,4 · IC [568,4 ;
+1 002,7]).
+
+BON À SAVOIR : si un 403 «unusual traffic» apparaît CHEZ TOI : attends une heure ou
+change de réseau, puis relance (le moteur est idempotent). Durée : tout est local —
+quelques minutes par flux (le complet de 62 Mo et la participation de 57 Mo sont
+les plus longs à charger).
