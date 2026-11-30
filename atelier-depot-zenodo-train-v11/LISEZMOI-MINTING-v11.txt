@@ -6,6 +6,14 @@ jeton neuf — le bloc est l'IP, pas le jeton : l'API ET le téléchargement des
 records refusent). LE MINTING VIT AU POSTE DU MAÎTRE — la voie mesurée depuis
 l'Entrée 470 (le pousseur).
 
+CORRECTIF DU 01/12/2026 (l'Entrée 478, posé AVANT tout geste) : le CONCEPT du
+pack d'entraînement est 10.5281/zenodo.24495491 (le record v1.0.0 = 24495492,
+recoupé au bord public). La première rédaction du présent LISEZMOI citait par
+erreur le concept du CORPUS (10.5281/zenodo.24457524 — le corpus v2.1 au record
+24479882) : le geste eût attaché le pack d'entraînement au concept du corpus.
+L'erreur est nommée, corrigée dans toutes les copies (le LISEZMOI, les
+métadonnées, les LISEZMOI du pousseur v0340), jamais silencieuse.
+
 LES PIÈCES PRÉPARÉES (au dépôt GitHub atelier-depot-zenodo-train-v11/ et la
 copie au TRIADE-sauvegarde-git du coffre) :
 
@@ -19,7 +27,7 @@ copie au TRIADE-sauvegarde-git du coffre) :
 LE GESTE (au navigateur ou au pousseur, ~10 minutes) :
 
   1. Ouvrir le CONCEPT du pack d'entraînement :
-     https://zenodo.org/records/24457524 (concept) — le dernier record :
+     https://zenodo.org/records/24495491 (concept) — le dernier record :
      https://zenodo.org/records/24495492 (v1.0.0).
   2. « New version » — le brouillon naît rattaché au concept.
   3. Retirer l'ancien fichier (TRIADE_train_v1.0..zip) du brouillon, charger

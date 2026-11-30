@@ -17,8 +17,8 @@
    "sha256": "7b1632164f137afe8af271f68fb6655e820f30ec1ea7d44e95dc04b2861ece83"
   }
  ],
- "record_concept": "10.5281/zenodo.24457524",
+ "record_concept": "10.5281/zenodo.24495491",
  "record_v100": "10.5281/zenodo.24495492",
  "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
- "note_depot": "Métadonnées et pack PRÉPARÉS à la session du soir du 30/11/2026 (l'Entrée 476 — la montée TRIADE-TRAIN v1.1.0) : le pack au dépôt GitHub (atelier-depot-zenodo-train-v11/) et la copie au TRIADE-sauvegarde-git du coffre Drive ; l'API Zenodo frappée au 403 IP depuis le bac (re-testée le 30/11 au soir au jeton neuf — le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE — jamais un DOI minté sans la commande explicite. Le recoupe du zip : 13 pièces, chaque sha256 vérifié à la lecture au bac."
+ "note_depot": "Métadonnées et pack PRÉPARÉS à la session du soir du 30/11/2026 (l'Entrée 476 — la montée TRIADE-TRAIN v1.1.0) : le pack au dépôt GitHub (atelier-depot-zenodo-train-v11/) et la copie au TRIADE-sauvegarde-git du coffre Drive ; l'API Zenodo frappée au 403 IP depuis le bac (re-testée le 30/11 au soir au jeton neuf — le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE — jamais un DOI minté sans la commande explicite. Le recoupe du zip : 13 pièces, chaque sha256 vérifié à la lecture au bac. CORRECTIF DU 01/12/2026 (l'Entrée 478) : le champ record_concept fut corrigé — la première rédaction citait par erreur le concept du CORPUS (10.5281/zenodo.24457524, le corpus v2.1 au record 24479882) ; le CONCEPT du pack d'entraînement est 10.5281/zenodo.24495491 (le record v1.0.0 = 24495492), recoupé au bord public avant la correction."
 }

@@ -25,8 +25,12 @@ CE QUE ÇA PUBLIE (et ce que ça ne touche pas)
    présentation · complet (chaque empreinte vérifiée au manifeste au chargement).
 2. PARTICIPATION v1.2.0 — INCHANGÉE, non republiée (la doctrine : aucune version
    creuse). Kit développeur v1.3.0, corpus v2.1 : inchangés, non republiés.
-3. TRIADE-TRAIN v1.1.0 (concept 24457524) : NON MINTÉ par ce lot — il attend SON
+3. TRIADE-TRAIN v1.1.0 (concept 24495491) : NON MINTÉ par ce lot — il attend SON
    geste à sa commande propre (jamais un DOI minté sans la commande explicite).
+   [CORRECTIF DU 01/12, l'Entrée 478 : la première rédaction citait ici le concept
+   24457524 — le concept du CORPUS, par erreur ; le CONCEPT TRIADE-TRAIN est
+   24495491 (le record v1.0.0 = 24495492), recoupé au bord public. Corrigé avant
+   tout geste.]
 
 LE MOTEUR — l'édition g reconduite (le correctif « la voie des quatre formes » du
 26/11) : newversion → fichiers → métadonnées (les QUATRE formes de creators éprouvées

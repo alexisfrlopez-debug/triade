@@ -44,6 +44,12 @@ habillées).
 APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl à
 l'entrée v0.34.0, les livrables du /livrables du coffre — la main du maître, le SA sans
 quota —, le supersede des sets v0.32.0/v0.33.0/v0.33.1 à l'ARCHIVE, les miroirs, le
-worklog). La montée TRIADE-TRAIN v1.1.0 (concept 24457524 — la voie :
+worklog). La montée TRIADE-TRAIN v1.1.0 (concept 24495491 — la voie :
 atelier-depot-zenodo-train-v11/LISEZMOI-MINTING-v11.txt) attend SON geste à sa commande
 propre.
+
+CORRECTIF DU 01/12/2026 (l'Entrée 478) : la ligne ci-dessus citait par erreur le
+concept 24457524 (LE CONCEPT DU CORPUS) pour le pack d'entraînement — le CONCEPT
+TRIADE-TRAIN est 24495491 (le record v1.0.0 = 24495492, recoupé au bord public).
+L'erreur, venue de la première rédaction du LISEZMOI-MINTING-v11, est corrigée dans
+toutes les copies AVANT tout geste de minting — nommée, jamais silencieuse.
