@@ -1,0 +1,24 @@
+{
+ "titre": "TRIADE-TRAIN v1.1.0 — SFT/DPO/RLVR recipes, preference pairs and the run scripts of the lived training chain for native-notation tasks (training pack, corpus v2.1)",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "The v1.1.0 of the TRIADE-TRAIN pack — the LLM training pack of the TRIADE protocol (an agent writing native x86-64/RISC-V/TLS 1.3 code as assembly notation under signed-intent governance). It carries the v1.0.0 material unchanged (the family-agnostic SFT/DPO/RLVR recipes — the reward is the judge's verdict, never similarity; the 48 preference pairs of the corpus v2.1, each pair carrying its two sha256 and the contract identifier; the corpus dataset card, splits 127/24/19, seed 20261126) PLUS THE LIVED TRAINING CHAIN: the five run scripts byte-byte as pinned in the run atelier (triade_train.py — the SFT/DPO engine; triade_rlvr.py — the judge-loop engine; triade_fusion_gguf.py; triade_coffre.py — the vault return path; lanceur.sh — the sequencer), the two run notebooks (the SFT+DPO run v1066 and the targeted RLVR run v109), and the lived training record: the thirteen Colab T4 terrains with the measured 16 GB compute budget, the four runs measured against the four-line comparison (SFT+DPO v1066 measured the exact PRE line; the RLVR continu v107/v109 held 18/18 on EDIT with the finest completion median 41.5 tokens; the two pre-registered targets CIB-ADD-STRUC (>= 15/18) and CIB-EDIT-AMORTI (<= 150) remain MISSED as consigned — never dressed: the targeted K=8 round does not reach the eval, and the amorti floor is structural, the ~381-token layer-I instrument prompt), and the published model repos on Hugging Face with their recouped fingerprints (aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 and -RLVR-v2, the run pieces verified byte-byte at the public border). The pack does not duplicate the corpus data: it depends on the corpus v2.1 record. License: Business Source License 1.1.",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence du v1.0.0 reconduite)",
+ "type": "dataset",
+ "version": "v1.1.0",
+ "fichiers": [
+  {
+   "nom": "TRIADE_train_v1.1.0.zip",
+   "sha256": "7b1632164f137afe8af271f68fb6655e820f30ec1ea7d44e95dc04b2861ece83"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24495491",
+ "record_v100": "10.5281/zenodo.24495492",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et pack PRÉPARÉS à la session du soir du 30/11/2026 (l'Entrée 476 — la montée TRIADE-TRAIN v1.1.0) : le pack au dépôt GitHub (atelier-depot-zenodo-train-v11/) et la copie au TRIADE-sauvegarde-git du coffre Drive ; l'API Zenodo frappée au 403 IP depuis le bac (re-testée le 30/11 au soir au jeton neuf — le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE — jamais un DOI minté sans la commande explicite. Le recoupe du zip : 13 pièces, chaque sha256 vérifié à la lecture au bac. CORRECTIF DU 01/12/2026 (l'Entrée 478) : le champ record_concept fut corrigé — la première rédaction citait par erreur le concept du CORPUS (10.5281/zenodo.24457524, le corpus v2.1 au record 24479882) ; le CONCEPT du pack d'entraînement est 10.5281/zenodo.24495491 (le record v1.0.0 = 24495492), recoupé au bord public avant la correction."
+}

@@ -1,0 +1,41 @@
+LE LISEZMOI DU MINTING — LE KIT DÉVELOPPEUR v1.4.0 (la vague 30, l'Axe « mets à
+jour tous les autres kits zenodo qui en ont besoin »)
+================================================================================
+
+LE VERDICT DE LA VAGUE : le kit développeur AVAIT BESOIN d'une mise à jour —
+la v1.3.0 (le 24/11) ne portait RIEN de la vague 30 ; la v1.4.0 porte LES
+OUTILS DES SIX AXES DE L'ÉVALUATION (jamais une version creuse : chaque pièce
+est une œuvre vécue, son rapport au dépôt).
+
+LE GESTE (au poste du maître, ~10 minutes — le même que le train) :
+
+  1. Ouvrir le CONCEPT du kit développeur :
+     https://zenodo.org/records/24457514 (concept) — le dernier record :
+     https://zenodo.org/records/24499840 (v1.3.0).
+  2. « New version » — le brouillon naît rattaché au concept.
+  3. Retirer l'ancien fichier (TRIADE_kit_developpement_v1.3.0.zip) du
+     brouillon, charger : TRIADE_kit_developpement_v1.4.0.zip
+     (sha256 36c17f46242641729456c16cc382308912e999f6bf4e6becd833c301a7ccd82d —
+     la pièce à la livraison du bac download/ et au dépôt GitHub
+     atelier-kit-dev-v140/ ; le md5 Zenodo recoupé au MANIFESTE-v140.json du
+     zip qui grave les 38 pièces).
+  4. Les métadonnées : la version « v1.4.0 » ; la note de version : « the
+     v1.4.0 carries the six evaluation axes of wave 30 (the constant-time
+     multi-machine battery with its portable chrono and pre-registered N=200
+     hypotheses · the notation trace bit-identity battery · the 58 unbounded
+     inductive memory-safety obligations with published TCB · the
+     cross-family campaign harness with the Colab open-weights client · the
+     optimized VAES512 schedule with inlined fold, CAVP-verified · the
+     replication kit preparation) — every piece lived in its atelier, the
+     reports at the repo » ; la licence et le créateur demeurant ceux du
+     record ; la date de publication au jour du geste.
+  5. Save + Publish — le DOI de version naît (jamais inventé avant : la règle).
+
+LA CHAÎNE DES MINTINGS DU MAÎTRE (l'ordre) : la chaîne v0.34.0 (le pousseur
+un-clic PUSHER-ZENODO-WINDOWS-v0340.zip — la garde UTC tient le PUBLISH à
+01:00 Paris) → le TRAIN v1.1.0 (le LISEZMOI-MINTING-v11 AU CONCEPT CORRIGÉ
+24495491) → LA PARTICIPATION v1.3.0 (à SA commande propre, APRÈS les deux
+premiers — le kit de réplication vit à l'atelier, les packs v0.34.0 au
+dépôt) → LE KIT DÉVELOPPEUR v1.4.0 (le présent geste). Les quatre gestes au
+même poste, chacun à SA commande — jamais un DOI minté sans la commande
+explicite du maître.

@@ -1,0 +1,51 @@
+{
+ "edition": "v0.34.0-suite (01/12/2026 — les trois mintings restants de la vague 30)",
+ "lots": {
+  "lot-edition-v0340": {
+   "concept": "10.5281/zenodo.24367343",
+   "record_parent": 24545339,
+   "version": "v0.34.0",
+   "fichiers": {
+    "TRIADE_soumission_v0.34.0.zip": {
+     "bytes": 298215,
+     "sha256": "567067bc087722059e896b28655007440cf4563950ed5639624860e0d35dc0f7",
+     "md5": "4009439b1b1bb00e159ba9491c62110e"
+    },
+    "TRIADE_presentation_v0340.zip": {
+     "bytes": 2253521,
+     "sha256": "ec54ac7269dbe7be0fdb26f1880e26f3177ccddc6c9d19f43d56cffa1a00ed19",
+     "md5": "5b087aaaa28a84cc0ef4f03b8c70daa1"
+    },
+    "TRIADE_complet_v0.34.0.zip": {
+     "bytes": 52830338,
+     "sha256": "59e5e87cfbdae2c7cd9e5fb57bd5b3c1d548e920eac7f675e9e4015ac0ceea1a",
+     "md5": "d87e39707003a1b5b6aed5bc6e90ae72"
+    }
+   }
+  },
+  "lot-train-v110": {
+   "concept": "10.5281/zenodo.24495491",
+   "record_parent": 24495492,
+   "version": "v1.1.0",
+   "fichiers": {
+    "TRIADE_train_v1.1.0.zip": {
+     "bytes": 343598,
+     "sha256": "7b1632164f137afe8af271f68fb6655e820f30ec1ea7d44e95dc04b2861ece83",
+     "md5": "2947fb26ae66757d10222a8c0dc77fb4"
+    }
+   }
+  },
+  "lot-kitdev-v140": {
+   "concept": "10.5281/zenodo.24457514",
+   "record_parent": 24499840,
+   "version": "v1.4.0",
+   "fichiers": {
+    "TRIADE_kit_developpement_v1.4.0.zip": {
+     "bytes": 271390,
+     "sha256": "36c17f46242641729456c16cc382308912e999f6bf4e6becd833c301a7ccd82d",
+     "md5": "2aadb86d79c1780bec209237e3ed8766"
+    }
+   }
+  }
+ }
+}
