@@ -1,7 +1,7 @@
 TRIADE — LE LISEZMOI DU MINTING v1.1.0 (le geste au poste du maître)
 ======================================================================
 
-L'API Zenodo est frappée au 403 IP depuis le bac (re-testée le 1/12/2026 au
+L'API Zenodo est frappée au 403 IP depuis le bac (re-testée le 30/11/2026 au soir au
 jeton neuf — le bloc est l'IP, pas le jeton : l'API ET le téléchargement des
 records refusent). LE MINTING VIT AU POSTE DU MAÎTRE — la voie mesurée depuis
 l'Entrée 470 (le pousseur).
