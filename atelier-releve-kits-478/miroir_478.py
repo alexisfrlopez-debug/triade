@@ -53,9 +53,10 @@ def main():
                                       resumable=False)
             drive.files().update(fileId=fid, media_body=media).execute()
             apres = drive.files().get(fileId=fid, fields="size, md5Checksum").execute()
+            porte = int(apres.get("size", 0)) == len(data)
             print(f"[miroir] {nom} id={fid[:12]}… : "
                   f"{avant.get('size')} → {apres.get('size')} o "
-                  f"(sha256 {h[:16]}… — {apres.get('size') == len(data) and 'porté' or 'ÉCART'})")
+                  f"(sha256 {h[:16]}… — {'porté' if porte else 'ÉCART'}")
 
     # 2 · le dossier du pack au miroir — les deux pièces corrigées
     q = f"'{DOSSIER_SAUVEGARDE}' in parents and trashed=false"
@@ -82,8 +83,9 @@ def main():
                                   resumable=False)
         drive.files().update(fileId=cible["id"], media_body=media).execute()
         apres = drive.files().get(fileId=cible["id"], fields="size, md5Checksum").execute()
+        porte = int(apres.get("size", 0)) == len(data)
         print(f"[miroir] {nom} : {avant.get('size')} → {apres.get('size')} o "
-              f"(sha256 {h[:16]}… — {'le correctif porté' if apres.get('size') == len(data) else 'ÉCART'})")
+              f"(sha256 {h[:16]}… — {'le correctif porté' if porte else 'ÉCART'})")
 
 
 if __name__ == "__main__":
