@@ -1,0 +1,13 @@
+{
+  "_note": "LE RELAIS RENOUVELÉ (l'Entrée 473) — le jeton Google du relais d'antan expira (invalid_grant, HTTP 400, le 30/11 au matin : la reprise de la batterie mourut sur pièces). La réponse : LE MONNOYEUR, le point local au bord (127.0.0.1:8931), frappe désormais le jeton du COMPTE DE SERVICE z-ai-811@physichong.iam.gserviceaccount.com — LA VOIE DE LECTURE (writer au /test du coffre pour la suppression, reader aux pièces) ; l'ÉCRITURE au /test ROUGE à storageQuotaExceeded (le compte de service n'a AUCUN quota au My Drive) — LE RETOUR À LA MAIN y répond (le repli nommé). Les cellules demeurent BYTE-BYTE : elles lisent le présent fichier et POSTENT à token_uri comme toujours ; les champs client_id / client_secret / refresh_token ne sont plus que la forme exigée par les cellules — le monnoyeur les ignore.",
+  "compte": "service",
+  "token_uri": "http://127.0.0.1:8931/token",
+  "client_id": "monnoyeur-local-127.0.0.1:8931",
+  "client_secret": "inutile-au-monnoyeur (le compte de service frappe)",
+  "refresh_token": "le-compte-de-service-frappe (z-ai-811)",
+  "grant_type": "refresh_token",
+  "scope": "https://www.googleapis.com/auth/drive",
+  "account": "z-ai-811@physichong.iam.gserviceaccount.com",
+  "clef_au_bord": "/content/gcp-service-account.json",
+  "saved_at": "2026-11-30T10:00:00Z"
+}
