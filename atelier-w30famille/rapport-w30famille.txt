@@ -58,3 +58,46 @@ trois familles de l'évaluation : GLM/Z.ai · Qwen2.5-Coder · open-weights tier
 LA SUITE NOMMÉE : la campagne complète au quota rend (une commande) · les bras
 Colab au geste du maître (le kit livré) · les résultats publiés TELS QUELS —
 l'échec d'une famille est une donnée, jamais un échec de la méthode.
+
+6. LA CAMPAGNE COMPLÈTE 18×2 VÉCUE (le 01/12/2026, la session de reprise — le
+   quota rend, la sonde VERT au premier appel) — LA MESURE TELLE QUELLE
+   (resultats-crossfamille-glm.json, la graine 20261117, l'ordre canonique
+   jamais re-tiré, le dosage quinze secondes conservé) :
+   - STANDARD : 17/18 VERTS (loupe-17-sauver ROUGE à SCHÉMA-VIOLÉ, 3 tours) ·
+     médiane compl. 75,0 · LE PLANCHER PAR APPEL TENU AU JOURNAL (30 appels,
+     médiane prompt 364,5 — le plancher structurel 366 d'antan confirmé à
+     0,4 token près) · AMORTI PAR VERTE 743,4 [IC bootstrap 95 % :
+     568,4 ; 1 002,7] (contre 1 896 à la campagne d'antan w28 à 9/18 — la
+     variance du bord nommée : le même glm-4-plus, la même grille, 9/18 d'antan
+     contre 17/18 aujourd'hui, JAMAIS habillée ni revendiquée — la drift du
+     service est une donnée du bord) ;
+   - COMPRIMÉ : 7/18 VERTS (11 ROUGES : 10 SCHÉMA-VIOLÉ + 1 HORS-FORMAT) ·
+     médiane compl. 101,5 · médiane prompt par appel 286 (−21,5 % contre
+     364,5 — le levier 1 aux 78,5 tokens fondus par appel) · AMORTI PAR
+     VERTE 2 167,0 [IC 95 % : 1 246,3 ; 5 478,7] ;
+   - LE FISHER EXACT SUR LA FAISABILITÉ : 17/18 contre 7/18 → p = 0,000945 —
+     LA PERTE DE FAISABILITÉ DU LEVIER 1 EST SIGNIFICATIVE À TOUTE L'ÉCHELLE :
+     l'arbitrage du pilote (loupe-11 rouge) CONFIRMÉ SUR LES 18 TÂCHES — le
+     gain de tokens acheté par dix tâches perdues, la politique
+     S>Perf>Opt>Coût tranche : LE STANDARD DEMEURE LE PROMPT DE PRODUCTION,
+     le comprimé est un résultat négatif publié tel quel ;
+   - L'APPEL TRANSITOIRE nommé : une erreur du bord (4 refus consécutifs) tua
+     le premier passage de la variante comprimée à la 12e tâche — le journal
+     porte la trace, la reprise acheva la campagne (79 appels journalisés en
+     tout : 30 standard + 49 comprimé).
+
+7. L'AMENDEMENT NOMMÉ DU BAC (pilote_crossfamille.py) : le bac TUE les
+   processus d'arrière-plan entre les appels (mesuré : le premier détachement
+   mourut au silence après 5 tâches, aucun traceback — le kill du sandbox).
+   LE DRIVER À REPRISE : la mécanique de la grille IMPORTÉE byte-byte
+   (une_tache, l'ordre canonique, le dosage quinze secondes, la journalisation
+   au journal-opt16.jsonl), le point de reprise checkpoint-crossfamille-glm.json
+   écrit APRÈS CHAQUE tâche (jamais un résultat perdu au kill), le JSON final
+   réécrit à chaque tâche — la grille_crossfamille.py d'origine demeure INTACTE
+   au dépôt, l'amendement vit dans le driver seul. La campagne courut en trois
+   relances au budget (360/360/300 s), 36/36 passes faites.
+
+LA SUITE (après la campagne) : les bras Colab open-weights au geste du maître
+(le kit livré, le Fisher contre le présent bras GLM : 17/18 · 743,4 amorti ·
+IC [568,4 ; 1 002,7]) · la consignation au worklog · la clôture de la vague 30
+(l'archivage des instructions, l'édition v0.35.0 à la porte).

@@ -1,0 +1,210 @@
+Analyse du corpus TRIADE (v0.33.0 / v0.34.0)
+Résumé clair et concis
+TRIADE (Triple Mirror: Intention, Bytes, Card) est un protocole de développement logiciel où un agent LLM écrit directement du code machine natif (x86-64, RISC-V, TLS 1.3) sans passer par un compilateur optimisant. Le protocole s'articule autour de trois couches indissociables :
+Couche I (Intention) : spécifications signées avec contrats, pré/post-conditions, invariants
+Couche B (Binaire) : notation d'assemblage scellée, vérifiée par round-trip exact
+Couche C (Carte) : index chiffré et fragmenté liant intentions et plages d'octets
+L'étude longitudinale (N=1, 11 jalons, 17 jours) a produit un éditeur hexadécimal Windows complet (Loupe) et une pile TLS 1.3 pure, gouvernés par une épistémologie oracle/terrain séparant l'émulation différentielle de l'exécution réelle. Les dernières éditions (v0.33.0-v0.34.0) ajoutent une campagne d'entraînement RL (SFT+DPO+RLVR) sur Qwen2.5-Coder-7B pour affiner la capacité de l'agent à produire la notation TRIADE.
+Points forts
+Architecture et gouvernance
+Traçabilité cryptographique complète : signature Ed25519 hors-ligne, arbres signés, append-only decision log
+Souveraineté cryptographique à 4 axes : CF1→CF2→CF3 avec serrure piégée (médias séparés), séquestre Shamir 5/3
+Épistémologie oracle/terrain novatrice : taxonomie des défauts invisibles à l'émulation (X1-X8)
+Discipline fail-closed : tout refus est nommé, aucune écriture partielle, aucun silence
+Rigueur méthodologique
+Pré-enregistrement des hypothèses (D193, D204, D210) avec hash consigné avant mesure
+Campagnes à deux bras (notation vs C compilé) avec attribution empirique
+Données extraites programmatiquement du journal append-only (zéro valeur tapée à la main)
+Benchmarks audités et corrigés (retrait du facteur 15,3× artefactuel)
+Résultats mesurés
+11 classes de défauts nommées sur 12 runs terrain (échappés aux contrôles laboratoire)
+Coût tokens optimisé : localiser 627 tokens, éditer 674 tokens (OPT-14), éditer structuré 79,5 tokens (OPT-16)
+Performance compétitive : SHA-256 à +9,9% vs gcc-O2, AES-GCM entrelacé à 1,26× EVP
+Modèle formel CF3 : 4 propriétés prouvées non bornées (invariant inductif)
+Points faibles
+Limites structurelles
+Étude N=1 : un développeur, un agent (famille GLM), une machine cible principale
+Circularité de l'oracle : dérivé de la couche I qu'il vérifie (spécification errors shared)
+Sûreté mémoire bornée : 2 098 accès classés, 463 non résolus nommés (analyse linéaire, pas d'alias)
+Temps constant structurel seulement : mesures matérielles (dudect) limitées, side-channels cache/power non mesurés
+Cibles manquées (publiées comme telles)
+CIB-ADD-STRUC : 14/18 vs cible ≥15/18 (structuré)
+CIB-EDIT-AMORTI : 426,6 tokens vs cible ≤150 (structurellement ~2,8× loin)
+CIB-AES-105 : 5,66× EVP vs cible ≤1,05× (VAES512)
+H7 (ordre randomisé) : non testable (tirage 4×T-first, événement 1/16)
+Dette technique nommée
+Seconde famille d'agent absente : seule API GLM disponible, indépendance inter-familles ouverte
+Kits matériels en attente : fence.i silicium, troisième machine Loupe, compteur NV matériel
+Tamarin/ProVerif : L3 vérifié, L1/L2 incomplets au mur mémoire 4 Gio
+Pertinence scientifique
+Contribution principale
+TRIADE adresse une question fondamentale de l'ère agent-first : que se passe-t-il quand un LLM doit écrire et posséder les octets qu'il produit, sans délégation à un compilateur ?
+La réponse est triple :
+Taxonomie des garanties silencieuses du compilateur (RQ3) : ce que le compilateur fournit gratuitement et que la notation manuelle doit re-dériver
+Oracle/terrain gap quantifié : 11 classes de défauts structurellement invisibles à l'émulation
+Gouvernance par intention signée : layer-I contracts binding byte ranges via encrypted card
+Positionnement dans l'état de l'art
+Distinct de STOKE/SuperCoder : superoptimisation vs gouvernance end-to-end
+Distinct de CompCert : compilation vérifiée vs suppression du compilateur
+Complémentaire à SWE-agent : niveau source vs niveau notation scellée
+Extension de N-version programming : indépendance étendue au terrain et au rig lui-même
+Rigueur académique
+Forces
+Structure IMRAD respectée (v0.33.0) : Introduction, Methods, Results, Discussion
+Données générées programmatiquement : extraction scripts, zéro hand-typing
+Limites explicitement nommées : pas de smoothing, targets manquées publiées
+Preuves systématiques : Table 1 avec statuts (proved unbounded / bounded / awaiting hardware)
+Archivage Zenodo : DOIs versionnés, dépôts traçés
+Faiblesses
+Manque de réplication indépendante : protocole proposé (grille F/L, κ≥0,61) mais non exécuté
+Baseline unique : comparaison gcc 14.2-O2/-Os seulement (clang absent du labo)
+Mesures N=1 pour métriques clés : campaign D204 (une unité instrumentée), vérification temps (n=1 pairs)
+Neutralité
+Équilibre remarquable
+Résultats défavorables publiés : compiled arm ×1,27 tokens (direction opposée à H3)
+Benchmarks corrigés publiquement : facteur 15,3× retiré avec explication de l'artefact
+Attribution empirique : kit-side escapes vs piece-side escapes distingués
+Cibles manquées non retirées : "une cible manquée demeure MANQUÉE, jamais habillée"
+Biais potentiels
+Auteur unique : Alexis Lopez (indépendant), agent décrit comme outil, pas co-auteur
+Auto-évaluation : protocole appliqué à ses propres revendications (mais avec audit externe des preuves)
+Choix de l'application test : Loupe (éditeur hex) choisi par le développeur (domaine familier)
+Transparence
+Exemplaire
+Append-only decision log : D1-D268+, jamais rétrodaté, amendements explicites
+Empreintes SHA-256 partout : modules, artifacts, cérémonies, modèles entraînés
+Code source public : GitHub alexisfrlopez-debug/triade, licence BSL 1.1→GPLv3
+Cérémonies documentées : Livre du Coffre (runbook pas-à-pas), kit Drive identique au miroir
+Erreurs corrigées en public : D191 (benchmark audité), D190 (incohérences vérifiées une à une)
+Limites de transparence
+Agent non reproductible : famille GLM (Z.ai), checkpoint exact non exposé par l'API
+Terrain machine unique : Windows 11 du développeur, pas de VM publique
+Clés hors-ligne : par construction non partageables (mais cérémonies documentées)
+Ce qui est novateur
+Innovations principales
+WYSIWYG assembly notation : round-trip exact à chaque build, pas de chaîne de traduction opaque
+Signed-intent governance : layer-I trees signés, card binding intentions to byte ranges
+Oracle/terrain epistemology : séparation structurelle des régimes de preuve
+Named-defect accounting : chaque échappement devient une classe falsifiable permanente
+Hot-patch safety sous gouvernance : zero post-patch regression, rollback armé, cross-ISA
+CF3 trapped lock : piège sur média séparé, sentinelle instantanée par invocation
+RLVR sur notation structurée : entraînement agent avec juge = harnais de validation lui-même
+Ce qui a déjà été fait
+Assembly generation by LLM : Nova, LaaC/CompilerEval (mais sans gouvernance)
+Verified compilation : CompCert (mais le compilateur demeure)
+Design by contract : Meyer 1992 (mais au niveau source)
+Property-based testing : QuickCheck (mais sans extension terrain)
+Supply-chain integrity : in-toto, SLSA, Sigstore (mais sur artifacts, pas fragments de state)
+Live patching : Kitsune, POLUS, kpatch (mais sans card-based governance)
+Secret sharing : Shamir 1979 (standard)
+Sim-to-real gap : evolutionary robotics, modern RL (mais TRIADE mesure le gap plutôt que le fermer)
+Suggestions pour consolider la pertinence et créer une avancée scientifique
+Axe 1 : Réplication indépendante (priorité critique)
+Objectif : Lever la limite N=1 par réplication externe
+Analyser le protocole de réplication TRIADE (grille F/L, critères κ≥0,61, trois axes : second développeur, second domaine, second profil).
+
+Produire un kit de réplication autonome contenant :
+1. Un guide pas-à-pas pour un développeur externe (temps estimé, prérequis)
+2. Une application cible différente de Loupe (ex: parser de protocole réseau, outil de calcul scientifique)
+3. Les scripts d'extraction de données identiques (byte-byte) au dépôt original
+4. Le calculateur κ de Cohen autotesté avec cas synthétiques
+5. Un protocole de double annotation avec exemples codés
+
+Vérifier que le kit permet de reproduire au moins 2 jalons (M0-M2) sur une machine indépendante en moins de 5 jours de travail développeur.
+
+Mesurer le coût tokens réel de la réplication et comparer aux budgets TRIADE publiés (627/674/2200).
+
+Documenter tout écart avec le protocole original dans un rapport append-only.
+Axe 2 : Extension multi-famille d'agents
+Objectif : Briser la dépendance à une seule famille LLM
+ Concevoir une campagne d'évaluation cross-family pour TRIADE avec au minimum 3 familles de modèles :
+- Famille actuelle (GLM/Z.ai)
+- Famille Qwen2.5-Coder (déjà entraînée v0.34.0)
+- Famille CodeLlama ou StarCoder (open-weights)
+
+Pour chaque famille, mesurer :
+1. Le taux de réussite sur les 18 tâches d'édition (OPT-16)
+2. Le coût tokens médian par changement validé
+3. Le nombre de tours de réparation nécessaires
+4. La faisabilité (vertes/n) avec intervalle de confiance bootstrap 95%
+
+Produire un tableau comparatif avec tests statistiques (Fisher exact, Wilcoxon) et identifier les biais spécifiques à chaque famille.
+
+Vérifier que l'oracle TRIADE (couche I) reste indépendant de la famille d'agent (zéro divergence sur les 128 constantes MD5/SHA-256).
+
+Publier les résultats avec les empreintes des modèles exacts utilisés (tokenizer.json, config.json).
+Axe 3 : Optimisation du coût tokens par changement validé
+Objectif : Atteindre CIB-EDIT-AMORTI ≤150 tokens (actuellement 426,6)
+Analyser la décomposition du coût tokens OPT-16 actuel :
+- Prompt matériel lu : ~381 tokens (structurel, invariant)
+- Prescription prose : ~45 tokens
+- Réponse agent : variable
+- Tours de réparation : amortis sur les échecs
+
+Identifier les 3 leviers d'optimisation suivants :
+1. Compression du prompt matériel (hiérarchical retrieval, pointeur-seul déjà à 627)
+2. Grammaire compilée côté client (decodage contraint llguidance/xgrammar)
+3. Cache de contexte persistant entre éditions (mémoïsation des fragments card)
+
+Pour chaque levier, produire :
+- Un plan d'implémentation avec budget tokens cible
+- Les scripts de mesure (graine consignée AVANT tirage)
+- Les contrôles négatifs (mutations attrapées, refus nommés)
+
+Vérifier que l'optimisation ne dégrade pas la faisabilité (test Fisher 9/18 vs 18/18 actuel, p=0,001).
+
+Mesurer le coût amorti réel sur 18 tâches avec IC bootstrap 95% et comparer à la cible ≤150.
+Axe 4 : Sûreté mémoire non bornée
+Objectif : Passer de "bounded verification" à proof obligations discharged
+Étendre l'analyse de sûreté mémoire TRIADE (actuellement 2 098 accès classés, 463 non résolus) vers une vérification non bornée :
+
+1. Formaliser les 58 dereferences conditionnelles en proof obligations TLA+/Apalache :
+   - 24 plan-field accesses (CADRE 960-byte layout)
+   - 23 caller-contract accesses (AEAD context)
+   - 11 OS accesses (system-call buffer)
+
+2. Produire les invariants inductifs pour chaque classe :
+   - Init ⇒ I (initialisation)
+   - I ∧ Next ⇒ I' (préservation)
+
+3. Décharger les obligations avec SMT solver (z3/CVC5) sur entiers non bornés
+
+4. Vérifier la soundness du lifter (942 encodages zéro divergence déjà mesurée)
+
+Vérifier que chaque UNSAT certificate est reproductible (graine consignée, rejeu bit-identique).
+
+Documenter les hypothèses restantes (OS contracts, caller structure) comme named assumptions dans le trusted computing base.
+
+Publier le TCB complet avec chaque proof obligation liée à son assumption discharge.
+Axe 5 : Temps constant matériel (side-channels)
+Objectif : Mesurer et prouver l'absence de fuites temporelles sur silicium réel
+Exécuter le protocole de répétition pré-enregistré TRIADE pour mesures temps constant matériel :
+
+Configuration requise :
+- n≥10 exécutions indépendantes par N∈{60, 200, 400}
+- Au moins 2 machines distinctes (CPU fingerprint consigné, fréquence fixée)
+- Core affinity (pinned core 0)
+- RDTSC/QPC timing avec warm-up
+
+Cibles à mesurer :
+- tls13-02/tls13-13 (pics N=200 à investiguer : clock noise, shared-core interruption, ou vrai gap)
+- sha-256, hmac, hkdf, x25519, aes-gcm, md5
+
+Analyse statistique :
+- Welch t-test avec seuil |t|>5 (convention dudect)
+- IC bootstrap 95% sur les différences de moyennes
+- Test de Kolmogorov-Smirnov sur distributions de traces
+
+Vérifier que les traces d'instructions sont bit-identiques entre classes de secrets (hash complet par run).
+
+Si pics N=200 confirmés, identifier la cause racine (pré-enregistrée avant données) et produire le correctif structurel.
+
+Publier les résultats avec témoins signés (date, machine, core frequency) et raw traces archivées.
+Axe 6 : Performance AES-GCM VAES512 (cible manquée)
+Objectif : Combler l'écart notation-vs-C (actuellement 1,45× au profit du C)
+12345678910111213141516171819202122
+Conclusion
+TRIADE représente une contribution scientifique solide et novatrice au problème du développement agent-first au niveau natif. Ses forces résident dans la rigueur de la gouvernance cryptographique, la transparence méthodologique exemplaire (append-only, pré-enregistrement, cibles manquées publiées), et l'épistémologie oracle/terrain qui quantifie le reality gap plutôt que prétendre le fermer.
+Les faiblesses principales (N=1, circularité oracle, sûreté mémoire bornée) sont explicitement nommées et font l'objet de programmes de recherche documentés (protocole de réplication, kits matériels en attente, TCB reduction).
+La vague 29 (entraînement RLVR) démontre la capacité du protocole à s'auto-appliquer : l'agent TRIADE entraîne un modèle pour mieux produire la notation TRIADE, avec juge = harnais de validation lui-même.
+Les 6 axes d'amélioration proposés visent à transformer TRIADE d'une étude de cas unique rigoureuse en une méthode réplicable et généralisable, tout en préservant son invariant fondateur : Sécurité > Performance > Optimisation > Coût tokens.
