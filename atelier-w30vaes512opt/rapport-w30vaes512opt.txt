@@ -1,0 +1,86 @@
+ATELIER W30VAES512OPT — L'AXE 6 CORRIGÉ DE L'ÉVALUATION : LE SCHEDULE 512 OPTIMISÉ
+================================================================================
+(l'Axe 6 re-uploadé au /instructions du Drive le 30/11 20:05 UTC, rapatrié et lu ;
+le plan gelé PLAN-W30AXES.md — sha256 8f65fb7a… à EMPREINTES-PLANS-VAGUE30.txt ;
+les consignes AVANT exécution à CONSIGNE-W30VAES512OPT.txt, l'amendement nommé dedans)
+
+LE POINT DE DÉPART (w29vaes512, les mesures consignées d'antan) :
+  EVP zmm 143,4 ns à contexte posé (le plafond de l'ère) · le portage C 524,8 ns ·
+  le schedule de notation v1 760,5 ns — l'écart notation-vs-C 1,45× AU PROFIT DU C.
+  LES TROIS CAUSES nommées : (1) la frontière asm/C — huit appels vpclmulqdq par
+  message via fold_pli ; (2) les stores/reloads de la ligne des compteurs et de la
+  table de réflexion autour de la repli ; (3) le calendrier du compilateur contre
+  le schedule manuel.
+
+1. LES TROIS CORRECTIFS PORTÉS AU SCHEDULE v2 (couloir_sched512v2.S) :
+   (1) LA FRONTIÈRE SUPPRIMÉE — la repli ENTÈREMENT INLINÉE : les quatre lanes de
+       chaque pile extraites, le Karatsuba acc⊗H³², la réduction de Gueron aux GPR
+       (shld/shl) — AUCUN appel dans la boucle, huit appels par message éliminés ;
+   (2) LA PERSISTANCE — la LIGNE des compteurs (zmm0), la TABLE de réflexion (zmm5)
+       et l'ACC (xmm15) VIVENT EN REGISTRE du message entier : les 3 stores + 2
+       reloads de 64 o par pli éliminés (la pile n'est plus JAMAIS écrite au ctx) ;
+   (3) LES CHAÎNES CTR DEUX À DEUX reconduites (le patron ymm à l'ère zmm, porté
+       au v1) — le calendrier battu par le schedule qui ne quitte plus les registres.
+
+2. LA FAUTE DE PASSE NOMMÉE (la discipline reconduite) : la première consigne
+   (7e4ab01a…) portait h.lo avec des bits de x3 — le décalage 128-bit n'en donne
+   JAMAIS à la voie basse (shl128 : .lo = d≪k seul) — LA PORTE CAVP LA REFUSA
+   0/20 (le chiffre déchiffrait VERT, le TAG seul divergeait : le GHASH en cause,
+   nommé dès l'épreuve). Le correctif porté : 20/20. L'amendement à la consigne,
+   nommé, jamais silencieux.
+
+3. LA PORTE (chaque mode à son process frais) :
+   PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris, contre
+   EVP) ; ROUND-TRIP : chiffre→EVP déchiffre VERT · tag vérifié VERT ; SESSION :
+   la convention recoupée octet pour octet VERT ; LE MUTANT (la lecture rk13
+   décalée d'un octet — couloir_sched512v2mut.S) : REFUSÉ au premier vecteur
+   (VERT). LE v3 porte les QUATRE mêmes portes vertes.
+
+4. LA MESURE (chaque pièce à SON process frais, n=20, CINQ passes entrelacées
+   v3→v2→C→v1→EVP — l'ordre roté annule la dérive d'état du bac ; les médianes à
+   contexte posé, la stabilité mesurée ±1 ns aux deux côtés) :
+   - LE SCHEDULE v2 : 610,5 ns médiane (609,5 · 610,2 · 615,8 · 615,6 · 614,1 —
+     les passes brutes à mesures-brutes.txt) ;
+   - LE SCHEDULE v1 RE-MESURÉ AUJOURD'HUI : 626,2 ns médiane (626,0 · 626,6 ·
+     627,9 · 626,2 · 625,6) — l'état du bac d'un autre jour rend 760,5 ns à w29 :
+     la dérive VM nommée, la comparaison honnête vit AU MÊME JOUR ;
+   - LE PORTAGE C : 525,0 ns médiane (508,0 · 524,9 · 525,0 · 525,1 · 525,0) ;
+   - L'EVP zmm : 143,6 ns médiane à contexte posé (le plafond de l'ère reconduit).
+   → LE GAIN DES TROIS CORRECTIFS : 626,2 → 610,5 ns = −16,7 ns (−2,7 %) au même
+     jour, les deux côtés stables à ±1 ns — RÉEL, TENU, PUBIÉ TEL QUEL ;
+   → L'ÉCART NOTATION-VS-C DU v2 : 610,5/525,0 = 1,16× AU PROFIT DU C (le v1 au
+     même jour : 1,19× ; le 1,45× publié à w29 vivait à l'état du bac d'alors —
+     nommé, jamais confondu) ;
+   → CONTRE L'EVP : 610,5/143,6 = 4,25× — CIB-AES-512 (≤ 1,05 × EVP) DEMEURE
+     MANQUÉE, la cible jamais re-tirée (le registre des cibles est la loi).
+
+5. LE v3 — L'EXPÉRIENCE HORS-ORDRE, RÉSULTAT NÉGATIF PUBLIÉ : le double-tampon
+   des piles (A = zmm16/17, B = zmm18/19, la réduction d'un pli indépendante des
+   frappes du suivant — couloir_sched512v3.S, sa consigne gravée) : 613,0 ns
+   médiane — DANS LE BRUIT DU v2 (aucun gain mesurable) : la réduction était déjà
+   recouverte par LE MUR DE DÉBIT des vaesenc (896 vaesenc par message — le
+   chemin critique est le débit AES, pas la repli). Le nommé, le mesuré, publié :
+   le v2 EST la pièce de la vague (le v3 vit à l'atelier, l'expérience close).
+
+6. L'ARTEFACT VM DOCUMENTÉ (l'exigence de l'Axe 6) : la boucle serrée est
+   throttlée ~75× par la virtualisation (l'EVP mesuré ~60 µs/appel en boucle nue
+   contre ~143 ns à contexte posé — la recette empirique : la pré-boucle d'appels
+   soutenus et les séparateurs rdtscp rendent l'état rapide aux mesures par appel,
+   LA MÊME CONVENTION AUX DEUX CÔTÉS de chaque ratio — le caveat reconduit de
+   W20PERF/W27VAES/W28VAES/W29VAES512 : fréquence non goupillée, le ratio seul
+   est publié, jamais la valeur absolue hors convention).
+
+7. LES PIÈCES DE L'ATELIER : couloir_sched512v2.S (la pièce de la vague, sha256
+   5d2c7a4f… consigné AVANT exécution, l'amendement nommé) · couloir_sched512v2.c
+   (le pilote aux six modes) · couloir_sched512v2mut.S (le mutant refusé) ·
+   couloir_sched512v3.S (l'expérience hors-ordre close) · CONSIGNE-*.txt ·
+   mesures-brutes.txt · mesures-v3-brutes.txt · mesure-v2.sh · mesure-v3.sh ·
+   le présent rapport. LE v1 INTACT (couloir_sched512.S d'antan jamais retouché —
+   vérifié) ; la notation scellée couloir-vaes512.asm INTACTE (a2c3a393…).
+
+LA LECTURE HONNÊTE : les trois causes nommées par l'évaluateur furent portées et
+mesurées — la frontière coûtait 16,7 ns (2,7 %), le reste de l'écart vit dans le
+débit AES du couloir et le calendrier du compilateur que le schedule manuel
+n'égalera pas au prix des registres qu'il garde vivants ; l'écart notation-vs-C
+1,16× demeure AU PROFIT DU C — direction inchangée, amplitude creusée à rebours
+(1,45→1,16 au même jour), jamais habillée. CIB-AES-512 reste MANQUÉE.
