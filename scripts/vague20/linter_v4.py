@@ -166,8 +166,25 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
             refus.append(("C5", "preuves", f"le numéral {attendu_txt} est absent"))
 
     # C6 — VERSION-TABLE : le tableau §10 == le manifeste
+    # (la reprise du 01/12/2026, édition v0.34.0 : CHAQUE ligne suit SA pièce — le
+    #  manuscrit reconduit v0.33.0 pendant que preuves et présentation vivent
+    #  v0.34.0 ; l'ancienne forme ED-pour-tout datait de l'ère où les cinq
+    #  pièces partageaient la version d'édition — le linter suit l'édition, il
+    #  ne la code pas)
+    _noms_pdf = [f.name for f in pathlib.Path(pack).rglob("*.pdf")]
+    def _ver_piece(motif):
+        for n in _noms_pdf:
+            m = re.search(motif, n)
+            if m:
+                return m.group(1)
+        return ""
+    _pres_brute = _ver_piece(r"TRIADE_presentation_v(\d+)\.pdf")
+    _pres_ver = ""
+    if _pres_brute:
+        _pres_ver = "v" + _pres_brute[0] + "." + _pres_brute[1:3] + "." + _pres_brute[3]
     versions = {"Manuscrit": ED, "Spécification": SP, "Livre du Coffre": BK,
-                "Preuves et calculs": ED, "Présentation": ED}
+                "Preuves et calculs": _ver_piece(r"TRIADE_preuves_et_calculs_(v[0-9.]+)\.pdf") or ED,
+                "Présentation": _pres_ver or ED}
     pres = t["presentation"]
     for libelle, ver in versions.items():
         m = re.search(re.escape(libelle) + r"\s*\n?\s*(v?\d+\.\d+(?:\.\d+)?)", pres)
@@ -590,8 +607,8 @@ def controles_w26(t, racine, cibles_texte=None):
     for l in lignes:
         c = [x.strip() for x in l.strip("|").split("|")]
         reg[c[0]] = c
-    if len(reg) != 13:   # la reprise du 27/11/2026 : treize cibles depuis la vague 28 (CIB-VOL-REGIME, CIB-EDIT-OPT16)
-        refus.append(("C25", "cibles", f"{len(reg)} cibles au registre, 13 attendues"))
+    if len(reg) != 17:   # la reprise du 01/12/2026 (v0.34.0) : dix-sept cibles depuis la vague 29 (CIB-VOL-SESSION, CIB-AES-512, CIB-EDIT-FAISAB, CIB-EDIT-AMORTI)
+        refus.append(("C25", "cibles", f"{len(reg)} cibles au registre, 17 attendues"))
     preuves = re.sub(r"\s+", " ", t.get("preuves", ""))
     if "REGISTRE DES CIBLES" not in preuves.upper():
         refus.append(("C25", "preuves", "le registre des cibles n'est pas publié"))

@@ -1,0 +1,49 @@
+TRIADE — LE LISEZMOI DU MINTING v0.34.0 (le geste au poste du maître — la voie du navigateur)
+======================================================================================
+
+La commande du maître du 01/12 : « génération des packs v0.34x puis minting ». L'édition
+v0.34.0 est GÉNÉRÉE, la porte VERTE, les trois packs assemblés et recoupés. L'API Zenodo
+demeure FRAPPÉE AU 403 IP depuis le bac (re-testée au jeton neuf le 01/12 : TOUTES les
+portes — api, records, la page même ; le bloc est l'IP, pas le jeton) — LE MINTING VIT AU
+POSTE DU MAÎTRE. DEUX VOIES AU MÊME POSTE :
+
+  LA VOIE UN CLIC (recommandée) : PUSHER-ZENODO-WINDOWS-v0340.zip — le moteur édition g
+  (la voie des quatre formes de creators, la garde UTC, l'idempotence entière) ; POSE ton
+  jeton token-zenodo.txt à côté du moteur (JAMAIS copié par le labo), double-clique
+  PUSHER-ZENODO.bat — le LISEZMOI-PUSHER.txt du lot porte le journal attendu.
+
+  LA VOIE DU NAVIGATEUR (~15 minutes, le geste de l'Entrée 470) :
+
+  1. Ouvrir le CONCEPT du protocole : https://zenodo.org/records/24367343 (concept) —
+     la dernière version publiée : https://zenodo.org/records/24545339 (v0.31.0).
+  2. « New version » — le brouillon naît rattaché au concept.
+  3. Retirer les anciens fichiers (TRIADE_soumission_v0.31.0.zip, TRIADE_presentation_
+     v0.31.0.zip, TRIADE_complet_v0.31.0.zip) du brouillon, charger LES TROIS packs :
+     TRIADE_soumission_v0.34.0.zip (298 215 o) · TRIADE_presentation_v0340.zip
+     (2 253 521 o) · TRIADE_complet_v0.34.0.zip (52 830 338 o) — chaque sha256 au
+     MANIFESTE-PACKS-v0.34.0.json (Zenodo rend le md5 ; le sha256 gravé au manifeste
+     et au présent LISEZMOI fait foi).
+  4. Porter les métadonnées : le titre
+     « TRIADE: Enabling LLM Agents to Write Native Code by Hand Under Signed-Intent
+     Governance (Academic Edition v0.34.0) — manuscript, data tables, complete sources
+     and verification evidence » ; la description du moteur v0340
+     (moteur_zenodo.ps1, $DescriptionProtocole — la chaîne vécue aux quatre lignes,
+     les cibles manquées nommées MANQUÉES, jamais habillées) ; la version « v0.34.0 » ;
+     la date de publication 2026-12-01 ; la licence busl-1.1 et le créateur Lopez,
+     Alexis demeurant ceux du record.
+  5. Vérifier le md5 des trois fichiers chargés contre le MANIFESTE-PACKS-v0.34.0.json.
+  6. Save + Publish — LE DOI DE VERSION naît (jamais inventé avant : la règle du projet).
+
+LA CHAÎNE CONSIGNÉE : la présente montée v0.34.0 fut commandée le 01/12/2026 («
+génération des packs v0.34x puis minting ») — l'exigence 1 de la feuille de route de
+l'Entrée 470 exécutée au manifeste de l'écart (MANIFESTE-ECART-v034x.md, l'ordre en
+cinq pas : la génération → la vérification → le dépôt → LE MINTING PAR LE MAÎTRE) ; le
+pack porte la mesure TELLE QUELLE (les deux cibles manquées demeurées MANQUÉES, jamais
+habillées).
+
+APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl à
+l'entrée v0.34.0, les livrables du /livrables du coffre — la main du maître, le SA sans
+quota —, le supersede des sets v0.32.0/v0.33.0/v0.33.1 à l'ARCHIVE, les miroirs, le
+worklog). La montée TRIADE-TRAIN v1.1.0 (concept 24457524 — la voie :
+atelier-depot-zenodo-train-v11/LISEZMOI-MINTING-v11.txt) attend SON geste à sa commande
+propre.

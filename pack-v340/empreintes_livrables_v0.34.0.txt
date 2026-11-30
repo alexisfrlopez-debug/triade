@@ -1,0 +1,8 @@
+LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.34.0 (l'édition de la chaîne d'entraînement vécue, 1er décembre 2026)
+(chaque empreinte RECALCULÉE du fichier même — les trois pièces reconduites byte-byte de v0.33.1, la preuves et la présentation régénérées : elles portent l'écart intégral depuis v0.33.1)
+
+4479f2a3d9c715586556d4f5e78e06bc8fd88389d711eed79b656bbef7e5b472  TRIADE_manuscrit_v0.33.0.pdf
+49eb38dcde1b7b143fc171c9d2b11c28fe9a2230429091caca093017aed17707  Protocole_TRIADE_v0.15.18_Specification.pdf
+396574e435797aedbb6f0cfadc5d3d4f33c0883dcaba2ea2554829154a8a5ccd  Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf
+65988970f30ff774df3807b5a5ecebba303bd19f1ce3c3e3f815f7d754cae393  TRIADE_preuves_et_calculs_v0.34.0.pdf
+f3498a0f33a1259b058ece0d5b8152754b074cad6e9b7ca058e6bc61623f1c6f  TRIADE_presentation_v0340.pdf
