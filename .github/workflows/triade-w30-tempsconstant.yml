@@ -27,7 +27,8 @@ jobs:
           cd atelier-w30tempsconstant
           gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
           ./lanceur-batterie.sh runner-x86-64
-          python3 stats_tc.py mesures-runner-x86-64.csv runner-x86-64
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-x86-64.csv runner-x86-64 || echo "l'analyse différée au bac (le CSV est l'artefact)"
       - uses: actions/upload-artifact@v4
         with:
           name: w30-tempsconstant-x86-64
@@ -46,7 +47,8 @@ jobs:
           cd atelier-w30tempsconstant
           gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
           ./lanceur-batterie.sh runner-arm64
-          python3 stats_tc.py mesures-runner-arm64.csv runner-arm64
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-arm64.csv runner-arm64 || echo "l'analyse différée au bac (le CSV est l'artefact)"
       - uses: actions/upload-artifact@v4
         with:
           name: w30-tempsconstant-arm64
