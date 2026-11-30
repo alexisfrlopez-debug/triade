@@ -6,14 +6,14 @@
    "N": 60,
    "nA": 600,
    "nB": 600,
-   "mediane_A": 2250.0,
-   "mediane_B": 2216.0,
-   "welch_t": 1.37,
+   "mediane_A": 2213.0,
+   "mediane_B": 2224.0,
+   "welch_t": 1.6,
    "ic95_diff": [
-    -26.0,
-    417.1
+    -7.4,
+    251.8
    ],
-   "ks_stat": 0.715,
+   "ks_stat": 0.1983,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -22,14 +22,14 @@
    "N": 200,
    "nA": 2000,
    "nB": 2000,
-   "mediane_A": 2234.0,
-   "mediane_B": 2249.0,
-   "welch_t": 0.15,
+   "mediane_A": 2198.0,
+   "mediane_B": 2210.0,
+   "welch_t": 0.89,
    "ic95_diff": [
-    -53.6,
-    72.6
+    -39.6,
+    123.8
    ],
-   "ks_stat": 0.319,
+   "ks_stat": 0.3015,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -38,14 +38,14 @@
    "N": 400,
    "nA": 4000,
    "nB": 4000,
-   "mediane_A": 2274.0,
-   "mediane_B": 2216.0,
-   "welch_t": 4.4,
+   "mediane_A": 2192.0,
+   "mediane_B": 2154.0,
+   "welch_t": 4.51,
    "ic95_diff": [
-    44.5,
-    117.0
+    49.9,
+    122.3
    ],
-   "ks_stat": 0.9265,
+   "ks_stat": 0.5985,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -54,14 +54,14 @@
    "N": 60,
    "nA": 600,
    "nB": 600,
-   "mediane_A": 858.0,
+   "mediane_A": 857.0,
    "mediane_B": 852.0,
-   "welch_t": -0.65,
+   "welch_t": 0.49,
    "ic95_diff": [
-    -137.9,
-    25.2
+    -97.0,
+    171.8
    ],
-   "ks_stat": 0.2033,
+   "ks_stat": 0.2167,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -70,14 +70,14 @@
    "N": 200,
    "nA": 2000,
    "nB": 2000,
-   "mediane_A": 882.0,
+   "mediane_A": 868.0,
    "mediane_B": 846.0,
-   "welch_t": 3.78,
+   "welch_t": 2.5,
    "ic95_diff": [
-    35.6,
-    81.3
+    12.1,
+    69.9
    ],
-   "ks_stat": 0.8235,
+   "ks_stat": 0.7215,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -86,14 +86,14 @@
    "N": 400,
    "nA": 4000,
    "nB": 4000,
-   "mediane_A": 876.0,
-   "mediane_B": 852.0,
-   "welch_t": 0.03,
+   "mediane_A": 870.0,
+   "mediane_B": 864.0,
+   "welch_t": 0.6,
    "ic95_diff": [
-    -39.5,
-    31.4
+    -19.6,
+    32.7
    ],
-   "ks_stat": 0.7722,
+   "ks_stat": 0.2462,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -102,126 +102,126 @@
    "N": 60,
    "nA": 600,
    "nB": 600,
-   "mediane_A": 10650.0,
-   "mediane_B": 10671.0,
-   "welch_t": 2.11,
-   "ic95_diff": [
-    68.0,
-    724.8
-   ],
-   "ks_stat": 0.185,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "hmac-sha256",
-   "N": 200,
-   "nA": 2000,
-   "nB": 2000,
-   "mediane_A": 10666.0,
-   "mediane_B": 10660.0,
-   "welch_t": -0.36,
-   "ic95_diff": [
-    -162.7,
-    103.0
-   ],
-   "ks_stat": 0.065,
-   "ks_p": 0.0004,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "hmac-sha256",
-   "N": 400,
-   "nA": 4000,
-   "nB": 4000,
-   "mediane_A": 10712.0,
-   "mediane_B": 10648.0,
-   "welch_t": 2.13,
-   "ic95_diff": [
-    10.3,
-    177.0
-   ],
-   "ks_stat": 0.6248,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "md5",
-   "N": 60,
-   "nA": 600,
-   "nB": 600,
-   "mediane_A": 17472.0,
-   "mediane_B": 17448.0,
-   "welch_t": -0.05,
-   "ic95_diff": [
-    -341.6,
-    302.1
-   ],
-   "ks_stat": 0.5617,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "md5",
-   "N": 200,
-   "nA": 2000,
-   "nB": 2000,
-   "mediane_A": 17482.0,
-   "mediane_B": 17452.0,
-   "welch_t": 0.42,
-   "ic95_diff": [
-    -123.0,
-    177.0
-   ],
-   "ks_stat": 0.6665,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "md5",
-   "N": 400,
-   "nA": 4000,
-   "nB": 4000,
-   "mediane_A": 17496.0,
-   "mediane_B": 17452.0,
-   "welch_t": 1.31,
-   "ic95_diff": [
-    -204.3,
-    1012.7
-   ],
-   "ks_stat": 0.6478,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "sha256",
-   "N": 60,
-   "nA": 600,
-   "nB": 600,
-   "mediane_A": 8366.0,
-   "mediane_B": 8338.0,
-   "welch_t": 0.29,
-   "ic95_diff": [
-    -185.9,
-    220.6
-   ],
-   "ks_stat": 0.3833,
-   "ks_p": 0.0,
-   "verdict": "SOUS LE SEUIL"
-  },
-  {
-   "primitif": "sha256",
-   "N": 200,
-   "nA": 2000,
-   "nB": 2000,
-   "mediane_A": 8416.0,
-   "mediane_B": 8332.0,
+   "mediane_A": 12428.0,
+   "mediane_B": 12026.0,
    "welch_t": 2.61,
    "ic95_diff": [
-    34.6,
-    247.1
+    64.7,
+    681.8
    ],
-   "ks_stat": 0.7735,
+   "ks_stat": 0.74,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "hmac-sha256",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 12407.0,
+   "mediane_B": 12016.0,
+   "welch_t": 3.67,
+   "ic95_diff": [
+    139.2,
+    435.2
+   ],
+   "ks_stat": 0.702,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "hmac-sha256",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 10703.0,
+   "mediane_B": 10664.0,
+   "welch_t": 4.21,
+   "ic95_diff": [
+    122.6,
+    327.1
+   ],
+   "ks_stat": 0.281,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "md5",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 18365.0,
+   "mediane_B": 18107.0,
+   "welch_t": -1.1,
+   "ic95_diff": [
+    -801.7,
+    232.8
+   ],
+   "ks_stat": 0.45,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "md5",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 19056.0,
+   "mediane_B": 18852.0,
+   "welch_t": 0.56,
+   "ic95_diff": [
+    -128.4,
+    235.5
+   ],
+   "ks_stat": 0.2275,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "md5",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 19010.0,
+   "mediane_B": 18940.0,
+   "welch_t": 2.31,
+   "ic95_diff": [
+    20.4,
+    228.2
+   ],
+   "ks_stat": 0.1298,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "sha256",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 8394.0,
+   "mediane_B": 8350.0,
+   "welch_t": 0.31,
+   "ic95_diff": [
+    -214.6,
+    270.2
+   ],
+   "ks_stat": 0.6283,
+   "ks_p": 0.0,
+   "verdict": "SOUS LE SEUIL"
+  },
+  {
+   "primitif": "sha256",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 8358.0,
+   "mediane_B": 8338.0,
+   "welch_t": -0.49,
+   "ic95_diff": [
+    -124.4,
+    72.0
+   ],
+   "ks_stat": 0.568,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -230,14 +230,14 @@
    "N": 400,
    "nA": 4000,
    "nB": 4000,
-   "mediane_A": 8418.0,
-   "mediane_B": 8354.0,
-   "welch_t": 0.98,
+   "mediane_A": 8936.0,
+   "mediane_B": 8710.0,
+   "welch_t": 4.65,
    "ic95_diff": [
-    -39.5,
-    98.4
+    139.1,
+    337.4
    ],
-   "ks_stat": 0.459,
+   "ks_stat": 0.3578,
    "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
@@ -246,15 +246,15 @@
    "N": 60,
    "nA": 600,
    "nB": 600,
-   "mediane_A": 80.0,
+   "mediane_A": 56.0,
    "mediane_B": 54.0,
-   "welch_t": 52.0,
+   "welch_t": 6.95,
    "ic95_diff": [
-    19.6,
-    21.1
+    1.6,
+    2.8
    ],
-   "ks_stat": 0.8267,
-   "ks_p": 0.0,
+   "ks_stat": 0.09,
+   "ks_p": 0.0155,
    "verdict": "DÉPENDANCE (|t|>5)"
   },
   {
@@ -264,12 +264,12 @@
    "nB": 2000,
    "mediane_A": 78.0,
    "mediane_B": 54.0,
-   "welch_t": 49.21,
+   "welch_t": 70.88,
    "ic95_diff": [
-    13.3,
-    14.4
+    18.9,
+    20.0
    ],
-   "ks_stat": 0.565,
+   "ks_stat": 0.798,
    "ks_p": 0.0,
    "verdict": "DÉPENDANCE (|t|>5)"
   },
@@ -280,29 +280,29 @@
    "nB": 4000,
    "mediane_A": 54.0,
    "mediane_B": 54.0,
-   "welch_t": 12.79,
+   "welch_t": 4.68,
    "ic95_diff": [
-    1.3,
-    1.7
+    0.2,
+    0.4
    ],
-   "ks_stat": 0.0622,
-   "ks_p": 0.0,
-   "verdict": "DÉPENDANCE (|t|>5)"
+   "ks_stat": 0.0145,
+   "ks_p": 0.7945,
+   "verdict": "SOUS LE SEUIL"
   },
   {
    "primitif": "x25519",
    "N": 60,
    "nA": 600,
    "nB": 600,
-   "mediane_A": 97238.0,
-   "mediane_B": 97235.0,
-   "welch_t": -0.08,
+   "mediane_A": 97248.0,
+   "mediane_B": 97233.0,
+   "welch_t": 0.1,
    "ic95_diff": [
-    -602.2,
-    515.9
+    -545.1,
+    631.6
    ],
-   "ks_stat": 0.0667,
-   "ks_p": 0.139,
+   "ks_stat": 0.0717,
+   "ks_p": 0.0918,
    "verdict": "SOUS LE SEUIL"
   },
   {
@@ -310,15 +310,15 @@
    "N": 200,
    "nA": 2000,
    "nB": 2000,
-   "mediane_A": 97250.0,
-   "mediane_B": 97229.0,
-   "welch_t": 0.09,
+   "mediane_A": 97260.0,
+   "mediane_B": 97239.0,
+   "welch_t": 0.26,
    "ic95_diff": [
-    -740.8,
-    788.9
+    -269.3,
+    339.4
    ],
-   "ks_stat": 0.0655,
-   "ks_p": 0.0004,
+   "ks_stat": 0.076,
+   "ks_p": 0.0,
    "verdict": "SOUS LE SEUIL"
   },
   {
@@ -326,15 +326,15 @@
    "N": 400,
    "nA": 4000,
    "nB": 4000,
-   "mediane_A": 97252.0,
-   "mediane_B": 97236.0,
-   "welch_t": -0.32,
+   "mediane_A": 97259.0,
+   "mediane_B": 97252.0,
+   "welch_t": -0.03,
    "ic95_diff": [
-    -1542.9,
-    1153.6
+    -218.1,
+    219.9
    ],
-   "ks_stat": 0.052,
-   "ks_p": 0.0,
+   "ks_stat": 0.0265,
+   "ks_p": 0.1205,
    "verdict": "SOUS LE SEUIL"
   }
  ]

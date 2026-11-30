@@ -38,12 +38,32 @@ static uint64_t temoin_fautif(const uint8_t *s, size_t n) {
     return acc;
 }
 
+/* ---- LE CHRONO PORTÉ PAR ARCHITECTURE (le multi-silicium l'exige) :
+ * x86-64 → rdtscp sérialisé ; aarch64 → le compteur virtuel cntvct_el0 ;
+ * les autres → l'horloge monotone en ns (la résolution moindre, nommée). */
+#if defined(__x86_64__) || defined(__amd64__)
 static uint64_t rdtscp_f(void) {
     unsigned aux;
     uint32_t lo, hi;
     __asm__ volatile ("rdtscp" : "=a"(lo), "=d"(hi), "=c"(aux) :: "memory");
     return ((uint64_t)hi << 32) | lo;
 }
+#define UNITE_CHRONO "cycles-rdtscp"
+#elif defined(__aarch64__)
+static uint64_t rdtscp_f(void) {
+    uint64_t v;
+    __asm__ volatile ("isb; mrs %0, cntvct_el0" : "=r"(v) :: "memory");
+    return v;
+}
+#define UNITE_CHRONO "cycles-cntvct"
+#else
+static uint64_t rdtscp_f(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + ts.tv_nsec;
+}
+#define UNITE_CHRONO "ns-monotone"
+#endif
 
 /* ---- une opération chronométrée par primitif — la classe A ou B ------------- */
 static uint64_t une_op(const char *p, int classe) {
