@@ -1,0 +1,42 @@
+TRIADE — LE LISEZMOI DU MINTING v1.1.0 (le geste au poste du maître)
+======================================================================
+
+L'API Zenodo est frappée au 403 IP depuis le bac (re-testée le 1/12/2026 au
+jeton neuf — le bloc est l'IP, pas le jeton : l'API ET le téléchargement des
+records refusent). LE MINTING VIT AU POSTE DU MAÎTRE — la voie mesurée depuis
+l'Entrée 470 (le pousseur).
+
+LES PIÈCES PRÉPARÉES (au dépôt GitHub atelier-depot-zenodo-train-v11/ et la
+copie au TRIADE-sauvegarde-git du coffre) :
+
+  - TRIADE_train_v1.1.0.zip (343 598 o, sha256
+    7b1632164f137afe8af271f68fb6655e820f30ec1ea7d44e95dc04b2861ece83)
+    — 13 pièces recoupées à la lecture (chaque sha256 du MANIFESTE vérifié).
+  - zenodo-metadata-train-v1.1.0.json — les métadonnées (le titre, la
+    description, la licence busl-1.1, le type dataset, la version v1.1.0 —
+    la structure du record v1.0.0 reconduite).
+
+LE GESTE (au navigateur ou au pousseur, ~10 minutes) :
+
+  1. Ouvrir le CONCEPT du pack d'entraînement :
+     https://zenodo.org/records/24457524 (concept) — le dernier record :
+     https://zenodo.org/records/24495492 (v1.0.0).
+  2. « New version » — le brouillon naît rattaché au concept.
+  3. Retirer l'ancien fichier (TRIADE_train_v1.0..zip) du brouillon, charger
+     TRIADE_train_v1.1.0.zip.
+  4. Porter les métadonnées de zenodo-metadata-train-v1.1.0.json :
+     le titre, la description, la version « v1.1.0 » (les creators et la
+     licence busl-1.1 demeurent ceux du record).
+  5. Vérifier le sha256 du zip chargé (Zenodo rend le md5 ; le sha256 gravé
+     au MANIFESTE et au présent LISEZMOI fait foi).
+  6. Save + Publish — LE DOI DE VERSION naît (jamais inventé avant : la règle
+     du projet).
+
+LA CHAÎNE CONSIGNÉE : la présente montée v1.1.0 fut nommée à l'Entrée 470 («
+les QUATRE scripts + le v1066 ») et reconduite aux Entrées 475/476 ; le pack
+porte la mesure TELLE QUELLE (les deux cibles manquées demeurées MANQUÉES,
+jamais habillées) et les repos HuggingFace publiés (v1 + v2, les pièces
+recoupées byte-byte au bord public).
+
+La chaîne des records à DEPOTS.jsonl (13 entrées au dépôt, la dernière
+v0.31.0 = 24545339) — l'Entrée 476 du worklog porte la consignation intégrale.
