@@ -1,0 +1,60 @@
+ATELIER W30FAMILLE — L'AXE 2 : LA CAMPAGNE CROSS-FAMILLE (le harnais, le bras GLM
+mesuré, le kit Colab, l'indépendance de l'oracle reconduite)
+================================================================================
+(le plan gelé PLAN-W30AXES.md, cible W30-CROSSFAM ; la commande du maître :
+« Pour les tests sur d'autres architectures… » porte AUSSI les familles — les
+trois familles de l'évaluation : GLM/Z.ai · Qwen2.5-Coder · open-weights tierce)
+
+1. LE HARNAIS (grille_crossfamille.py) : LA MÊME GRILLE pour toutes les familles —
+   les 18 tâches OPT-16 à la graine 20261117 reconduite, l'ordre canonique jamais
+   re-tiré, le schéma fermé D264 étendu, la boucle ≤ 3 tours, le budget `usage`
+   natif journalisé — LA MÉCANIQUE D'ANTAN IMPORTÉE (atelier-w28opt16/
+   campagne_opt16.py, jamais recopiée : les quatre refus fail-closed et
+   l'expansion client byte-byte reconduits). LE PARAMÈTRE FAMILLE : le bras GLM
+   au CLI z-ai (le bord) · les bras open-weights AU KIT COLAB (l'endpoint
+   llama.cpp, le client client_llamacpp.py — le champ usage du serveur, la même
+   discipline, zéro différence de protocole).
+
+2. LE BRAS GLM AU BAC — MESURÉ SUR PILOTE ET SUR JOURNAL :
+   - LE PILOOT (les deux premières tâches, les deux variantes de prompt — le
+     levier 1 de l'Axe 3 vivant dans la même grille) : STANDARD 2/2 verts
+     (médiane compl. 57,5 · prompt médian 535) ; COMPRIMÉ 1/2 — loupe-07 VERT
+     à 184 tokens de prompt CONTRE 303 au standard (−39 %), loupe-11 ROUGE aux
+     trois tours : L'ARBITRAGE VISIBLE (le gain token acheté par une perte de
+     faisabilité, nommé, jamais habillé — la politique S>Perf>Opt>Coût) ;
+   - LE JOURNAL (89 appels crossfamille vécus au journal-opt16.jsonl) : le
+     prompt médian STANDARD 366 tokens (LE PLANCHER STRUCTUREL CONFIRMÉ —
+     l'évaluation citait ~381) · le modèle au bord : glm-4-plus (la même
+     famille qu'à w28, consigné au journal) ;
+   - LA CAMPAGNE COMPLÈTE 18×2 : EN ATTENTE — LE BORD 429 (le quota horaire
+     du bord nommé, « Too many requests », le dosage renforcé à quinze secondes
+     entre tâches ne passa pas — deux tentatives vécues, 30+ appels journalisés
+     à la première). LA REPRISE : la grille est prête, une commande unique
+     (python3 grille_crossfamille.py --famille glm) la complète quand le quota
+     rend — jamais abandonnée, EN ATTENTE nommée.
+
+3. LE KIT COLAB DES BRAS OPEN-WEIGHTS (kit-colab/) : LISEZMOI-KIT-COLAB.md (la
+   voie : le GGUF au Drive ou du HuggingFace, llama-server, l'endpoint, la
+   grille à CROSSFAM_ENDPOINT) + client_llamacpp.py (le client au budget usage
+   natif). LES MESURES PAR FAMILLE (l'évaluation) : le taux aux 18 tâches · le
+   coût médian · les tours · l'IC bootstrap 95 % + le Fisher contre le bras
+   GLM · LES EMPREINTES du modèle exact (tokenizer.json, config.json —
+   l'exigence de l'évaluation, le checkpoint EXPOSÉ pour les open-weights).
+
+4. L'INDÉPENDANCE DE L'ORACLE — RECONDUITE SUR PIÈCES (l'exigence : « zéro
+   divergence sur les 128 constantes MD5/SHA-256 ») : l'atelier-w29famille
+   (la vague 29) l'a vécue : les 128 constantes du domaine recalculées DEPUIS
+   LES DÉFINITIONS — MD5 T[64] 64/64 · SHA-256 K[64] 64/64, ZÉRO ÉCART (le
+   registre famille-registre.json le grave : « le sinus aux décimales par la
+   série entière, la racine cubique par Newton ») — L'ORACLE EST DU CODE
+   DÉRIVÉ DE LA COUCHE I : il ne sait même pas quelle famille l'appelle ;
+   l'indépendance tient PAR CONSTRUCTION, reconduite sur pièces.
+
+5. LES EMPREINTES DU BRAS GLM : le nom du modèle au journal (glm-4-plus — le
+   checkpoint exact NON EXPOSÉ par l'API, la limite nommée par l'évaluation :
+   « agent non reproductible », elle demeure — les bras open-weights au kit
+   Colab exposeront les leurs, les trois familles aux exigences égales).
+
+LA SUITE NOMMÉE : la campagne complète au quota rend (une commande) · les bras
+Colab au geste du maître (le kit livré) · les résultats publiés TELS QUELS —
+l'échec d'une famille est une donnée, jamais un échec de la méthode.

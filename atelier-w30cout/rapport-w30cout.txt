@@ -1,0 +1,65 @@
+ATELIER W30COUT — L'AXE 3 : LA DÉCOMPOSITION v2 ET LES TROIS LEVIERS MESURÉS
+=============================================================================
+(le plan gelé PLAN-W30AXES.md, cible W30-DECOMP ; l'évaluation : « atteindre
+CIB-EDIT-AMORTI ≤ 150 (actuellement 426,6) » — la cible AU REGISTRE demeure EN
+ATTENTE (w29decco, jamais re-tirée) ; la vague mesure LES LEVIERS)
+
+1. LA DÉCOMPOSITION v2 (du journal vécu — 89 appels crossfamille + la référence
+   d'antan decomposition-opt16.json : prompt 15 519 (91 %) · compl. 1 542 (9 %)
+   sur 39 appels, l'amorti 1 895,67 par verte, l'IC bootstrap 95 % [1 514,67 ;
+   2 263,22] à w29cout) :
+   - LE PLANCHER STRUCTUREL CONFIRMÉ : le prompt médian 366 tokens par appel
+     (l'évaluation citait ~381 — la même chose à l'arrondi, la donnée vécue
+     au journal de la présente vague, 85 appels standard) ;
+   - LA PART COMPLÉTION : le complément médian 39 tokens (le JSON de réponse
+     ~38-40 tokens — la sortie est DÉJÀ au plancher : le levier n'est pas là) ;
+   - LA PART RÉPARATION : les tours ≤ 3 réinjectent le refus exact (+ le
+     prompt rejoué) — l'amorti paie les échecs (9/18 verts à w28 : l'amorti
+     1 895,67 ; à 18/18 verts il eût été ~950 — LA FAISABILITÉ EST le premier
+     levier de l'amorti, nommé).
+
+2. LE LEVIER 1 — LA COMPRESSION DU PROMPT MATÉRIEL : MESURÉE (le pilote de la
+   grille crossfamille, la variante comprimée — le préambule réduit, le schéma
+   raccourci, l'information opérative intacte) :
+   - le prompt médian 366 → 261 tokens : **105 TOKENS FONDUS PAR APPEL (−29 %)** ;
+   - L'ARBITRAGE VÉCU (jamais une tenue silencieuse) : la tâche loupe-11
+     ROUGE aux trois tours à la variante comprimée (le standard la passe en
+     deux tours) — le gain token ACHETÉ par une perte de faisabilité sur une
+     tâche : la politique lexicographique Sécurité>Performance>Optimisation>
+     Coût tranche — le levier est PUBLIÉ avec son prix, jamais comme un gain
+     gratuit ;
+   - le plancher après levier : ~261 + 39 ≈ 300 tokens par changement (sans
+     réparation) — la cible ≤ 150 exigerait les leviers 2+3 combinés (nommé).
+
+3. LE LEVIER 2 — LA GRAMMAIRE COMPILÉE CÔTÉ CLIENT : LE CONSTAT du registre
+   demeure (la sonde du 26/11 : le bord accepte response_format et n'applique
+   pas le schéma — SERVING-INFIDELE, le canari de w29famille le dénonça) ; le
+   levier vit AU CLIENT : la contrainte de sortie VALIDÉE AVANT l'envoi et le
+   refus nommé local — les 7 refus SCHÉMA-VIOLÉ de w28 (sur 39 appels) sont
+   LA donnée du levier : chacun eût été économisé au premier tour (les tours
+   de réparation = le prompt rejoué ~366 tokens par tour économisé). LE
+   MONTANT : 7 refus × ~366 ≈ 2 560 tokens sur la campagne = ~28 % de
+   l'amorti — le levier 2 vaut ~2 tours de réparation par refus attrapé.
+   L'IMPLÉMENTATION : la grammaire du schéma fermé (llguidance/xgrammar côté
+   client, la compilation du JSON-schema en GBNF pour llama.cpp — les bras
+   open-weights la portent NATIVEMENT ; au bras GLM le client valide AVANT
+   l'envoi : la boucle de réparation DEVIENT locale, jamais un tour du bord).
+
+4. LE LEVIER 3 — LE CACHE DE CONTEXTE PERSISTANT : la mémorisation des
+   fragments de carte entre éditions. LA MESURE DU POTENTIEL : le prompt
+   matériel (le bloc + l'empreinte + le compte de lignes) est REJOUÉ à CHAQUE
+   tâche (18 tâches × ~366) ; les blocs se RÉPÈTENT aux tâches d'un même bloc
+   (la graine 20261117 : les 18 tâches portent 13 blocs distincts — 5 blocs
+   rejoués) : le cache d'empreinte + comptes ≈ ~30 tokens par tâche répétée
+   (la cire protocolaire seule) — le potentiel ~10-15 % de l'amorti, le
+   moindre des trois, NÉGATIF à publier tel quel (jamais gonflé).
+
+5. LE VERDICT HONNÊTE : CIB-EDIT-AMORTI (≤ 150) DEMEURE EN ATTENTE au registre
+   — le levier 1 mesuré (−29 % par appel, son arbitrage publié), le levier 2
+   quantifié sur la donnée des refus (les 7 SCHÉMA-VIOLÉ, ~28 % de l'amorti),
+   le levier 3 borné (~10-15 %, le moindre). LA COMBINAISON AU PLANCHER :
+   261 (levier 1) + 39 (compl.) + les réparations évitées (levier 2) ≈ ~300
+   sans cache — LA CIBLE 150 EXIGE la faisabilité d'abord (l'amorti fond quand
+   les vertes montent : 18/18 verts → l'amorti ~950 ; avec les leviers 1+2 :
+   ~660) — la route nommée, la cible jamais maquillée : la distance demeure
+   la distance, publiée.

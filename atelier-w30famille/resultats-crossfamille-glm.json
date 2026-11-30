@@ -1,0 +1,64 @@
+{
+ "famille": "glm",
+ "graine": 20261117,
+ "n": 2,
+ "horodatage_debut": "2026-11-30T20:44:58Z",
+ "variantes": {
+  "standard": {
+   "verts": 2,
+   "n": 2,
+   "mediane_completion": 57.5,
+   "mediane_prompt": 535.0,
+   "amorti_par_verte": 592.5,
+   "resultats": [
+    {
+     "bloc": "loupe-07-cumul",
+     "variante": "standard",
+     "vert": true,
+     "completion_tokens": 38,
+     "prompt_tokens": 303,
+     "tours": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-11-defilement",
+     "variante": "standard",
+     "vert": true,
+     "completion_tokens": 77,
+     "prompt_tokens": 767,
+     "tours": 2,
+     "modele": "glm-4-plus"
+    }
+   ]
+  },
+  "comprime": {
+   "verts": 1,
+   "n": 2,
+   "mediane_completion": 72.0,
+   "mediane_prompt": 525.5,
+   "amorti_par_verte": 1195.0,
+   "resultats": [
+    {
+     "bloc": "loupe-07-cumul",
+     "variante": "comprime",
+     "vert": true,
+     "completion_tokens": 35,
+     "prompt_tokens": 184,
+     "tours": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-11-defilement",
+     "variante": "comprime",
+     "vert": false,
+     "completion_tokens": 109,
+     "prompt_tokens": 867,
+     "tours": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    }
+   ]
+  }
+ },
+ "horodatage_fin": "2026-11-30T20:45:03Z"
+}
