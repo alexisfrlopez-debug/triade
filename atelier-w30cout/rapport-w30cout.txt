@@ -10,7 +10,9 @@ ATTENTE (w29decco, jamais re-tirée) ; la vague mesure LES LEVIERS)
    2 263,22] à w29cout) :
    - LE PLANCHER STRUCTUREL CONFIRMÉ : le prompt médian 366 tokens par appel
      (l'évaluation citait ~381 — la même chose à l'arrondi, la donnée vécue
-     au journal de la présente vague, 85 appels standard) ;
+     au journal de la présente vague, 85 appels standard ; la campagne
+     complète 18×2 le retient à 0,4 token près : médiane par appel 364,5 aux
+     30 appels standard de la fenêtre finale — w30famille §6) ;
    - LA PART COMPLÉTION : le complément médian 39 tokens (le JSON de réponse
      ~38-40 tokens — la sortie est DÉJÀ au plancher : le levier n'est pas là) ;
    - LA PART RÉPARATION : les tours ≤ 3 réinjectent le refus exact (+ le
@@ -18,17 +20,27 @@ ATTENTE (w29decco, jamais re-tirée) ; la vague mesure LES LEVIERS)
      1 895,67 ; à 18/18 verts il eût été ~950 — LA FAISABILITÉ EST le premier
      levier de l'amorti, nommé).
 
-2. LE LEVIER 1 — LA COMPRESSION DU PROMPT MATÉRIEL : MESURÉE (le pilote de la
-   grille crossfamille, la variante comprimée — le préambule réduit, le schéma
-   raccourci, l'information opérative intacte) :
-   - le prompt médian 366 → 261 tokens : **105 TOKENS FONDUS PAR APPEL (−29 %)** ;
-   - L'ARBITRAGE VÉCU (jamais une tenue silencieuse) : la tâche loupe-11
-     ROUGE aux trois tours à la variante comprimée (le standard la passe en
-     deux tours) — le gain token ACHETÉ par une perte de faisabilité sur une
-     tâche : la politique lexicographique Sécurité>Performance>Optimisation>
-     Coût tranche — le levier est PUBLIÉ avec son prix, jamais comme un gain
-     gratuit ;
-   - le plancher après levier : ~261 + 39 ≈ 300 tokens par changement (sans
+2. LE LEVIER 1 — LA COMPRESSION DU PROMPT MATÉRIEL : MESURÉE AU PILOTE PUIS À
+   LA CAMPAGNE COMPLÈTE 18×2 (la variante comprimée — le préambule réduit, le
+   schéma raccourci, l'information opérative intacte) :
+   - AU PILOTE (2 tâches) : le prompt médian 366 → 261 tokens : **105 TOKENS
+     FONDUS PAR APPEL (−29 %)** ;
+   - À LA CAMPAGNE COMPLÈTE (atelier-w30famille §6, 79 appels journalisés) :
+     le prompt médian par appel 364,5 → 286 : **78,5 TOKENS FONDUS PAR APPEL
+     (−21,5 %)** — la fonte du pilote s'émousse à l'échelle (les tours de
+     réparation rechargent du prompt), le chiffre de campagne fait foi ;
+   - L'ARBITRAGE VÉCU — CONFIRMÉ SIGNIFICATIF À L'ÉCHELLE (jamais une tenue
+     silencieuse) : au pilote, la tâche loupe-11 ROUGE aux trois tours à la
+     variante comprimée (le standard la passe en deux tours) ; à la campagne,
+     7/18 verts au comprimé contre 17/18 au standard (10 SCHÉMA-VIOLÉ +
+     1 HORS-FORMAT) — Fisher exact p = 0,000945 — et l'amorti par verte
+     2 167,0 [IC 95 % : 1 246,3 ; 5 478,7] contre 743,4 [IC 95 % :
+     568,4 ; 1 002,7] : le gain d'appel ACHETÉ ~3× plus cher par verte. La
+     politique lexicographique Sécurité>Performance>Optimisation>Coût
+     tranche : LE STANDARD DEMEURE LE PROMPT DE PRODUCTION — le levier est
+     PUBLIÉ avec son prix, jamais comme un gain gratuit ;
+   - le plancher après levier : ~286 + 39 ≈ 325 tokens par changement (au
+     chiffre de campagne ; le pilote disait ~261 + 39 ≈ 300, sans
      réparation) — la cible ≤ 150 exigerait les leviers 2+3 combinés (nommé).
 
 3. LE LEVIER 2 — LA GRAMMAIRE COMPILÉE CÔTÉ CLIENT : LE CONSTAT du registre
@@ -55,11 +67,17 @@ ATTENTE (w29decco, jamais re-tirée) ; la vague mesure LES LEVIERS)
    moindre des trois, NÉGATIF à publier tel quel (jamais gonflé).
 
 5. LE VERDICT HONNÊTE : CIB-EDIT-AMORTI (≤ 150) DEMEURE EN ATTENTE au registre
-   — le levier 1 mesuré (−29 % par appel, son arbitrage publié), le levier 2
-   quantifié sur la donnée des refus (les 7 SCHÉMA-VIOLÉ, ~28 % de l'amorti),
+   — le levier 1 mesuré (−21,5 % par appel à la campagne complète, son
+   arbitrage publié ET significatif : Fisher p = 0,000945, le comprimé à
+   2 167,0 d'amorti par verte contre 743,4 au standard), le levier 2 quantifié
+   sur la donnée des refus (les 7 SCHÉMA-VIOLÉ de w28, ~28 % de l'amorti — la
+   campagne en ajoute 11 au comprimé : la grammaire côté client vaut d'autant),
    le levier 3 borné (~10-15 %, le moindre). LA COMBINAISON AU PLANCHER :
-   261 (levier 1) + 39 (compl.) + les réparations évitées (levier 2) ≈ ~300
-   sans cache — LA CIBLE 150 EXIGE la faisabilité d'abord (l'amorti fond quand
-   les vertes montent : 18/18 verts → l'amorti ~950 ; avec les leviers 1+2 :
-   ~660) — la route nommée, la cible jamais maquillée : la distance demeure
-   la distance, publiée.
+   286 (levier 1, campagne) + 39 (compl.) + les réparations évitées (levier 2)
+   ≈ ~325 sans cache — LA CIBLE 150 EXIGE la faisabilité d'abord (l'amorti
+   fond quand les vertes montent : 1 895,67 à 9/18 d'antan, 743,4 à 17/18
+   aujourd'hui — la même grille, la même famille, la drift du bord consignée ;
+   au levier 1 seul à la fonte de campagne, 18/18 verts : ~585, conservateur —
+   les leviers 2+3 en fondent davantage, bornés jamais gonflés) — la route
+   nommée, la cible jamais maquillée : la distance demeure la distance,
+   publiée.

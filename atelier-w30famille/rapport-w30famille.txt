@@ -26,12 +26,12 @@ trois familles de l'évaluation : GLM/Z.ai · Qwen2.5-Coder · open-weights tier
      prompt médian STANDARD 366 tokens (LE PLANCHER STRUCTUREL CONFIRMÉ —
      l'évaluation citait ~381) · le modèle au bord : glm-4-plus (la même
      famille qu'à w28, consigné au journal) ;
-   - LA CAMPAGNE COMPLÈTE 18×2 : EN ATTENTE — LE BORD 429 (le quota horaire
-     du bord nommé, « Too many requests », le dosage renforcé à quinze secondes
-     entre tâches ne passa pas — deux tentatives vécues, 30+ appels journalisés
-     à la première). LA REPRISE : la grille est prête, une commande unique
-     (python3 grille_crossfamille.py --famille glm) la complète quand le quota
-     rend — jamais abandonnée, EN ATTENTE nommée.
+   - LA CAMPAGNE COMPLÈTE 18×2 : VÉCUE AU QUOTA RENDU — les résultats complets
+     au §6 ci-dessous (standard 17/18 · comprimé 7/18 · Fisher p = 0,000945).
+     LE RÉCIT DE L'INTERRUPTION : le bord 429 (« Too many requests », le quota
+     horaire nommé), le dosage renforcé à quinze secondes entre tâches ne
+     passa pas — deux tentatives vécues, 30+ appels journalisés à la première
+     — jamais abandonnée, la reprise à une commande dès le quota rendu.
 
 3. LE KIT COLAB DES BRAS OPEN-WEIGHTS (kit-colab/) : LISEZMOI-KIT-COLAB.md (la
    voie : le GGUF au Drive ou du HuggingFace, llama-server, l'endpoint, la
@@ -55,9 +55,10 @@ trois familles de l'évaluation : GLM/Z.ai · Qwen2.5-Coder · open-weights tier
    « agent non reproductible », elle demeure — les bras open-weights au kit
    Colab exposeront les leurs, les trois familles aux exigences égales).
 
-LA SUITE NOMMÉE : la campagne complète au quota rend (une commande) · les bras
-Colab au geste du maître (le kit livré) · les résultats publiés TELS QUELS —
-l'échec d'une famille est une donnée, jamais un échec de la méthode.
+LA SUITE NOMMÉE : la campagne complète VÉCUE (le §6 ci-dessous, la mesure
+telle quelle) · les bras Colab au geste du maître (le kit livré) · les
+résultats publiés TELS QUELS — l'échec d'une famille est une donnée, jamais
+un échec de la méthode.
 
 6. LA CAMPAGNE COMPLÈTE 18×2 VÉCUE (le 01/12/2026, la session de reprise — le
    quota rend, la sonde VERT au premier appel) — LA MESURE TELLE QUELLE
