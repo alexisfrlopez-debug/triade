@@ -1,0 +1,30 @@
+LE COMPLÉMENT v0.34.0 — L'ÉCART NOMMÉ, COMBLÉ
+================================================
+
+L'archive complète TRIADE_complet_v0.34.0.zip ne porte pas TOUT ce que ses
+propres commandes d'évaluation exigent (l'écart des 550 pièces servies de
+l'arbre vivant : les témoins du dépôt courant restèrent hors de l'archive) :
+
+  - scripts/vague20/            — le linter v4 et l'ancrage de transparence
+                                  que la porte v340 importe ;
+  - v06/sceau_I.py + v06/sceau-I + les QUATORZE arbres d'intention
+                                (m0..m8, tls13, loupe, demo, terrain, v06)
+                                  — la sceau de l'Intention et son matériau ;
+  - STATUTS-EN-ATTENTE.md       — le registre des statuts que le linter lit ;
+  - les SIX sources d'ateliers + depot-zenodo-corpus-v21/ (les quatre split
+                                  et ses cartes) — le registre de provenance
+                                  se recompose de ses sources canoniques ;
+  - atelier-w17-patch-a-chaud/kit_bascule.py — le recompte du banc (C10) ;
+  - atelier-w20-sec/temoin-epoch-v0.34.0.{json,tsq,tsr} — le témoin RFC 3161
+                                  de l'époque v0.34.0 (l'ancre de V6) ;
+  - replication-v17/TABLEAU-DESCENDANT.md — le tableau descendant (régénérable
+                                  par `provenance_tableaux.py --tableaux`).
+
+LE GESTE (une fois, après l'extraction du complet) : déposez le présent
+dossier à la racine du dépôt extrait :
+
+    cp -r complement-v0340/* .
+
+les chemins se posent seuls — puis les six commandes de EVALUATION.md coulent.
+Les empreintes de chaque pièce du complément : MANIFESTE-COMPLEMENT.txt à la
+racine du pack.
