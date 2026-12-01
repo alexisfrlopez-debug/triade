@@ -174,7 +174,7 @@ def cmd_lancer(args):
                   sha256=sha256f(notebook))
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
-            [c for c in nb["cells"] if c["cell_type"] == "code"])]
+            [(i, c) for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"])]
         execute_cellules(res.runtime_proxy_info.url, res.runtime_proxy_info.token,
                          notebook, indices_codes[:3], args.muets_min)
         P.journal("tranche-fin", verbe="lancer")
@@ -198,7 +198,7 @@ def cmd_servir(args):
     try:
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
-            [c for c in nb["cells"] if c["cell_type"] == "code"])]
+            [(i, c) for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"])]
         porte = PorteFichiers(res.runtime_proxy_info.url, res.runtime_proxy_info.token)
         indices = indices_codes[3:5]
         try:
@@ -229,7 +229,7 @@ def cmd_campagne(args):
     try:
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
-            [c for c in nb["cells"] if c["cell_type"] == "code"])]
+            [(i, c) for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"])]
         porte = PorteFichiers(res.runtime_proxy_info.url, res.runtime_proxy_info.token)
         indices = [indices_codes[5]]
         try:
@@ -308,7 +308,7 @@ def cmd_clore(args):
     try:
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
-            [c for c in nb["cells"] if c["cell_type"] == "code"])]
+            [(i, c) for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"])]
         execute_cellules(res.runtime_proxy_info.url, res.runtime_proxy_info.token,
                          notebook, indices_codes[7:9], args.muets_min)
         porte = PorteFichiers(res.runtime_proxy_info.url, res.runtime_proxy_info.token)
