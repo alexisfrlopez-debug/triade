@@ -1,0 +1,2 @@
+cœurs: 4
+2c200838628ba5f535bd8dc4d8a9c8be37bfff24cbba11e15402905b2927d835  empreinte-cpu-runner-arm64-w31.txt
