@@ -1013,3 +1013,131 @@ def controles_w28c(t, racine, override=None):
                           f"en ses formes {formes} — RATIO-RECOMPOSE"))
     # la valeur du test du lecteur (63,39/19,66 = 3,22) demeure au V3 de la porte
     return refus
+
+
+# C33 GAIN-RECOMPOSE · C34 UNIT-RECOMPOSE · C35 STAT-KIND · C36 DELTA-PROSE
+# (la vague de l'audit du 01/12/2026 — les instructions2.txt du maître : la porte
+# étendue aux GAINS — tout delta se recompose de sa paire d'opérandes publiée —
+# aux UNITÉS — l'unité se recompose de ses opérandes, jamais un « c/octet » sans
+# la fréquence de référence nommée — aux GENRES STATISTIQUES — jamais un « KS
+# 0,968 » sans son D ou sa p-value — et aux DELTAS DE PROSE — « à X près »
+# recomposé de ses opérandes nommés ; chacune avec son contrôle négatif à la
+# porte de génération).
+
+def _passes_contexte(chemin, motif):
+    """les passes à contexte posé d'une pièce, du fichier de mesures brut."""
+    vals = []
+    for l in pathlib.Path(chemin).read_text(encoding="utf-8").splitlines():
+        m = re.match(motif, l.strip())
+        if m:
+            vals.append(float(m.group(1)))
+    return vals
+
+
+def _spans_guillemets(texte):
+    """les spans des citations « ... » — la correction peut CITER la faute
+    (« KS 0,968 » → « KS D = 0,968 ») sans que la porte y voie une revendication."""
+    spans = []
+    i = 0
+    while True:
+        a = texte.find("\u00ab", i)
+        if a < 0:
+            break
+        b = texte.find("\u00bb", a)
+        if b < 0:
+            spans.append((a, len(texte)))
+            break
+        spans.append((a, b + 1))
+        i = b + 1
+    return spans
+
+
+def _dans_citation(spans, debut):
+    return any(a <= debut < b for a, b in spans)
+
+
+def controles_w31a(t, racine):
+    """C33..C36 — les classes de la vague de l'audit (les résidus de recomposition)."""
+    import statistics as _st
+    refus = []
+    rac = pathlib.Path(racine)
+    preuves = t.get("preuves", "")
+    presentation = t.get("presentation", "")
+
+    def _v(x):
+        return float(str(x).replace(",", "."))
+
+    # --- C33 : TOUT gain publié se recompose de sa paire d'opérandes ---------
+    # les opérandes canoniques : la médiane des CINQ passes de LA SESSION DÉDIÉE
+    v2 = _passes_contexte(rac / "atelier-w30vaes512opt/mesures-brutes.txt",
+                          r"MESURE-SCHED-V2 .*contexte-posé ([\d.]+) ns")
+    v1 = _passes_contexte(rac / "atelier-w30vaes512opt/mesures-brutes.txt",
+                          r"MESURE-SCHED .*contexte-posé ([\d.]+) ns")
+    if v2 and v1:
+        m2, m1 = _st.median(v2), _st.median(v1)
+        gagne = round(m1 - m2, 1)
+        for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
+            m = re.search(r"v2 (\d+,\d) ns médiane", piece)
+            if m and abs(_v(m.group(1)) - m2) > 0.05:
+                refus.append(("C33", nom,
+                              f"la médiane v2 publiée ({m.group(1)}) n'est pas la médiane recomposée "
+                              f"de la session dédiée ({m2:.1f}) — GAIN-RECOMPOSE"))
+            for g in re.finditer(r"LE GAIN −(\d+,\d+) ns", piece):
+                if abs(_v(g.group(1)) - gagne) > 0.05:
+                    refus.append(("C33", nom,
+                                  f"le gain publié ({g.group(1)}) ne se recompose pas des médianes "
+                                  f"({m1:.1f} − {m2:.1f} = {gagne}) — GAIN-RECOMPOSE"))
+    # la fonte du levier 1 à la campagne : 78,5 = 364,5 − 286
+    for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
+        f = re.search(r"(\d+(?:,\d+)?) tokens fondus par appel", piece)
+        if f and abs(_v(f.group(1)) - (364.5 - 286)) > 0.05:
+            refus.append(("C33", nom,
+                          f"la fonte publiée ({f.group(1)}) ne se recompose pas de 364,5 − 286 "
+                          "— GAIN-RECOMPOSE"))
+
+    # --- C34 : l'unité se recompose ; JAMAIS un « c/octet » sans fréquence ---
+    for piece, nom in ((preuves, "preuves"), (presentation, "presentation"),
+                       (t.get("manuscrit", ""), "manuscrit"),
+                       (t.get("specification", ""), "specification"),
+                       (t.get("livre", ""), "livre")):
+        cites = _spans_guillemets(piece)
+        if any(m for m in re.finditer(r"\d+,\d+\s*c/octet", piece)
+               if not _dans_citation(cites, m.start())):
+            refus.append(("C34", nom,
+                          "l'unité « c/octet » sans fréquence de référence nommée — la valeur "
+                          "recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE"))
+        for m in re.finditer(r"(\d+,\d+) ns/octet", piece):
+            if _dans_citation(cites, m.start()):
+                continue
+            if abs(_v(m.group(1)) - round(143.6 / 4096, 3)) > 0.001:
+                refus.append(("C34", nom,
+                              f"l'unité « {m.group(1)} ns/octet » ne se recompose pas de "
+                              "143,6 ns / 4 096 o — UNIT-RECOMPOSE"))
+
+    # --- C35 : tout « KS 0,968 » porte son genre (D ou p-value), avec sa n ----
+    for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
+        cites_ks = _spans_guillemets(piece)
+        for m in re.finditer(r"KS (\d,\d+)", piece):
+            if _dans_citation(cites_ks, m.start()):
+                continue
+            refus.append(("C35", nom,
+                          f"le « KS {m.group(1)} » publié sans son genre À la revendication "
+                          "(« KS D = » ou « KS p = ») — STAT-KIND"))
+
+    # --- C36 : tout delta de prose « à X près » se recompose de ses opérandes -
+    for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
+        cites_dp = _spans_guillemets(piece)
+        for m in re.finditer(r"à (\d+,\d+) token près", piece):
+            if _dans_citation(cites_dp, m.start()):
+                continue
+            fenetre = piece[max(0, m.start() - 160):m.end() + 160]
+            operands = re.search(r"(\d+,\d+) contre (\d+)", fenetre)
+            if not operands:
+                refus.append(("C36", nom,
+                              f"le delta « à {m.group(1)} token près » sans ses opérandes "
+                              "(364,5 contre 366) à la fenêtre — DELTA-PROSE"))
+            elif abs(_v(operands.group(2)) - _v(operands.group(1)) - _v(m.group(1))) > 0.05:
+                refus.append(("C36", nom,
+                              f"le delta « à {m.group(1)} token près » ne se recompose pas de "
+                              f"{operands.group(1)} contre {operands.group(2)} — DELTA-PROSE"))
+    return refus

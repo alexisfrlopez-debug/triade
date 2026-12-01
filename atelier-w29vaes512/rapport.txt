@@ -65,7 +65,8 @@ toute mesure)
    C32 vérifie) : **CIB-AES-512 (≤ 1,05 × EVP à contexte posé, pré-enregistrée
    au plan) : MANQUÉE** — le portage C à 3,66 × (524,8/143,4), le schedule à
    5,30 × (760,5/143,4). LA LECTURE HONNÊTE : le chemin EVP zmm au bac mesure
-   0,035 c/octet à contexte posé (143,4 ns les 4 Kio) — LE PLAFOND DE
+   0,035 ns/octet à contexte posé (143,4 ns les 4 Kio — l'unité corrigée
+   le 01/12 : la valeur recompose de 143,4/4 096 en ns/octet, jamais « c/octet ») — LE PLAFOND DE
    L'ÈRE : la cible 1,05 × demandait de battre le chemin le plus optimisé
    d'OpenSSL ; les deux pièces tiennent 0,17-0,23 c/octet ; l'écart est le
    régime du couloir (l'épilogue de Gueron par pli + l'entrelacement des

@@ -1,0 +1,12 @@
+{
+ "edition": "v0.36.0",
+ "cree_le": "2026-12-01T00:47:11Z",
+ "pieces": {
+  "manuscrit": "4479f2a3d9c715586556d4f5e78e06bc8fd88389d711eed79b656bbef7e5b472",
+  "specification": "49eb38dcde1b7b143fc171c9d2b11c28fe9a2230429091caca093017aed17707",
+  "livre": "396574e435797aedbb6f0cfadc5d3d4f33c0883dcaba2ea2554829154a8a5ccd",
+  "preuves": "fcc7680222a56d71ffacf32f93bd9a03ab4a9ee5b9b136e49381c61a75c3c111",
+  "presentation": "18ae68b8a29a31edeef44a320b6daac721800e35e192926a62d05ae31486eabe"
+ },
+ "etat_sha256": "a41ac35fbdec22bd80933462acf008067a1d2e91b3543f438b3e2fc6df71b95d"
+}

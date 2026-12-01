@@ -37,27 +37,37 @@ LE POINT DE DÉPART (w29vaes512, les mesures consignées d'antan) :
    (VERT). LE v3 porte les QUATRE mêmes portes vertes.
 
 4. LA MESURE (chaque pièce à SON process frais, n=20, CINQ passes entrelacées
-   v3→v2→C→v1→EVP — l'ordre roté annule la dérive d'état du bac ; les médianes à
-   contexte posé, la stabilité mesurée ±1 ns aux deux côtés) :
-   - LE SCHEDULE v2 : 610,5 ns médiane (609,5 · 610,2 · 615,8 · 615,6 · 614,1 —
-     les passes brutes à mesures-brutes.txt) ;
-   - LE SCHEDULE v1 RE-MESURÉ AUJOURD'HUI : 626,2 ns médiane (626,0 · 626,6 ·
-     627,9 · 626,2 · 625,6) — l'état du bac d'un autre jour rend 760,5 ns à w29 :
-     la dérive VM nommée, la comparaison honnête vit AU MÊME JOUR ;
-   - LE PORTAGE C : 525,0 ns médiane (508,0 · 524,9 · 525,0 · 525,1 · 525,0) ;
-   - L'EVP zmm : 143,6 ns médiane à contexte posé (le plafond de l'ère reconduit).
-   → LE GAIN DES TROIS CORRECTIFS : 626,2 → 610,5 ns = −16,7 ns (−2,7 %) au même
-     jour, les deux côtés stables à ±1 ns — RÉEL, TENU, PUBIÉ TEL QUEL ;
-   → L'ÉCART NOTATION-VS-C DU v2 : 610,5/525,0 = 1,16× AU PROFIT DU C (le v1 au
-     même jour : 1,19× ; le 1,45× publié à w29 vivait à l'état du bac d'alors —
-     nommé, jamais confondu) ;
-   → CONTRE L'EVP : 610,5/143,6 = 4,25× — CIB-AES-512 (≤ 1,05 × EVP) DEMEURE
-     MANQUÉE, la cible jamais re-tirée (le registre des cibles est la loi).
+   v2→v1→C→EVP — l'ordre roté annule la dérive d'état du bac ; LA CONVENTION NOMMÉE
+   [le correctif de l'audit du 01/12] : la médiane des CINQ passes à contexte posé
+   de LA SESSION DÉDIÉE mesures-brutes.txt ; les étendues nommées pièce à pièce —
+   la stabilité publiée est l'étendue observée, jamais un ± implicite) :
+   - LE SCHEDULE v2 : 609,5 ns médiane (610,3 · 609,5 · 608,7 · 610,2 · 609,5 —
+     les passes brutes à mesures-brutes.txt, étendue 1,6 ns) ;
+   - LE SCHEDULE v1 RE-MESURÉ AUJOURD'HUI : 626,2 ns médiane (626,0 · 626,6 · 627,9 · 626,2 · 625,6 —
+     étendue 2,3 ns) — l'état du bac d'un autre jour rend 760,5 ns
+     à w29 : la dérive VM nommée, la comparaison honnête vit AU MÊME JOUR ;
+   - LE PORTAGE C : 525,0 ns médiane (508,0 · 525,1 · 524,9 · 525,0 · 723,5 —
+     la passe 5 porte l'outline 723,5 ns, NOMMÉE : la médiane robuste n'en bouge
+     pas ; étendue hors outline 17,1 ns) ;
+   - L'EVP zmm : 143,6 ns médiane à contexte posé (étendue 6,1 ns —
+     le plafond de l'ère reconduit).
+   → LE GAIN DES TROIS CORRECTIFS : 626,2 → 609,5 ns = −16,7 ns
+     (−2.67 %) au même jour — RECOMPOSÉ des médianes publiées
+     (626,2 − 609,5 = 16,7) — RÉEL, TENU,
+     PUBLIÉ TEL QUEL ;
+   → L'ÉCART NOTATION-VS-C DU v2 : 609,5/525,0 = 1.16× AU PROFIT DU C
+     (le v1 au même jour : 1.19× ; le 1,45× publié à w29 vivait à l'état du
+     bac d'alors — nommé, jamais confondu) ;
+   → CONTRE L'EVP : 609,5/143,6 = 4.24× — CIB-AES-512 (≤ 1,05 × EVP)
+     DEMEURE MANQUÉE, la cible jamais re-tirée (le registre des cibles est la loi).
 
 5. LE v3 — L'EXPÉRIENCE HORS-ORDRE, RÉSULTAT NÉGATIF PUBLIÉ : le double-tampon
    des piles (A = zmm16/17, B = zmm18/19, la réduction d'un pli indépendante des
    frappes du suivant — couloir_sched512v3.S, sa consigne gravée) : 613,0 ns
-   médiane — DANS LE BRUIT DU v2 (aucun gain mesurable) : la réduction était déjà
+   médiane À SA SESSION (mesures-v3-brutes.txt, l'ordre v3→v2→C→v1→EVP — le v2
+   re-mesuré à la même session : 614,8 ns, l'écart -1,8 ns
+   DANS L'ÉTENDUE de cette session [610,5 ; 615,8]) — AUCUN GAIN
+   MESURABLE : la réduction était déjà
    recouverte par LE MUR DE DÉBIT des vaesenc (896 vaesenc par message — le
    chemin critique est le débit AES, pas la repli). Le nommé, le mesuré, publié :
    le v2 EST la pièce de la vague (le v3 vit à l'atelier, l'expérience close).

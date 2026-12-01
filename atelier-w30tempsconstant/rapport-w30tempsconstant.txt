@@ -19,7 +19,10 @@ AUTOTEST-DISTANT : jamais un statut terrain du maître)
      la limite de conception du témoin nommée au point 4) ;
    - LE RUNNER arm64 BARE METAL : les primitives SOUS LE SEUIL — UN SEUL signal
      marginal : sha256 à N=400, |t|=5,29, l'IC 95 % [26,6 ; 56,7] cycles, le
-     KS 0,968 (les distributions quasi identiques) — PUBLIÉ TEL QUEL (le seuil
+     KS D = 0,968 (la statistique D — les distributions QUASI SÉPARÉES aux
+     4 000+4 000 échantillons, la p-value 0,0 : cohérent avec |t|=5,29 et l'IC
+     [26,6 ; 56,7] — l'étiquette explicite, le correctif de l'audit du 01/12 :
+     jamais un « KS 0,968 » sans son genre) — PUBLIÉ TEL QUEL (le seuil
      |t|>5 a parlé, le verdict DÉPENDANCE siège au tableau), ET lu au point 3.
 
 2. LE BRAS NOTATION (au bac, l'émulation exacte) : les traces d'instructions

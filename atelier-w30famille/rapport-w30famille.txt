@@ -67,7 +67,7 @@ un échec de la méthode.
    - STANDARD : 17/18 VERTS (loupe-17-sauver ROUGE à SCHÉMA-VIOLÉ, 3 tours) ·
      médiane compl. 75,0 · LE PLANCHER PAR APPEL TENU AU JOURNAL (30 appels,
      médiane prompt 364,5 — le plancher structurel 366 d'antan confirmé à
-     0,4 token près) · AMORTI PAR VERTE 743,4 [IC bootstrap 95 % :
+     1,5 token près (364,5 contre 366 — l'écart nommé, jamais arrondi en silence)) · AMORTI PAR VERTE 743,4 [IC bootstrap 95 % :
      568,4 ; 1 002,7] (contre 1 896 à la campagne d'antan w28 à 9/18 — la
      variance du bord nommée : le même glm-4-plus, la même grille, 9/18 d'antan
      contre 17/18 aujourd'hui, JAMAIS habillée ni revendiquée — la drift du
