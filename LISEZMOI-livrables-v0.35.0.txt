@@ -23,10 +23,13 @@ COURANTS (cette édition)
   demeuré)
 - empreintes_livrables_v0.35.0.txt · rapport_verification_v0.35.0.txt
 - TRIADE_soumission_v0.35.0.zip · TRIADE_presentation_v0350.zip · TRIADE_complet_v0.35.0.zip
-- TRIADE_participer_v1.3.0.zip (assemblé à l'Entrée 484 — LE MINTING AU POSTE DU MAÎTRE)
-  · TRIADE_kit_developpement_v1.4.0.zip (assemblé à l'Entrée 479 — LE MINTING AU POSTE
-  DU MAÎTRE) · TRIADE_train_v1.1.0.zip (assemblé à l'Entrée 476 — LE MINTING AU POSTE
-  DU MAÎTRE)
+- TRIADE_participer_v1.3.0.zip (assemblé à l'Entrée 484 — MINTÉ LE 01/12 au pousseur
+  v0350 du poste du maître : record 24701284, DOI 10.5281/zenodo.24701284, le md5 du
+  bord recoupé == le lot)
+  · TRIADE_kit_developpement_v1.4.0.zip (assemblé à l'Entrée 479 — LE MINTING AU
+  POSTE DU MAÎTRE demeure : le concept vit encore v1.3.0) · TRIADE_train_v1.1.0.zip
+  (assemblé à l'Entrée 476 — MINTÉ LE 01/12 au pousseur suite du poste du maître :
+  record 24701223, DOI 10.5281/zenodo.24701223, le md5 du bord recoupé == le lot)
 - les modèles publiés : aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 et
   aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (HuggingFace, les
   pièces recoupées byte-byte au bord public)
@@ -76,23 +79,37 @@ les Entrées 477 à 485 du worklog) :
   zéro rouge, 23/23 mutations refusées, l'ancre RFC 3161 v0.35.0 posée (freetsa.org,
   vérifiée hors ligne).
 
-DOI (les derniers mintés ; les éditions v0.32.0, v0.33.0, v0.33.1 ET v0.34.0 NON
-mintées — les mintings au poste du maître en cours au lot pousseur suite ; l'API Zenodo
-FRAPPÉE AU 403 IP depuis le bac — le bloc est l'IP, pas le jeton — LE MINTING AU POSTE
-DU MAÎTRE : le pousseur mis à jour préparé au labo, les DEUX flux au même clic —
-l'édition v0.35.0 et la participation v1.3.0)
-- protocole v0.31.0 : 10.5281/zenodo.24545339 (concept 10.5281/zenodo.24367343 —
-  l'édition v0.34.0 au minting en cours, la v0.35.0 au pousseur mis à jour)
-- pack de participation v1.2.0 : 10.5281/zenodo.24545356 (concept 10.5281/zenodo.24497299 —
-  la v1.3.0 au pousseur mis à jour)
-- kit développeur v1.3.0 : 10.5281/zenodo.24499840 (concept 10.5281/zenodo.24457514 —
-  la v1.4.0 au minting en cours)
-- corpus v2.1 : 10.5281/zenodo.24479882 (inchangé) · entraînement v1.0.0 :
-  10.5281/zenodo.24495492 (la montée v1.1.0 au minting en cours)
+DOI (LES CINQ CONCEPTS — les mintings du 01/12 au poste du maître : le pousseur suite
+[v0.34.0 → train v1.1.0 → kit dev v1.4.0] puis le pousseur mis à jour [v0.35.0 +
+participation v1.3.0 au même clic] ; l'API Zenodo FRAPPÉE AU 403 IP depuis le bac — le
+bloc est l'IP, pas le jeton — la recoupe md5 au bord se fit par la voie de lecture)
+- protocole v0.35.0 : 10.5281/zenodo.24701234 (concept 10.5281/zenodo.24367343 — le
+  présent set ; les 3 md5 du bord recoupés == le lot)
+- protocole v0.34.0 : 10.5281/zenodo.24694311 (concept 24367343 — minté le 01/12 au
+  pousseur suite, les 3 md5 du bord recoupés == le lot ; supersédé le même jour par
+  la v0.35.0)
+- pack de participation v1.3.0 : 10.5281/zenodo.24701284 (concept
+  10.5281/zenodo.24497299 — le md5 du bord recoupé == le lot ; le ROUGE « md5-ecarts »
+  du moteur à +2 s fut un FAUX NÉGATIF DE LECTURE HÂTIVE, le record CONVERGÉ est
+  conforme byte-byte — l'Entrée 486)
+- TRIADE-TRAIN v1.1.0 : 10.5281/zenodo.24701223 (concept 24495491 — minté le 01/12 au
+  pousseur suite, le md5 du bord recoupé == le lot)
+- kit développeur : le concept 24457514 vit encore v1.3.0 = 10.5281/zenodo.24499840
+  (la v1.4.0 au minting au poste du maître — le lot pousseur suite)
+- corpus v2.1 : 10.5281/zenodo.24479882 (inchangé, non republié — la doctrine)
 
 SUPERSÉDÉS (conservés pour l'histoire ; l'édition courante est ci-dessus)
-- le set v0.34.0 — jamais minté à l'heure de cette génération, supersédé par la
-  présente (la chaîne demeurant au dépôt : depot-zenodo-v0340/ — l'écart du complet
-  nommé à l'Entrée 484, comblé au pack participation v1.3.0, CLOS au présent complet)
-- le set v0.33.1 — jamais minté, supersédé par la v0.34.0 (depot-zenodo-v0331/)
+- le set v0.34.0 — MINTÉ le 01/12 (record 24694311, concept 24367343 — la fenêtre vécue
+  une heure entre les deux mintings du jour) et supersédé par la présente le même jour
+  (la chaîne demeurant au dépôt : depot-zenodo-v0340/ — l'écart du complet nommé à
+  l'Entrée 484, comblé au pack participation v1.3.0, CLOS au présent complet)
+- le set v0.33.1 — jamais minté, supersédé par la v0.34.0 (depot-zenodo-v0331/) ; ses
+  pièces du /livrables du coffre portées au lot d'ARCHIVE livrables_supersedes_20261201/
+  (l'Entrée 486 — même convention que la v0.31.0 à la 438)
+- la participation v1.2.0 — le record 24545356 DE MEURE SUR ZENODO (concept 24497299),
+  sa pièce du /livrables portée au lot livrables_supersedes_20261201/ (la v1.3.0 la
+  remplace)
+- le kit développeur v1.3.0 — le record 24499840 DEMEURE SUR ZENODO (concept 24457514,
+  le courant minté jusqu'au minting de la v1.4.0), sa pièce du /livrables portée au
+  lot livrables_supersedes_20261201/ (la v1.4.0 assemblée la remplace au coffre)
 - le set v0.31.0 — la v0.31.0 publiée demeure sur Zenodo (record 24545339)

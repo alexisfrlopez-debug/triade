@@ -51,7 +51,7 @@ la commande explicite).
 
 LE MOTEUR — l'édition g du 26/11 reconduite trait pour trait (la voie des QUATRE
 formes de creators éprouvée une à une, la gagnante vérifiée par relecture brute ;
-l'idempotence entière ; les reprises 5xx à six essais ; TLS 1.2) + TROIS
+l'idempotence entière ; les reprises 5xx à six essais ; TLS 1.2) + QUATRE
 durcissements propres au présent lot :
   1. LE PARENT RÉSOLU AU BORD : la v0.35.0 n'a pas de parent fixe d'antan — le
      moteur le lit au concept, l'attend s'il n'est pas publié, le prend à
@@ -59,7 +59,14 @@ durcissements propres au présent lot :
   2. LES MÉTADONNÉES LUES des json des DEUX lots (aucune transcription à la main,
      la source unique — le durcissement de la suite étendu à l'édition et à la
      participation) ;
-  3. L'ATTENTE NOMMÉE : le journal dit toujours ce que le moteur attend et pourquoi.
+  3. L'ATTENTE NOMMÉE : le journal dit toujours ce que le moteur attend et pourquoi ;
+  4. LA CONVERGENCE DU BORD À LA VÉRIFICATION (le durcissement h du 01/12, posé après
+     le run : le record fraîchement publié peut servir ses fichiers NON ENCORE
+     CONVERGÉS les premières secondes — le FAUX ROUGE « md5-ecarts » de la
+     participation v1.3.0 au run du 01/12 01:00, le même que la v1.2.0 de l'Entrée
+     436 ; le moteur RELIT AVEC SON ATTENTE NOMMÉE — six lectures espacées de trente
+     secondes, le VERT dès la première conforme, le ROUGE qu'après la sixième, les
+     md5 VUS au journal).
 
 LE JOURNAL ATTENDU (si le bord tient creators — une des quatre formes) :
   [lot] les quatre pièces — empreintes OK
@@ -83,7 +90,7 @@ LE CONTENU DU LOT
 --------------------------------------------------------------------------------
 PUSHER-V0350.bat ............. le clic unique
 gui_v0350.ps1 ................ la fenêtre : la table du lot aux empreintes, les deux cibles, le journal en direct
-moteur_v0350.ps1 ............. le moteur V0350 (l'édition g + les deux flux + le parent résolu au bord)
+moteur_v0350.ps1 ............. le moteur V0350 (l'édition g + les deux flux + le parent résolu au bord + la convergence du bord à la vérification [h])
 MANIFESTE-LOT-V0350.json ..... les quatre empreintes (vérifiées au chargement)
 LISEZMOI-PUSHER-V0350.txt ... le présent texte
 lot-edition-v0350\ : les TROIS packs v0.35.0 + MANIFESTE-PACKS-v0.35.0.json + rapport_verification_v0.35.0.txt + zenodo-metadata-edition-v0.35.0.json

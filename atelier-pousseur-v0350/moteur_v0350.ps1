@@ -26,14 +26,22 @@
 # Portage du moteur_suite.ps1 (l'édition g du 26/11 — la voie des QUATRE formes de
 # creators, l'idempotence entière, les reprises 5xx, TLS 1.2) trait pour trait :
 # newversion -> nettoyage -> fichiers -> metadonnees -> PUBLISH -> verification md5,
-# PLUS TROIS durcissements propres au présent lot :
+# PLUS QUATRE durcissements propres au présent lot :
 #   1. LE PARENT RÉSOLU AU BORD : la v0.35.0 n'a pas de parent fixe d'antan — le
 #      moteur le lit au concept (jamais un numéro inventé), l'attend s'il n'est pas
 #      encore publié, le prend à -ParentEdition s'il le faut ;
 #   2. LES MÉTADONNÉES LUES des json des DEUX lots (la source unique — l'édition
 #      comme la participation) ;
 #   3. L'ATTENTE NOMMÉE : le journal dit toujours ce que le moteur attend et
-#      pourquoi — aucun geste ne se fait sans sa preuve.
+#      pourquoi — aucun geste ne se fait sans sa preuve ;
+#   4. LA CONVERGENCE DU BORD À LA VÉRIFICATION (le durcissement h du 01/12 — la
+#      leçon des faux ROUGE « md5-ecarts » vécus aux mintings v1.2.0 [l'Entrée
+#      436] et v1.3.0 [l'Entrée 486] : le record fraîchement publié sert ses
+#      fichiers NON ENCORE CONVERGÉS les premières secondes — l'entrée absente
+#      ou le md5 vu divergent — puis converge de lui-même, recoupé conforme : le
+#      moteur RELIT AVEC SON ATTENTE NOMMÉE, six lectures espacées de trente
+#      secondes, avant tout verdict ROUGE — et le ROUGE porte LES MD5 VUS AU
+#      JOURNAL, jamais un verdict vide).
 # La garde UTC est COMMUNE aux deux flux (publication_date 2026-12-01) : lancé avant
 # 01:00 Paris, le moteur attend minuit UTC puis enchaîne les deux la même minute ;
 # après, tout passe d'emblée. Idempotent ENTIÈREMENT : interrompu ? RELANCE — le
@@ -624,20 +632,40 @@ function Publier-Flux {
     if (-not $doi) { try { $doi = $r.Donnees.pids.doi.identifier } catch {} }
     Ecrire "  [PUBLISH] record $rid — DOI $doi"
 
-    # 5. la vérification md5 au bord authentifié
-    Start-Sleep -Seconds 2
-    $r = Invoke-Zenodo -Methode Get -Uri "$Api/records/$rid"
+    # 5. la vérification md5 au bord authentifié — LA CONVERGENCE DU BORD (le
+    #    durcissement h du 01/12, la leçon de l'Entrée 436 comme de l'Entrée 486 :
+    #    le record fraîchement publié peut servir ses fichiers NON ENCORE
+    #    CONVERGÉS les premières secondes — l'entrée absente ou le md5 vu
+    #    divergent — le record CONVERGE ensuite de lui-même ; le moteur RELIT
+    #    AVEC SON ATTENTE NOMMÉE : six lectures, trente secondes entre chacune ;
+    #    le VERT tranche dès la première lecture conforme ; le ROUGE ne tombe
+    #    qu'après la sixième, LES MD5 VUS AU JOURNAL — jamais un verdict vide).
     $ecarts = @()
-    if ($r.Code -ne 200) { $ecarts += ('HTTP-' + $r.Code) }
-    else {
-        foreach ($chemin in $Chemins) {
-            $nom = [System.IO.Path]::GetFileName($chemin)
-            $attendu = (Get-FileHash -LiteralPath $chemin -Algorithm MD5).Hash.ToLower()
-            $ent = $null
-            if ($r.Donnees.files -and $r.Donnees.files.entries) { $ent = Trouve-Entree $r.Donnees.files $nom }
-            if (-not $ent) { $ecarts += $nom; continue }
-            $apiMd5 = ([string]$ent.checksum) -replace '^md5:', ''
-            if ($apiMd5 -and ($apiMd5.ToLower() -ne $attendu)) { $ecarts += $nom }
+    $vus = ''
+    foreach ($t in 1..6) {
+        Start-Sleep -Seconds 2
+        $r = Invoke-Zenodo -Methode Get -Uri "$Api/records/$rid"
+        $ecarts = @()
+        $vus = ''
+        if ($r.Code -ne 200) { $ecarts += ('HTTP-' + $r.Code) }
+        else {
+            foreach ($chemin in $Chemins) {
+                $nom = [System.IO.Path]::GetFileName($chemin)
+                $attendu = (Get-FileHash -LiteralPath $chemin -Algorithm MD5).Hash.ToLower()
+                $ent = $null
+                if ($r.Donnees.files -and $r.Donnees.files.entries) { $ent = Trouve-Entree $r.Donnees.files $nom }
+                if (-not $ent) { $ecarts += $nom; continue }
+                $apiMd5 = ([string]$ent.checksum) -replace '^md5:', ''
+                if ($apiMd5 -and ($apiMd5.ToLower() -ne $attendu)) {
+                    $ecarts += $nom
+                    $vus += ('{0} : bord {1} != lot {2} ; ' -f $nom, $apiMd5.ToLower(), $attendu)
+                }
+            }
+        }
+        if ($ecarts.Count -eq 0) { break }
+        if ($t -lt 6) {
+            Ecrire ("  [vérification] lecture {0}/6 — le bord n'a pas encore convergé ({1}) — nouvelle lecture dans 30 s" -f $t, ($ecarts -join ', '))
+            Start-Sleep -Seconds 30
         }
     }
     if ($ecarts.Count -eq 0) {
@@ -646,7 +674,7 @@ function Publier-Flux {
         return @{ Record = $rid; Doi = $doi }
     } else {
         Ecrire ('RESULTAT|{0}|ROUGE|md5-ecarts-{1}|{2}' -f $NomFlux, ($ecarts -join ','), $rid)
-        Ecrire "  [vérification] ROUGE — écarts : $($ecarts -join ', ')"
+        Ecrire ("  [vérification] ROUGE — écarts : {0} (six lectures, trente secondes entre chacune) — les md5 vus au bord : {1}" -f ($ecarts -join ', '), $vus)
         return $null
     }
 }
