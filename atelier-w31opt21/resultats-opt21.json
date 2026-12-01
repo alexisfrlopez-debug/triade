@@ -1,0 +1,53 @@
+{
+ "campagne": "OPT-21",
+ "plan": "PLAN-OPT21.md (sha256 9a5fbf3c…)",
+ "grille": "18 tâches d'édition, graine 20261117, ordre canonique",
+ "gate": "GATE : SERVING-ABSENT — le bras grammaire vit AU CLIENT SEUL (llguidance), les jambes Colab au kit ; CACHED-TOKENS-ABSENT — le bras cache vit au kit Colab (llama.cpp)",
+ "horodatage_debut": "2026-12-01T01:07:51Z",
+ "bras": {
+  "standard": {
+   "verts": 1,
+   "n": 2,
+   "mediane_completion": 78.0,
+   "mediane_prompt": 699.0,
+   "amorti_par_verte": 1554.0,
+   "ic95_amorti": [
+    392.0,
+    Infinity
+   ],
+   "resultats": [
+    {
+     "bloc": "loupe-07-cumul",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 118,
+     "prompt_tokens": 1044,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-11-defilement",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 38,
+     "prompt_tokens": 354,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    }
+   ]
+  },
+  "grammaire": {
+   "verts": 0,
+   "n": 0,
+   "mediane_completion": 0,
+   "mediane_prompt": 0,
+   "amorti_par_verte": 0.0,
+   "ic95_amorti": null,
+   "resultats": []
+  }
+ },
+ "horodatage_fin": "2026-12-01T01:08:24Z"
+}

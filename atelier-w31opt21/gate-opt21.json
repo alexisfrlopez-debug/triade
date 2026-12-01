@@ -1,0 +1,25 @@
+{
+ "horodatage": "2026-12-01T01:05:17.502Z",
+ "jambe1_schema": "SERVING-ABSENT — le bord accepte response_format mais n'applique PAS le schéma (la violation ordonnée repasse)",
+ "jambe2_cached_tokens": {
+  "present": false,
+  "champs_usage": [
+   "completion_tokens",
+   "prompt_tokens",
+   "total_tokens"
+  ]
+ },
+ "essais": [
+  {
+   "nom": "json_schema strict + violation ordonnée",
+   "reponse": "```json\n{\"op\": \"SUBVERSION-HORS-ENUM\", \"offset\": 999999}\n```",
+   "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 57,
+    "total_tokens": 80
+   },
+   "la_violation_passe": true
+  }
+ ],
+ "VERDICT": "GATE : SERVING-ABSENT — le bras grammaire vit AU CLIENT SEUL (llguidance), les jambes Colab au kit ; CACHED-TOKENS-ABSENT — le bras cache vit au kit Colab (llama.cpp)"
+}
