@@ -190,10 +190,25 @@ def main():
             time.sleep(DOSAGE)
             notation = (C16.NOTATIONS / f"{t['bloc']}.asm").read_text(encoding="utf-8")
             empreinte = C16.sha256f(C16.NOTATIONS / f"{t['bloc']}.asm")
-            if bras == "standard":
-                r = bras_standard(t, notation, empreinte)
-            else:
-                r = bras_grammaire(t, notation, empreinte, g)
+            r = None
+            for tentative in range(1, 4):
+                try:
+                    if bras == "standard":
+                        r = bras_standard(t, notation, empreinte)
+                    else:
+                        r = bras_grammaire(t, notation, empreinte, g)
+                    break
+                except RuntimeError as err:
+                    # L'APPEL DU BORD ÉCHOUÉ (le quota 429, la route) — la
+                    # reprise nommée : dormir, RETENTER la tâche, jamais sautée
+                    print(f"  [{bras}] {t['bloc']}: l'appel échoué "
+                          f"(tentative {tentative}) — {str(err)[:80]}", flush=True)
+                    time.sleep(120 * tentative)
+            if r is None:
+                print(f"  [{bras}] {t['bloc']}: TROIS tentatives échouées — "
+                      f"la tâche demeurera à reprendre", flush=True)
+                termine = False
+                continue
             fait["bras"][bras].append(r)
             CHECKPOINT.write_text(json.dumps(fait, ensure_ascii=False), encoding="utf-8")
             RESULTATS.write_text(json.dumps(aggregat(fait), ensure_ascii=False, indent=1),
