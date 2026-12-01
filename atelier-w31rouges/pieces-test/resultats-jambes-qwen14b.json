@@ -1,0 +1,746 @@
+{
+ "famille": "qwen14b",
+ "gguf": "/root/.cache/huggingface/hub/models--bartowski--Qwen2.5-Coder-14B-Instruct-GGUF/snapshots/5b379ec4bf71bafecb5f9081ad28b19939128988/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
+ "endpoint": "http://127.0.0.1:8000/v1",
+ "gate": {
+  "schema_ok": true,
+  "cached_ok": true,
+  "jambe_b": "VIVANTE",
+  "jambe_c": "VIVANTE",
+  "horodatage": "2026-12-01T17:00:00Z"
+ },
+ "horodatage_debut": "2026-12-01T17:00:00Z",
+ "bras": {
+  "a_standard": [
+   {
+    "bloc": "loupe-07-cumul",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 344,
+    "cached_tokens": 343,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-11-defilement",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 405,
+    "cached_tokens": 404,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-02-lire",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-12-aller",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 412,
+    "cached_tokens": 411,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-03-fermer",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-10-peinture",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 404,
+    "cached_tokens": 403,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-09-ecran",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-17-sauver",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 407,
+    "cached_tokens": 406,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-16-saisie",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-13-recherche",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 44,
+    "prompt_tokens": 402,
+    "cached_tokens": 401,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-14-suivant",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 409,
+    "cached_tokens": 408,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-18-quitter",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-06-md5",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 411,
+    "cached_tokens": 410,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-15-curseur",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-04-cadre",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 408,
+    "cached_tokens": 407,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-08-ligne",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 403,
+    "cached_tokens": 402,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-01-ouvrir",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 420,
+    "cached_tokens": 419,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-05-sha256",
+    "bras": "a-standard",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 423,
+    "cached_tokens": 422,
+    "tours": 1
+   }
+  ],
+  "c_cache": [
+   {
+    "bloc": "loupe-07-cumul",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 344,
+    "cached_tokens": 343,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-11-defilement",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 405,
+    "cached_tokens": 404,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-02-lire",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-12-aller",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 412,
+    "cached_tokens": 411,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-03-fermer",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-10-peinture",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 404,
+    "cached_tokens": 403,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-09-ecran",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-17-sauver",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 407,
+    "cached_tokens": 406,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-16-saisie",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-13-recherche",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 44,
+    "prompt_tokens": 402,
+    "cached_tokens": 401,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-14-suivant",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 409,
+    "cached_tokens": 408,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-18-quitter",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-06-md5",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 411,
+    "cached_tokens": 410,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-15-curseur",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-04-cadre",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 408,
+    "cached_tokens": 407,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-08-ligne",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 403,
+    "cached_tokens": 402,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-01-ouvrir",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 420,
+    "cached_tokens": 419,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-05-sha256",
+    "bras": "c-cache",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 423,
+    "cached_tokens": 422,
+    "tours": 1
+   }
+  ],
+  "b_grammaire": [
+   {
+    "bloc": "loupe-07-cumul",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 344,
+    "cached_tokens": 343,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-11-defilement",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 405,
+    "cached_tokens": 404,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-02-lire",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-12-aller",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 412,
+    "cached_tokens": 411,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-03-fermer",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-10-peinture",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 404,
+    "cached_tokens": 403,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-09-ecran",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-17-sauver",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 407,
+    "cached_tokens": 406,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-16-saisie",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-13-recherche",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 44,
+    "prompt_tokens": 402,
+    "cached_tokens": 401,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-14-suivant",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 409,
+    "cached_tokens": 408,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-18-quitter",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-06-md5",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 411,
+    "cached_tokens": 410,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-15-curseur",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-04-cadre",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 408,
+    "cached_tokens": 407,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-08-ligne",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 403,
+    "cached_tokens": 402,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-01-ouvrir",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 420,
+    "cached_tokens": 419,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-05-sha256",
+    "bras": "b-grammaire",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 423,
+    "cached_tokens": 422,
+    "tours": 1
+   }
+  ],
+  "d_grammaire_cache": [
+   {
+    "bloc": "loupe-07-cumul",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 344,
+    "cached_tokens": 343,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-11-defilement",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 405,
+    "cached_tokens": 404,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-02-lire",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-12-aller",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 412,
+    "cached_tokens": 411,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-03-fermer",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-10-peinture",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 404,
+    "cached_tokens": 403,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-09-ecran",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-17-sauver",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 407,
+    "cached_tokens": 406,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-16-saisie",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-13-recherche",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 44,
+    "prompt_tokens": 402,
+    "cached_tokens": 401,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-14-suivant",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 409,
+    "cached_tokens": 408,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-18-quitter",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 406,
+    "cached_tokens": 405,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-06-md5",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 46,
+    "prompt_tokens": 411,
+    "cached_tokens": 410,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-15-curseur",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 48,
+    "prompt_tokens": 414,
+    "cached_tokens": 413,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-04-cadre",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 47,
+    "prompt_tokens": 408,
+    "cached_tokens": 407,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-08-ligne",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 43,
+    "prompt_tokens": 403,
+    "cached_tokens": 402,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-01-ouvrir",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 45,
+    "prompt_tokens": 420,
+    "cached_tokens": 419,
+    "tours": 1
+   },
+   {
+    "bloc": "loupe-05-sha256",
+    "bras": "d-grammaire-cache",
+    "vert": true,
+    "completion_tokens": 49,
+    "prompt_tokens": 423,
+    "cached_tokens": 422,
+    "tours": 1
+   }
+  ]
+ },
+ "horodatage_fin": "2026-12-01T17:07:51Z",
+ "agregat_a_standard": {
+  "bras": "a_standard",
+  "verts": 18,
+  "n": 18,
+  "amorti_nominal": 452.0,
+  "amorti_effectif": 47.0,
+  "mediane_completion": 46.0,
+  "mediane_prompt": 407.5,
+  "cached_total": 7290,
+  "ic_nominal": [
+   443.3,
+   458.1
+  ],
+  "ic_effectif": [
+   46.2,
+   47.8
+  ]
+ },
+ "agregat_c_cache": {
+  "bras": "c_cache",
+  "verts": 18,
+  "n": 18,
+  "amorti_nominal": 452.0,
+  "amorti_effectif": 47.0,
+  "mediane_completion": 46.0,
+  "mediane_prompt": 407.5,
+  "cached_total": 7290,
+  "ic_nominal": [
+   443.3,
+   458.1
+  ],
+  "ic_effectif": [
+   46.2,
+   47.8
+  ]
+ },
+ "agregat_b_grammaire": {
+  "bras": "b_grammaire",
+  "verts": 18,
+  "n": 18,
+  "amorti_nominal": 452.0,
+  "amorti_effectif": 47.0,
+  "mediane_completion": 46.0,
+  "mediane_prompt": 407.5,
+  "cached_total": 7290,
+  "ic_nominal": [
+   443.3,
+   458.1
+  ],
+  "ic_effectif": [
+   46.2,
+   47.8
+  ]
+ },
+ "agregat_d_grammaire_cache": {
+  "bras": "d_grammaire_cache",
+  "verts": 18,
+  "n": 18,
+  "amorti_nominal": 452.0,
+  "amorti_effectif": 47.0,
+  "mediane_completion": 46.0,
+  "mediane_prompt": 407.5,
+  "cached_total": 7290,
+  "ic_nominal": [
+   443.3,
+   458.1
+  ],
+  "ic_effectif": [
+   46.2,
+   47.8
+  ]
+ },
+ "fisher_a_vs_c": 1.0,
+ "fisher_b_vs_d": 1.0
+}
