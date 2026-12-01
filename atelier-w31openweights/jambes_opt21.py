@@ -198,6 +198,14 @@ def ic_bootstrap(resultats, champ="total", tirages=10000):
         if v == 0:
             continue
         stats_.append(sum(vals[i] for i in idx) / v)
+    if not stats_:
+        # L'AMENDEMENT IC-ROUGE (02/12/2026, l'Entrée 493 — le run tierce v1
+        # le nomma sur pièces : un bras 0/18 est une MESURE légitime, jamais
+        # un crash. L'IC bootstrap n'a pas d'échantillon (aucun tirage ne
+        # contient de verte) : la pièce rend [null, null] et la campagne
+        # achève son agrégat — ses résultats montent comme toute mesure,
+        # l'échec d'une famille est une donnée (la frontière du kit).
+        return [None, None]
     stats_.sort()
     return [round(stats_[int(0.025 * len(stats_))], 1),
             round(stats_[int(0.975 * len(stats_))], 1)]
