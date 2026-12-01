@@ -1,0 +1,175 @@
+{
+ "horodatage": "2026-12-01T01:18:08+00:00",
+ "variantes": [
+  {
+   "variante": "ctr2-kar8-unroll1",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 0,
+     "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+     "verdict": "VERT"
+    },
+    "roundtrip": {
+     "code": 0,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+     "verdict": "VERT"
+    },
+    "session": {
+     "code": 0,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+     "verdict": "VERT"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "VERTES — la variante se MESURE"
+  },
+  {
+   "variante": "ctr4-kar8-unroll1",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 0,
+     "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+     "verdict": "VERT"
+    },
+    "roundtrip": {
+     "code": 0,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+     "verdict": "VERT"
+    },
+    "session": {
+     "code": 0,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+     "verdict": "VERT"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "VERTES — la variante se MESURE"
+  },
+  {
+   "variante": "ctr2-kar2-unroll1",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 1,
+     "sortie": "PORTE CAVP (schedule-v2) : 0/20 verts (octet pour octet, tag compris)",
+     "verdict": "ROUGE"
+    },
+    "roundtrip": {
+     "code": 1,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié ROUGE",
+     "verdict": "ROUGE"
+    },
+    "session": {
+     "code": 1,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet ROUGE",
+     "verdict": "ROUGE"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "ROUGES — JAMAIS mesurée"
+  },
+  {
+   "variante": "ctr2-kar4-unroll1",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 1,
+     "sortie": "PORTE CAVP (schedule-v2) : 0/20 verts (octet pour octet, tag compris)",
+     "verdict": "ROUGE"
+    },
+    "roundtrip": {
+     "code": 1,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié ROUGE",
+     "verdict": "ROUGE"
+    },
+    "session": {
+     "code": 1,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet ROUGE",
+     "verdict": "ROUGE"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "ROUGES — JAMAIS mesurée"
+  },
+  {
+   "variante": "ctr2-kar8-unroll2",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 0,
+     "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+     "verdict": "VERT"
+    },
+    "roundtrip": {
+     "code": 0,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+     "verdict": "VERT"
+    },
+    "session": {
+     "code": 0,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+     "verdict": "VERT"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "VERTES — la variante se MESURE"
+  },
+  {
+   "variante": "ctr2-kar8-unroll4",
+   "portes": {
+    "compilation": "VERT",
+    "compilation_mutant": "VERT",
+    "cavp_20_20": {
+     "code": 0,
+     "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+     "verdict": "VERT"
+    },
+    "roundtrip": {
+     "code": 0,
+     "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+     "verdict": "VERT"
+    },
+    "session": {
+     "code": 0,
+     "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+     "verdict": "VERT"
+    },
+    "mutant_refuse": {
+     "code": 0,
+     "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+     "verdict": "VERT (REFUSÉ)"
+    }
+   },
+   "quatre_portes": "VERTES — la variante se MESURE"
+  }
+ ],
+ "total_vertes": 4,
+ "total": 6
+}
