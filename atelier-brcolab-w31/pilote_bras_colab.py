@@ -185,7 +185,11 @@ def cmd_lancer(args):
 
 @verbe("servir")
 def cmd_servir(args):
-    """Les cellules 4-5 : le GGUF + le serving + la porte de parole."""
+    """Les cellules 4-5 : le GGUF + le serving + la porte de parole.
+    LA GARDE RUNTIME-FRAIS (la faute d'antan 10:09, nommée) : le runtime MORT
+    rend un /content VIDE — parametres.json absent, la cellule fautive morte
+    au premier geste. Le SOCLE (cellules 1-4) est REJOUÉ D'ABORD, le journal
+    nomme le geste — le run ne meurt plus au bord."""
     journal_de(args.famille)
     notebook = DOS / f"Campagne-BrasColab-W31-{args.famille}-VIVANTE.ipynb"
     P.journal("tranche-début", verbe="servir", famille=args.famille)
@@ -195,8 +199,17 @@ def cmd_servir(args):
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
             [c for c in nb["cells"] if c["cell_type"] == "code"])]
+        porte = PorteFichiers(res.runtime_proxy_info.url, res.runtime_proxy_info.token)
+        indices = indices_codes[3:5]
+        try:
+            porte.lit("/content/parametres.json")
+        except Exception as e:
+            P.journal("runtime-frais", erreur=e.__class__.__name__,
+                      detail="parametres.json absent — le SOCLE (cellules 1-4) "
+                             "rejoué d'abord, la faute d'antan 10:09 nommée")
+            indices = indices_codes[:5]
         execute_cellules(res.runtime_proxy_info.url, res.runtime_proxy_info.token,
-                         notebook, indices_codes[3:5], args.muets_min)
+                         notebook, indices, args.muets_min)
         P.journal("tranche-fin", verbe="servir")
         return 0
     finally:
@@ -205,7 +218,9 @@ def cmd_servir(args):
 
 @verbe("campagne")
 def cmd_campagne(args):
-    """La cellule 6 : LE LANCEUR DÉTACHÉ (la campagne au bord, secondes)."""
+    """La cellule 6 : LE LANCEUR DÉTACHÉ (la campagne au bord, secondes).
+    LA MÊME GARDE RUNTIME-FRAIS : un bord vide (le runtime mort d'antan)
+    se reconstruit d'un trait — socle + serving + lanceur."""
     journal_de(args.famille)
     notebook = DOS / f"Campagne-BrasColab-W31-{args.famille}-VIVANTE.ipynb"
     P.journal("tranche-début", verbe="campagne", famille=args.famille)
@@ -215,8 +230,17 @@ def cmd_campagne(args):
         nb = json.loads(notebook.read_text())
         indices_codes = [(i, j) for j, (i, c) in enumerate(
             [c for c in nb["cells"] if c["cell_type"] == "code"])]
+        porte = PorteFichiers(res.runtime_proxy_info.url, res.runtime_proxy_info.token)
+        indices = [indices_codes[5]]
+        try:
+            porte.lit("/content/parametres.json")
+        except Exception as e:
+            P.journal("runtime-frais", erreur=e.__class__.__name__,
+                      detail="parametres.json absent — socle + serving + lanceur "
+                             "rejoués d'un trait, la faute d'antan 10:09 nommée")
+            indices = indices_codes[:6]
         execute_cellules(res.runtime_proxy_info.url, res.runtime_proxy_info.token,
-                         notebook, [indices_codes[5]], args.muets_min)
+                         notebook, indices, args.muets_min)
         P.journal("tranche-fin", verbe="campagne")
         return 0
     finally:
