@@ -1,6 +1,11 @@
 /* batterie_tc.c — LA BATTERIE TEMPS CONSTANT MULTI-MACHINES (W30TEMPS CONSTANT,
  * l'Axe 5, la vague 30 ; le plan gelé PLAN-W30AXES.md ; les hypothèses
  * pré-enregistrées à PRE-ENREGISTREMENT-N200.txt AVANT toute mesure).
+ * [LE CORRECTIF DU PROMPT 2, le 01/12 — LA RE-BATTERIE W31 : le témoin
+ * fautif INÉLIMINABLE (l'accumulation volatile + la valeur consommée + le
+ * puits publié au flux stderr) — l'élimination de code mort à -O2 l'avait
+ * tué au runner x86-64 ; le code vit à la présente source, la mesure W30
+ * mintée demeure INTACTE au pack, la RE-batterie vit à atelier-w31tempsconstant.]
  *
  * LE BRAS A — LE CHRONOMÉTRAGE RÉEL : la suite cryptographique à l'ère OpenSSL
  * EVP (sha256 · md5 · hmac-sha256 · hkdf-sha256 · x25519 · aes-256-gcm) + LE
@@ -29,13 +34,23 @@
 static uint8_t bufA[VOL], bufB[VOL], sortie[VOL + 64];
 static uint8_t cleA[32], cleB[32], sel[16], info[16], pub[32];
 
-/* ---- le témoin fautif : l'itération DÉPENDANTE de la classe (le vrai gap simulé) */
+/* ---- le témoin fautif INÉLIMINABLE (le correctif du prompt 2, le 01/12 :
+ * l'élimination de code mort à -O2 tua le témoin au runner x86-64 — |t|<1 à
+ * la vague 30, la fonte d'amplitude restait confondue avec le DCE). TROIS
+ * tenons, plus AUCUN compilateur ne peut la retirer :
+ *   (1) l'accumulation VOLATILE (le puits puits_temoin, jamais élagable) ;
+ *   (2) la valeur CONSOMMÉE au return (l'appelant la replie au puits) ;
+ *   (3) le puits PUBLIÉ AU FLUX (stderr) à la clôture de main — la pièce au
+ *       rapport, le témoin vivant se lit au journal. */
+static volatile uint64_t puits_temoin = 0;
+
 static uint64_t temoin_fautif(const uint8_t *s, size_t n) {
     uint64_t acc = 0;
     size_t tours = 40 + (s[0] & 0x3f);          /* l'itération dépend du secret */
     for (size_t i = 0; i < tours; i++)
         for (size_t j = 0; j < n; j++) acc += s[j] * (uint8_t)(i + 1);
-    return acc;
+    puits_temoin = puits_temoin * 31u + acc;     /* (1) l'accumulation volatile */
+    return acc;                                  /* (2) la valeur consommée */
 }
 
 /* ---- LE CHRONO PORTÉ PAR ARCHITECTURE (le multi-silicium l'exige) :
@@ -76,7 +91,8 @@ static uint64_t une_op(const char *p, int classe) {
         t0 = rdtscp_f();
         acc = temoin_fautif(classe ? bufB : bufA, 512);
         t1 = rdtscp_f();
-        (void)acc;
+        puits_temoin = puits_temoin * 33u + acc;  /* (2) la valeur consommée —
+                                                     le repli au puits volatile */
         return t1 - t0;
     }
     if (strcmp(p, "sha256") == 0 || strcmp(p, "md5") == 0) {
@@ -195,5 +211,10 @@ int main(int argc, char **argv) {
             printf("%s,%d,%d,1,%llu\n", p, N, r, (unsigned long long)cb);
             fflush(stdout);
         }
+
+    /* (3) LE PUITS PUBLIÉ AU FLUX — la clôture porte la somme témoin : la
+       pièce au journal, le compilateur ne peut plus retirer la faute */
+    fprintf(stderr, "temoin-puits %s N=%d runs=%d : %llu\n", p, N, runs,
+            (unsigned long long)puits_temoin);
     return 0;
 }

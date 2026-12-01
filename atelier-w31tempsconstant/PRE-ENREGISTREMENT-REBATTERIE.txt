@@ -1,0 +1,75 @@
+LE PRÉ-ENREGISTREMENT DE LA RE-BATTERIE — ATELIER W31TEMPS CONSTANT (le prompt 2
+de l'évaluation du 01/12, la vague 31)
+======================================================================================
+(ÉCRIT AVANT TOUTE RE-MESURE — le prompt 2 : « Ajoute un test d'équivalence TOST
+à marge pré-enregistrée et une correction de multiplicité Holm sur la famille de
+tests ; publie |t|, IC, p ajusté et puissance » — la marge et la famille sont
+posées ICI, AVANT la première donnée de la re-batterie ; le plan d'origine
+PRE-ENREGISTREMENT-N200.txt de la vague 30 demeure, reconduit trait pour trait)
+
+LE CORRECTIF À LA PIÈCE (le prérequis de la re-batterie) : le témoin fautif
+INÉLIMINABLE — l'accumulation volatile (le puits puits_temoin) + la valeur
+consommée (le repli au puits à chaque appel) + le puits publié au flux (stderr,
+la somme témoin à la clôture). L'élimination de code mort à -O2 tua le témoin au
+runner x86-64 de la vague 30 (|t|<1) : la fonte d'amplitude au bare metal
+restait confondue avec le DCE — le confondu est nommé, le témoin est rendu
+inéliminable, la batterie regagne son contrôle positif.
+
+LA PORTE DE CONTRÔLE POSITIF PAR MACHINE (pré-enregistrée, la règle du prompt) :
+  - le témoin doit dépasser |t|>5 SUR CHAQUE MACHINE avant TOUTE interprétation
+    d'absence de dépendance ;
+  - une machine sans témoin vivant est étiquetée NON-INTERPRÉTABLE — JAMAIS
+    verte, JAMAIS « sous le seuil » ;
+  - le verdict de H1 est dégradé à « COMPATIBLE, NON DISCRIMINANTE » tant que le
+    firing du témoin n'est pas prouvé aux trois machines (l'audit du 01/12 : la
+    fonte d'amplitude au runner x86-64 est confondue avec l'élimination de code
+    mort — la corroboration « par la forme » ne tient plus seule).
+
+LA MARGE TOST PRÉ-ENREGISTRÉE (l'équivalence, posée avant les données) :
+  ε = 1 % de la médiane de la classe A du (primitif × N) — une marge RELATIVE,
+    la même convention aux trois machines, aux trois N, aux six primitives ;
+  LE TOST : deux tests unilatéraux sur la différence des moyennes (le t de
+    Welch par côté) — H0₋ : diff ≤ −ε, H0₊ : diff ≥ +ε ; ÉQUIVALENCE si
+    p_TOST = max(p₋, p₊) < 0,05 ; l'équivalence est une contribution POSITIVE
+    (le primitif déclaré équivalent à la marge près), jamais un habillage du
+    « sous le seuil ».
+
+LA FAMILLE DE TESTS HOLM (pré-enregistrée) :
+  la famille confirmatoire = LES 18 TESTS crypto (6 primitives × 3 N) PAR
+  MACHINE, le témoin HORS FAMILLE (il est le contrôle positif, pas un test) ;
+  la correction de Holm pas-à-pas (p_(1) ≤ … ≤ p_(18), p_adj monotone) ;
+  un verdict DÉPENDANCE exige |t|>5 (la convention dudect, inchangée) — le
+  p Holm est PUBLIÉ, il ne remplace pas le seuil (les deux vivent ensemble :
+  le seuil conventionnel d'antan + la multiplicité nommée).
+
+LA PUISSANCE (pré-enregistrée, publiée) : la puissance du Welch à l'effet
+  observé — le t non central (ncp = d·√(nA·nB/(nA+nB))), le seuil |t|>5 LA
+  convention de détection ; une machine sans témoin vivant montre la puissance
+  que la batterie PERD — la pièce au rapport.
+
+L'AGRÉGATEUR STRICT : nA == nB == 10×N exigé par (primitif × N) — tout run
+  manquant REFUSÉ nommément, l'analyse stoppée (le prompt : « l'agrégateur
+  refusant tout run manquant »).
+
+LE PROTOCOLE RECONDUIT TRAIT POUR TRAIT (le pré-enregistrement N200 d'antan) :
+  N=60 → N=200 → N=400 DANS CET ORDRE, n=10 runs par N, échantillons
+  entrelacés, cœur 0 épinglé (taskset), warm-up 64, le chrono par silicium
+  (rdtscp au x86-64 · cntvct_el0+isb à l'ARM64), la suite OpenSSL EVP
+  (sha256 · md5 · hmac-sha256 · hkdf-sha256 · x25519 · aes-256-gcm) + le
+  témoin inéliminable. Les trois machines : LE BAC (VM 2 vCPU) · LE RUNNER
+  GitHub x86-64 bare metal · LE RUNNER GitHub ARM64 bare metal — l'étiquette
+  AUTOTEST-DISTANT reconduite (jamais un statut terrain du maître).
+
+LE SIGNAL MARGINAL ARM64 (sha256 N=400, |t|=5,29 à la vague 30) : RE-VISITÉ
+par la re-batterie — publié TEL QUEL, la convention exige la reproduction
+(jamais deux conclusions d'un seul |t| marginal) ; sa re-mesure à la marge
+TOST et au p Holm dira s'il tient.
+
+LE VERDICT D'HYPOTHÈSES (les signatures pré-enregistrées d'antan, N200) :
+  H1 — le bruit d'horloge virtuelle ; H2 — l'interruption cœur partagé ;
+  H3 — le vrai gap de dépendance. Les verdicts RECOMPOSÉS des pièces — aucun
+  statut tapé ; H1 dégradée à « compatible, non discriminante » jusqu'au firing
+  prouvé aux trois machines (le pré-requis ci-dessus).
+
+(01/12/2026, écrit avant la première donnée de la re-batterie — le correctif
+du prompt 2, la marge et la famille posées avant tout chiffre)
