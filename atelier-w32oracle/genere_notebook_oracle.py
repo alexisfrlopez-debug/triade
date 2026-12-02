@@ -32,6 +32,7 @@ PARAMS = {
 KIT_SHA = "8a05ba5e1e894ae397bcee4f5ee90d791ee96f1b4933d23f2ba0b8648b02d0cc"
 KIT_ID = "1OhPD86bYM8f_Bt3CFF_-ZSEFcFioFLTj"
 TEST_ID = "1KeJIMwpsT7GshcjIJy0Sf8KzsOBjimU0"
+REPRISE_ID = "1ITnUFR1iCU2E1RlMIMjQCpI9vQojlHeW"
 
 
 def md(t):
@@ -416,72 +417,284 @@ print(f"[horloge] serving : {time.time() - T0_SERVING:.1f} s")'''
 
 CELL6 = '''# CELLULE 6 — LE LANCEUR : LA CAMPAGNE DÉTACHÉE AU BORD (le pilote du kit,
 # la mécanique par tranches — les processus du labo meurent, la campagne
-# vivra). Le lancement AU FLUSH (python3 -u + PYTHONUNBUFFERED — la faute
-# n°11 d'antan : campagne.log VIDE des heures au tampon de 8 Kio alors que
-# la campagne tournait) ; LE CHECKPOINT ARMÉ (la faute n°12 : la coupure du
-# bord ne brûle plus le run — chaque constante et chaque oracle sauvés).
+# vivra). Le lancement AU FLUSH (python3 -u + PYTHONUNBUFFERED) ; LE
+# CHECKPOINT ARMÉ ; ET (W32CORRECTIONS-T6, la faute n°13) LE RETRAIT DE
+# L'ACQUIS AU COFFRE : l'état du run vit AUSSI au /reprise-w32 du coffre
+# (monté par la cellule 6 BIS à chaque changement) — la présente le RETIRE
+# AVANT de lancer : la VM PERDUE n'emporte plus l'acquis (le run oracle du
+# 02/12 coupa à 2 h à la constante 129 — TOUT perdu d'antan), le pilote
+# reprend à l'acquis d'avant la coupure.
 import json
 import os
 import pathlib
 import subprocess
+import time
+import urllib.parse
+import urllib.request
 
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
-endpoint = pathlib.Path("/content/endpoint_serving.txt").read_text(encoding="utf-8").strip()
+FAMILLE = PARAM["famille"]
+DOS_REPRISE = "''' + REPRISE_ID + '''"
+PIECE = "resultats-regeneration.json"
+CHECKPOINT = "checkpoint-regeneration.json"
+JOURNAL_USAGE = "journal-regeneration.jsonl"
 
-env = dict(os.environ)
-env["ORACLE_ENDPOINT"] = endpoint
-env["ORACLE_MODELE"] = PARAM["famille"]
-env["ORACLE_JOURNAL"] = "/content/journal-regeneration.jsonl"
-env["ORACLE_RESULTATS"] = "/content/resultats-regeneration.json"
-env["ORACLE_CHECKPOINT"] = "/content/checkpoint-regeneration.json"
-env["PYTHONUNBUFFERED"] = "1"
 
-cmd = ["nohup", "python3", "-u", "/content/kit-oracle/pilote_regeneration.py"]
-with open("/content/campagne.log", "w") as log:
-    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
-                            cwd="/content")
-pathlib.Path("/content/campagne.pid").write_text(str(proc.pid) + "\\n")
-if pathlib.Path("/content/checkpoint-regeneration.json").exists():
-    print("[campagne] LE CHECKPOINT PRÉSENT — la reprise armée : relancer, "
-          "le pilote reprend là où il était")
-print(f"[campagne] lancée détachée (pid {proc.pid}, NON BUFFERISÉE) — LES 128 "
-      "constantes puis les 18 vecteurs d'oracle, response_format "
-      "json_schema, temperature 0")
-print("[campagne] la cellule suivante (6 BIS) attend la fin — la sortie vit au "
-      "/content/campagne.log, le journal d'usage au "
-      "/content/journal-regeneration.jsonl")'''
+def jeton_relais(essais=3):
+    data = urllib.parse.urlencode({
+        "client_id": CLIENT_ID, "client_secret": CLIENT_SECRET,
+        "refresh_token": REFRESH_TOKEN, "grant_type": "refresh_token"}).encode()
+    for i in range(essais):
+        try:
+            req = urllib.request.Request("https://oauth2.googleapis.com/token",
+                                         data=data)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))["access_token"]
+        except Exception:
+            time.sleep(10)
+    return None
+
+
+def rp_chercher(tok, nom):
+    req = urllib.request.Request(
+        "https://www.googleapis.com/drive/v3/files?q="
+        + urllib.parse.quote("name = '" + nom + "' and '" + DOS_REPRISE
+                             + "' in parents and trashed = false")
+        + "&fields=files(id,name)",
+        headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8")).get("files", [])
+
+
+def rp_telecharger(tok, id_f):
+    req = urllib.request.Request(
+        "https://www.googleapis.com/drive/v3/files/" + id_f + "?alt=media",
+        headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+# LE RETRAIT DE L'ACQUIS (fail-closed : le coffre injoignable = REFUS —
+# l'acquis éventuel ne doit pas être écrasé par un run neuf)
+tok = jeton_relais()
+if tok is None:
+    raise SystemExit("JETON-ROUGE : le relais muet — RELANCER la cellule 6 "
+                     "(l'acquis éventuel au coffre ne doit pas être écrasé)")
+acquis = {"piece": False, "checkpoint": False, "journal": False}
+for nom_local, nom_coffre, cle in (
+        (PIECE, "oracle-" + FAMILLE + "-resultats.json", "piece"),
+        (CHECKPOINT, "oracle-" + FAMILLE + "-checkpoint.json", "checkpoint"),
+        (JOURNAL_USAGE, "oracle-" + FAMILLE + "-journal.jsonl", "journal")):
+    if pathlib.Path("/content/" + nom_local).exists():
+        continue
+    trouves = rp_chercher(tok, nom_coffre)
+    if trouves:
+        blob = rp_telecharger(tok, trouves[0]["id"])
+        if nom_local.endswith(".json"):
+            try:
+                charge = json.loads(blob)
+            except json.JSONDecodeError:
+                raise SystemExit("REPRISE-ILLISIBLE : " + nom_coffre
+                                 + " diverge — ne pas lancer (l'acquis serait écrasé)")
+            fam = charge.get("famille") if isinstance(charge, dict) else None
+            if fam is not None and fam != FAMILLE:
+                raise SystemExit("REPRISE-DIVERGENTE : " + nom_coffre
+                                 + " est d'une autre famille (" + str(fam)
+                                 + ") — ne pas lancer (l'acquis serait écrasé)")
+        pathlib.Path("/content/" + nom_local).write_bytes(blob)
+        acquis[cle] = True
+        print("[reprise] " + nom_coffre + " retiré du coffre (" + str(len(blob))
+              + " o) → /content/" + nom_local)
+
+if acquis["piece"]:
+    print("[reprise] LA PIÈCE DÉJÀ RENDUE au coffre — le pilote ne relance "
+          "pas : la cellule 6 BIS la voit, la cellule 7 la monte au /test")
+else:
+    endpoint = pathlib.Path("/content/endpoint_serving.txt").read_text(
+        encoding="utf-8").strip()
+    env = dict(os.environ)
+    env["ORACLE_ENDPOINT"] = endpoint
+    env["ORACLE_MODELE"] = FAMILLE
+    env["ORACLE_JOURNAL"] = "/content/journal-regeneration.jsonl"
+    env["ORACLE_RESULTATS"] = "/content/resultats-regeneration.json"
+    env["ORACLE_CHECKPOINT"] = "/content/checkpoint-regeneration.json"
+    env["PYTHONUNBUFFERED"] = "1"
+    cmd = ["nohup", "python3", "-u", "/content/kit-oracle/pilote_regeneration.py"]
+    with open("/content/campagne.log", "w") as log:
+        proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
+                                env=env, cwd="/content")
+    pathlib.Path("/content/campagne.pid").write_text(str(proc.pid) + "\\n")
+    if pathlib.Path("/content/" + CHECKPOINT).exists():
+        origine = "DU COFFRE RETIRÉ — " if acquis["checkpoint"] else ""
+        print("[campagne] LE CHECKPOINT " + origine + "PRÉSENT — la reprise "
+              "armée : le pilote reprend là où il était")
+    print("[campagne] lancée détachée (pid " + str(proc.pid)
+          + ", NON BUFFERISÉE) — LES 128 constantes puis les 18 vecteurs "
+          "d'oracle, response_format json_schema, temperature 0")'''
 
 CELL6BIS = '''# CELLULE 6 BIS — L'ATTENTE : le poll de la campagne détachée (la cellule
 # À LA MAIN — relancer tant que la campagne vit) — LE VRAI JOURNAL D'USAGE
-# lu (journal-regeneration.jsonl : chaque appel UNE ligne, les erreurs
-# AUSSI) + la sortie de la campagne (campagne.log, désormais au FLUSH) ;
-# LA VEILLE : 45 min sans progrès → les dernières lignes AFFICHÉES,
-# jamais le silence muet (le serving vit au /content/llama-server.log).
+# lu (chaque appel UNE ligne, les erreurs AUSSI) + la sortie de la campagne ;
+# LA VEILLE : 45 min sans progrès → les dernières lignes AFFICHÉES, jamais
+# le silence muet. ET (W32CORRECTIONS-T6) L'ÉTAT MONTÉ AU COFFRE (la faute
+# n°13) : à chaque poll, le checkpoint et le journal d'usage montés au
+# /reprise-w32 — la VM PERDUE n'emporte plus l'acquis ; la pièce rendue y
+# monte AUSSI avant la cellule 7. La faute n°16 : la pièce (au nom FIXE du
+# pilote) ne compte que si SA famille est celle du run — jamais la pièce
+# d'une famille précédente restée au /content réutilisé.
+import hashlib
+import json
 import pathlib
 import subprocess
 import time
+import urllib.parse
+import urllib.request
+
+PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
+FAMILLE = PARAM["famille"]
+DOS_REPRISE = "''' + REPRISE_ID + '''"
+CHECKPOINT = pathlib.Path("/content/checkpoint-regeneration.json")
+JOURNAL_USAGE = pathlib.Path("/content/journal-regeneration.jsonl")
+PIECE = pathlib.Path("/content/resultats-regeneration.json")
+
+
+def piece_de_la_famille():
+    """(la faute n°16 : LA PIÈCE ÉTRANGÈRE — le nom est FIXE au pilote : la
+    pièce ne compte que si SA famille est celle du run)"""
+    if not PIECE.exists():
+        return False
+    try:
+        return json.loads(PIECE.read_text(encoding="utf-8")).get("famille") == FAMILLE
+    except Exception:
+        return False
+
+
+def jeton_relais(essais=3):
+    data = urllib.parse.urlencode({
+        "client_id": CLIENT_ID, "client_secret": CLIENT_SECRET,
+        "refresh_token": REFRESH_TOKEN, "grant_type": "refresh_token"}).encode()
+    for i in range(essais):
+        try:
+            req = urllib.request.Request("https://oauth2.googleapis.com/token",
+                                         data=data)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))["access_token"]
+        except Exception:
+            time.sleep(10)
+    return None
+
+
+def rp_chercher(tok, nom):
+    req = urllib.request.Request(
+        "https://www.googleapis.com/drive/v3/files?q="
+        + urllib.parse.quote("name = '" + nom + "' and '" + DOS_REPRISE
+                             + "' in parents and trashed = false")
+        + "&fields=files(id,name)",
+        headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8")).get("files", [])
+
+
+def rp_monter(tok, nom, octets_):
+    """monte (crée ou REMPLACE en place) un fichier au /reprise-w32 — l'état
+    du run vivant ; le contenu REMPLACÉ par PATCH média, jamais l'empilement
+    de copies mortes."""
+    existants = rp_chercher(tok, nom)
+    if existants:
+        req = urllib.request.Request(
+            "https://www.googleapis.com/upload/drive/v3/files/"
+            + existants[0]["id"] + "?uploadType=media",
+            data=octets_, method="PATCH", headers={
+                "Authorization": "Bearer " + tok,
+                "Content-Type": "application/octet-stream"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            r.read()
+        return
+    frontiere = "-------triarde" + str(int(time.time() * 1000))
+    meta = json.dumps({"name": nom, "parents": [DOS_REPRISE]})
+    corps = ("--" + frontiere + "\\r\\n"
+             "Content-Type: application/json; charset=UTF-8\\r\\n\\r\\n"
+             + meta + "\\r\\n--" + frontiere
+             + "\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n"
+             ).encode() + octets_ + ("\\r\\n--" + frontiere + "--\\r\\n").encode()
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",
+        data=corps, method="POST", headers={
+            "Authorization": "Bearer " + tok,
+            "Content-Type": "multipart/related; boundary=" + frontiere})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        r.read()
+
+
+TOK_ETAT = {"tok": None, "heure": 0.0}
+
+
+def jeton_frais():
+    if TOK_ETAT["tok"] is None or time.time() - TOK_ETAT["heure"] > 3000:
+        tok = jeton_relais()
+        if tok is not None:
+            TOK_ETAT.update(tok=tok, heure=time.time())
+    return TOK_ETAT["tok"]
+
+
+deja_montes = {}
+
+
+def monte_si_change(chemin, nom_coffre):
+    if not chemin.exists():
+        return
+    octets_ = chemin.read_bytes()
+    sha = hashlib.sha256(octets_).hexdigest()
+    if deja_montes.get(nom_coffre) == sha:
+        return
+    tok = jeton_frais()
+    if tok is None:
+        print("[reprise] le relais muet — re-tenté au prochain poll")
+        return
+    try:
+        rp_monter(tok, nom_coffre, octets_)
+        deja_montes[nom_coffre] = sha
+        print("[reprise] " + nom_coffre + " monté au coffre ("
+              + str(len(octets_)) + " o)")
+    except Exception as e:
+        print("[reprise] le montage de " + nom_coffre + " a manqué ("
+              + e.__class__.__name__ + ") — re-tenté au prochain poll")
+
+
+if piece_de_la_famille():
+    monte_si_change(PIECE, "oracle-" + FAMILLE + "-resultats.json")
+    monte_si_change(JOURNAL_USAGE, "oracle-" + FAMILLE + "-journal.jsonl")
+    print("[campagne] LA PIÈCE DÉJÀ PRÉSENTE — la cellule 7 la monte au /test")
+    raise SystemExit(0)
+if not pathlib.Path("/content/campagne.pid").exists():
+    raise SystemExit("PAS-DE-CAMPAGNE : ni pièce de la famille ni pid — "
+                     "exécuter la cellule 6 d'abord")
 
 pid = int(pathlib.Path("/content/campagne.pid").read_text().strip())
 campagne = pathlib.Path("/content/campagne.log")
-journal_usage = pathlib.Path("/content/journal-regeneration.jsonl")
-resultats = pathlib.Path("/content/resultats-regeneration.json")
 
 T0 = time.time()
 dernier_etat, heure_etat = None, time.time()
 while True:
-    vivant = subprocess.run(["kill", "-0", str(pid)], capture_output=True).returncode == 0
-    fini = resultats.exists()
+    vivant = subprocess.run(["kill", "-0", str(pid)],
+                            capture_output=True).returncode == 0
+    fini = piece_de_la_famille()
     if not vivant and not fini:
         texte = campagne.read_text(encoding="utf-8") if campagne.exists() else ""
         raise SystemExit(f"CAMPAGNE-MORTE sans pièce — les 40 dernières lignes :\\n"
                          + "\\n".join(texte.splitlines()[-40:]))
+    monte_si_change(CHECKPOINT, "oracle-" + FAMILLE + "-checkpoint.json")
+    monte_si_change(JOURNAL_USAGE, "oracle-" + FAMILLE + "-journal.jsonl")
     if fini:
-        print(f"[campagne] LA PIÈCE RENDUE — {resultats} "
-              f"({resultats.stat().st_size} o) en {time.time() - T0:.0f} s")
+        monte_si_change(PIECE, "oracle-" + FAMILLE + "-resultats.json")
+        monte_si_change(JOURNAL_USAGE, "oracle-" + FAMILLE + "-journal.jsonl")
+        print(f"[campagne] LA PIÈCE RENDUE — {PIECE} "
+              f"({PIECE.stat().st_size} o) en {time.time() - T0:.0f} s · la pièce "
+              "et le journal MONTÉS au /reprise du coffre — la cellule 7 suit")
         break
     time.sleep(30)
-    n_usage = (len(journal_usage.read_text(encoding="utf-8").splitlines())
-               if journal_usage.exists() else 0)
+    n_usage = (len(JOURNAL_USAGE.read_text(encoding="utf-8").splitlines())
+               if JOURNAL_USAGE.exists() else 0)
     lignes = (campagne.read_text(encoding="utf-8").splitlines()
               if campagne.exists() else [])
     etat = (n_usage, len(lignes))
@@ -494,14 +707,19 @@ while True:
         print("[veille] 45 MINUTES SANS PROGRÈS — les 20 dernières lignes de la "
               "campagne ; si c'est le serving, son log vit au "
               "/content/llama-server.log ; la cellule 5 relance le serving, "
-              "la cellule 6 relance le pilote QUI REPREND au checkpoint :")
+              "la cellule 6 relance le pilote QUI REPREND au checkpoint "
+              "(l'acquis vit AUSSI au /reprise-w32 du coffre) :")
         print("\\n".join(lignes[-20:]) or "(vide)")
         heure_etat = time.time()'''
 
 CELL7 = '''# CELLULE 7 — LE RETOUR AU COFFRE, 0 CLIC : le zip des pièces (les résultats,
 # le journal d'usage, les empreintes du modèle, le rapport du poste,
 # l'horloge) téléversé au /test du coffre par le relais EMBARQUÉ, RECOPÉ
-# byte-byte par relecture.
+# byte-byte par relecture ; ET (W32CORRECTIONS-T6) LE MÉNAGE AU /REPRISE
+# (la faute n°13) : l'état du run au coffre n'a plus d'objet. La faute n°16
+# : la pièce (au nom FIXE du pilote) n'est montée que si SA famille est
+# celle du run — jamais la pièce d'une famille précédente restée au
+# /content réutilisé.
 import hashlib
 import json
 import pathlib
@@ -513,6 +731,7 @@ import zipfile
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 FAMILLE = PARAM["famille"]
 DOS_TEST = "''' + TEST_ID + '''"
+DOS_REPRISE = "''' + REPRISE_ID + '''"
 
 
 def jeton_relais(essais=3):
@@ -521,7 +740,8 @@ def jeton_relais(essais=3):
         "refresh_token": REFRESH_TOKEN, "grant_type": "refresh_token"}).encode()
     for i in range(essais):
         try:
-            req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+            req = urllib.request.Request("https://oauth2.googleapis.com/token",
+                                         data=data)
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))["access_token"]
         except Exception:
@@ -529,12 +749,35 @@ def jeton_relais(essais=3):
     raise SystemExit("JETON-ROUGE au retour.")
 
 
+def rp_chercher(tok, nom):
+    req = urllib.request.Request(
+        "https://www.googleapis.com/drive/v3/files?q="
+        + urllib.parse.quote("name = '" + nom + "' and '" + DOS_REPRISE
+                             + "' in parents and trashed = false")
+        + "&fields=files(id,name)",
+        headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8")).get("files", [])
+
+
 T0_RETOUR = time.time()
-NOM_ZIP = f"TRIADE_oracle_w32_{FAMILLE}_preuves.zip"
+NOM_ZIP = "TRIADE_oracle_w32_" + FAMILLE + "_preuves.zip"
+# (la faute n°16 : la pièce DU RUN DE LA FAMILLE seule — jamais l'étrangère)
+piece = pathlib.Path("/content/resultats-regeneration.json")
+fam_piece = None
+if piece.exists():
+    try:
+        fam_piece = json.loads(piece.read_text(encoding="utf-8")).get("famille")
+    except Exception:
+        fam_piece = None
+if fam_piece != FAMILLE:
+    raise SystemExit("PIÈCE-ÉTRANGÈRE ou ABSENTE : resultats-regeneration.json "
+                     "n'est pas la pièce de la famille " + FAMILLE
+                     + " — ne rien monter au /test")
 pieces = ["resultats-regeneration.json", "journal-regeneration.jsonl",
           "empreintes-modele.json", "rapport-poste.txt", "horloge-batterie.txt",
           "campagne.log", "llama-server.log"]
-with zipfile.ZipFile(f"/content/{NOM_ZIP}", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile("/content/" + NOM_ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     for p in pieces:
         cible = pathlib.Path("/content") / p
         if cible.exists():
@@ -547,52 +790,73 @@ tok = jeton_relais()
 # la recherche d'un fichier homonyme au /test (le remplacement propre)
 req = urllib.request.Request(
     "https://www.googleapis.com/drive/v3/files?q="
-    + urllib.parse.quote(f"name = '{NOM_ZIP}' and '{DOS_TEST}' in parents "
-                          "and trashed = false")
-    + "&fields=files(id,name)", headers={"Authorization": f"Bearer {tok}"})
+    + urllib.parse.quote("name = '" + NOM_ZIP + "' and '" + DOS_TEST
+                         + "' in parents and trashed = false")
+    + "&fields=files(id,name)", headers={"Authorization": "Bearer " + tok})
 with urllib.request.urlopen(req, timeout=60) as r:
     existants = json.loads(r.read().decode("utf-8")).get("files", [])
 for ex in existants:
     sup = urllib.request.Request(
-        f"https://www.googleapis.com/drive/v3/files/{ex['id']}/trash",
-        method="PATCH", data=b"{}", headers={
-            "Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-    urllib.request.urlopen(sup, timeout=60)
+        "https://www.googleapis.com/drive/v3/files/" + ex["id"],
+        method="PATCH", data=json.dumps({"trashed": True}).encode(),
+        headers={
+            "Authorization": "Bearer " + tok,
+            "Content-Type": "application/json"})
+    urllib.request.urlopen(sup, timeout=60).read()
 
 frontiere = "-------triarde" + str(int(time.time()))
 meta = json.dumps({"name": NOM_ZIP, "parents": [DOS_TEST]})
-corps = (f"--{frontiere}\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n"
-         f"{meta}\\r\\n--{frontiere}\\r\\nContent-Type: application/zip\\r\\n\\r\\n"
-         ).encode() + octets + f"\\r\\n--{frontiere}--\\r\\n".encode()
+corps = ("--" + frontiere + "\\r\\n"
+         "Content-Type: application/json; charset=UTF-8\\r\\n\\r\\n" + meta
+         + "\\r\\n--" + frontiere + "\\r\\nContent-Type: application/zip\\r\\n\\r\\n"
+         ).encode() + octets + ("\\r\\n--" + frontiere + "--\\r\\n").encode()
 req = urllib.request.Request(
     "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",
     data=corps, method="POST", headers={
-        "Authorization": f"Bearer {tok}",
-        "Content-Type": f"multipart/related; boundary={frontiere}"})
+        "Authorization": "Bearer " + tok,
+        "Content-Type": "multipart/related; boundary=" + frontiere})
 with urllib.request.urlopen(req, timeout=300) as r:
     reponse = json.loads(r.read().decode("utf-8"))
 id_fichier = reponse["id"]
-print(f"[retour] {NOM_ZIP} téléversé au /test ({len(octets)} o, sha256 {sha_local[:16]}…)")
+print("[retour] " + NOM_ZIP + " téléversé au /test (" + str(len(octets))
+      + " o, sha256 " + sha_local[:16] + "…)")
 
 # LE RECOUP byte-byte par relecture
 req = urllib.request.Request(
-    f"https://www.googleapis.com/drive/v3/files/{id_fichier}?alt=media",
-    headers={"Authorization": f"Bearer {tok}"})
+    "https://www.googleapis.com/drive/v3/files/" + id_fichier + "?alt=media",
+    headers={"Authorization": "Bearer " + tok})
 with urllib.request.urlopen(req, timeout=300) as r:
     relu = r.read()
 if hashlib.sha256(relu).hexdigest() != sha_local:
     raise SystemExit("RETOUR-DIVERGENT : la relecture diverge — le refus nommé.")
 print("[retour] RECOPÉ byte-byte VERT — la lecture vit au bac "
       "(confronte_w32oracle.py à l'atelier du dépôt)")
-print(f"[horloge] retour : {time.time() - T0_RETOUR:.1f} s")'''
+
+# LE MÉNAGE AU /REPRISE (la faute n°13) : la pièce montée au /test et
+# recoupée — l'état du run au coffre n'a plus d'objet.
+for nom_coffre in ("oracle-" + FAMILLE + "-checkpoint.json",
+                   "oracle-" + FAMILLE + "-journal.jsonl",
+                   "oracle-" + FAMILLE + "-resultats.json"):
+    for ex in rp_chercher(tok, nom_coffre):
+        sup = urllib.request.Request(
+            "https://www.googleapis.com/drive/v3/files/" + ex["id"],
+            method="PATCH", data=json.dumps({"trashed": True}).encode(),
+            headers={
+                "Authorization": "Bearer " + tok,
+                "Content-Type": "application/json"})
+        urllib.request.urlopen(sup, timeout=60).read()
+print("[retour] le /reprise-w32 du coffre nettoyé — le run clos")
+print("[horloge] retour : " + f"{time.time() - T0_RETOUR:.1f} s")'''
 
 CELL8 = '''# CELLULE 8 — LE BILAN DU RUN : le tableau de l'horloge, les pièces rendues,
-# le serving tué, le run clos.
+# le serving tué, le run clos (la faute n°16 : la pièce lue doit être
+# CELLE DE LA FAMILLE du run).
 import json
 import pathlib
 import subprocess
 
-HORLOGE = pathlib.Path("/content/horloge-batterie.txt")
+PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
+FAMILLE = PARAM["famille"]
 journal = pathlib.Path("/content/journal-regeneration.jsonl")
 resultats = pathlib.Path("/content/resultats-regeneration.json")
 
@@ -606,10 +870,14 @@ if journal.exists():
           f"· cached {cache:,} tokens (le usage natif — le budget protocole)")
 if resultats.exists():
     res = json.loads(resultats.read_text(encoding="utf-8"))
-    n_const = len(res.get("constantes", {}))
-    n_vect = sum(len(v) for v in res.get("oracles", {}).values())
-    print(f"[bilan] la pièce : {n_const} constantes + {n_vect} vecteurs d'oracle "
-          f"— la famille {res.get('famille')}, la graine {res.get('graine')}")
+    if res.get("famille") == FAMILLE:
+        n_const = len(res.get("constantes", {}))
+        n_vect = sum(len(v) for v in res.get("oracles", {}).values())
+        print(f"[bilan] la pièce : {n_const} constantes + {n_vect} vecteurs d'oracle "
+              f"— la famille {res.get('famille')}, la graine {res.get('graine')}")
+    else:
+        print(f"[bilan] la pièce au /content est d'une AUTRE famille "
+              f"({res.get('famille')}) — la pièce de {FAMILLE} n'est pas rendue")
 try:
     pid = int(pathlib.Path("/content/llama-server.pid").read_text().strip())
     subprocess.run(["kill", "-9", str(pid)], capture_output=True)

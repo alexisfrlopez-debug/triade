@@ -42,6 +42,16 @@ relancement après coupure, la jambe REPREND là où elle était (les loupes
 déjà jugées JAMAIS re-courues, temperature 0 — le run déterministe) ; la
 pièce finale écrite à la fin comme avant, le checkpoint ôté alors ; ET
 tous les prints au FLUSH — la campagne ne demeure plus MUETTE.)
+
+(W32CORRECTIONS-T6 — les fautes vécues aux runs du maître du 02/12 au
+soir : la faute n°14, LA SONDE FAUSSEMENT ROUGE — UNE exception passagère
+à la seconde sonde livrait le gate CACHE-PERSISTANT-ABSENT aux témoins
+[0, 0] alors que le témoin UN portait cached 205 (le run qwen7b : le
+cache VIVAIT, le gate mentait) — la paire RETENTIE (3 essais), les VRAIS
+témoins rapportés ; la faute n°15, L'APPEL SANS DÉFENSE — une panne HTTP
+passagère TUAIT la jambe sans trace au journal — l'appel aux TROIS essais
+au backoff borné, l'échec JOURNALISÉ, la loupe ROUGE APPEL-ÉCHOUÉ et le
+run CONTINUE.)
 """
 import argparse
 import datetime as dt
@@ -99,9 +109,12 @@ def horodatage() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def appel_e(tache, tour, systeme, user, contrainte=True):
+def appel_e(tache, tour, systeme, user, contrainte=True, essais=3):
     """L'appel au serving — le préfixe persistant (le système STABLE), le
-    json_schema au bord, le `usage` natif journalisé."""
+    json_schema au bord, le `usage` natif journalisé ; LES ESSAIS BORNÉS
+    (la faute n°15 d'antan : la panne passagère tuait la jambe sans trace) :
+    l'échec aux trois essais JOURNALISÉ puis le couple (None, None) rendu —
+    la loupe sera ROUGE APPEL-ÉCHOUÉ, le run CONTINUE."""
     import urllib.request
     corps = {"model": MODELE,
              "messages": [{"role": "system", "content": systeme},
@@ -110,52 +123,84 @@ def appel_e(tache, tour, systeme, user, contrainte=True):
     if contrainte:
         corps["response_format"] = {"type": "json_schema", "json_schema": {
             "name": "diff", "schema": SCHEMA_D264}}
-    req = urllib.request.Request(f"{ENDPOINT}/chat/completions",
-                                 data=json.dumps(corps).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as rep:
-        reponse = json.loads(rep.read().decode("utf-8"))
-    usage = reponse.get("usage") or {}
-    details = usage.get("prompt_tokens_details") or {}
-    texte = (reponse.get("choices") or [{}])[0].get("message", {}).get("content", "")
-    ligne = {"horodatage": horodatage(), "bras": "e", "tache": tache,
-             "tour": tour, "modele": MODELE,
-             "prompt_tokens": int(usage.get("prompt_tokens", 0)),
-             "completion_tokens": int(usage.get("completion_tokens", 0)),
-             "total_tokens": int(usage.get("total_tokens", 0)),
-             "source": "llama-server-usage"}
-    if details.get("cached_tokens") is not None:
-        ligne["cached_tokens"] = int(details["cached_tokens"])
+    octets = json.dumps(corps).encode()
+    derniere = None
+    for i in range(essais):
+        try:
+            req = urllib.request.Request(f"{ENDPOINT}/chat/completions",
+                                         data=octets,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=600) as rep:
+                reponse = json.loads(rep.read().decode("utf-8"))
+            usage = reponse.get("usage") or {}
+            details = usage.get("prompt_tokens_details") or {}
+            texte = (reponse.get("choices") or [{}])[0].get("message", {}).get("content", "")
+            ligne = {"horodatage": horodatage(), "bras": "e", "tache": tache,
+                     "tour": tour, "modele": MODELE,
+                     "prompt_tokens": int(usage.get("prompt_tokens", 0)),
+                     "completion_tokens": int(usage.get("completion_tokens", 0)),
+                     "total_tokens": int(usage.get("total_tokens", 0)),
+                     "source": "llama-server-usage"}
+            if details.get("cached_tokens") is not None:
+                ligne["cached_tokens"] = int(details["cached_tokens"])
+            with open(JOURNAL, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(ligne, ensure_ascii=False) + "\n")
+            return texte, ligne
+        except Exception as e:                     # noqa: BLE001 — journalisé
+            derniere = e
+            time.sleep(5 * (i + 1))
+    # (LA FAUTE NOMMÉE n°15 : l'échec aux essais bornés ÉCRIT SA LIGNE au
+    # journal — la panne ne demeure plus invisible.)
     with open(JOURNAL, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(ligne, ensure_ascii=False) + "\n")
-    return texte, ligne
+        fh.write(json.dumps(
+            {"horodatage": horodatage(), "bras": "e", "tache": tache,
+             "tour": tour, "modele": MODELE, "prompt_tokens": 0,
+             "completion_tokens": 0, "total_tokens": 0,
+             "source": "llama-server-usage",
+             "erreur": f"{derniere.__class__.__name__}: {derniere}"},
+            ensure_ascii=False) + "\n")
+    return None, None
 
 
 def sonde_schema():
-    try:
-        texte, _ = appel_e("sonde-schema", 0, SYSTEME_PERSISTANT,
+    """La sonde du json_schema — l'appel défendu (la faute n°15) : la panne
+    passagère absorbée aux trois essais INTERNES, l'échec JOURNALISÉ."""
+    texte, ligne = appel_e("sonde-schema", 0, SYSTEME_PERSISTANT,
                            "sonde : réponds l'objet JSON avec offset 0, "
                            "src « x », dst « b ».", contrainte=True)
-        return '"op"' in texte or "substituer" in texte
-    except Exception as e:
-        print(f"[gate] la sonde SCHEMA a manqué : {e.__class__.__name__}")
+    if ligne is None:
+        print("[gate] la sonde SCHEMA a manqué — l'erreur est AU JOURNAL",
+              flush=True)
         return False
+    return '"op"' in (texte or "") or "substituer" in (texte or "")
 
 
-def sonde_cache_persistant():
+def sonde_cache_persistant(essais=3):
     """LA SONDE DU PRÉFIXE PERSISTANT : le même préfixe re-servi — le second
     appel doit porter cached_tokens > 0 (le cache vit à TRAVERS les appels,
-    la définition même du levier e)."""
-    try:
+    la définition même du levier e).
+
+    (W32CORRECTIONS-T6, la faute n°14 — LA SONDE FAUSSEMENT ROUGE : le run
+    qwen7b du 02/12 livra le gate CACHE-PERSISTANT-ABSENT aux témoins
+    [0, 0] sur UNE exception passagère à la seconde sonde, alors que le
+    témoin UN portait cached 205 — le cache VIVAIT. La paire RETENTIE :
+    trois essais, les VRAIS témoins du dernier essai lisible rapportés.)"""
+    c1 = c2 = 0
+    for i in range(essais):
         _, l1 = appel_e("sonde-cache-1", 0, SYSTEME_PERSISTANT,
                         "témoin un : la consigne factice un.")
+        if l1 is not None:
+            c1 = l1.get("cached_tokens", 0)
         _, l2 = appel_e("sonde-cache-2", 0, SYSTEME_PERSISTANT,
                         "témoin un : la consigne factice un. (re-servi)")
-        c2 = l2.get("cached_tokens", 0)
-        return c2 > 0, l1.get("cached_tokens", 0), c2
-    except Exception as e:
-        print(f"[gate] la sonde CACHE a manqué : {e.__class__.__name__}")
-        return False, 0, 0
+        if l2 is not None:
+            c2 = l2.get("cached_tokens", 0)
+        if l1 is not None and l2 is not None:
+            return c2 > 0, c1, c2
+        print(f"[gate] la sonde CACHE a manqué (essai {i + 1}/{essais}) — "
+              "l'erreur est AU JOURNAL", flush=True)
+        time.sleep(10)
+    return False, c1, c2
 
 
 def charge_reprise(famille):
@@ -194,6 +239,16 @@ def la_jambe(grammaire, resultats=None, famille=""):
         refus_dernier = "—"
         for tour in range(1, 4):
             texte, ligne = appel_e(t["bloc"], tour, SYSTEME_PERSISTANT, user)
+            if ligne is None:
+                # (LA FAUTE NOMMÉE n°15 : la panne aux essais bornés — la
+                # loupe ROUGE APPEL-ÉCHOUÉ enregistrée comme le VERT
+                # s'enregistre — l'erreur AU JOURNAL, le run continue)
+                refus_dernier = "APPEL-ÉCHOUÉ (3 essais — l'erreur au journal)"
+                essaie["tours"] = tour
+                resultats.append({"bloc": t["bloc"], "vert": False, **essaie,
+                                  "refus_final": refus_dernier})
+                print(f"  [e] {t['bloc']}: ROUGE ({refus_dernier})", flush=True)
+                break
             essaie["completion_tokens"] += ligne["completion_tokens"]
             essaie["prompt_tokens"] += ligne["prompt_tokens"]
             essaie["cached_tokens"] += ligne.get("cached_tokens", 0)

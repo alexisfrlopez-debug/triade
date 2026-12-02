@@ -64,3 +64,22 @@ notebook, le --lora seul, JAMAIS --lora-scaled — la leçon W31).
    checkpoint-jambe-e-<famille>.json ; au relancement la jambe REPREND là
    où elle était (temperature 0, déterminisme), la reprise COMPTÉE à la
    pièce ; ET tous les prints au FLUSH (la campagne ne demeure plus muette).
+## 
+## W32CORRECTIONS-T6 (03/12/2026) — LES DEUX FAUTES VÉCUES AUX RUNS DU MAÎTRE
+DU 02/12 AU SOIR (qwen7b fermé en ~30 s, sftdpo jamais lancée)
+
+1. **LA SONDE FAUSSEMENT ROUGE** (la faute n°14) : le gate du run qwen7b
+   livra `CACHE-PERSISTANT-ABSENT` aux témoins `[0, 0]` sur UNE exception
+   passagère à la seconde sonde — alors que le témoin UN portait
+   `cached 205` au journal : le cache VIVAIT, le gate mentait. CORRIGÉ : la
+   paire RETENTIE (3 essais), les VRAIS témoins du dernier essai lisible
+   rapportés au gate.
+2. **L'APPEL SANS DÉFENSE** (la faute n°15) : une panne HTTP passagère à
+   un appel de tâche TUAIT la jambe sans trace. CORRIGÉ : l'appel aux TROIS
+   essais au backoff borné, l'échec JOURNALISÉ (une ligne d'erreur au
+   journal d'usage, jamais le vide), la loupe ROUGE `APPEL-ÉCHOUÉ` — le run
+   CONTINUE.
+   (LES FAUTES n°13 « le checkpoint exposé au coffre » et n°16 « la pièce
+   étrangère » — la fermeture prématurée des runs qwen7b/sftdpo sur la pièce
+   de la famille précédente — vivent au NOTEBOOK : voir RAPPORT-
+   CORRECTIONS-T6.md à atelier-w32essai-cli/.)
