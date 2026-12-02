@@ -15226,3 +15226,25 @@ Work Log:
 - **SUITE** : le qwen7b au même geste du filet (ses quatre pièces sondées au /test — la recomposition du bac à consigner) ; sftdpo et tierce : leurs recompositions du bac au même filet À LEUR TOUR, jamais sans pièce ; l'assemblage v0.36.0 + le minting À LA COMMANDE (l'Entrée 487) ; la participation v1.3.1 à la décision du maître.
 
 (02/12/2026, la session du filet de clôture — le qwen14b recomposé toute verte et clos aux deux bouts, le qwen7b au même geste, le tierce au bord)
+
+## Entrée 497 (02/12/2026) — LA CLÔTURE QWEN7B PAR LE FILET : LES QUATRE PIÈCES AU /test SONDÉES, LA V2 RAPATRIÉE LUE DEUX FOIS, LA RECOMPOSITION TOUTE VERTE TOUT AU TOUR 1 (LES AGRÉGATS DE LA PIÈCE RECOMPOSÉS IDENTIQUES) — LE RUN CLOS ET CONSIGNÉ AU RAPPORT DU BAC
+
+- **LE FILET DE CLÔTURE** : le même geste que pour le qwen14b (lecture seule sur le /test) : la sonde qwen7b lit **QUATRE PIÈCES au /test** (les zips preuves v1+v2 · les rapports-poste v1+v2) → l'état CLOTURE ; l'Entrée 495 consigna la clôture AU BORD, aucun RAPPORT-RECOMPOSITION n'existait — le filet ajoute la pièce du bac.
+
+- **LE RAPATRIEMENT V2** : preuves-openweights-v2-qwen7b-20261201T235910Z.zip — **10 809 o · md5 25a99d468832…** · lue deux fois byte-byte (le md5 du Drive recoupé) · **sha256 001fefdca17d8a05da9349c7204a36e4866fe35f64df7b69755ad2543ac70d8b RECOUPÉ CONTRE L'ENTRÉE 494** — la pièce du bord, byte-byte ; rapport-poste-w31v2-qwen7b-20261201T235910Z.txt — 1 044 o · md5 0239d1ddcb15… ; la v1 (8 358 o) déjà au bac depuis l'Entrée 491 — la DERNIÈRE pièce de chaque sorte retenue (la v2).
+
+- **LE CANON REJOUÉ** : Fisher 17/18 contre 7/18 → **p = 0,000945** (la pièce : harnais **v2**, graine 20261117, 23:37:10Z → 23:52:38Z).
+
+- **LA RECOMPOSITION TOUTE VERTE, TOUT AU TOUR 1** (RAPPORT-RECOMPOSITION-qwen7b-20261202T012525Z.txt au download/bras-colab-w31/) : **STANDARD 18/18** — amorti par verte **581,8** [IC bootstrap 95 % : 572,3 ; 588,6] · médiane completion 47,0 · prompt 538,0 · tours médian 1 (max 1) ; **COMPRIMÉ 18/18** — amorti **383,1** [IC 374,3 ; 389,6] · médiane completion 40,0 · prompt 345,5 · tours médian 1 (max 1 — **AUCUN tour de réparation**, les rouges v1 dissous, les Entrées 492·494) ; **H7 18/18** ; les agrégats PORTÉS par la pièce **RECOMPOSÉS IDENTIQUES** (581,8 · 383,1) ; Fisher contre le bras GLM 18/18 contre 17/18 → p = 1,0 ; le levier 18/18 contre 18/18 → p = 1,0 — **la ligne qwen7b des Entrées 494·495 CONFIRMÉE PIÈCE À PIÈCE PAR LE BAC**.
+
+- **LES JAMBES OPT-21 RECOMPOSÉES** : le gate lu sur pièce (schema_ok · cached_ok · **jambe_b VIVANTE · jambe_c VIVANTE**) — les quatre bras **18/18** · amorti NOMINAL **581,8** · **EFFECTIF 47,7 IC [47,1 ; 48,4]** · cache 9 613 tokens · Fisher a-vs-c **1,0** (recomposé identique) · b-vs-d **1,0**.
+
+- **LE GGUF ÉPINGLÉ PAR LA PIÈCE** : manifeste-v2 — bartowski Qwen2.5-Coder-7B-Instruct **Q4_K_M · sha256 1664fccab734674a… · 4 683 074 336 o** · tokenizer.json + config.json exposés.
+
+- **LA CLÔTURE QWEN7B COMPLÈTE AUX DEUX BOUTS** : au bord (l'Entrée 495 — les pièces recopées) ET au bac (la présente — la recomposition toute verte consignée) ; la famille **qwen7b N'ATTEND PLUS RIEN** — la v1 (Entrées 491·492, le harnais fautif) et la v2 (Entrées 494·495) publiées côte à côte, la recomposition du bac jointe ; les pièces demeurent au /test (lu, jamais touché) et au labo.
+
+- **LA GARDE** : aucun chiffre tapé — tout recomposé des pièces (zéro valeur tapée) ; aucune cible re-tirée (CIB-ADD-STRUC 14/18 · CIB-EDIT-AMORTI au nominal · CIB-AES-512 — jamais habillées) ; le juge D264 inchangé ; le /test jamais touché ; aucun secret affiché ni commis.
+
+- **SUITE** : sftdpo et tierce — leurs recompositions du bac au même filet À LEUR TOUR, jamais sans pièce (la tierce : sa ligne 0/36 publiée telle quelle, la frontière d'Entrée 493 tenue) ; l'assemblage v0.36.0 + le minting À LA COMMANDE (l'Entrée 487) ; la participation v1.3.1 à la décision du maître.
+
+(02/12/2026, la session du filet de clôture — les DEUX bras qwen recomposés toute verte et clos aux deux bouts : qwen14b à l'Entrée 496, qwen7b à la présente ; sftdpo et tierce à leur tour)
