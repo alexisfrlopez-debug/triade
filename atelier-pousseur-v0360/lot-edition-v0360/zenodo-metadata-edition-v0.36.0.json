@@ -1,0 +1,36 @@
+{
+ "titre": "TRIADE: Enabling LLM Agents to Write Native Code by Hand Under Signed-Intent Governance (Academic Edition v0.36.0) — manuscript, data tables, complete sources and verification evidence",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE v0.36.0 — the audit-wave edition (the seven recomposition residuals corrected at the source, the linter extended to four new classes, the four-family re-measurement closed, 2 December 2026).</strong> No measured value changed and no target re-aimed. The three reconducted pieces byte for byte (manuscript v0.33.0, specification v0.15.18, Book v1.17); the proofs and the presentation regenerated — they carry the integral gap since v0.35.0: THE AUDIT of the independent numerical evaluation verified on pieces then corrected at the sources by script, zero hand-typed value (the v2 median corrected 610.5 to 609.5 at its named dedicated session; the −16.7 ns gain recomposed 626.2 minus 609.5; the silent outlier 723.5 named; the ranges published piece by piece where an implicit plus-minus one nanosecond stood; the floor restated at 1.5 token against 364.5 versus 366; lever 2 bounded 15 to 30 percent with numerator and denominator published; the Kolmogorov-Smirnov statistic labelled D = 0.968, quasi-separated distributions, p-value 0.0, where the prose had said quasi-identical; the unit corrected to 0.035 ns per byte at 143.4 over 4096; the CIB-AES-512 register line re-formed to the wave-29+30 measures, the target never re-aimed), THE LINTER EXTENDED to the four classes C33 GAIN-RECOMPOSE, C34 UNIT-RECOMPOSE, C35 STAT-KIND and C36 DELTA-PROSE (quotations of a fault excluded from the controls), the wave-31 chain lived (the ineliminable constant-time witness firing on all three machines where dead-code elimination had masked it; OPT-21 measured at the named border with its SERVING-ABSENT gate; the open-weights kit extended to the stratified draw and the drift canary; the VAES512 matrix at its four gates with the naive Karatsuba split refused by its own CAVP gate; the hardware-closure runbooks; the N=2 replication protocol; the manuscript v0.34.0 compiled with the wave-30 campaigns at the IMRAD core), and THE FOUR-FAMILY RE-MEASUREMENT CLOSED at the corrected harness (qwen14b 36/36 with four second-tour recoveries; qwen7b 36/36 all at the first tour, the wave-31 reds dissolved by the data; the SFT-DPO adapter 36/36 all at the first tour at its pinned LoRA piece, effective amortised cost 42.6, the best measurement of the series; CodeLlama-7B third-party 0/36 published as-is — the falsifiability held at both ends, the harness fabricates neither greens nor reds; CIB-EDIT-AMORTI held at the effective reading 47.7 to 79.4 against 150, the nominal miss published side by side). The generation gate ran zero red (V1..V7 plus thirty-six classes; twenty-nine mutations refused) with the two first-pass refusals and their corrected causes named at the verification report, and the RFC 3161 witness of this edition is re-anchored on the final pieces (freetsa.org, the second append-only journal entry). The complete pack carries the integral trace since v0.33.1 (the 3,222 entries of v0.35.0 grown to 3,359).</p>",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence du v0.31.0 reconduite)",
+ "type": "publication-article",
+ "version": "v0.36.0",
+ "fichiers": [
+  {
+   "nom": "TRIADE_soumission_v0.36.0.zip",
+   "octets": 300971,
+   "sha256": "1b8ecc35711e5ae508ef0336fdb157de22f1351d53db775191c1b1107aa5df97"
+  },
+  {
+   "nom": "TRIADE_presentation_v0360.zip",
+   "octets": 2249583,
+   "sha256": "8a32f1c2cbf89c7b519a59419b28863d307c350eacbdb1dd3d75ccf38bd5c61a"
+  },
+  {
+   "nom": "TRIADE_complet_v0.36.0.zip",
+   "octets": 65462551,
+   "sha256": "5133af421c3a10f23c8ab3862c160d9d95a66c5278eb61b361a60e90648f5f60"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24367343",
+ "record_v0310": "10.5281/zenodo.24545339",
+ "record_v0350": "10.5281/zenodo.24701234",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et packs PRÉPARÉS à la session d'assemblage du 02/12/2026 (la commande du maître « go pour l'assemblage v0.36.0 + le minting ») : l'édition v0.36.0 GÉNÉRÉE sur la porte VERTE (V1..V7 + L1..L36 zéro rouge, 29/29 mutations refusées, les DEUX refus de la première passe et leurs causes corrigées nommés au rapport), l'ancre RFC 3161 v0.36.0 RE-POSÉE sur les pièces finales (freetsa.org, jeton 3c7a8c08…, la seconde entrée au journal append-only), les trois packs assemblés au dépôt (depot-zenodo-v0360/) ; LE PARENT v0.35.0 = le record 24701234 RÉSOLU AU BORD par le moteur (jamais un numéro inventé) ; la participation v1.3.0 au record 24701284 demeure CONFORME byte-byte (l'Entrée 486 — aucune v1.3.1 requise) : elle est HORS du présent lot ; l'API Zenodo frappée au 403 IP depuis le bac (le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE."
+}

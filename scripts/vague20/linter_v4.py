@@ -222,7 +222,13 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
         entrees = re.findall(r"\\item v(\d+\.\d+(?:\.\d+)?) \((\d{1,2}) (\w+) (\d{4})\)", src)
     mois = {m: i for i, m in enumerate(
         ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
-    dates = [(int(a), mois.get(b, 0), int(c)) for _v, a, b, c in entrees]
+    # la correction du 02/12/2026 (l'assemblage v0.36.0) : la comparaison CHRONOLOGIQUE
+    # (année, mois, jour) — l'antan comparait (jour, mois, année) : « 1 Dec 2026 » après
+    # « 26 Nov 2026 » fut refusé à tort (1 < 26 au premier champ) alors que l'ordre
+    # chronologique est tenu ; la faute latente ne tira jamais car les jours d'antan
+    # étaient croissants (17 → 20 → … → 26). Un mois non reconnu demeure 0 : la porte
+    # le refuse (jamais une date illisible admise).
+    dates = [(int(c), mois.get(b, 0), int(a)) for _v, a, b, c in entrees]
     for i in range(1, len(dates)):
         if dates[i] < dates[i - 1]:
             refus.append(("C8", "manuscrit",

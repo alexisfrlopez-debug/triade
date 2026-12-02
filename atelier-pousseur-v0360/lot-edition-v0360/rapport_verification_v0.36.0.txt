@@ -1,0 +1,68 @@
+[V6] ancrage vérifié — témoin RFC 3161 v0.36.0 recoupé (freetsa.org)
+==============================================================================
+PORTE DE GÉNÉRATION v0.36.0 — V1..V7 + L1..L36 (le linter est la porte)
+==============================================================================
+[VERT] manuscrit      TRIADE_manuscrit_v0.33.0.pdf
+[VERT] specification  Protocole_TRIADE_v0.15.18_Specification.pdf
+[VERT] livre          Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf
+[VERT] preuves        TRIADE_preuves_et_calculs_v0.36.0.pdf
+[VERT] presentation   TRIADE_presentation_v0360.pdf
+------------------------------------------------------------------------------
+[VERT] V1 empreintes · V2 versions · V3 ratio · V4 provenance · V5 aucun secret · V6 ancrage v0.36.0 · V7 tableau
+[VERT] L1..L36 — trente-six classes, zéro résidu (les QUATRE de l'audit comprises)
+==============================================================================
+CONTRÔLES NÉGATIFS — VINGT-NEUF MUTATIONS, VINGT-NEUF REFUS NOMMÉS
+[VERT] libellé de version muté → attendu C6 : [('C6', 'presentation', '§10 Manuscrit = v0.24.0 ≠ manifeste v0.33.0')]
+[VERT] ID hors plage → attendu C7 : [('C7', 'preuves', 'ID hors plage : D299 > D276')]
+[VERT] ligne de menace non qualifiée → attendu C11 : [('C11', 'specification', 'ligne « détecté » non qualifiée : détecté — session bloquée (classe')]
+[VERT] compte de banc muté → attendu C10 : [('C10', 'presentation', "le compte recomposé 16/16 n'est pas publié")]
+[VERT] version de prose mutée (Livre) → attendu C12 : [('C12', 'livre', 'version périmée v1.9 dans le Livre')]
+[VERT] résumé trop long → attendu C14 : [('C14', 'manuscrit', 'résumé 531 mots > 250')]
+[VERT] compte du registre muté → attendu C16 : [('C16', 'presentation', 'annonce 11 entrées ≠ registre 10')]
+[VERT] compte oracle muté → attendu C17 : [('C17', 'presentation', "l'annonce ne porte pas « 95 exécutés au contexte standard »")]
+[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 36')]
+[VERT] vague de titre périmée → attendu C19 : [('C19', 'presentation', 'titre « vague 19 » ≠ édition vague 28')]
+[VERT] DOI inconnu du registre → attendu C21 : [('C21', 'manuscrit', 'DOI inconnu du registre : 10.5281/zenodo.99999999')]
+[VERT] version anglaise périmée → attendu C22 : [('C22', 'manuscrit', '« specification v0.15.8 … accompanies » ≠ v0.15.18')]
+[VERT] statut Tamarin contredit → attendu C23 : [('C23', 'presentation', 'statut Tamarin contradictoire avec le registre')]
+[VERT] opérandes inversés → attendu C24 : [('C24', 'preuves', 'opérandes inversés (19,66/63,39) — ordre canonique attendu')]
+[VERT] verdict retourné (à la ligne du registre) → attendu C25 : [('C25', 'preuves', 'CIB-ADD-COUT-4500 : verdict « MANQUÉE » absent de sa ligne')]
+[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « NON DÉPLOYÉ » alors que le journal dit DÉPLOYÉ')]
+[VERT] statut partagé contredit (C26) → attendu C26 : [('C26', 'livre', "statut d'ancrage contredit le journal (DÉPLOYÉ) : « déploiement n'est pas fait »")]
+[VERT] compte d'arbres muté (C27) → attendu C27 : [('C27', 'specification', '« verifier 13 arbres » ≠ le sceau (14 arbres)')]
+[VERT] titre de vague dupliqué (C28) → attendu C28 : [('C28', 'specification', 'titre dupliqué : « Ce que change la v0.15.16 »')]
+[VERT] fragment français ressuscité (C29) → attendu C29 : [('C29', 'manuscrit', 'mot français dans le corps anglais : « rejoués »')]
+[VERT] le n= retiré d'une médiane publiée (C30) → attendu C30 : [('C30', 'manuscrit', 'la médiane « median 27.5 native tokens » publiée sans son n= à la portée de la phrase')]
+[VERT] la revendication sans scope (C31) → attendu C31 : [('C31', 'manuscrit', 'la revendication « presents the first system » sans scope ni source à la fenêtre')]
+[VERT] le ratio volontairement faux (C32) → attendu C32 : [('C32', 'preuves', "le ratio vitesse committé→généralisé (13.6) recomposé des registres n'est pas publié en ses formes ['13,6 ×'] — RATIO-RECOMPOSE")]
+[VERT] la médiane de session fautive ressuscitée (C33) → attendu C33 : [('C33', 'preuves', "la médiane v2 publiée (610,5) n'est pas la médiane recomposée de la session dédiée (609.5) — GAIN-RECOMPOSE")]
+[VERT] le gain non recomposé (C33) → attendu C33 : [('C33', 'preuves', 'le gain publié (17,7) ne se recompose pas des médianes (626.2 − 609.5 = 16.7) — GAIN-RECOMPOSE')]
+[VERT] la fonte non recomposée (C33) → attendu C33 : [('C33', 'preuves', 'la fonte publiée (79,5) ne se recompose pas de 364,5 − 286 — GAIN-RECOMPOSE')]
+[VERT] l'unité « c/octet » ressuscitée (C34) → attendu C34 : [('C34', 'preuves', "l'unité « c/octet » sans fréquence de référence nommée — la valeur recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE")]
+[VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
+[VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
+29/29
+
+==============================================================================
+LES DEUX REFUS DE LA PREMIÈRE PASSE DE L'ASSEMBLAGE — CAUSES CORRIGÉES, NOMMÉES
+==============================================================================
+La porte refusa d'abord deux classes (les registres avaient bougé depuis l'Entrée 487) :
+[REFUS] C25 preuves — CIB-EDIT-FAISAB : verdict « TENUE » absent de sa ligne
+[REFUS] C25 preuves — CIB-EDIT-AMORTI : verdict « TENUE » absent de sa ligne
+  → CAUSE : la re-mesure W31 (les Entrées 492/495) porta CIBLES.md aux verdicts TENUE —
+    la preuves v0.36.0 générée au 01/12 portait les lignes d'avant la re-mesure ;
+    CORRECTION : les pièces RÉGÉNÉRÉES aux lignes courantes du registre (le registre
+    précède la prose — la classe C25 le demande), l'ancre RFC 3161 RE-POSÉE sur les
+    pièces finales (jeton 3c7a8c08…, la seconde entrée au journal append-only — le
+    patron v0.35.0), le manuscrit/la spécification/le Livre RECONDUITS byte-byte.
+[REFUS] C8 manuscrit — changelog hors ordre à l'entrée 20 (0.34.0 après 0.33.0)
+  → CAUSE DOUBLE, corrigée aux DEUX sources : (1) l'entrée changelog v0.34.0 (posée à
+    l'Entrée 488) portait « 1 December 2026 » au mois complet — la convention du
+    changelog gelé est le mois abrégé (dix-neuf entrées d'antan) : CORRIGÉ à
+    main.tex ET à la constante CHANGELOG du générateur integrateur_v0340.py, le PDF
+    recompilé (tectonic, 34 pages — la seule différence de texte) ; (2) la classe C8
+    comparait les dates en ordre (jour, mois, année) au lieu de l'ordre chronologique
+    (année, mois, jour) — « 1 Dec » après « 26 Nov » fut refusé à tort (1 < 26 au
+    premier champ) : la faute latente ne tira jamais car les jours d'antan étaient
+    croissants ; CORRIGÉE au linter (la comparaison chronologique), l'épreuve ad hoc
+    vécue : la VRAIE inversion (v0.34.0 daté 25 Nov) REFUSÉE, l'ordre vrai ADMIS.

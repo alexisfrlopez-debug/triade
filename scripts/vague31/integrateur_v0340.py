@@ -142,7 +142,7 @@ FAITS.append("la note post-édition v0.34.0 posée (avant la note v0.31.0)")
 # ---------------------------------------------------------------------------
 # 4. L'ENTRÉE CHANGELOG v0.34.0
 # ---------------------------------------------------------------------------
-CHANGELOG = (r"\item v0.34.0 (1 December 2026) --- the twenty-ninth wave: the "
+CHANGELOG = (r"\item v0.34.0 (1 Dec 2026) --- the twenty-ninth wave: the "
              r"wave-30 campaigns enter the IMRAD core --- the cross-family "
              r"compression negative (17/18 vs.\ 7/18, Fisher $p=0.000945$, "
              r"amortised 743.4 vs.\ 2167.0) and the multi-machine constant-time "
