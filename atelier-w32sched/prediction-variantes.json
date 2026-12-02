@@ -1,0 +1,28 @@
+{
+ "ctr4-kar8-unroll1": {
+  "instructions": "43200",
+  "total_cycles": "25818",
+  "uops": "61800",
+  "rthroughput": "130.0",
+  "ipc": "1.67",
+  "ports": "-      -     219.02 31.99  89.50  89.50  8.00   160.00 11.99  6.00"
+ },
+ "ctr2-kar8-unroll2": {
+  "instructions": "86100",
+  "total_cycles": "56218",
+  "uops": "123300",
+  "rthroughput": "260.0",
+  "ipc": "1.53",
+  "ports": "-      -     394.01 67.00  177.00 177.00 16.00  363.99 18.00  16.00"
+ },
+ "ctr2-kar8-unroll4": {
+  "instructions": "171900",
+  "total_cycles": "112418",
+  "uops": "246300",
+  "rthroughput": "520.0",
+  "ipc": "1.53",
+  "ports": "-      -     788.01 133.00 354.00 354.00 32.00  727.99 34.00  32.00"
+ },
+ "_légende": "[2]=Port0 [3]=Port1 [4]=Port2 [5]=Port3 [6]=Port4 [7]=Port5 [8]=Port6 [9]=Port7 (cascadelake)",
+ "_note": "les copies d'analyse portent le label doublé du générateur dédoublonné (GNU as tolère, le parseur MC refuse) — les SOURCES INTACTES"
+}

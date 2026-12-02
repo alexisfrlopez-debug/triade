@@ -1,0 +1,1358 @@
+
+[0] Code Region - boucle_pli
+
+Iterations:        100
+Instructions:      43200
+Total Cycles:      28118
+Total uOps:        61800
+
+Dispatch Width:    6
+uOps Per Cycle:    2.20
+IPC:               1.54
+Block RThroughput: 130.0
+
+
+Cycles with backend pressure increase [ 81.71% ]
+Throughput Bottlenecks: 
+  Resource Pressure       [ 50.77% ]
+  - SKXPort0  [ 23.08% ]
+  - SKXPort1  [ 1.41% ]
+  - SKXPort2  [ 2.14% ]
+  - SKXPort3  [ 2.14% ]
+  - SKXPort5  [ 38.70% ]
+  - SKXPort6  [ 1.06% ]
+  Data Dependencies:      [ 49.73% ]
+  - Register Dependencies [ 49.73% ]
+  - Memory Dependencies   [ 0.00% ]
+
+Critical sequence based on the simulation:
+
+              Instruction                                 Dependency Information
+ +----< 0.    vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ |      1.    vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ +----> 2.    vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112] ## RESOURCE interference:  SKXPort5 [ probability: 99% ]
+ |      3.    vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ |      4.    vpxord	zmm1, zmm1, zmmword ptr [r12]
+ +----> 5.    vpxord	zmm2, zmm2, zmmword ptr [r12]     ## REGISTER dependency:  zmm2
+ |      6.    vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64]
+ +----> 7.    vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64] ## REGISTER dependency:  zmm2
+ |      8.    vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ +----> 9.    vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128] ## REGISTER dependency:  zmm2
+ |      10.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ +----> 11.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192] ## REGISTER dependency:  zmm2
+ |      12.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ +----> 13.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256] ## REGISTER dependency:  zmm2
+ |      14.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ +----> 15.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320] ## REGISTER dependency:  zmm2
+ |      16.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ +----> 17.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384] ## REGISTER dependency:  zmm2
+ |      18.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ +----> 19.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448] ## REGISTER dependency:  zmm2
+ |      20.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512]
+ +----> 21.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512] ## REGISTER dependency:  zmm2
+ |      22.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576]
+ +----> 23.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576] ## REGISTER dependency:  zmm2
+ |      24.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640]
+ +----> 25.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640] ## REGISTER dependency:  zmm2
+ |      26.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704]
+ |      27.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ |      28.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ |      29.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ |      30.   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ |      31.   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ |      32.   vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ |      33.   vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ |      34.   vpxord	zmm1, zmm1, zmmword ptr [r13]
+ |      35.   vmovdqu64	zmmword ptr [r14], zmm1
+ |      36.   vpxord	zmm2, zmm2, zmmword ptr [r13 + 64]
+ |      37.   vmovdqu64	zmmword ptr [r14 + 64], zmm2
+ |      38.   vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ |      39.   vpshufb	zmm6, zmm5, zmm6
+ |      40.   vpsrlw	zmm7, zmm1, 4
+ |      41.   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      42.   vpshufb	zmm7, zmm5, zmm7
+ |      43.   vpsllw	zmm1, zmm6, 4
+ |      44.   vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ |      45.   vpord	zmm1, zmm1, zmm7
+ |      46.   vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ |      47.   vpshufb	zmm6, zmm5, zmm6
+ |      48.   vpsrlw	zmm7, zmm2, 4
+ |      49.   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      50.   vpshufb	zmm7, zmm5, zmm7
+ |      51.   vpsllw	zmm2, zmm6, 4
+ |      52.   vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ |      53.   vpord	zmm2, zmm2, zmm7
+ |      54.   vmovdqu64	zmm8, zmmword ptr [r10 + 1536]
+ |      55.   vunpcklpd	zmm6, zmm1, zmm1
+ |      56.   vunpckhpd	zmm7, zmm1, zmm1
+ |      57.   vpxord	zmm6, zmm6, zmm7
+ |      58.   vunpcklpd	zmm9, zmm8, zmm8
+ |      59.   vunpckhpd	zmm10, zmm8, zmm8
+ |      60.   vpxord	zmm9, zmm9, zmm10
+ |      61.   vpclmulqdq	zmm11, zmm1, zmm8, 0
+ |      62.   vpclmulqdq	zmm12, zmm1, zmm8, 17
+ |      63.   vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      64.   vpxord	zmm13, zmm13, zmm11
+ |      65.   vpxord	zmm13, zmm13, zmm12
+ |      66.   vpslldq	zmm14, zmm13, 8
+ |      67.   vpxord	zmm16, zmm16, zmm11
+ |      68.   vpxord	zmm16, zmm16, zmm14
+ |      69.   vpsrldq	zmm14, zmm13, 8
+ |      70.   vpxord	zmm17, zmm17, zmm12
+ |      71.   vpxord	zmm17, zmm17, zmm14
+ |      72.   vmovdqu64	zmm8, zmmword ptr [r10 + 1600]
+ |      73.   vunpcklpd	zmm6, zmm2, zmm2
+ |      74.   vunpckhpd	zmm7, zmm2, zmm2
+ |      75.   vpxord	zmm6, zmm6, zmm7
+ |      76.   vunpcklpd	zmm9, zmm8, zmm8
+ |      77.   vunpckhpd	zmm10, zmm8, zmm8
+ |      78.   vpxord	zmm9, zmm9, zmm10
+ |      79.   vpclmulqdq	zmm11, zmm2, zmm8, 0
+ |      80.   vpclmulqdq	zmm12, zmm2, zmm8, 17
+ |      81.   vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      82.   vpxord	zmm13, zmm13, zmm11
+ |      83.   vpxord	zmm13, zmm13, zmm12
+ |      84.   vpslldq	zmm14, zmm13, 8
+ |      85.   vpxord	zmm16, zmm16, zmm11
+ |      86.   vpxord	zmm16, zmm16, zmm14
+ |      87.   vpsrldq	zmm14, zmm13, 8
+ |      88.   vpxord	zmm17, zmm17, zmm12
+ |      89.   vpxord	zmm17, zmm17, zmm14
+ |      90.   vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112]
+ |      91.   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ |      92.   vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112]
+ |      93.   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ |      94.   vpxord	zmm3, zmm3, zmmword ptr [r12]
+ +----> 95.   vpxord	zmm4, zmm4, zmmword ptr [r12]     ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ |      96.   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64]
+ +----> 97.   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64] ## REGISTER dependency:  zmm4
+ |      98.   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ +----> 99.   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128] ## REGISTER dependency:  zmm4
+ |      100.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ +----> 101.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192] ## REGISTER dependency:  zmm4
+ |      102.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ +----> 103.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256] ## REGISTER dependency:  zmm4
+ |      104.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ +----> 105.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320] ## REGISTER dependency:  zmm4
+ |      106.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ +----> 107.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384] ## REGISTER dependency:  zmm4
+ |      108.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ +----> 109.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448] ## REGISTER dependency:  zmm4
+ +----> 110.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512] ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ |      111.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512]
+ +----> 112.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576] ## REGISTER dependency:  zmm3
+ |      113.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576]
+ +----> 114.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640] ## REGISTER dependency:  zmm3
+ |      115.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640]
+ +----> 116.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704] ## REGISTER dependency:  zmm3
+ |      117.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704]
+ +----> 118.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768] ## REGISTER dependency:  zmm3
+ |      119.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768]
+ +----> 120.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832] ## REGISTER dependency:  zmm3
+ |      121.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832]
+ +----> 122.  vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896] ## REGISTER dependency:  zmm3
+ |      123.  vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896]
+ |      124.  vpxord	zmm3, zmm3, zmmword ptr [r13 + 128]
+ |      125.  vmovdqu64	zmmword ptr [r14 + 128], zmm3
+ |      126.  vpxord	zmm4, zmm4, zmmword ptr [r13 + 192]
+ |      127.  vmovdqu64	zmmword ptr [r14 + 192], zmm4
+ |      128.  vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ |      129.  vpshufb	zmm6, zmm5, zmm6
+ |      130.  vpsrlw	zmm7, zmm3, 4
+ |      131.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      132.  vpshufb	zmm7, zmm5, zmm7
+ |      133.  vpsllw	zmm3, zmm6, 4
+ |      134.  vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ |      135.  vpord	zmm3, zmm3, zmm7
+ |      136.  vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ |      137.  vpshufb	zmm6, zmm5, zmm6
+ |      138.  vpsrlw	zmm7, zmm4, 4
+ |      139.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      140.  vpshufb	zmm7, zmm5, zmm7
+ |      141.  vpsllw	zmm4, zmm6, 4
+ |      142.  vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+ |      143.  vpord	zmm4, zmm4, zmm7
+ |      144.  vmovdqu64	zmm8, zmmword ptr [r10 + 1664]
+ |      145.  vunpcklpd	zmm6, zmm3, zmm3
+ |      146.  vunpckhpd	zmm7, zmm3, zmm3
+ |      147.  vpxord	zmm6, zmm6, zmm7
+ |      148.  vunpcklpd	zmm9, zmm8, zmm8
+ |      149.  vunpckhpd	zmm10, zmm8, zmm8
+ |      150.  vpxord	zmm9, zmm9, zmm10
+ |      151.  vpclmulqdq	zmm11, zmm3, zmm8, 0
+ |      152.  vpclmulqdq	zmm12, zmm3, zmm8, 17
+ |      153.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      154.  vpxord	zmm13, zmm13, zmm11
+ |      155.  vpxord	zmm13, zmm13, zmm12
+ |      156.  vpslldq	zmm14, zmm13, 8
+ |      157.  vpxord	zmm16, zmm16, zmm11
+ |      158.  vpxord	zmm16, zmm16, zmm14
+ |      159.  vpsrldq	zmm14, zmm13, 8
+ |      160.  vpxord	zmm17, zmm17, zmm12
+ |      161.  vpxord	zmm17, zmm17, zmm14
+ |      162.  vmovdqu64	zmm8, zmmword ptr [r10 + 1728]
+ |      163.  vunpcklpd	zmm6, zmm4, zmm4
+ |      164.  vunpckhpd	zmm7, zmm4, zmm4
+ |      165.  vpxord	zmm6, zmm6, zmm7
+ |      166.  vunpcklpd	zmm9, zmm8, zmm8
+ |      167.  vunpckhpd	zmm10, zmm8, zmm8
+ |      168.  vpxord	zmm9, zmm9, zmm10
+ |      169.  vpclmulqdq	zmm11, zmm4, zmm8, 0
+ |      170.  vpclmulqdq	zmm12, zmm4, zmm8, 17
+ |      171.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      172.  vpxord	zmm13, zmm13, zmm11
+ |      173.  vpxord	zmm13, zmm13, zmm12
+ |      174.  vpslldq	zmm14, zmm13, 8
+ |      175.  vpxord	zmm16, zmm16, zmm11
+ |      176.  vpxord	zmm16, zmm16, zmm14
+ |      177.  vpsrldq	zmm14, zmm13, 8
+ |      178.  vpxord	zmm17, zmm17, zmm12
+ |      179.  vpxord	zmm17, zmm17, zmm14
+ |      180.  vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ |      181.  vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ |      182.  vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112]
+ |      183.  vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ |      184.  vpxord	zmm1, zmm1, zmmword ptr [r12]
+ |      185.  vpxord	zmm2, zmm2, zmmword ptr [r12]
+ +----> 186.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64] ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ +----> 187.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64] ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ |      188.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ +----> 189.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128] ## REGISTER dependency:  zmm2
+ |      190.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ +----> 191.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192] ## REGISTER dependency:  zmm2
+ |      192.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ +----> 193.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256] ## REGISTER dependency:  zmm2
+ |      194.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ +----> 195.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320] ## REGISTER dependency:  zmm2
+ |      196.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ +----> 197.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384] ## REGISTER dependency:  zmm2
+ |      198.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ +----> 199.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448] ## REGISTER dependency:  zmm2
+ +----> 200.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512] ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ |      201.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512]
+ +----> 202.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576] ## REGISTER dependency:  zmm1
+ |      203.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576]
+ +----> 204.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640] ## REGISTER dependency:  zmm1
+ |      205.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640]
+ +----> 206.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704] ## REGISTER dependency:  zmm1
+ |      207.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ |      208.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ |      209.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ |      210.  vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ |      211.  vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ |      212.  vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ |      213.  vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ |      214.  vpxord	zmm1, zmm1, zmmword ptr [r13 + 256]
+ |      215.  vmovdqu64	zmmword ptr [r14 + 256], zmm1
+ |      216.  vpxord	zmm2, zmm2, zmmword ptr [r13 + 320]
+ |      217.  vmovdqu64	zmmword ptr [r14 + 320], zmm2
+ |      218.  vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ |      219.  vpshufb	zmm6, zmm5, zmm6
+ |      220.  vpsrlw	zmm7, zmm1, 4
+ |      221.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      222.  vpshufb	zmm7, zmm5, zmm7
+ |      223.  vpsllw	zmm1, zmm6, 4
+ |      224.  vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ |      225.  vpord	zmm1, zmm1, zmm7
+ |      226.  vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ |      227.  vpshufb	zmm6, zmm5, zmm6
+ |      228.  vpsrlw	zmm7, zmm2, 4
+ |      229.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      230.  vpshufb	zmm7, zmm5, zmm7
+ |      231.  vpsllw	zmm2, zmm6, 4
+ |      232.  vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ |      233.  vpord	zmm2, zmm2, zmm7
+ |      234.  vmovdqu64	zmm8, zmmword ptr [r10 + 1792]
+ |      235.  vunpcklpd	zmm6, zmm1, zmm1
+ |      236.  vunpckhpd	zmm7, zmm1, zmm1
+ |      237.  vpxord	zmm6, zmm6, zmm7
+ |      238.  vunpcklpd	zmm9, zmm8, zmm8
+ |      239.  vunpckhpd	zmm10, zmm8, zmm8
+ |      240.  vpxord	zmm9, zmm9, zmm10
+ |      241.  vpclmulqdq	zmm11, zmm1, zmm8, 0
+ |      242.  vpclmulqdq	zmm12, zmm1, zmm8, 17
+ |      243.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      244.  vpxord	zmm13, zmm13, zmm11
+ |      245.  vpxord	zmm13, zmm13, zmm12
+ |      246.  vpslldq	zmm14, zmm13, 8
+ |      247.  vpxord	zmm16, zmm16, zmm11
+ |      248.  vpxord	zmm16, zmm16, zmm14
+ |      249.  vpsrldq	zmm14, zmm13, 8
+ |      250.  vpxord	zmm17, zmm17, zmm12
+ |      251.  vpxord	zmm17, zmm17, zmm14
+ |      252.  vmovdqu64	zmm8, zmmword ptr [r10 + 1856]
+ |      253.  vunpcklpd	zmm6, zmm2, zmm2
+ |      254.  vunpckhpd	zmm7, zmm2, zmm2
+ |      255.  vpxord	zmm6, zmm6, zmm7
+ |      256.  vunpcklpd	zmm9, zmm8, zmm8
+ |      257.  vunpckhpd	zmm10, zmm8, zmm8
+ |      258.  vpxord	zmm9, zmm9, zmm10
+ |      259.  vpclmulqdq	zmm11, zmm2, zmm8, 0
+ |      260.  vpclmulqdq	zmm12, zmm2, zmm8, 17
+ |      261.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+ |      262.  vpxord	zmm13, zmm13, zmm11
+ |      263.  vpxord	zmm13, zmm13, zmm12
+ |      264.  vpslldq	zmm14, zmm13, 8
+ |      265.  vpxord	zmm16, zmm16, zmm11
+ |      266.  vpxord	zmm16, zmm16, zmm14
+ |      267.  vpsrldq	zmm14, zmm13, 8
+ |      268.  vpxord	zmm17, zmm17, zmm12
+ |      269.  vpxord	zmm17, zmm17, zmm14
+ +----> 270.  vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112] ## RESOURCE interference:  SKXPort2 [ probability: 50% ]
+ |      271.  vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ +----> 272.  vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112] ## RESOURCE interference:  SKXPort5 [ probability: 100% ]
+ +----> 273.  vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176] ## RESOURCE interference:  SKXPort2 [ probability: 50% ]
+ +----> 274.  vpxord	zmm3, zmm3, zmmword ptr [r12]     ## RESOURCE interference:  SKXPort3 [ probability: 50% ]
+ |      275.  vpxord	zmm4, zmm4, zmmword ptr [r12]
+ +----> 276.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64] ## REGISTER dependency:  zmm3
+ +----> 277.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64] ## RESOURCE interference:  SKXPort0 [ probability: 100% ]
+ |      278.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ +----> 279.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128] ## REGISTER dependency:  zmm4
+ |      280.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ +----> 281.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192] ## REGISTER dependency:  zmm4
+ |      282.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ +----> 283.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256] ## REGISTER dependency:  zmm4
+ |      284.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ +----> 285.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320] ## REGISTER dependency:  zmm4
+ |      286.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ +----> 287.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384] ## REGISTER dependency:  zmm4
+ |      288.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ +----> 289.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448] ## REGISTER dependency:  zmm4
+ |      290.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512]
+ +----> 291.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512] ## REGISTER dependency:  zmm4
+ |      292.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576]
+ +----> 293.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576] ## REGISTER dependency:  zmm4
+ |      294.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640]
+ +----> 295.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640] ## REGISTER dependency:  zmm4
+ |      296.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704]
+ +----> 297.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704] ## REGISTER dependency:  zmm4
+ |      298.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768]
+ +----> 299.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768] ## REGISTER dependency:  zmm4
+ |      300.  vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832]
+ +----> 301.  vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832] ## REGISTER dependency:  zmm4
+ |      302.  vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896]
+ +----> 303.  vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896] ## REGISTER dependency:  zmm4
+ |      304.  vpxord	zmm3, zmm3, zmmword ptr [r13 + 384]
+ |      305.  vmovdqu64	zmmword ptr [r14 + 384], zmm3
+ +----> 306.  vpxord	zmm4, zmm4, zmmword ptr [r13 + 448] ## REGISTER dependency:  zmm4
+ |      307.  vmovdqu64	zmmword ptr [r14 + 448], zmm4
+ |      308.  vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ |      309.  vpshufb	zmm6, zmm5, zmm6
+ |      310.  vpsrlw	zmm7, zmm3, 4
+ |      311.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ |      312.  vpshufb	zmm7, zmm5, zmm7
+ |      313.  vpsllw	zmm3, zmm6, 4
+ |      314.  vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ |      315.  vpord	zmm3, zmm3, zmm7
+ |      316.  vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ |      317.  vpshufb	zmm6, zmm5, zmm6
+ +----> 318.  vpsrlw	zmm7, zmm4, 4                     ## REGISTER dependency:  zmm4
+        319.  vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+        320.  vpshufb	zmm7, zmm5, zmm7
+        321.  vpsllw	zmm4, zmm6, 4
+        322.  vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+        323.  vpord	zmm4, zmm4, zmm7
+        324.  vmovdqu64	zmm8, zmmword ptr [r10 + 1920]
+        325.  vunpcklpd	zmm6, zmm3, zmm3
+        326.  vunpckhpd	zmm7, zmm3, zmm3
+        327.  vpxord	zmm6, zmm6, zmm7
+        328.  vunpcklpd	zmm9, zmm8, zmm8
+        329.  vunpckhpd	zmm10, zmm8, zmm8
+        330.  vpxord	zmm9, zmm9, zmm10
+        331.  vpclmulqdq	zmm11, zmm3, zmm8, 0
+        332.  vpclmulqdq	zmm12, zmm3, zmm8, 17
+        333.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+        334.  vpxord	zmm13, zmm13, zmm11
+        335.  vpxord	zmm13, zmm13, zmm12
+        336.  vpslldq	zmm14, zmm13, 8
+        337.  vpxord	zmm16, zmm16, zmm11
+        338.  vpxord	zmm16, zmm16, zmm14
+        339.  vpsrldq	zmm14, zmm13, 8
+        340.  vpxord	zmm17, zmm17, zmm12
+        341.  vpxord	zmm17, zmm17, zmm14
+        342.  vmovdqu64	zmm8, zmmword ptr [r10 + 1984]
+        343.  vunpcklpd	zmm6, zmm4, zmm4
+        344.  vunpckhpd	zmm7, zmm4, zmm4
+        345.  vpxord	zmm6, zmm6, zmm7
+        346.  vunpcklpd	zmm9, zmm8, zmm8
+        347.  vunpckhpd	zmm10, zmm8, zmm8
+        348.  vpxord	zmm9, zmm9, zmm10
+        349.  vpclmulqdq	zmm11, zmm4, zmm8, 0
+        350.  vpclmulqdq	zmm12, zmm4, zmm8, 17
+        351.  vpclmulqdq	zmm13, zmm6, zmm9, 0
+        352.  vpxord	zmm13, zmm13, zmm11
+        353.  vpxord	zmm13, zmm13, zmm12
+        354.  vpslldq	zmm14, zmm13, 8
+        355.  vpxord	zmm16, zmm16, zmm11
+        356.  vpxord	zmm16, zmm16, zmm14
+        357.  vpsrldq	zmm14, zmm13, 8
+        358.  vpxord	zmm17, zmm17, zmm12
+        359.  vpxord	zmm17, zmm17, zmm14
+        360.  vextracti32x4	xmm6, zmm16, 0
+        361.  vextracti32x4	xmm7, zmm16, 1
+        362.  vextracti32x4	xmm8, zmm16, 2
+        363.  vextracti32x4	xmm9, zmm16, 3
+        364.  vpxord	xmm6, xmm6, xmm7
+        365.  vpxord	xmm8, xmm8, xmm9
+        366.  vpxord	xmm6, xmm6, xmm8
+        367.  vextracti32x4	xmm10, zmm17, 0
+        368.  vextracti32x4	xmm11, zmm17, 1
+        369.  vextracti32x4	xmm12, zmm17, 2
+        370.  vextracti32x4	xmm13, zmm17, 3
+        371.  vpxord	xmm10, xmm10, xmm11
+        372.  vpxord	xmm12, xmm12, xmm13
+        373.  vpxord	xmm7, xmm10, xmm12
+        374.  vmovdqu64	xmm8, xmmword ptr [r10 + 1472]
+        375.  vunpcklpd	xmm9, xmm15, xmm15
+        376.  vunpckhpd	xmm11, xmm15, xmm15
+        377.  vpxord	xmm9, xmm9, xmm11
+        378.  vunpcklpd	xmm10, xmm8, xmm8
+        379.  vunpckhpd	xmm12, xmm8, xmm8
+        380.  vpxord	xmm10, xmm10, xmm12
+        381.  vpclmulqdq	xmm13, xmm15, xmm8, 0
+        382.  vpclmulqdq	xmm14, xmm15, xmm8, 17
+        383.  vpclmulqdq	xmm1, xmm9, xmm10, 0
+        384.  vpxord	xmm1, xmm1, xmm13
+        385.  vpxord	xmm1, xmm1, xmm14
+        386.  vpslldq	xmm2, xmm1, 8
+        387.  vpxord	xmm2, xmm2, xmm13
+        388.  vpsrldq	xmm3, xmm1, 8
+        389.  vpxord	xmm3, xmm3, xmm14
+        390.  vpxord	xmm6, xmm6, xmm2
+        391.  vpxord	xmm7, xmm7, xmm3
+        392.  vmovq	rax, xmm7
+        393.  vpextrq	rcx, xmm7, 1
+        394.  mov	rdx, rcx
+        395.  shr	rdx, 63
+        396.  xor	rax, rdx
+        397.  mov	rdx, rcx
+        398.  shr	rdx, 62
+        399.  xor	rax, rdx
+        400.  mov	rdx, rcx
+        401.  shr	rdx, 57
+        402.  xor	rax, rdx
+        403.  mov	r8, rcx
+        404.  shld	r8, rax, 1
+        405.  mov	r9, rcx
+        406.  shld	r9, rax, 2
+        407.  mov	rdx, rcx
+        408.  shld	rdx, rax, 7
+        409.  xor	r8, r9
+        410.  xor	r8, rdx
+        411.  xor	r8, rcx
+        412.  mov	rdx, rax
+        413.  shl	rdx
+        414.  mov	r9, rax
+        415.  shl	r9, 2
+        416.  mov	r11, rax
+        417.  shl	r11, 7
+        418.  xor	rdx, r9
+        419.  xor	rdx, r11
+        420.  xor	rdx, rax
+        421.  vmovq	xmm15, rdx
+        422.  vmovq	xmm4, r8
+        423.  vpunpcklqdq	xmm15, xmm15, xmm4
+        424.  vpxord	xmm15, xmm15, xmm6
+        425.  vpxord	zmm16, zmm16, zmm16
+        426.  vpxord	zmm17, zmm17, zmm17
+        427.  add	r13, 512
+        428.  add	r14, 512
+        429.  inc	r15
+        430.  cmp	r15, 8
+        431.  jb	.boucle_pli
+
+
+Instruction Info:
+[1]: #uOps
+[2]: Latency
+[3]: RThroughput
+[4]: MayLoad
+[5]: MayStore
+[6]: HasSideEffects (U)
+
+[1]    [2]    [3]    [4]    [5]    [6]    Instructions:
+ 2      8     1.00    *                   vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     1.00    *                   vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     0.50    *                   vpxord	zmm1, zmm1, zmmword ptr [r12]
+ 2      8     0.50    *                   vpxord	zmm2, zmm2, zmmword ptr [r12]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ 2      10    1.00    *                   vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ 2      8     0.50    *                   vpxord	zmm1, zmm1, zmmword ptr [r13]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14], zmm1
+ 2      8     0.50    *                   vpxord	zmm2, zmm2, zmmword ptr [r13 + 64]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 64], zmm2
+ 2      8     0.50    *                   vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm1, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm1, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm1, zmm1, zmm7
+ 2      8     0.50    *                   vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm2, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm2, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm2, zmm2, zmm7
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1536]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm1, zmm1
+ 1      1     1.00                        vunpckhpd	zmm7, zmm1, zmm1
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm1, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm1, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1600]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm2, zmm2
+ 1      1     1.00                        vunpckhpd	zmm7, zmm2, zmm2
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm2, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm2, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     1.00    *                   vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     1.00    *                   vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     0.50    *                   vpxord	zmm3, zmm3, zmmword ptr [r12]
+ 2      8     0.50    *                   vpxord	zmm4, zmm4, zmmword ptr [r12]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896]
+ 2      10    1.00    *                   vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896]
+ 2      8     0.50    *                   vpxord	zmm3, zmm3, zmmword ptr [r13 + 128]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 128], zmm3
+ 2      8     0.50    *                   vpxord	zmm4, zmm4, zmmword ptr [r13 + 192]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 192], zmm4
+ 2      8     0.50    *                   vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm3, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm3, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm3, zmm3, zmm7
+ 2      8     0.50    *                   vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm4, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm4, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm4, zmm4, zmm7
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1664]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm3, zmm3
+ 1      1     1.00                        vunpckhpd	zmm7, zmm3, zmm3
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm3, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm3, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1728]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm4, zmm4
+ 1      1     1.00                        vunpckhpd	zmm7, zmm4, zmm4
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm4, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm4, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     1.00    *                   vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     1.00    *                   vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     0.50    *                   vpxord	zmm1, zmm1, zmmword ptr [r12]
+ 2      8     0.50    *                   vpxord	zmm2, zmm2, zmmword ptr [r12]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ 2      10    1.00    *                   vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ 2      8     0.50    *                   vpxord	zmm1, zmm1, zmmword ptr [r13 + 256]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 256], zmm1
+ 2      8     0.50    *                   vpxord	zmm2, zmm2, zmmword ptr [r13 + 320]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 320], zmm2
+ 2      8     0.50    *                   vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm1, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm1, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm1, zmm1, zmm7
+ 2      8     0.50    *                   vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm2, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm2, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm2, zmm2, zmm7
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1792]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm1, zmm1
+ 1      1     1.00                        vunpckhpd	zmm7, zmm1, zmm1
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm1, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm1, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1856]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm2, zmm2
+ 1      1     1.00                        vunpckhpd	zmm7, zmm2, zmm2
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm2, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm2, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     1.00    *                   vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     1.00    *                   vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112]
+ 2      8     0.50    *                   vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ 2      8     0.50    *                   vpxord	zmm3, zmm3, zmmword ptr [r12]
+ 2      8     0.50    *                   vpxord	zmm4, zmm4, zmmword ptr [r12]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768]
+ 2      10    1.00    *                   vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832]
+ 2      10    1.00    *                   vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896]
+ 2      10    1.00    *                   vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896]
+ 2      8     0.50    *                   vpxord	zmm3, zmm3, zmmword ptr [r13 + 384]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 384], zmm3
+ 2      8     0.50    *                   vpxord	zmm4, zmm4, zmmword ptr [r13 + 448]
+ 2      1     1.00           *            vmovdqu64	zmmword ptr [r14 + 448], zmm4
+ 2      8     0.50    *                   vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm3, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm3, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm3, zmm3, zmm7
+ 2      8     0.50    *                   vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm6, zmm5, zmm6
+ 1      1     1.00                        vpsrlw	zmm7, zmm4, 4
+ 2      8     0.50    *                   vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ 1      1     1.00                        vpshufb	zmm7, zmm5, zmm7
+ 1      1     1.00                        vpsllw	zmm4, zmm6, 4
+ 2      8     0.50    *                   vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+ 1      1     0.50                        vpord	zmm4, zmm4, zmm7
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1920]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm3, zmm3
+ 1      1     1.00                        vunpckhpd	zmm7, zmm3, zmm3
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm3, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm3, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 2      8     0.50    *                   vmovdqu64	zmm8, zmmword ptr [r10 + 1984]
+ 1      1     1.00                        vunpcklpd	zmm6, zmm4, zmm4
+ 1      1     1.00                        vunpckhpd	zmm7, zmm4, zmm4
+ 1      1     0.50                        vpxord	zmm6, zmm6, zmm7
+ 1      1     1.00                        vunpcklpd	zmm9, zmm8, zmm8
+ 1      1     1.00                        vunpckhpd	zmm10, zmm8, zmm8
+ 1      1     0.50                        vpxord	zmm9, zmm9, zmm10
+ 1      6     1.00                        vpclmulqdq	zmm11, zmm4, zmm8, 0
+ 1      6     1.00                        vpclmulqdq	zmm12, zmm4, zmm8, 17
+ 1      6     1.00                        vpclmulqdq	zmm13, zmm6, zmm9, 0
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm11
+ 1      1     0.50                        vpxord	zmm13, zmm13, zmm12
+ 1      1     1.00                        vpslldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm11
+ 1      1     0.50                        vpxord	zmm16, zmm16, zmm14
+ 1      1     1.00                        vpsrldq	zmm14, zmm13, 8
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm12
+ 1      1     0.50                        vpxord	zmm17, zmm17, zmm14
+ 1      3     1.00                        vextracti32x4	xmm6, zmm16, 0
+ 1      3     1.00                        vextracti32x4	xmm7, zmm16, 1
+ 1      3     1.00                        vextracti32x4	xmm8, zmm16, 2
+ 1      3     1.00                        vextracti32x4	xmm9, zmm16, 3
+ 1      1     0.33                        vpxord	xmm6, xmm6, xmm7
+ 1      1     0.33                        vpxord	xmm8, xmm8, xmm9
+ 1      1     0.33                        vpxord	xmm6, xmm6, xmm8
+ 1      3     1.00                        vextracti32x4	xmm10, zmm17, 0
+ 1      3     1.00                        vextracti32x4	xmm11, zmm17, 1
+ 1      3     1.00                        vextracti32x4	xmm12, zmm17, 2
+ 1      3     1.00                        vextracti32x4	xmm13, zmm17, 3
+ 1      1     0.33                        vpxord	xmm10, xmm10, xmm11
+ 1      1     0.33                        vpxord	xmm12, xmm12, xmm13
+ 1      1     0.33                        vpxord	xmm7, xmm10, xmm12
+ 2      7     0.50    *                   vmovdqu64	xmm8, xmmword ptr [r10 + 1472]
+ 1      1     1.00                        vunpcklpd	xmm9, xmm15, xmm15
+ 1      1     1.00                        vunpckhpd	xmm11, xmm15, xmm15
+ 1      1     0.33                        vpxord	xmm9, xmm9, xmm11
+ 1      1     1.00                        vunpcklpd	xmm10, xmm8, xmm8
+ 1      1     1.00                        vunpckhpd	xmm12, xmm8, xmm8
+ 1      1     0.33                        vpxord	xmm10, xmm10, xmm12
+ 1      6     1.00                        vpclmulqdq	xmm13, xmm15, xmm8, 0
+ 1      6     1.00                        vpclmulqdq	xmm14, xmm15, xmm8, 17
+ 1      6     1.00                        vpclmulqdq	xmm1, xmm9, xmm10, 0
+ 1      1     0.33                        vpxord	xmm1, xmm1, xmm13
+ 1      1     0.33                        vpxord	xmm1, xmm1, xmm14
+ 1      1     1.00                        vpslldq	xmm2, xmm1, 8
+ 1      1     0.33                        vpxord	xmm2, xmm2, xmm13
+ 1      1     1.00                        vpsrldq	xmm3, xmm1, 8
+ 1      1     0.33                        vpxord	xmm3, xmm3, xmm14
+ 1      1     0.33                        vpxord	xmm6, xmm6, xmm2
+ 1      1     0.33                        vpxord	xmm7, xmm7, xmm3
+ 1      2     1.00                        vmovq	rax, xmm7
+ 2      3     1.00                        vpextrq	rcx, xmm7, 1
+ 1      1     0.25                        mov	rdx, rcx
+ 1      1     0.50                        shr	rdx, 63
+ 1      1     0.25                        xor	rax, rdx
+ 1      1     0.25                        mov	rdx, rcx
+ 1      1     0.50                        shr	rdx, 62
+ 1      1     0.25                        xor	rax, rdx
+ 1      1     0.25                        mov	rdx, rcx
+ 1      1     0.50                        shr	rdx, 57
+ 1      1     0.25                        xor	rax, rdx
+ 1      1     0.25                        mov	r8, rcx
+ 1      3     1.00                        shld	r8, rax, 1
+ 1      1     0.25                        mov	r9, rcx
+ 1      3     1.00                        shld	r9, rax, 2
+ 1      1     0.25                        mov	rdx, rcx
+ 1      3     1.00                        shld	rdx, rax, 7
+ 1      1     0.25                        xor	r8, r9
+ 1      1     0.25                        xor	r8, rdx
+ 1      1     0.25                        xor	r8, rcx
+ 1      1     0.25                        mov	rdx, rax
+ 1      1     0.50                        shl	rdx
+ 1      1     0.25                        mov	r9, rax
+ 1      1     0.50                        shl	r9, 2
+ 1      1     0.25                        mov	r11, rax
+ 1      1     0.50                        shl	r11, 7
+ 1      1     0.25                        xor	rdx, r9
+ 1      1     0.25                        xor	rdx, r11
+ 1      1     0.25                        xor	rdx, rax
+ 1      1     1.00                        vmovq	xmm15, rdx
+ 1      1     1.00                        vmovq	xmm4, r8
+ 1      1     1.00                        vpunpcklqdq	xmm15, xmm15, xmm4
+ 1      1     0.33                        vpxord	xmm15, xmm15, xmm6
+ 1      0     0.17                        vpxord	zmm16, zmm16, zmm16
+ 1      0     0.17                        vpxord	zmm17, zmm17, zmm17
+ 1      1     0.25                        add	r13, 512
+ 1      1     0.25                        add	r14, 512
+ 1      1     0.25                        inc	r15
+ 1      1     0.25                        cmp	r15, 8
+ 1      1     0.50                        jb	.boucle_pli
+
+
+Resources:
+[0]   - SKXDivider
+[1]   - SKXFPDivider
+[2]   - SKXPort0
+[3]   - SKXPort1
+[4]   - SKXPort2
+[5]   - SKXPort3
+[6]   - SKXPort4
+[7]   - SKXPort5
+[8]   - SKXPort6
+[9]   - SKXPort7
+
+
+Resource pressure per iteration:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8]    [9]    
+ -      -     197.01 34.00  88.50  88.50  8.00   181.99 10.00  8.00   
+
+Resource pressure by instruction:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8]    [9]    Instructions:
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ -      -     0.99   0.01   0.51   0.49    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -      -      -     0.49   0.51    -     1.00    -      -     vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112]
+ -      -     0.01   0.99   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -     0.01    -     0.50   0.50    -     0.99    -      -     vpxord	zmm1, zmm1, zmmword ptr [r12]
+ -      -     0.99    -     0.50   0.50    -     0.01    -      -     vpxord	zmm2, zmm2, zmmword ptr [r12]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.49   0.51    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.51   0.49    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.49   0.51    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm1, zmm1, zmmword ptr [r13]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14], zmm1
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm2, zmm2, zmmword ptr [r13 + 64]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 64], zmm2
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm1, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm1, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ -      -      -      -      -      -      -     1.00    -      -     vpord	zmm1, zmm1, zmm7
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm2, 4
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm2, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ -      -      -      -      -      -      -     1.00    -      -     vpord	zmm2, zmm2, zmm7
+ -      -      -     1.00   0.51   0.49    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1536]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm1, zmm1
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm1, zmm1
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm1, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm1, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1600]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm2, zmm2
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm2, zmm2
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm2, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm2, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm3, zmm3, zmmword ptr [r12]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm4, zmm4, zmmword ptr [r12]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm3, zmm3, zmmword ptr [r13 + 128]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 128], zmm3
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm4, zmm4, zmmword ptr [r13 + 192]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 192], zmm4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm3, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm3, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ -      -      -      -      -      -      -     1.00    -      -     vpord	zmm3, zmm3, zmm7
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm4, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm4, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+ -      -     1.00    -      -      -      -      -      -      -     vpord	zmm4, zmm4, zmm7
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1664]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm3, zmm3
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm3, zmm3
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm3, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm3, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm11
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1728]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm4, zmm4
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm4, zmm4
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm4, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm4, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm11
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm1, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm2, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vpxord	zmm1, zmm1, zmmword ptr [r12]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm2, zmm2, zmmword ptr [r12]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm1, zmm1, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm2, zmm2, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm1, zmm1, zmmword ptr [r12 + 896]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm2, zmm2, zmmword ptr [r12 + 896]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm1, zmm1, zmmword ptr [r13 + 256]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 256], zmm1
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm2, zmm2, zmmword ptr [r13 + 320]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 320], zmm2
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm1, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm1, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm1, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm1, zmm1, zmmword ptr [r10 + 2304]
+ -      -      -      -      -      -      -     1.00    -      -     vpord	zmm1, zmm1, zmm7
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm2, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm2, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm2, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm2, zmm2, zmmword ptr [r10 + 2304]
+ -      -     1.00    -      -      -      -      -      -      -     vpord	zmm2, zmm2, zmm7
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1792]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm1, zmm1
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm1, zmm1
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm1, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm1, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1856]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm2, zmm2
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm2, zmm2
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm2, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm2, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm3, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpshufb	zmm4, zmm0, zmmword ptr [r10 + 2112]
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vpaddd	zmm0, zmm0, zmmword ptr [r10 + 2176]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vpxord	zmm3, zmm3, zmmword ptr [r12]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm4, zmm4, zmmword ptr [r12]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 64]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 128]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 192]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 256]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 320]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 384]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 448]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 512]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 576]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 640]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 704]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 768]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm3, zmm3, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenc	zmm4, zmm4, zmmword ptr [r12 + 832]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm3, zmm3, zmmword ptr [r12 + 896]
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vaesenclast	zmm4, zmm4, zmmword ptr [r12 + 896]
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm3, zmm3, zmmword ptr [r13 + 384]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 384], zmm3
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpxord	zmm4, zmm4, zmmword ptr [r13 + 448]
+ -      -      -      -      -      -     1.00    -      -     1.00   vmovdqu64	zmmword ptr [r14 + 448], zmm4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm6, zmm3, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm3, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm3, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm3, zmm3, zmmword ptr [r10 + 2304]
+ -      -     1.00    -      -      -      -      -      -      -     vpord	zmm3, zmm3, zmm7
+ -      -     1.00    -     0.50   0.50    -      -      -      -     vpandd	zmm6, zmm4, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm6, zmm5, zmm6
+ -      -     1.00    -      -      -      -      -      -      -     vpsrlw	zmm7, zmm4, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm7, zmm7, zmmword ptr [r10 + 2240]
+ -      -      -      -      -      -      -     1.00    -      -     vpshufb	zmm7, zmm5, zmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpsllw	zmm4, zmm6, 4
+ -      -      -      -     0.50   0.50    -     1.00    -      -     vpandd	zmm4, zmm4, zmmword ptr [r10 + 2304]
+ -      -     1.00    -      -      -      -      -      -      -     vpord	zmm4, zmm4, zmm7
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1920]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm3, zmm3
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm3, zmm3
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm3, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm3, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	zmm8, zmmword ptr [r10 + 1984]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm6, zmm4, zmm4
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm7, zmm4, zmm4
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm6, zmm6, zmm7
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	zmm9, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	zmm10, zmm8, zmm8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm9, zmm9, zmm10
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm11, zmm4, zmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm12, zmm4, zmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	zmm13, zmm6, zmm9, 0
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm13, zmm13, zmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm11
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm16, zmm16, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	zmm14, zmm13, 8
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	zmm17, zmm17, zmm12
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm14
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm6, zmm16, 0
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm7, zmm16, 1
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm8, zmm16, 2
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm9, zmm16, 3
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm6, xmm6, xmm7
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	xmm8, xmm8, xmm9
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm6, xmm6, xmm8
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm10, zmm17, 0
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm11, zmm17, 1
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm12, zmm17, 2
+ -      -      -      -      -      -      -     1.00    -      -     vextracti32x4	xmm13, zmm17, 3
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	xmm10, xmm10, xmm11
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	xmm12, xmm12, xmm13
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm7, xmm10, xmm12
+ -      -      -     1.00   0.50   0.50    -      -      -      -     vmovdqu64	xmm8, xmmword ptr [r10 + 1472]
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	xmm9, xmm15, xmm15
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	xmm11, xmm15, xmm15
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm9, xmm9, xmm11
+ -      -      -      -      -      -      -     1.00    -      -     vunpcklpd	xmm10, xmm8, xmm8
+ -      -      -      -      -      -      -     1.00    -      -     vunpckhpd	xmm12, xmm8, xmm8
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm10, xmm10, xmm12
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	xmm13, xmm15, xmm8, 0
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	xmm14, xmm15, xmm8, 17
+ -      -      -      -      -      -      -     1.00    -      -     vpclmulqdq	xmm1, xmm9, xmm10, 0
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm1, xmm1, xmm13
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm1, xmm1, xmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpslldq	xmm2, xmm1, 8
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm2, xmm2, xmm13
+ -      -      -      -      -      -      -     1.00    -      -     vpsrldq	xmm3, xmm1, 8
+ -      -      -     1.00    -      -      -      -      -      -     vpxord	xmm3, xmm3, xmm14
+ -      -      -      -      -      -      -     1.00    -      -     vpxord	xmm6, xmm6, xmm2
+ -      -     1.00    -      -      -      -      -      -      -     vpxord	xmm7, xmm7, xmm3
+ -      -     1.00    -      -      -      -      -      -      -     vmovq	rax, xmm7
+ -      -     1.00    -      -      -      -     1.00    -      -     vpextrq	rcx, xmm7, 1
+ -      -      -      -      -      -      -      -     1.00    -     mov	rdx, rcx
+ -      -      -      -      -      -      -      -     1.00    -     shr	rdx, 63
+ -      -      -      -      -      -      -      -     1.00    -     xor	rax, rdx
+ -      -      -      -      -      -      -     1.00    -      -     mov	rdx, rcx
+ -      -     1.00    -      -      -      -      -      -      -     shr	rdx, 62
+ -      -      -      -      -      -      -     1.00    -      -     xor	rax, rdx
+ -      -      -     1.00    -      -      -      -      -      -     mov	rdx, rcx
+ -      -     1.00    -      -      -      -      -      -      -     shr	rdx, 57
+ -      -      -     1.00    -      -      -      -      -      -     xor	rax, rdx
+ -      -     1.00    -      -      -      -      -      -      -     mov	r8, rcx
+ -      -      -     1.00    -      -      -      -      -      -     shld	r8, rax, 1
+ -      -      -      -      -      -      -     1.00    -      -     mov	r9, rcx
+ -      -      -     1.00    -      -      -      -      -      -     shld	r9, rax, 2
+ -      -      -     1.00    -      -      -      -      -      -     mov	rdx, rcx
+ -      -      -     1.00    -      -      -      -      -      -     shld	rdx, rax, 7
+ -      -      -     0.01    -      -      -      -     0.99    -     xor	r8, r9
+ -      -      -     0.99    -      -      -      -     0.01    -     xor	r8, rdx
+ -      -     0.99   0.01    -      -      -      -      -      -     xor	r8, rcx
+ -      -      -      -      -      -      -      -     1.00    -     mov	rdx, rax
+ -      -      -      -      -      -      -      -     1.00    -     shl	rdx
+ -      -      -      -      -      -      -     1.00    -      -     mov	r9, rax
+ -      -     1.00    -      -      -      -      -      -      -     shl	r9, 2
+ -      -     1.00    -      -      -      -      -      -      -     mov	r11, rax
+ -      -      -      -      -      -      -      -     1.00    -     shl	r11, 7
+ -      -      -      -      -      -      -     1.00    -      -     xor	rdx, r9
+ -      -      -      -      -      -      -     1.00    -      -     xor	rdx, r11
+ -      -     0.01    -      -      -      -     0.99    -      -     xor	rdx, rax
+ -      -      -      -      -      -      -     1.00    -      -     vmovq	xmm15, rdx
+ -      -      -      -      -      -      -     1.00    -      -     vmovq	xmm4, r8
+ -      -      -      -      -      -      -     1.00    -      -     vpunpcklqdq	xmm15, xmm15, xmm4
+ -      -     0.01   0.99    -      -      -      -      -      -     vpxord	xmm15, xmm15, xmm6
+ -      -      -      -      -      -      -      -      -      -     vpxord	zmm16, zmm16, zmm16
+ -      -      -      -      -      -      -      -      -      -     vpxord	zmm17, zmm17, zmm17
+ -      -      -      -      -      -      -      -     1.00    -     add	r13, 512
+ -      -     1.00    -      -      -      -      -      -      -     add	r14, 512
+ -      -      -      -      -      -      -      -     1.00    -     inc	r15
+ -      -      -     1.00    -      -      -      -      -      -     cmp	r15, 8
+ -      -      -      -      -      -      -      -     1.00    -     jb	.boucle_pli
