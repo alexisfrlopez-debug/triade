@@ -15202,3 +15202,27 @@ Work Log:
 
 - **SUITE** : l'assemblage v0.36.0 + le minting À LA COMMANDE DU MAÎTRE (l'Entrée 487) ; la participation v1.3.0 au record 24701284 CONFORME ; la dette demeure nommée : CIB-ADD-STRUC 14/18 · CIB-EDIT-AMORTI au nominal · CIB-AES-512 manquée — jamais habillées.
 (02/12/2026 au matin, la session de la clôture — les quatre familles closes, la pièce lora tenue, la frontière publiée, l'amendement vécu, le levier en réserve)
+
+## Entrée 496 (02/12/2026) — LA CLÔTURE QWEN14B PAR LE FILET : LES QUATRE PIÈCES AU /test SONDÉES, LA V2 RAPATRIÉE LUE DEUX FOIS, LA RECOMPOSITION TOUTE VERTE (LES AGRÉGATS DE LA PIÈCE RECOMPOSÉS IDENTIQUES) — LE RUN CLOS ET CONSIGNÉ AU RAPPORT DU BAC
+
+- **LE FILET DE CLÔTURE** : le filet des bras (« Filet bras », le même geste que les sondes — lecture seule sur le /test) : la sonde qwen14b lit **QUATRE PIÈCES au /test** (les zips preuves v1+v2 · les rapports-poste v1+v2) → l'état CLOTURE ; l'Entrée 495 consigna la clôture AU BORD des quatre familles, mais **AUCUN RAPPORT-RECOMPOSITION n'existait** — le filet ajoute la pièce du bac : la recomposition des pièces, zéro valeur tapée.
+
+- **LE RAPATRIEMENT V2** : preuves-openweights-v2-qwen14b-20261201T232608Z.zip — **11 334 o · md5 982636990fbc…** · lue deux fois byte-byte (le md5 du Drive recoupé, la discipline du rapatrieur) · **sha256 ea0bd9bb95b2b3dc0a41d1b80622bce68262995bae5df71ffa2b05d6df89ca69 RECOUPÉ CONTRE L'ENTRÉE 494** — la pièce du bord, byte-byte ; rapport-poste-w31v2-qwen14b-20261201T232608Z.txt — 1 051 o · md5 7db88fc33da4… ; la v1 (7 634 o) déjà au bac depuis l'Entrée 491 — le rapatrieur retient la DERNIÈRE pièce de chaque sorte (la v2).
+
+- **LES OUTILS ÉLARGIS AU NOMMAGE V2** (la faute nommée avant le geste) : le rapatrieur et le recomposeur du bac ne connaissaient que les noms v1 (preuves-openweights-{fam}-* · rapport-poste-w31-{fam}-*) — étendus aux motifs v2 (preuves-openweights-v2-{fam}-* · rapport-poste-w31v2-{fam}-*) à discipline inchangée (lecture double · md5 recoupé · le canon avant tout rapport) ; **DEUX FAUTES DU PREMIER PATCH VUES ET CORRIGÉES AVANT TOUT RAPPORT** (le gate et le manifeste hors du chercheur de pièces → « ABSENT » mensonger · l'agrégat recomposé écrasant celui de la pièce avant le recoupement → « amorti 0,0 » mensonger) — le rapport fautif 011732Z SUPPRIMÉ, jamais cité.
+
+- **LE CANON REJOUÉ** : Fisher 17/18 contre 7/18 → **p = 0,000945** — l'instrument prouvé avant la mesure (la pièce : harnais **v2**, graine 20261117, 23:01:38Z → 23:18:09Z).
+
+- **LA RECOMPOSITION TOUTE VERTE** (RAPPORT-RECOMPOSITION-qwen14b-20261202T011813Z.txt au download/bras-colab-w31/) : **STANDARD 18/18** — amorti par verte **582,8** [IC bootstrap 95 % : 573,2 ; 590,1] · médiane completion 47,0 · prompt 538,0 · tours médian 1 (max 1) ; **COMPRIMÉ 18/18** — amorti **480,1** [IC 402,3 ; 577,4] · médiane completion 40,0 · prompt 347,5 · tours médian 1 (max 2 — les quatre récupérés au tour 2, l'Entrée 494) ; **H7 18/18** ; les agrégats PORTÉS par la pièce **RECOMPOSÉS IDENTIQUES** (582,8 · 480,1 — le recoupement recomposé contre la pièce) ; Fisher contre le bras GLM 18/18 contre 17/18 → p = 1,0 ; le levier 18/18 contre 18/18 → p = 1,0 — **la ligne qwen14b de l'Entrée 495 CONFIRMÉE PIÈCE À PIÈCE PAR LE BAC**.
+
+- **LES JAMBES OPT-21 RECOMPOSÉES** : le gate lu sur pièce (schema_ok · cached_ok · **jambe_b VIVANTE · jambe_c VIVANTE**) — les quatre bras **18/18** (a-standard · c-cache · b-grammaire · d-grammaire-cache) · amorti NOMINAL **583,2** · **EFFECTIF 49,1 IC [47,5 ; 50,8]** · cache 9 613 tokens · Fisher a-vs-c **1,0** (recomposé identique) · b-vs-d **1,0**.
+
+- **LE GGUF ÉPINGLÉ PAR LA PIÈCE** : manifeste-v2 — bartowski Qwen2.5-Coder-14B-Instruct **Q4_K_M · sha256 2946d28c9e1bb2bc… · 8 988 111 072 o** · tokenizer.json + config.json exposés.
+
+- **LA CLÔTURE QWEN14B COMPLÈTE AUX DEUX BOUTS** : au bord (l'Entrée 495 — les pièces recopées) ET au bac (la présente — la recomposition toute verte consignée) ; la famille **qwen14b N'ATTEND PLUS RIEN** — la v1 (Entrée 491) et la v2 (Entrées 494·495) publiées côte à côte, la recomposition du bac jointe ; les pièces demeurent au /test (lu, jamais touché) et au labo.
+
+- **LA GARDE** : aucun chiffre tapé — tout recomposé des pièces (zéro valeur tapée) ; aucune cible re-tirée (CIB-ADD-STRUC 14/18 · CIB-EDIT-AMORTI au nominal · CIB-AES-512 — jamais habillées) ; le juge D264 inchangé ; le /test jamais touché ; aucun secret affiché ni commis.
+
+- **SUITE** : le qwen7b au même geste du filet (ses quatre pièces sondées au /test — la recomposition du bac à consigner) ; sftdpo et tierce : leurs recompositions du bac au même filet À LEUR TOUR, jamais sans pièce ; l'assemblage v0.36.0 + le minting À LA COMMANDE (l'Entrée 487) ; la participation v1.3.1 à la décision du maître.
+
+(02/12/2026, la session du filet de clôture — le qwen14b recomposé toute verte et clos aux deux bouts, le qwen7b au même geste, le tierce au bord)
