@@ -1,0 +1,9 @@
+{
+ "edition": "kit-cout-w32",
+ "pieces": {
+  "LISEZMOI-KIT-COUT.md": "48925bc4fc4dc69d2cd949b6361b643d21c4cee413ea7152c3b9afbd9b21a3f7",
+  "grammaire_client.py": "6c25920f2ef605c9b3d1dccef5b017618cc4dbc5e414f2de942b11293d7a601d",
+  "jambe_e.py": "753a0dec4870a167a8399bacd994f988a60d38f2dfd86cba77be270a8287d90c"
+ },
+ "dependance": "TRIADE_kit_openweights_colab_w31_v2.zip (tiré d'abord)"
+}
