@@ -1,0 +1,147 @@
+{
+ "horodatage": "2026-12-02T08:41:03+00:00",
+ "pieces": {
+  "sched512v2 (le schedule v2)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "sched512v1 (le schedule v1 scellé)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "portage-c (le portage C)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr4-kar8-unroll1": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr2-kar8-unroll2": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr2-kar8-unroll4": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  }
+ },
+ "mutants_nommes": {
+  "couloir_sched512mut.S (v1 : la frappe 0x040 → 0x048)": "9b0f08cacb18ab89557d94244fc15d13f9b74b0dfac5a8d5faab9f7c4719db63",
+  "couloir_vaes512mut.c (C : rk[0] → rk[1])": "fce821906087a09645f1b7eaa71c799e43b69d6d9ac8db7930e93468d6dbf715"
+ }
+}
