@@ -34,16 +34,18 @@ COURANTS (cette édition)
   après « 26 Nov » était refusé à tort ; l'épreuve ad hoc vécue : la vraie inversion
   REFUSÉE, l'ordre vrai admis)
 - TRIADE_soumission_v0.36.0.zip · TRIADE_presentation_v0360.zip · TRIADE_complet_v0.36.0.zip
-  (LE MINTING AU POSTE DU MAÎTRE : le pousseur PUSHER-ZENODO-WINDOWS-V0360 livré au
-  download/ du bac — le flux unique édition v0.36.0 au concept 24367343, le parent
-  v0.35.0 RÉSOLU AU BORD, jamais un numéro inventé)
+  (MINTÉS le 02/12 au record 24741962, DOI 10.5281/zenodo.24741962 — CONFORMES byte-byte
+  3/3 : les md5 du bord [7919a796… · b43aad13… · 140b04ad…] == les md5 du lot au dépôt,
+  la lecture par la voie publique — l'API du bac frappée au 403 IP)
 - TRIADE_participer_v1.3.0.zip : MINTÉ le 01/12 au record 24701284, DOI
   10.5281/zenodo.24701284 — CONFORME byte-byte (le faux rouge « md5-ecarts » de
   l'Entrée 486 diagnostiqué sur pièces : le record convergé est conforme, aucune
   v1.3.1 requise — la participation demeure TELLE QUELLE)
-  · TRIADE_kit_developpement_v1.4.0.zip (assemblé à l'Entrée 479 — LE MINTING AU
-  POSTE DU MAÎTRE demeure : le concept vit encore v1.3.0) · TRIADE_train_v1.1.0.zip
-  (MINTÉ le 01/12 au record 24701223, DOI 10.5281/zenodo.24701223)
+  · TRIADE_kit_developpement_v1.4.0.zip (MINTÉ le 01/12 au record 24701233, DOI
+  10.5281/zenodo.24701233 — CONFORME byte-byte [md5 2aadb86d…] ; LE DOUBLE MINTÉ NOMMÉ :
+  le record 24701226 porte les mêmes octets — le doublon au geste du maître) ·
+  TRIADE_train_v1.1.0.zip (MINTÉ le 01/12 au record 24701223, DOI
+  10.5281/zenodo.24701223)
 - les modèles publiés : aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 et
   aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (HuggingFace, les
   pièces recoupées byte-byte au bord public)
@@ -87,19 +89,19 @@ les Entrées 486 à 495 du worklog) :
   l'entrée changelog v0.34.0 au mois abrégé (la convention du changelog gelé) ; la
   classe C8 à la comparaison chronologique — la faute latente de l'antan nommée.
 
-DOI (LES CINQ CONCEPTS — le minting vit au poste du maître : l'API Zenodo frappée au
-403 IP depuis le bac — le bloc est l'IP, pas le jeton)
-- protocole v0.36.0 : LE CONCEPT 10.5281/zenodo.24367343 — le minting au POUSSEUR
-  V0360 livré au download/ (le parent v0.35.0 = 24701234 résolu au bord) ; les
-  empreintes aux manifestes du lot
+DOI (LES CINQ CONCEPTS — TOUS MINTÉS ; l'API Zenodo demeure frappée au 403 IP depuis
+le bac — la lecture par la voie publique)
+- protocole v0.36.0 : 10.5281/zenodo.24741962 (MINTÉ le 02/12 au concept
+  10.5281/zenodo.24367343 — le parent v0.35.0 résolu au bord ; CONFORME byte-byte 3/3)
 - protocole v0.35.0 : 10.5281/zenodo.24701234 (minté le 01/12 — supersédé par la
-  présente à son minting)
+  présente)
 - protocole v0.34.0 : 10.5281/zenodo.24694311 (minté le 01/12 au pousseur suite)
 - pack de participation v1.3.0 : 10.5281/zenodo.24701284 (concept
   10.5281/zenodo.24497299 — CONFORME byte-byte, aucune v1.3.1 requise)
 - TRIADE-TRAIN v1.1.0 : 10.5281/zenodo.24701223 (concept 24495491)
-- kit développeur : le concept 24457514 vit encore v1.3.0 = 10.5281/zenodo.24499840
-  (la v1.4.0 au minting au poste du maître — le lot pousseur suite)
+- kit développeur v1.4.0 : 10.5281/zenodo.24701233 (concept 24457514 — CONFORME
+  byte-byte ; le double minté 24701226 porte les mêmes octets, nommé au geste du
+  maître)
 - corpus v2.1 : 10.5281/zenodo.24479882 (inchangé, non republié — la doctrine)
 
 SUPERSÉDÉS (conservés pour l'histoire ; l'édition courante est ci-dessus)
@@ -110,5 +112,6 @@ SUPERSÉDÉS (conservés pour l'histoire ; l'édition courante est ci-dessus)
   v0.35.0)
 - le set v0.33.1 — jamais minté (depot-zenodo-v0331/)
 - la participation v1.2.0 — le record 24545356 demeure sur Zenodo
-- le kit développeur v1.3.0 — le record 24499840 demeure le courant minté du concept
+- le kit développeur v1.3.0 — le record 24499840 demeure sur Zenodo (supersédé par la
+  v1.4.0 = 24701233)
 - le set v0.31.0 — la v0.31.0 publiée demeure sur Zenodo (record 24545339)

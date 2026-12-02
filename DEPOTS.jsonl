@@ -1,3 +1,4 @@
+{"version": "v0.36.0", "doi_version": "10.5281/zenodo.24741962", "date": "2026-12-02", "statut": "publie", "note": "la vague 31 close ; kit dev v1.4.0 = 24701233 (le double minté 24701226 porte les memes octets)"}
 {"version": "v0.35.0", "doi_version": "10.5281/zenodo.24701234", "date": "2026-12-01", "statut": "publie", "note": "la vague 30 close ; participation v1.3.0 = 24701284"}
 {"version": "v0.34.0", "doi_version": "10.5281/zenodo.24694311", "date": "2026-12-01", "statut": "publie", "note": "train v1.1.0 = 24701223 ; supersedee par v0.35.0 (24701234) le meme jour"}
 {"version": "v0.31.0", "doi_version": "10.5281/zenodo.24545339", "date": "2026-11-26", "statut": "publie", "note": "les vagues 20-26 ; participation v1.2.0 = 24545356"}
