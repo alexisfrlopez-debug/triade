@@ -118,3 +118,45 @@ poussé au GitHub.
 « Tout exécuter » au T4 rendra désormais la pièce SANS le crash (qwen14b
 puis le rejeu qwen7b à l'oracle ; qwen14b · qwen7b · sftdpo au cout, une
 famille par run) ; la confrontation et la recomposition au bac ensuite.
+
+## 6 · LA REPRISE DU SOIR TRÈS TARD — LES TROIS FAUTES VÉCUES AU GESTE T4 DU MAÎTRE (l'Entrée 503, 02/12/2026)
+
+La parole du maître : « la campagne "cout" plante car la ram sature, de plus
+j'ai pas mal d'erreurs que je corrige grâce au chat gemini… corrige tout ça et
+cherche s'il n'y a pas d'autres erreurs à venir. Je perds tous mes quotas à
+cause de ça ». LES TROIS FAUTES vécues, corrigées aux GÉNÉRATEURS des deux
+notebooks, régénérées et VALIDÉES AU BAC avant le prochain run T4 :
+
+1. **L'ATTRIBUT `.parents` SUR UNE CHAÎNE** (cellule 3 du cout, vécue) —
+   `manifeste_rel.parents[0]` sur un `str` → AttributeError. La correction
+   du maître (chat Gemini) reprise TELLE QUELLE à la source :
+   `pathlib.Path(manifeste_rel).parent`.
+2. **L'ENTIER `8192` NU AU `subprocess.Popen`** (cellule 5 des DEUX
+   notebooks, vécu) — `"-c", 8192` → TypeError « expected str, bytes or
+   os.PathLike object, not int ». Corrigé en `"-c", "8192"`.
+3. **LA SATURATION RAM NOMMÉE PAR LE MAÎTRE** (cellule 4 des DEUX notebooks)
+   — `pathlib.Path(gguf).read_bytes()` lisait le GGUF qwen14b de **9 Gio
+   ENTIÈREMENT en RAM** dans le kernel pour le condensé : c'est ELLE qui tue
+   la session (« la ram sature »). Corrigé au hachage **PAR TRONÇONS** (8 Mio
+   par morceau) — la pièce LORA au même patron ; ET en prévention de la même
+   famille : les PRÉBÂTIS du serving (229 · 594 Mio) désormais téléchargés
+   **PAR FLUX** (jamais le blob entier en mémoire).
+
+L'ESSAI DE VALIDATION AU BAC (le 1,5B CPU, GGUF ModelScope recoupé
+cc324af0… identique à hier) : cellule 3 corrigée VÉCUE (les deux kits au
+relais réel, 35 + 3 pièces recoupées, 2,2 s) · cellule 4 corrigée VÉCUE (le
+condensé par tronçons IDENTIQUE au consigné, RAM du hachage quasi nulle
+contre 1 066 Mio d'un coup d'antan) · cellule 5 corrigée VÉCUE (les prébattis
+en flux recoupés byte-byte, le Popen au cmd corrigé, LA PORTE DE PAROLE VERTE
+en 22 s au --cache-reuse 50) · les 9 cellules de code × 4 notebooks compilent.
+
+LA MISE À JOUR : les DEUX VIVANTES régénérées et mises à jour EN PLACE au
+/livrables aux IDs épinglés — **cout id 1fONO47a… (33 554 o, sha256
+dec1f1c5e3c29771…)** · **oracle id 1ATDcPjZ… (31 992 o, sha256
+55f85f730f1eb971…)** — RECOPÉES byte-byte ; les AVEUGLES régénérés au dépôt ;
+l'incident d'assemblage d'hier 12:30 ôté (la forme du générateur rétablie :
+dest=/content/kit-cout + manifeste à plat). Les kits INCHANGÉS.
+
+**AU MAÎTRE : reprendre les VIVANTES du /livrables (elles sont en place aux
+mêmes IDs) puis « Tout exécuter » au T4 — les trois fautes et la saturation
+RAM n'y sont plus.**

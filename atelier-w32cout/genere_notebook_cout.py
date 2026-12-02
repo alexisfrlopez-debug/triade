@@ -7,7 +7,7 @@ des notebooks W31 reconduit ; UNE FAMILLE PAR RUN (qwen14b · qwen7b · sftdpo).
 import json
 import pathlib
 
-ICI = pathlib.Path("/home/z/my-project/depot/atelier-w32cout")
+ICI = pathlib.Path(__file__).resolve().parent
 
 KIT_W31_SHA = "8cf354fd47e45568ef83c4653e4f6b0a1102c8240c7f2e30da29758579b3cb99"
 KIT_W31_ID = "1AFWH3nxrHyid43Mx2eynrsuVe5njd0iT"
@@ -215,7 +215,9 @@ for nom_kit, sha_epingle, id_drive, dest, manifeste_rel in KITS:
         z.extractall(dest)
     print(f"[kit] {nom_kit} recoupé byte-byte — extrait au {dest}")
     manifeste = json.loads((pathlib.Path(dest) / manifeste_rel).read_text(encoding="utf-8"))
-    racine_manifeste = pathlib.Path(dest) / manifeste_rel.parents[0]
+    racine_manifeste = pathlib.Path(dest) / pathlib.Path(manifeste_rel).parent
+    # (le manifeste_rel est une chaîne — pathlib.Path(…).parent, JAMAIS .parents[0]
+    #  sur un str : l'AttributeError d'antan nommée et corrigée)
     ecarts = []
     for rel, sha in manifeste["pieces"].items():
         p = racine_manifeste / rel
@@ -236,6 +238,17 @@ import json
 import pathlib
 import time
 
+def sha256_troncons(chemin, tronc=8 * 2**20):
+    """le condensé par TRONÇONS : le GGUF (jusqu'à 9 Gio) JAMAIS entier en
+    RAM — la saturation d'antan nommée à la cellule 4 du bord."""
+    h = hashlib.sha256()
+    n = 0
+    with open(chemin, "rb") as f:
+        for morceau in iter(lambda: f.read(tronc), b""):
+            h.update(morceau)
+            n += len(morceau)
+    return n, h.hexdigest()
+
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 T0_GGUF = time.time()
 from huggingface_hub import hf_hub_download
@@ -246,7 +259,7 @@ print(f"[gguf] {PARAM['fichier_gguf']} : {pathlib.Path(gguf).stat().st_size / 2*
 
 if PARAM.get("lora_repo"):
     lora = hf_hub_download(repo_id=PARAM["lora_repo"], filename=PARAM["lora_fichier"])
-    sha_lora = hashlib.sha256(pathlib.Path(lora).read_bytes()).hexdigest()
+    _, sha_lora = sha256_troncons(lora)
     if sha_lora != PARAM["lora_sha256"]:
         raise SystemExit(f"PIÈCE-LORA-DIVERGENTE : {sha_lora[:16]}… != "
                          f"{PARAM['lora_sha256'][:16]}… (fail-closed).")
@@ -262,9 +275,9 @@ for piece, dest in (("tokenizer.json", "/content/tokenizer.json"),
     empreintes[piece] = {"octets": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     print(f"[modele] {piece} : {len(b)} o — sha256 {empreintes[piece]['sha256'][:16]}…")
 
-b = pathlib.Path(gguf).read_bytes()
-empreintes[PARAM["fichier_gguf"]] = {"octets": len(b),
-                                     "sha256": hashlib.sha256(b).hexdigest()}
+octets_gguf, sha_gguf = sha256_troncons(gguf)
+empreintes[PARAM["fichier_gguf"]] = {"octets": octets_gguf,
+                                     "sha256": sha_gguf}
 pathlib.Path("/content/empreintes-modele.json").write_text(
     json.dumps({"famille": PARAM["famille"], "empreintes": empreintes},
                ensure_ascii=False, indent=1), encoding="utf-8")
@@ -334,15 +347,24 @@ for role, nom, id_drive, sha_epingle, octets_attendus in pieces:
     req = urllib.request.Request(
         f"https://www.googleapis.com/drive/v3/files/{id_drive}?alt=media",
         headers={"Authorization": f"Bearer {tok}"})
-    with urllib.request.urlopen(req, timeout=900) as r:
-        blob = r.read()
-    if hashlib.sha256(blob).hexdigest() != sha_epingle or len(blob) != octets_attendus:
-        raise SystemExit(f"PRÉBÂTI-DIVERGENT ({nom}) — fail-closed.")
     archive = pathlib.Path("/content") / nom
-    archive.write_bytes(blob)
+    h = hashlib.sha256()
+    octets_recus = 0
+    with urllib.request.urlopen(req, timeout=900) as r, open(archive, "wb") as f:
+        # LE FLUX : le prébâti (jusqu'à 594 Mio) JAMAIS entier en RAM —
+        # le condensé et l'archive écrits tronçon par tronçon.
+        while True:
+            morceau = r.read(8 * 2**20)
+            if not morceau:
+                break
+            h.update(morceau)
+            f.write(morceau)
+            octets_recus += len(morceau)
+    if h.hexdigest() != sha_epingle or octets_recus != octets_attendus:
+        raise SystemExit(f"PRÉBÂTI-DIVERGENT ({nom}) — fail-closed.")
     with tarfile.open(archive) as t:
         t.extractall(DOS_LLAMA, filter="data")
-    print(f"[serving] {nom} recoupé byte-byte")
+    print(f"[serving] {nom} recoupé byte-byte ({octets_recus} o)")
 
 binaire = None
 for cand in DOS_LLAMA.rglob("llama-server"):
@@ -365,7 +387,7 @@ for racine in DOS_LLAMA.rglob("*.so*"):
                               env.get("LD_LIBRARY_PATH", ""))
     break
 
-cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", 8192,
+cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", "8192",
        "-ngl", "99", "--host", "127.0.0.1"]
 if CACHE_REUSE:
     cmd += ["--cache-reuse", "50"]

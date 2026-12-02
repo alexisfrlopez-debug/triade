@@ -8,7 +8,7 @@ notebooks W31 (brcolab) reconduit, adapté à la régénération (le prompt A).
 import json
 import pathlib
 
-ICI = pathlib.Path("/home/z/my-project/depot/atelier-w32oracle")
+ICI = pathlib.Path(__file__).resolve().parent
 
 PARAMS = {
     "qwen14b": {
@@ -239,6 +239,17 @@ import json
 import pathlib
 import time
 
+def sha256_troncons(chemin, tronc=8 * 2**20):
+    """le condensé par TRONÇONS : le GGUF (jusqu'à 9 Gio) JAMAIS entier en
+    RAM — la saturation d'antan nommée à la cellule 4 du bord."""
+    h = hashlib.sha256()
+    n = 0
+    with open(chemin, "rb") as f:
+        for morceau in iter(lambda: f.read(tronc), b""):
+            h.update(morceau)
+            n += len(morceau)
+    return n, h.hexdigest()
+
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 T0_GGUF = time.time()
 from huggingface_hub import hf_hub_download
@@ -255,9 +266,9 @@ for piece in ("tokenizer.json", "config.json"):
     empreintes[piece] = {"octets": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     print(f"[modele] {piece} : {len(b)} o — sha256 {empreintes[piece]['sha256'][:16]}…")
 
-b = pathlib.Path(gguf).read_bytes()
-empreintes[PARAM["fichier_gguf"]] = {"octets": len(b),
-                                     "sha256": hashlib.sha256(b).hexdigest()}
+octets_gguf, sha_gguf = sha256_troncons(gguf)
+empreintes[PARAM["fichier_gguf"]] = {"octets": octets_gguf,
+                                     "sha256": sha_gguf}
 pathlib.Path("/content/empreintes-modele.json").write_text(
     json.dumps({"famille": PARAM["famille"], "empreintes": empreintes},
                ensure_ascii=False, indent=1), encoding="utf-8")
@@ -329,15 +340,24 @@ for role, nom, id_drive, sha_epingle, octets_attendus in pieces:
     req = urllib.request.Request(
         f"https://www.googleapis.com/drive/v3/files/{id_drive}?alt=media",
         headers={"Authorization": f"Bearer {tok}"})
-    with urllib.request.urlopen(req, timeout=900) as r:
-        blob = r.read()
-    if hashlib.sha256(blob).hexdigest() != sha_epingle or len(blob) != octets_attendus:
-        raise SystemExit(f"PRÉBÂTI-DIVERGENT ({nom}) — le refus nommé, fail-closed.")
     archive = pathlib.Path("/content") / nom
-    archive.write_bytes(blob)
+    h = hashlib.sha256()
+    octets_recus = 0
+    with urllib.request.urlopen(req, timeout=900) as r, open(archive, "wb") as f:
+        # LE FLUX : le prébâti (jusqu'à 594 Mio) JAMAIS entier en RAM —
+        # le condensé et l'archive écrits tronçon par tronçon.
+        while True:
+            morceau = r.read(8 * 2**20)
+            if not morceau:
+                break
+            h.update(morceau)
+            f.write(morceau)
+            octets_recus += len(morceau)
+    if h.hexdigest() != sha_epingle or octets_recus != octets_attendus:
+        raise SystemExit(f"PRÉBÂTI-DIVERGENT ({nom}) — le refus nommé, fail-closed.")
     with tarfile.open(archive) as t:
         t.extractall(DOS_LLAMA, filter="data")
-    print(f"[serving] {nom} recoupé byte-byte — extrait au /content/llama")
+    print(f"[serving] {nom} recoupé byte-byte ({octets_recus} o) — extrait au /content/llama")
 
 binaire = None
 for cand in DOS_LLAMA.rglob("llama-server"):
@@ -357,7 +377,7 @@ for racine in DOS_LLAMA.rglob("*.so*"):
                               env.get("LD_LIBRARY_PATH", ""))
     break
 
-cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", 8192,
+cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", "8192",
        "-ngl", "99", "--host", "127.0.0.1"]
 if CACHE_REUSE:
     cmd += ["--cache-reuse", "50"]
