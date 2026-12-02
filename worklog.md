@@ -15174,7 +15174,7 @@ Work Log:
 
 - **LE RUN TIERCE TOUJOURS AU BORD** : dernier état du maître « tierce et 7b en cours » avant la clôture du 7b — AUCUNE pièce v2-tierce au /test (la recherche par nom ne trouve que le notebook VIVANTE et sa copie « (1) » du geste de lancement 22:51:50Z) ; ses pièces monteront à son terme (la v1 courut 99,5 min).
 
-- **LA SYNCHRO** : les registres portés à l'état 494 — le worklog appendé · le bloc du REPRISE au sommet — au coffre Drive PAR LE PATCH DU MÉDIA (le compte de service, l'écriture aux pièces existantes, chaque octet RECOPÉ par relecture) ET au dépôt GitHub (le clone frais, les deux fichiers portés, le commit au message d'état, le push main).
+- **LA SYNCHRO** : les registres portés à l'état 494 — le worklog appendé · le bloc du REPRISE au sommet — au coffre Drive PAR LE PATCH DU MÉDIA (le compte de service, l'écriture aux pièces existantes, chaque octet RECOPÉ par relecture) ET au dépôt GitHub (le clone du labo au fetch du delta — le clone frais buta au mur du disque, l'historique du dépôt excédant l'espace du bac ; LES TROIS PIÈCES portées : worklog · REPRISE · le manifeste SOURCES-PRESCRIPTIVES.txt RÉGÉNÉRÉ, l'acte délibéré prescrit par le pre-commit debout — la dette du push 494 réparée au passage, le manifeste était resté au sha de l'état 493 ; la garde passée : 0 détection de secret · 100 sources intactes ; le commit 68c5003… au push main).
 
 - **LA GARDE** : aucun secret affiché ni commis (la clef du compte de service lue au script, jamais imprimée) ; AUCUNE cible re-tirée (CIB-ADD-STRUC 14/18 · CIB-EDIT-AMORTI au nominal · CIB-AES-512 manquée — jamais habillées) ; le juge D264 inchangé ; les verdicts v1 DES RUNS CLOS DEMEURENT publiés côte à côte (jamais à la place) ; le /test lu, jamais touché.
 
