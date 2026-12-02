@@ -971,3 +971,12 @@ la main du notebook même.
   nommé). Puis la mesure reconduite aux DEUX bords (le GPU — Q6_K, T4 — attend son tour).
 - **L'ARCHIVE AU DÉPÔT** : atelier-campagne-colab-v104/preuves-campagne/ — le zip de preuves, le
   rapport du poste, la lecture du labo (aucun identifiant : la pièce publique).
+
+**W32CORRECTIONS-T5 (03/12/2026, l'Entrée 504)** : les DEUX kits corrigés
+au coffre /livrables (kit cout v2 sha256 113c1633… à l'ID 184JPB7… · kit
+oracle v3 sha256 8a05ba5e… à l'ID 1OhPD86b… — RECOPÉS byte-byte) ; les
+DEUX notebooks VIVANTES régénérés au /livrables (cellules 6/6 BIS au -u,
+poll au vrai journal, veille 45 min — sha256 2778c06f… · 5680c2ee…) ; les
+pièces de l'essai et le RAPPORT-CORRECTIONS-T5.md à
+atelier-w32essai-cli/ (cout/ + oracle/ + le rapport) au dépôt ; l'Entrée
+504 au worklog ; le bloc au REPRISE.

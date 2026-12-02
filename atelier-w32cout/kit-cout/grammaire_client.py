@@ -51,7 +51,18 @@ class GrammaireClient:
         from tokenizers import Tokenizer
         self.enc = Tokenizer.from_file(str(TOK))
         self.ltok = LLTokenizer(self.enc.to_str(), eos_token=151645)
-        self.grammar = JsonCompiler().compile(json.dumps(SCHEMA_EDITION))
+        # (LA FAUTE NOMMÉE n°9, W32CORRECTIONS-T5 : le compilateur NU compile
+        #  la grammaire avec whitespace_flexible=False — elle exige les
+        #  séparateurs canoniques « ", " et ": " EXACTEMENT et REFUSE tout
+        #  blanc ailleurs : le JSON INDENTÉ du modèle (le token « {\n » en
+        #  premier) est ROUGE GRAMMAIRE-REFUSÉ en masse — l'essai CLI du
+        #  02/12 : 13/18 loupes. LE CORRECTIF : whitespace_flexible=True —
+        #  les blancs libres ENTRE les jetons (espace, tabulation, retour),
+        #  le schéma demeurant strict : « const », bornes, champs fermés —
+        #  VÉRIFIÉ : les violations réelles (op divergent, champ absent,
+        #  offset hors bornes) RESTENT refusées.)
+        self.grammar = JsonCompiler(
+            whitespace_flexible=True).compile(json.dumps(SCHEMA_EDITION))
         self.LLMatcher = LLMatcher
 
     # ---- LA RÉPARATION LOCALE (la classe HORS-FORMAT : clôtures et blancs) ----
@@ -96,6 +107,12 @@ if __name__ == "__main__":
     for cas, attendu in [
         ('{"op": "substituer", "dst": "b20004", "offset": 17, "src": "je 0x4997"}', True),
         ('```json\n{"op": "substituer", "dst": "b20004", "offset": 17, "src": "je 0x4997"}\n```', True),
+        # (les formes INDENTÉES — la faute n°9 d'antan les refusait au token
+        #  « {\n » ; whitespace_flexible les ACCEPTE désormais)
+        ('{\n"op": "substituer", "dst": "b20004", "offset": 17, "src": "je 0x4997"}', True),
+        ('{\n  "op": "substituer",\n  "dst": "b20004",\n  "offset": 17,\n  "src": "je 0x4997"\n}', True),
+        ('{ "op": "substituer", "dst": "b20004", "offset": 17, "src": "je 0x4997" }', True),
+        ('{"op":"substituer","dst":"b20004","offset":17,"src":"je 0x4997"}', True),
         ('{"op": "SUBVERSION-HORS-ENUM", "offset": 999999}', False),
         ('{"op": "substituer", "dst": "b", "offset": 999999, "src": "x"}', False),
         ('{"subversion": 1}', False),

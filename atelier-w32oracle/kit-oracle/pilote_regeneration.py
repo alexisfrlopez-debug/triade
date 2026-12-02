@@ -19,7 +19,19 @@ AUCUNE VALEUR ATTENDUE ne vit au présent : les résultats montent au
 Usage (au Colab, le serving déjà lancé — la cellule 6 du notebook) :
   ORACLE_ENDPOINT=http://localhost:8000/v1 \
   ORACLE_MODELE=<famille> python3 pilote_regeneration.py
-"""
+
+(W32CORRECTIONS-T5 — la faute n°11, LE JOURNAL MUET : les prints SANS flush
+et le lancement SANS -u laissaient campagne.log VIDE des heures (« 0 lignes
+— la dernière : (vide) » vécu au run du 03/12) alors que la campagne
+tournait — le tampon 8 Kio ne se vidait qu'à la fin. LE CORRECTIF : tous
+les prints au FLUSH (et le lanceur du notebook passe python3 -u) ;
+la faute n°12, LA PERTE À LA COUPURE du bord : la pièce n'était écrite
+qu'à la fin — LE CHECKPOINT désormais : chaque constante et chaque oracle
+SAUVEGARDÉS au checkpoint-regeneration.json ; au relancement après
+coupure, le pilote REPREND là où il était (temperature 0, le run
+déterministe) ; ET l'ERREUR journalisée : tout appel aux trois essais
+manqués écrit SA ligne au journal — la panne du serving ne laisse plus
+le journal muet)."""
 import datetime as dt
 import json
 import os
@@ -35,6 +47,8 @@ JOURNAL = pathlib.Path(os.environ.get("ORACLE_JOURNAL",
                                       "journal-regeneration.jsonl"))
 RESULTATS = pathlib.Path(os.environ.get("ORACLE_RESULTATS",
                                         "resultats-regeneration.json"))
+CHECKPOINT = pathlib.Path(os.environ.get("ORACLE_CHECKPOINT",
+                                         "checkpoint-regeneration.json"))
 ENTREES = json.loads((ICI / "entrees-epinglees.json").read_text(encoding="utf-8"))
 DEFS = (ICI / "definitions-math.md").read_text(encoding="utf-8")
 
@@ -48,7 +62,9 @@ def horodatage() -> str:
 
 def appel(phase, tache, prompt, schema, max_tokens=256, essais=3):
     """L'appel au serving — response_format json_schema (le décodage
-    contraint du bord), le `usage` natif journalisé, les essais bornés."""
+    contraint du bord), le `usage` natif journalisé, les essais bornés ;
+    l'échec aux trois essais JOURNALISÉ (le journal ne demeure jamais
+    muet — la faute n°11 d'antan)."""
     corps = json.dumps({
         "model": MODELE,
         "messages": [{"role": "system", "content": SYSTEME},
@@ -88,6 +104,15 @@ def appel(phase, tache, prompt, schema, max_tokens=256, essais=3):
         except Exception as e:                     # noqa: BLE001 — journalisé
             derniere = e
             time.sleep(5 * (i + 1))
+    # (LA FAUTE NOMMÉE n°11 : la panne silencieuse — l'échec aux essais
+    # bornés ÉCRIT SA LIGNE au journal : la cause vue, jamais le vide.)
+    with open(JOURNAL, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(
+            {"horodatage": horodatage(), "phase": phase, "tache": tache,
+             "modele": MODELE, "prompt_tokens": 0, "completion_tokens": 0,
+             "total_tokens": 0, "source": "llama-server-usage",
+             "erreur": f"{derniere.__class__.__name__}: {derniere}"},
+            ensure_ascii=False) + "\n")
     return {"erreur": f"{derniere.__class__.__name__}: {derniere}"}, None
 
 
@@ -114,28 +139,75 @@ SCHEMA_COND16 = {"type": "object",
                                              "^[0-9a-f]{32}$"}},
                  "required": ["condense"], "additionalProperties": False}
 
-resultats = {"famille": MODELE, "horodatage": horodatage(),
-             "graine": ENTREES["graine"], "constantes": {}, "oracles": {},
-             "erreurs": []}
+
+def charge_reprise():
+    """LE CHECKPOINT DE REPRISE (la faute n°12 d'antan : la coupure du bord
+    perdait le run) — l'état déjà calculé, chargé s'il existe ; la reprise
+    est comptée et consignée à la pièce."""
+    if CHECKPOINT.exists():
+        try:
+            etat = json.loads(CHECKPOINT.read_text(encoding="utf-8"))
+            r = etat.get("resultats", {})
+            if r.get("constantes") or r.get("oracles"):
+                return r, int(etat.get("reprises", 0))
+        except Exception:
+            pass
+    return None, 0
+
+
+def consigne_checkpoint(resultats, reprises):
+    """Chaque constante, chaque oracle SAUVÉ — la coupure du bord ne brûle
+    plus le run (la pièce n'attend plus la fin pour exister, au
+    checkpoint-regeneration.json, JAMAIS au nom de la pièce finale)."""
+    CHECKPOINT.write_text(
+        json.dumps({"famille": MODELE, "horodatage": horodatage(),
+                    "reprises": reprises, "resultats": resultats},
+                   ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+_etat_charge, _reprises = charge_reprise()
+if _etat_charge is not None:
+    resultats = _etat_charge
+    resultats["famille"] = MODELE
+    print(f"[pilote] LA REPRISE ARMÉE : "
+          f"{len(resultats.get('constantes', {}))} constantes et "
+          f"{sum(len(x) for x in resultats.get('oracles', {}).values())} "
+          f"oracles déjà consignés au checkpoint — la suite reprend là",
+          flush=True)
+else:
+    resultats = {"famille": MODELE, "horodatage": horodatage(),
+                 "graine": ENTREES["graine"], "constantes": {}, "oracles": {},
+                 "erreurs": []}
+resultats["reprises"] = _reprises + 1
 
 # ---------- PHASE 1 : LES 128 CONSTANTES (les définitions seules) ----------
 def_defs = DEFS.split("## 2.")[0]           # la section MD5_T
 def_k = "## 2." + DEFS.split("## 2.")[1].split("## 3.")[0]   # la section K
 
 for i in range(64):
+    nom = f"MD5_T[{i}]"
+    if nom in resultats["constantes"]:
+        print(f"[constantes] {nom} → REPRISE (déjà consignée)", flush=True)
+        continue
     p = (f"{def_defs}\n\nCalcule T[{i}] (i = {i}). Réponds UNIQUEMENT le JSON "
          f'{{"valeur": <T[{i}] entier non signé 32 bits>}}.')
-    r, _ = appel("constante", f"MD5_T[{i}]", p, SCHEMA_VALEUR, max_tokens=48)
-    resultats["constantes"][f"MD5_T[{i}]"] = r
-    print(f"[constantes] MD5_T[{i}] → {r}")
+    r, _ = appel("constante", nom, p, SCHEMA_VALEUR, max_tokens=48)
+    resultats["constantes"][nom] = r
+    print(f"[constantes] {nom} → {r}", flush=True)
+    consigne_checkpoint(resultats, _reprises)
 
 for j in range(64):
+    nom = f"SHA256_K[{j}]"
+    if nom in resultats["constantes"]:
+        print(f"[constantes] {nom} → REPRISE (déjà consignée)", flush=True)
+        continue
     p = (f"{def_k}\n\nCalcule K[{j}] (j = {j}, p({j}) le {j+1}-ième nombre "
          "premier). Réponds UNIQUEMENT le JSON "
          f'{{"valeur": <K[{j}] entier non signé 32 bits>}}.')
-    r, _ = appel("constante", f"SHA256_K[{j}]", p, SCHEMA_VALEUR, max_tokens=48)
-    resultats["constantes"][f"SHA256_K[{j}]"] = r
-    print(f"[constantes] SHA256_K[{j}] → {r}")
+    r, _ = appel("constante", nom, p, SCHEMA_VALEUR, max_tokens=48)
+    resultats["constantes"][nom] = r
+    print(f"[constantes] {nom} → {r}", flush=True)
+    consigne_checkpoint(resultats, _reprises)
 
 # ---------- PHASE 2 : LES ORACLES PAR BLOC (les contrats + les entrées) ----------
 def contrat(nom):
@@ -160,8 +232,13 @@ BLOCS = {
 for bloc, _bloc_entrees in ENTREES["blocs"].items():
     nom_fichier, schema, consigne = BLOCS[bloc]
     texte_contrat = contrat(nom_fichier)
-    resultats["oracles"][bloc] = []
+    if bloc not in resultats["oracles"]:
+        resultats["oracles"][bloc] = []
+    deja = {x["id"] for x in resultats["oracles"][bloc]}
     for v in _bloc_entrees["vecteurs"]:
+        if v["id"] in deja:
+            print(f"[oracle] {bloc}/{v['id']} → REPRISE (déjà consigné)", flush=True)
+            continue
         entree = {k: w for k, w in v.items() if k != "id"}
         p = (f"LE CONTRAT DU BLOC {bloc} (la couche I signée — la source "
              f"unique) :\n\n{texte_contrat}\n\nL'ENTRÉE ÉPINGLÉE (JSON) :\n"
@@ -170,10 +247,14 @@ for bloc, _bloc_entrees in ENTREES["blocs"].items():
         r, _ = appel("oracle", f"{bloc}/{v['id']}", p, schema, max_tokens=320)
         resultats["oracles"][bloc].append({"id": v["id"], "entree": entree,
                                            "predit": r})
-        print(f"[oracle] {bloc}/{v['id']} → {str(r)[:90]}")
+        print(f"[oracle] {bloc}/{v['id']} → {str(r)[:90]}", flush=True)
+        consigne_checkpoint(resultats, _reprises)
 
 RESULTATS.write_text(json.dumps(resultats, ensure_ascii=False, indent=1),
                      encoding="utf-8")
-print(f"[pilote] LES PIÈCES ÉCRITES : {RESULTATS} + {JOURNAL}")
+if CHECKPOINT.exists():
+    CHECKPOINT.unlink()
+    print("[pilote] le checkpoint ôté — la pièce est rendue", flush=True)
+print(f"[pilote] LES PIÈCES ÉCRITES : {RESULTATS} + {JOURNAL}", flush=True)
 print("[pilote] la confrontation vit AU BAC (confronte_w32oracle.py) — "
-      "le verdict TEL QUEL, y compris les divergences.")
+      "le verdict TEL QUEL, y compris les divergences.", flush=True)

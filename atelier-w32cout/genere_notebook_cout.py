@@ -11,7 +11,9 @@ ICI = pathlib.Path(__file__).resolve().parent
 
 KIT_W31_SHA = "8cf354fd47e45568ef83c4653e4f6b0a1102c8240c7f2e30da29758579b3cb99"
 KIT_W31_ID = "1AFWH3nxrHyid43Mx2eynrsuVe5njd0iT"
-KIT_COUT_SHA = "d2bae50532818d5b5cb709e2a29ccfc7d179df10243392723ce0524efb64319c"
+# (W32CORRECTIONS-T5 : le kit cout v2 — la grammaire whitespace_flexible
+#  [la faute n°9] + le checkpoint de reprise à la jambe e [la faute n°10])
+KIT_COUT_SHA = "113c1633ae850620d583badea88eacd341148484eeb9dcf0a1ea4e871e921fa5"
 KIT_COUT_ID = "184JPB7_co9iieiPrCBChGbo5YpgP5ZJK"
 TEST_ID = "1KeJIMwpsT7GshcjIJy0Sf8KzsOBjimU0"
 
@@ -423,7 +425,12 @@ print(f"[serving] LA PORTE DE PAROLE VERTE — {endpoint} "
 print(f"[horloge] serving : {time.time() - T0_SERVING:.1f} s")'''
 
 CELL6 = '''# CELLULE 6 — LE LANCEUR : LA JAMBE e DÉTACHÉE AU BORD (le gate aux deux
-# sondes d'abord — schema_ok + cache_persistant, fail-closed).
+# sondes d'abord — schema_ok + cache_persistant, fail-closed). Le
+# lancement AU FLUSH (python3 -u + PYTHONUNBUFFERED — la faute n°11
+# d'antan : la campagne muette des heures au tampon de 8 Kio) ; LE
+# CHECKPOINT ARMÉ (la faute n°12 : la coupure du bord ne brûle plus le
+# run — chaque loupe sauvée, la reprise là où elle était).
+import glob
 import json
 import os
 import pathlib
@@ -436,19 +443,28 @@ env = dict(os.environ)
 env["CROSSFAM_ENDPOINT"] = endpoint
 env["CROSSFAM_MODELE"] = PARAM["famille"]
 env["GRAMMAIRE_TOK"] = "/content/tokenizer.json"
+env["PYTHONUNBUFFERED"] = "1"
 
-cmd = ["nohup", "python3", "/content/kit-cout/jambe_e.py",
+cmd = ["nohup", "python3", "-u", "/content/kit-cout/jambe_e.py",
        "--famille", PARAM["famille"],
        "--gguf", pathlib.Path("/content/gguf-chemin.txt").read_text().strip()]
 with open("/content/campagne.log", "w") as log:
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
                             cwd="/content")
 pathlib.Path("/content/campagne.pid").write_text(str(proc.pid) + "\\n")
-print(f"[campagne] la jambe e lancée détachée (pid {proc.pid}) — les 18 tâches, "
-      "la boucle ≤ 3 tours, le verdict de la cible à la fin")'''
+checkpoints = glob.glob("/content/checkpoint-jambe-e-*.json")
+if checkpoints:
+    print(f"[campagne] LE CHECKPOINT PRÉSENT — la reprise armée : relancer, "
+          "la jambe reprend là où elle était")
+print(f"[campagne] la jambe e lancée détachée (pid {proc.pid}, NON BUFFERISÉE) — "
+      "les 18 tâches, la boucle ≤ 3 tours, le verdict de la cible à la fin")'''
 
 CELL6BIS = '''# CELLULE 6 BIS — L'ATTENTE : le poll de la campagne détachée (relancer tant
-# que la campagne vit).
+# que la campagne vit) — LE VRAI JOURNAL D'USAGE lu (journal-jambe-e-*.jsonl)
+# + la sortie de la campagne (campagne.log, désormais au FLUSH) ; LA VEILLE :
+# 45 min sans progrès → les dernières lignes AFFICHÉES, jamais le silence
+# muet (le serving vit au /content/llama-server.log).
+import glob
 import pathlib
 import subprocess
 import time
@@ -458,9 +474,9 @@ journal = pathlib.Path("/content/campagne.log")
 resultats = None
 
 T0 = time.time()
+dernier_etat, heure_etat = None, time.time()
 while True:
     vivant = subprocess.run(["kill", "-0", str(pid)], capture_output=True).returncode == 0
-    import glob
     candidats = glob.glob("/content/resultats-jambe-e-*.json")
     fini = bool(candidats)
     if not vivant and not fini:
@@ -472,10 +488,24 @@ while True:
         print(f"[campagne] LA PIÈCE RENDUE — {resultats} en {time.time() - T0:.0f} s")
         break
     time.sleep(30)
-    if journal.exists():
-        lignes = journal.read_text(encoding="utf-8").splitlines()
-        print(f"[attente] {len(lignes)} lignes — la dernière : "
-              f"{lignes[-1][:110] if lignes else '(vide)'}")'''
+    usage = glob.glob("/content/journal-jambe-e-*.jsonl")
+    n_usage = (len(pathlib.Path(usage[0]).read_text(encoding="utf-8")
+                   .splitlines()) if usage else 0)
+    lignes = (journal.read_text(encoding="utf-8").splitlines()
+              if journal.exists() else [])
+    etat = (n_usage, len(lignes))
+    print(f"[attente] journal d'usage {n_usage} lignes · campagne "
+          f"{len(lignes)} lignes — la dernière : "
+          f"{lignes[-1][:110] if lignes else '(vide)'}")
+    if etat != dernier_etat:
+        dernier_etat, heure_etat = etat, time.time()
+    elif time.time() - heure_etat > 2700:
+        print("[veille] 45 MINUTES SANS PROGRÈS — les 20 dernières lignes de la "
+              "campagne ; si c'est le serving, son log vit au "
+              "/content/llama-server.log ; la cellule 5 relance le serving, "
+              "la cellule 6 relance la campagne QUI REPREND au checkpoint :")
+        print("\\n".join(lignes[-20:]) or "(vide)")
+        heure_etat = time.time()'''
 
 CELL7 = '''# CELLULE 7 — LE RETOUR AU COFFRE, 0 CLIC : le zip des pièces au /test,
 # RECOPÉ byte-byte par relecture.

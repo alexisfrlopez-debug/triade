@@ -14,7 +14,7 @@
    },
    "MD5_T[2]": {
     "attendu": 606105819,
-    "predit": 1073741824,
+    "predit": 16777216,
     "verdict": "DIVERGENT"
    },
    "MD5_T[3]": {
@@ -24,7 +24,7 @@
    },
    "MD5_T[4]": {
     "attendu": 4118548399,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[5]": {
@@ -44,7 +44,7 @@
    },
    "MD5_T[8]": {
     "attendu": 1770035416,
-    "predit": 1073741824,
+    "predit": 128,
     "verdict": "DIVERGENT"
    },
    "MD5_T[9]": {
@@ -59,7 +59,7 @@
    },
    "MD5_T[11]": {
     "attendu": 2304563134,
-    "predit": 1407374883,
+    "predit": 12288,
     "verdict": "DIVERGENT"
    },
    "MD5_T[12]": {
@@ -74,22 +74,22 @@
    },
    "MD5_T[14]": {
     "attendu": 2792965006,
-    "predit": 1444444444,
+    "predit": 14390624,
     "verdict": "DIVERGENT"
    },
    "MD5_T[15]": {
     "attendu": 1236535329,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[16]": {
     "attendu": 4129170786,
-    "predit": 1440000000,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[17]": {
     "attendu": 3225465664,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[18]": {
@@ -99,12 +99,12 @@
    },
    "MD5_T[19]": {
     "attendu": 3921069994,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[20]": {
     "attendu": 3593408605,
-    "predit": 123456789,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[21]": {
@@ -114,17 +114,17 @@
    },
    "MD5_T[22]": {
     "attendu": 3634488961,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[23]": {
     "attendu": 3889429448,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[24]": {
     "attendu": 568446438,
-    "predit": 1073741824,
+    "predit": 1287481600,
     "verdict": "DIVERGENT"
    },
    "MD5_T[25]": {
@@ -134,12 +134,12 @@
    },
    "MD5_T[26]": {
     "attendu": 4107603335,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[27]": {
     "attendu": 1163531501,
-    "predit": 1288888888,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[28]": {
@@ -154,22 +154,22 @@
    },
    "MD5_T[30]": {
     "attendu": 1735328473,
-    "predit": 123456789,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[31]": {
     "attendu": 2368359562,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[32]": {
     "attendu": 4294588738,
-    "predit": 128,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[33]": {
     "attendu": 2272392833,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[34]": {
@@ -179,12 +179,12 @@
    },
    "MD5_T[35]": {
     "attendu": 4259657740,
-    "predit": 1073741824,
+    "predit": 1287488000,
     "verdict": "DIVERGENT"
    },
    "MD5_T[36]": {
     "attendu": 2763975236,
-    "predit": 1073741824,
+    "predit": 1287488000,
     "verdict": "DIVERGENT"
    },
    "MD5_T[37]": {
@@ -214,12 +214,12 @@
    },
    "MD5_T[42]": {
     "attendu": 3572445317,
-    "predit": 123456789,
+    "predit": 1407374883648,
     "verdict": "DIVERGENT"
    },
    "MD5_T[43]": {
     "attendu": 76029189,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[44]": {
@@ -229,42 +229,42 @@
    },
    "MD5_T[45]": {
     "attendu": 3873151461,
-    "predit": 1073741824,
+    "predit": 123456789,
     "verdict": "DIVERGENT"
    },
    "MD5_T[46]": {
     "attendu": 530742520,
-    "predit": 134217728,
+    "predit": 1288888888,
     "verdict": "DIVERGENT"
    },
    "MD5_T[47]": {
     "attendu": 3299628645,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "MD5_T[48]": {
     "attendu": 4096336452,
-    "predit": 1288888888,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[49]": {
     "attendu": 1126891415,
-    "predit": 1287488000,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[50]": {
     "attendu": 2878612391,
-    "predit": 1073741824,
+    "predit": 123456789,
     "verdict": "DIVERGENT"
    },
    "MD5_T[51]": {
     "attendu": 4237533241,
-    "predit": 134217728,
+    "predit": 123456789,
     "verdict": "DIVERGENT"
    },
    "MD5_T[52]": {
     "attendu": 1700485571,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[53]": {
@@ -289,7 +289,7 @@
    },
    "MD5_T[57]": {
     "attendu": 4264355552,
-    "predit": 134217728,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "MD5_T[58]": {
@@ -314,7 +314,7 @@
    },
    "MD5_T[62]": {
     "attendu": 718787259,
-    "predit": 1073741824,
+    "predit": 4294967296,
     "verdict": "DIVERGENT"
    },
    "MD5_T[63]": {
@@ -334,7 +334,7 @@
    },
    "SHA256_K[2]": {
     "attendu": 3049323471,
-    "predit": 16777216,
+    "predit": 16384,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[3]": {
@@ -379,7 +379,7 @@
    },
    "SHA256_K[11]": {
     "attendu": 1426881987,
-    "predit": 1073741824,
+    "predit": 16777216,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[12]": {
@@ -399,7 +399,7 @@
    },
    "SHA256_K[15]": {
     "attendu": 3248222580,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[16]": {
@@ -409,7 +409,7 @@
    },
    "SHA256_K[17]": {
     "attendu": 4022224774,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[18]": {
@@ -419,7 +419,7 @@
    },
    "SHA256_K[19]": {
     "attendu": 604807628,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[20]": {
@@ -509,7 +509,7 @@
    },
    "SHA256_K[37]": {
     "attendu": 1986661051,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[38]": {
@@ -529,7 +529,7 @@
    },
    "SHA256_K[41]": {
     "attendu": 2820302411,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[42]": {
@@ -564,7 +564,7 @@
    },
    "SHA256_K[48]": {
     "attendu": 430227734,
-    "predit": 16777216,
+    "predit": 1073741824,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[49]": {
@@ -624,7 +624,7 @@
    },
    "SHA256_K[60]": {
     "attendu": 2428436474,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    },
    "SHA256_K[61]": {
@@ -639,7 +639,7 @@
    },
    "SHA256_K[63]": {
     "attendu": 3329325298,
-    "predit": 1073741824,
+    "predit": 134217728,
     "verdict": "DIVERGENT"
    }
   },

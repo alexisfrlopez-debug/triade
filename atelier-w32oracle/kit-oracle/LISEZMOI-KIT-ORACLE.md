@@ -45,3 +45,20 @@ TEL QUEL, y compris les divergences : une divergence est une DONNÉE (la
 frontière de la capacité de la famille), jamais un échec à habiller ;
 PREUVES-STATUTS.json mis à jour, le linter C23 recompose le statut avant
 publication.
+
+## 
+
+## W32CORRECTIONS-T5 (03/12/2026) — LES DEUX FAUTES VÉCUES AU RUN DU MAÎTRE
+
+1. **LE JOURNAL MUET** (la faute n°11) : les prints SANS flush et le
+   lancement SANS -u laissaient campagne.log VIDE des heures (« 0 lignes —
+   la dernière : (vide) » au run du maître du 03/12) alors que la campagne
+   tournait — le tampon 8 Kio ne se vidait qu'à la fin. CORRIGÉ : tous les
+   prints au FLUSH (et le lanceur du notebook passe python3 -u) ; ET
+   l'échec d'appel aux trois essais JOURNALISÉ — la panne du serving ne
+   laisse plus le journal muet.
+2. **LA COUPURE DU BORD** (la faute n°12) : la pièce n'était écrite qu'à la
+   fin. CORRIGÉ : LE CHECKPOINT — chaque constante et chaque oracle
+   SAUVEGARDÉS au checkpoint-regeneration.json ; au relancement le pilote
+   REPREND là où il était (temperature 0, déterminisme), la reprise COMPTÉE
+   à la pièce.

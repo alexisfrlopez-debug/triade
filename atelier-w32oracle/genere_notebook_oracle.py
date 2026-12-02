@@ -26,7 +26,10 @@ PARAMS = {
         "disque_min_gio": 12,
     },
 }
-KIT_SHA = "8e8d1747da966f140a3ae7c5e1f06e2d26b6c2b2675b067b4f475983dab58fbe"
+# (W32CORRECTIONS-T5 : le kit oracle v3 — le pilote au FLUSH + l'erreur
+#  journalisée [la faute n°11 : le journal muet] + le checkpoint de
+#  reprise [la faute n°12 : la coupure du bord])
+KIT_SHA = "8a05ba5e1e894ae397bcee4f5ee90d791ee96f1b4933d23f2ba0b8648b02d0cc"
 KIT_ID = "1OhPD86bYM8f_Bt3CFF_-ZSEFcFioFLTj"
 TEST_ID = "1KeJIMwpsT7GshcjIJy0Sf8KzsOBjimU0"
 
@@ -412,7 +415,11 @@ print(f"[serving] LA PORTE DE PAROLE VERTE — llama-server au {endpoint} "
 print(f"[horloge] serving : {time.time() - T0_SERVING:.1f} s")'''
 
 CELL6 = '''# CELLULE 6 — LE LANCEUR : LA CAMPAGNE DÉTACHÉE AU BORD (le pilote du kit,
-# la mécanique par tranches — les processus du labo meurent, la campagne vivra).
+# la mécanique par tranches — les processus du labo meurent, la campagne
+# vivra). Le lancement AU FLUSH (python3 -u + PYTHONUNBUFFERED — la faute
+# n°11 d'antan : campagne.log VIDE des heures au tampon de 8 Kio alors que
+# la campagne tournait) ; LE CHECKPOINT ARMÉ (la faute n°12 : la coupure du
+# bord ne brûle plus le run — chaque constante et chaque oracle sauvés).
 import json
 import os
 import pathlib
@@ -426,33 +433,46 @@ env["ORACLE_ENDPOINT"] = endpoint
 env["ORACLE_MODELE"] = PARAM["famille"]
 env["ORACLE_JOURNAL"] = "/content/journal-regeneration.jsonl"
 env["ORACLE_RESULTATS"] = "/content/resultats-regeneration.json"
+env["ORACLE_CHECKPOINT"] = "/content/checkpoint-regeneration.json"
+env["PYTHONUNBUFFERED"] = "1"
 
-cmd = ["nohup", "python3", "/content/kit-oracle/pilote_regeneration.py"]
+cmd = ["nohup", "python3", "-u", "/content/kit-oracle/pilote_regeneration.py"]
 with open("/content/campagne.log", "w") as log:
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
                             cwd="/content")
 pathlib.Path("/content/campagne.pid").write_text(str(proc.pid) + "\\n")
-print(f"[campagne] lancée détachée (pid {proc.pid}) — LES 128 constantes puis les "
-      "18 vecteurs d'oracle, response_format json_schema, temperature 0")
-print("[campagne] la cellule suivante (6 BIS) attend la fin — le journal vit au "
-      "/content/campagne.log")'''
+if pathlib.Path("/content/checkpoint-regeneration.json").exists():
+    print("[campagne] LE CHECKPOINT PRÉSENT — la reprise armée : relancer, "
+          "le pilote reprend là où il était")
+print(f"[campagne] lancée détachée (pid {proc.pid}, NON BUFFERISÉE) — LES 128 "
+      "constantes puis les 18 vecteurs d'oracle, response_format "
+      "json_schema, temperature 0")
+print("[campagne] la cellule suivante (6 BIS) attend la fin — la sortie vit au "
+      "/content/campagne.log, le journal d'usage au "
+      "/content/journal-regeneration.jsonl")'''
 
 CELL6BIS = '''# CELLULE 6 BIS — L'ATTENTE : le poll de la campagne détachée (la cellule
-# À LA MAIN — relancer tant que la campagne vit ; le journal suit à l'écran).
+# À LA MAIN — relancer tant que la campagne vit) — LE VRAI JOURNAL D'USAGE
+# lu (journal-regeneration.jsonl : chaque appel UNE ligne, les erreurs
+# AUSSI) + la sortie de la campagne (campagne.log, désormais au FLUSH) ;
+# LA VEILLE : 45 min sans progrès → les dernières lignes AFFICHÉES,
+# jamais le silence muet (le serving vit au /content/llama-server.log).
 import pathlib
 import subprocess
 import time
 
 pid = int(pathlib.Path("/content/campagne.pid").read_text().strip())
-journal = pathlib.Path("/content/campagne.log")
+campagne = pathlib.Path("/content/campagne.log")
+journal_usage = pathlib.Path("/content/journal-regeneration.jsonl")
 resultats = pathlib.Path("/content/resultats-regeneration.json")
 
 T0 = time.time()
+dernier_etat, heure_etat = None, time.time()
 while True:
     vivant = subprocess.run(["kill", "-0", str(pid)], capture_output=True).returncode == 0
     fini = resultats.exists()
     if not vivant and not fini:
-        texte = journal.read_text(encoding="utf-8") if journal.exists() else ""
+        texte = campagne.read_text(encoding="utf-8") if campagne.exists() else ""
         raise SystemExit(f"CAMPAGNE-MORTE sans pièce — les 40 dernières lignes :\\n"
                          + "\\n".join(texte.splitlines()[-40:]))
     if fini:
@@ -460,10 +480,23 @@ while True:
               f"({resultats.stat().st_size} o) en {time.time() - T0:.0f} s")
         break
     time.sleep(30)
-    if journal.exists():
-        lignes = journal.read_text(encoding="utf-8").splitlines()
-        print(f"[attente] {len(lignes)} lignes au journal — la dernière : "
-              f"{lignes[-1][:100] if lignes else '(vide)'}")'''
+    n_usage = (len(journal_usage.read_text(encoding="utf-8").splitlines())
+               if journal_usage.exists() else 0)
+    lignes = (campagne.read_text(encoding="utf-8").splitlines()
+              if campagne.exists() else [])
+    etat = (n_usage, len(lignes))
+    print(f"[attente] journal d'usage {n_usage} lignes · campagne "
+          f"{len(lignes)} lignes — la dernière : "
+          f"{lignes[-1][:100] if lignes else '(vide)'}")
+    if etat != dernier_etat:
+        dernier_etat, heure_etat = etat, time.time()
+    elif time.time() - heure_etat > 2700:
+        print("[veille] 45 MINUTES SANS PROGRÈS — les 20 dernières lignes de la "
+              "campagne ; si c'est le serving, son log vit au "
+              "/content/llama-server.log ; la cellule 5 relance le serving, "
+              "la cellule 6 relance le pilote QUI REPREND au checkpoint :")
+        print("\\n".join(lignes[-20:]) or "(vide)")
+        heure_etat = time.time()'''
 
 CELL7 = '''# CELLULE 7 — LE RETOUR AU COFFRE, 0 CLIC : le zip des pièces (les résultats,
 # le journal d'usage, les empreintes du modèle, le rapport du poste,

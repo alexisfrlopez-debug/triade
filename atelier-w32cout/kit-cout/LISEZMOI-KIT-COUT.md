@@ -46,3 +46,21 @@ C30/C32/C33 (n=, ratios, gains) avant publication.
 LA FAMILLE sftdpo : la pièce LORA (adapter-rlvr-v2-lora.gguf du repo
 HuggingFace PUBLIC aleksickx — l'empreinte ÉPINGLÉE au paramètre du
 notebook, le --lora seul, JAMAIS --lora-scaled — la leçon W31).
+
+## 
+
+## W32CORRECTIONS-T5 (03/12/2026) — LES DEUX FAUTES VÉCUES AU RUN DU MAÎTRE
+
+1. **LA GRAMMAIRE INTOLÉRANTE AUX BLANCS** (la faute n°9) : le compilateur
+   llguidance NU exigeait les séparateurs canoniques « ", " et ": " — tout
+   JSON INDENTÉ (le token « {\n » en premier) ROUGE GRAMMAIRE-REFUSÉ en
+   masse (13/18 loupes à l'essai CLI du 02/12 ; 15+ au run du maître du
+   03/12). CORRIGÉ : `JsonCompiler(whitespace_flexible=True)` — les blancs
+   libres ENTRE les jetons ; le schéma demeure STRICT (const, bornes,
+   champs fermés) — les violations réelles RESTENT refusées.
+2. **LA COUPURE DU BORD** (la faute n°10) : la pièce n'était écrite qu'à la
+   fin — 2 h de run perdues à la déconnexion de l'environnement. CORRIGÉ :
+   LE CHECKPOINT — chaque loupe jugée SAUVEGARDÉE au
+   checkpoint-jambe-e-<famille>.json ; au relancement la jambe REPREND là
+   où elle était (temperature 0, déterminisme), la reprise COMPTÉE à la
+   pièce ; ET tous les prints au FLUSH (la campagne ne demeure plus muette).

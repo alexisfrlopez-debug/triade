@@ -33,6 +33,15 @@ Usage (au Colab, le serving au --cache-reuse — le notebook de la campagne) :
   CROSSFAM_MODELE=<famille> \
   GRAMMAIRE_TOK=/content/tokenizer.json \
   python3 jambe_e.py --famille <famille> --gguf <chemin>
+
+(W32CORRECTIONS-T5, la faute n°10 — LA DÉCONNEXION DU BORD : le run vécu
+du 03/12 tint 2 h puis perdit TOUT à la coupure de l'environnement — la
+pièce n'était écrite qu'à la fin. LE CORRECTIF : LE CHECKPOINT — chaque
+loupe jugée SAUVEGARDÉE au checkpoint-jambe-e-<famille>.json ; au
+relancement après coupure, la jambe REPREND là où elle était (les loupes
+déjà jugées JAMAIS re-courues, temperature 0 — le run déterministe) ; la
+pièce finale écrite à la fin comme avant, le checkpoint ôté alors ; ET
+tous les prints au FLUSH — la campagne ne demeure plus MUETTE.)
 """
 import argparse
 import datetime as dt
@@ -149,9 +158,29 @@ def sonde_cache_persistant():
         return False, 0, 0
 
 
-def la_jambe(grammaire):
-    resultats = []
+def charge_reprise(famille):
+    """LE CHECKPOINT DE REPRISE — les loupes déjà jugées, chargées si la
+coupure du bord a interrompu le run (jamais re-courues : temperature 0,
+le run déterministe ; la reprise est comptée et consignée à la pièce)."""
+    cp = pathlib.Path(f"checkpoint-jambe-e-{famille}.json")
+    if cp.exists():
+        try:
+            etat = json.loads(cp.read_text(encoding="utf-8"))
+            return etat.get("resultats", []), int(etat.get("reprises", 0))
+        except Exception:
+            pass
+    return [], 0
+
+
+def la_jambe(grammaire, resultats=None, famille=""):
+    if resultats is None:
+        resultats = []
+    faits = {r["bloc"] for r in resultats}
+    checkpoint = pathlib.Path(f"checkpoint-jambe-e-{famille}.json")
     for t in TACHES:
+        if t["bloc"] in faits:
+            print(f"  [e] {t['bloc']}: REPRISE — déjà jugée au checkpoint", flush=True)
+            continue
         time.sleep(3)
         notation = (C16.NOTATIONS / f"{t['bloc']}.asm").read_text(encoding="utf-8")
         empreinte = C16.sha256f(C16.NOTATIONS / f"{t['bloc']}.asm")
@@ -193,6 +222,12 @@ def la_jambe(grammaire):
             resultats.append({"bloc": t["bloc"], "vert": False, **essaie,
                               "refus_final": refus_dernier})
             print(f"  [e] {t['bloc']}: ROUGE ({refus_dernier})", flush=True)
+        # (LA FAUTE NOMMÉE n°10 : LA COUPURE DU BORD — chaque loupe jugée est
+        # SAUVEGARDÉE : la pièce n'attend plus la fin du run pour exister)
+        checkpoint.write_text(
+            json.dumps({"famille": famille, "horodatage": horodatage(),
+                        "resultats": resultats}, ensure_ascii=False) + "\n",
+            encoding="utf-8")
     return resultats
 
 
@@ -240,7 +275,7 @@ def main() -> int:
     global JOURNAL
     JOURNAL = pathlib.Path(f"journal-jambe-e-{args.famille}.jsonl")
 
-    print(f"[jambe-e] LE GATE DU SERVING ({ENDPOINT}) — les deux sondes d'abord")
+    print(f"[jambe-e] LE GATE DU SERVING ({ENDPOINT}) — les deux sondes d'abord", flush=True)
     schema_ok = sonde_schema()
     cache_ok, c1, c2 = sonde_cache_persistant()
     gate = {"schema_ok": schema_ok,
@@ -251,16 +286,20 @@ def main() -> int:
             "horodatage": horodatage()}
     pathlib.Path(f"gate-jambe-e-{args.famille}.json").write_text(
         json.dumps(gate, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"[jambe-e] le gate : {gate['jambe_e']}")
+    print(f"[jambe-e] le gate : {gate['jambe_e']}", flush=True)
     if not schema_ok:
         print("[jambe-e] JAMBE-E SCHEMA-ABSENT — la campagne REFUSÉE "
               "(fail-closed, l'écart nommé, jamais maquillé)")
         return 1
 
-    print("[jambe-e] le masque client compilé (llguidance)…")
+    print("[jambe-e] le masque client compilé (llguidance, whitespace_flexible)…", flush=True)
     grammaire = GrammaireClient()
 
-    resultats = la_jambe(grammaire)
+    resultats_charges, reprises = charge_reprise(args.famille)
+    if resultats_charges:
+        print(f"[jambe-e] LA REPRISE ARMÉE : {len(resultats_charges)} loupes déjà "
+              f"jugées au checkpoint — les autres suivent", flush=True)
+    resultats = la_jambe(grammaire, resultats_charges, args.famille)
     agregat = agrege(resultats)
 
     # LE VERDICT DE LA CIBLE PRÉ-ENREGISTRÉE — TEL QUEL, jamais re-tirée
@@ -269,6 +308,7 @@ def main() -> int:
     verdict = ("TENUE" if (cible_nominal and cible_faisabilite) else "MANQUÉE")
     campagne = {"famille": args.famille, "gguf": args.gguf, "endpoint": ENDPOINT,
                 "gate": gate, "horodatage": horodatage(),
+                "reprises": reprises + 1,
                 "cible_preinscrite": {"amorti_nominal_max": 150,
                                       "faisabilite_min": 15},
                 "resultats": resultats, "agregat": agregat,
@@ -283,11 +323,15 @@ def main() -> int:
                             "publiée côte à côte)")}
     pathlib.Path(f"resultats-jambe-e-{args.famille}.json").write_text(
         json.dumps(campagne, ensure_ascii=False, indent=1), encoding="utf-8")
+    cp = pathlib.Path(f"checkpoint-jambe-e-{args.famille}.json")
+    if cp.exists():
+        cp.unlink()
+        print("[jambe-e] le checkpoint ôté — la pièce est rendue", flush=True)
     print(f"[jambe-e] {agregat['verts']}/18 vertes · nominal "
-          f"{agregat['amorti_nominal']} · effectif {agregat['amorti_effectif']}")
-    print(f"[jambe-e] LA CIBLE : {verdict} — {campagne['lecture']}")
+          f"{agregat['amorti_nominal']} · effectif {agregat['amorti_effectif']}", flush=True)
+    print(f"[jambe-e] LA CIBLE : {verdict} — {campagne['lecture']}", flush=True)
     print("[jambe-e] la pièce rendue ; l'étape de vérification (le rejeu au "
-          "second serving) vit au notebook du maître.")
+          "second serving) vit au notebook du maître.", flush=True)
     return 0
 
 
