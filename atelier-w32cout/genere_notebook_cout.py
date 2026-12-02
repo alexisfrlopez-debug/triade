@@ -138,7 +138,8 @@ import subprocess
 import sys
 
 rep = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet",
-                      "huggingface_hub", "llguidance==1.9.1", "tokenizers"],
+                      "huggingface_hub", "llguidance==1.9.1", "tokenizers",
+                      "capstone", "keystone-engine"],
                      capture_output=True, text=True)
 if rep.returncode != 0:
     raise SystemExit(f"PIP-ROUGE (code {rep.returncode}) — vérifie la connexion, puis relance.")
@@ -171,7 +172,7 @@ KITS = (
     ("TRIADE_kit_openweights_colab_w31_v2.zip", "''' + KIT_W31_SHA + '''",
      "''' + KIT_W31_ID + '''", "/content", "MANIFESTE-KIT-OPENWEIGHTS.json"),
     ("TRIADE_kit_cout_w32.zip", "''' + KIT_COUT_SHA + '''",
-     "''' + KIT_COUT_ID + '''", "/content", "kit-cout/MANIFESTE-KIT-COUT.json"),
+     "''' + KIT_COUT_ID + '''", "/content/kit-cout", "MANIFESTE-KIT-COUT.json"),
 )
 
 if not (CLIENT_ID and CLIENT_SECRET and REFRESH_TOKEN):
@@ -351,7 +352,7 @@ for cand in DOS_LLAMA.rglob("llama-server"):
 if binaire is None:
     raise SystemExit("SERVING-ROUGE : le binaire llama-server introuvable.")
 
-aide = subprocess.run([str(binaire), "--version"], capture_output=True, text=True)
+aide = subprocess.run([str(binaire), "--help"], capture_output=True, text=True)
 CACHE_REUSE = "cache-reuse" in (aide.stdout + aide.stderr)
 if not CACHE_REUSE:
     print("[serving] ATTENTION — le drapeau --cache-reuse ABSENT du binaire : "
@@ -367,7 +368,7 @@ for racine in DOS_LLAMA.rglob("*.so*"):
 cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", 8192,
        "-ngl", "99", "--host", "127.0.0.1"]
 if CACHE_REUSE:
-    cmd.append("--cache-reuse")
+    cmd += ["--cache-reuse", "50"]
 chemin_lora = pathlib.Path("/content/lora-chemin.txt")
 if chemin_lora.exists():
     cmd += ["--lora", chemin_lora.read_text(encoding="utf-8").strip()]

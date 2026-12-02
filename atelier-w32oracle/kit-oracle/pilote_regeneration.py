@@ -157,11 +157,11 @@ BLOCS = {
                  "(le petit-boutisme MD5, RFC 1321 § 3.2)"),
 }
 
-for bloc, vecteurs in ENTREES["blocs"].items():
+for bloc, _bloc_entrees in ENTREES["blocs"].items():
     nom_fichier, schema, consigne = BLOCS[bloc]
     texte_contrat = contrat(nom_fichier)
     resultats["oracles"][bloc] = []
-    for v in vecteurs:
+    for v in _bloc_entrees["vecteurs"]:
         entree = {k: w for k, w in v.items() if k != "id"}
         p = (f"LE CONTRAT DU BLOC {bloc} (la couche I signée — la source "
              f"unique) :\n\n{texte_contrat}\n\nL'ENTRÉE ÉPINGLÉE (JSON) :\n"

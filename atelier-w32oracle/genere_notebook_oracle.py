@@ -26,7 +26,7 @@ PARAMS = {
         "disque_min_gio": 12,
     },
 }
-KIT_SHA = "170573e38f6d6baccf879f077b830e6b3e80fd6e49363bcfc7b18c9853d3f5b2"
+KIT_SHA = "8e8d1747da966f140a3ae7c5e1f06e2d26b6c2b2675b067b4f475983dab58fbe"
 KIT_ID = "1OhPD86bYM8f_Bt3CFF_-ZSEFcFioFLTj"
 TEST_ID = "1KeJIMwpsT7GshcjIJy0Sf8KzsOBjimU0"
 
@@ -212,7 +212,7 @@ if empreinte != SHA256_KIT:
 archive = pathlib.Path("/content") / NOM_KIT
 archive.write_bytes(blob)
 with zipfile.ZipFile(archive) as z:
-    z.extractall("/content")
+    z.extractall("/content/kit-oracle")
 print("[kit] extrait au /content/kit-oracle — les définitions, les cinq contrats, "
       "les entrées épinglées, le pilote")
 
@@ -347,7 +347,7 @@ for cand in DOS_LLAMA.rglob("llama-server"):
 if binaire is None:
     raise SystemExit("SERVING-ROUGE : le binaire llama-server introuvable à l'extraction.")
 
-aide = subprocess.run([str(binaire), "--version"], capture_output=True, text=True)
+aide = subprocess.run([str(binaire), "--help"], capture_output=True, text=True)
 CACHE_REUSE = "cache-reuse" in (aide.stdout + aide.stderr)
 PORT = next(p for p in PORTS if port_libre(p))
 
@@ -360,7 +360,7 @@ for racine in DOS_LLAMA.rglob("*.so*"):
 cmd = [str(binaire), "-m", str(gguf), "--port", str(PORT), "-c", 8192,
        "-ngl", "99", "--host", "127.0.0.1"]
 if CACHE_REUSE:
-    cmd.append("--cache-reuse")
+    cmd += ["--cache-reuse", "50"]
 log = open("/content/llama-server.log", "w")
 proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
 pathlib.Path("/content/llama-server.pid").write_text(str(proc.pid) + "\\n")
