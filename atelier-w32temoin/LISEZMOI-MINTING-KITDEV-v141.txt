@@ -1,0 +1,42 @@
+LE LISEZMOI DU MINTING — LE KIT DÉVELOPPEUR v1.4.1 (le prompt B de la vague 32,
+l'évaluation du pack v0.36.0 du 02/12 — la batterie au témoin inéliminable)
+================================================================================
+
+LE VERDICT : le kit v1.4.0 MINTÉ (record 24701233) porte l'ancien témoin dudect
+(le (void)acc élagable à -O2 — tué au runner x86-64 à la vague 30). La re-batterie
+W31 corrigea la source au dépôt (atelier-w31tempsconstant/batterie_tc.c — les
+trois tenons : l'accumulation volatile + la valeur consommée + le puits publié au
+flux). LA v1.4.1 PORTE LA BATTERIE CORRIGÉE AU KIT — la seule pièce divergente,
+toutes les autres reconduites byte-byte (l'écart VÉRIFIÉ programmatiquement au
+montage : la divergence zip ↔ zip = batterie_tc.c SEULE).
+
+LE GESTE (au poste du maître, ~10 minutes — le même que la v1.4.0) :
+
+  1. Ouvrir le CONCEPT du kit développeur :
+     https://zenodo.org/records/24457514 (concept) — le dernier record :
+     https://zenodo.org/records/24701233 (v1.4.0).
+  2. « New version » — le brouillon naît rattaché au concept.
+  3. Retirer l'ancien fichier (TRIADE_kit_developpement_v1.4.0.zip) du
+     brouillon, charger : TRIADE_kit_developpement_v1.4.1.zip
+     (270 042 octets — sha256
+     ebf33a76d41ad7f9b68a3839cf7cf6816a4d38e3bbd033ce27282c97db5b6d1c,
+     md5 ebc39ffd425c0c7805a05161bc00b702 — la pièce au présent atelier
+     atelier-w32temoin/ et au dépôt GitHub ; le md5 Zenodo recoupé au
+     MANIFESTE-v141.json du zip qui grave les 38 pièces).
+  4. Les métadonnées : la version « v1.4.1 » ; la note de version : « the
+     v1.4.1 carries the constant-time battery with the uneliminable
+     dudect witness (volatile accumulation + consumed value + sink published
+     to the stream — the three tenons of the W31 re-battery; the witness is
+     caught at |t|>5 on all three machines: bac VM, x86-64 runner, arm64
+     runner) — the single divergent piece from v1.4.0, every other piece
+     carried byte-byte » ; la licence et le créateur demeurant ceux du
+     concept.
+  5. Publier — le record naît rattaché au concept 10.5281/zenodo.24457514 ;
+     le DOI résolu, la présente consignée au worklog (DEPOTS.jsonl la ligne,
+     le LISEZMOI-livrables PORTÉ aux DOI mintés, les supersédés au lot).
+
+LA GARDE : le record v1.4.0 (24701233) JAMAIS retouché en place (immuable par
+dessein) ; le double minté 24701226 d'antan demeure au bord — l'écarter reste
+la voie du maître (seul le propriétaire peut éditer) ; le dépôt est déjà sain
+(les ateliers w30/w31 portent le témoin inéliminable — la faute ne vit qu'à
+la COPIE du kit).
