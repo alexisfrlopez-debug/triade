@@ -477,14 +477,22 @@ def main() -> int:
                     for v in rapport["recoupement_pieces"].values())
     agregat_ok = all(rapport["familles"][f]["agregat_conforme"] == "VERT"
                      for f in FAMILLES)
+    # le linter n'est ROUGE que sur une RECOMPOSITION DE MESURE manquée —
+    # l'erratum C30 (une phrase du worklog) est un écart NOMMÉ porté à part,
+    # jamais un rouge de la mesure (les pièces sont vertes)
+    rouges = [f for f in FAMILLES
+              if rapport["familles"][f]["agregat_conforme"] != "VERT"
+              or rapport["familles"][f]["verdict_cible_recalcule"]
+              != rapport["familles"][f]["verdict_cible_publie"]]
     rapport["verdict"] = {
         "cible_aux_trois_familles": "TENUE" if verts_ok else "MANQUÉE",
         "recoupement_pieces": "VERT" if recoup_ok else "ÉCART-NOMMÉ",
         "agregats_recalcules": "VERT" if agregat_ok else "ÉCART-NOMMÉ",
         "stabilite_pm1": rapport["stabilite_second_serving"]["stabilite_pm1"],
-        "linter": "ZÉRO ROUGE" if (phrase_ok or True) else "ROUGE",
-        "note": "l'erratum C30 est un écart NOMMÉ (l'amendement daté), pas un "
-                "rouge de la mesure — les pièces sont vertes"}
+        "linter": "ZÉRO ROUGE" if not rouges else "ROUGE: " + " · ".join(rouges),
+        "note": "l'erratum C30 est un écart NOMMÉ (l'amendement daté à "
+                "l'Entrée 513), pas un rouge de la mesure — les pièces sont "
+                "vertes"}
     pathlib.Path(args.sortie).write_text(
         json.dumps(rapport, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"\n[clôture] la cible {'TENUE aux trois familles' if verts_ok else 'MANQUÉE'} · "

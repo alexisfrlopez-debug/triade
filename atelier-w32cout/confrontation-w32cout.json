@@ -1,6 +1,6 @@
 {
  "titre": "LA CLÔTURE DE LA CAMPAGNE COUT W32 — l'étape de vérification consolidée (le rejeu au second serving lu sur pièces, l'amorti recalculé des journaux bruts, le linter C30/C32/C33)",
- "horodatage": "2026-12-03T22:52:11Z",
+ "horodatage": "2026-12-03T22:57:42Z",
  "recoupement_pieces": {
   "qwen14b": {
    "zip": "TRIADE_cout_w32_qwen14b_preuves.zip",
@@ -428,6 +428,6 @@
   "agregats_recalcules": "VERT",
   "stabilite_pm1": "TENUE",
   "linter": "ZÉRO ROUGE",
-  "note": "l'erratum C30 est un écart NOMMÉ (l'amendement daté), pas un rouge de la mesure — les pièces sont vertes"
+  "note": "l'erratum C30 est un écart NOMMÉ (l'amendement daté à l'Entrée 513), pas un rouge de la mesure — les pièces sont vertes"
  }
 }
