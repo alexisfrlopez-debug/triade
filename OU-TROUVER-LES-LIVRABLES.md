@@ -1,5 +1,7 @@
 # OÙ TROUVER LES LIVRABLES — TRIADE
 
+*Mise à jour : 04/12/2026 au matin (Entrée 510 — LE KIT-DIVERGENT DU GESTE T4 : la VIVANTE T6 relancée contre le kit v4 du coffre [le fail-closed ayant fait son office, aucun octet perdu] ; la chaîne coffre/git recoupée INERTE [la T7 du /livrables pinne 68ab72dd, jambe f aux cellules ; le kit v4 20 535 o à l'ID épinglé] ; le bac aligné [miroirs VIVANTE dc57d76c… et kit 68ab72dd… remplacés, sources portées à jambe_f, pin CLI corrigé] — la voie : reprendre la T7 du /livrables, une famille par run, la reprise à l'acquis armée au /reprise-w32)*
+
 *Mise à jour : 04/12/2026 au matin (Entrée 509 — LA CAMPAGNE ORACLE W32 CLOSE AUX DEUX FAMILLES : la régénération impossible — 0/128 constantes partout, l'hypothèse du plan falsifiée au rejeu du second serving [qwen14b 6/18 · qwen7b 4/18 vecteurs verts — les condensés RFC publics mémorisés et l'IV seuls verts] ; la reprise à l'acquis vécue au 14B [reprises : 1, zéro perte — la loi du bac] ; les pièces au /test recoupées byte-byte au bac [0fd89a6a… · aab62afe…], la confrontation renouvelée et le rapport de clôture à l'atelier-w32oracle/ — la suite : les runs cout à la VIVANTE T7, une famille par run, le verdict tel quel)*
 
 
