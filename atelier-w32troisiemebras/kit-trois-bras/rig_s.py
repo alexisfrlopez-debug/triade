@@ -56,7 +56,15 @@ def appeler_modele(phase: str, unite: str, prompt: str) -> str:
         raise SystemExit(f"APPEL-ROUGE (code {rep.returncode}) : "
                          f"{rep.stderr[-300:]}")
     try:
-        corps = json.loads(rep.stdout)
+        # CORRECTIF-T1 (nommé au journal de la campagne) : le CLI z-ai du bac
+        # de record émet DEUX lignes de bannière (« 🚀 … ») sur stdout AVANT
+        # le corps JSON — la réponse demeure INCHANGÉE, seule l'extraction
+        # porte : le JSON cherché au premier « { » du flux, la garantie L6
+        # intacte (l'usage LU de la réponse, jamais estimé)
+        debut = rep.stdout.find("{")
+        if debut < 0:
+            raise ValueError("aucun JSON dans le flux")
+        corps = json.loads(rep.stdout[debut:])
         texte = corps["choices"][0]["message"]["content"]
         usage = corps.get("usage") or {}
     except Exception:

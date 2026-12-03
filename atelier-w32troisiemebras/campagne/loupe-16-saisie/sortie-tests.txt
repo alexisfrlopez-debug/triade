@@ -1,0 +1,4 @@
+--- V1 : Différentiel (1000 cas) ---
+V1 : ROUGE : Différence détectée à l'opération 1 (c='9')
+
+[code retour : 1]

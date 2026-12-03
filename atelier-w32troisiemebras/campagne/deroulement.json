@@ -1,0 +1,16 @@
+[
+ {
+  "id": "loupe-13-recherche",
+  "vert": false,
+  "piece_test": null,
+  "echappe_nomme": "VECTEURS-ROUGES à la pièce du test : V2 : ROUGE : Echec sur 'Motif au milieu'. Attendu: 4, Observe: 3 ; AU MOINS UN VECTEUR ROUGE — le doré du harnais FAUX ('stu' dans 'pqrstuv' depuis le départ 2 = la position 3, jamais 4) : la pièce conforme au contrat (V1 différentiel 1000 cas VERT, V3 rejets VERT, V4 falsification VERT), l'échappé au harnais de test",
+  "stop_rule": "le plafond atteint au harnais — 5 correctifs / 8 appels : la boucle libre n'a jamais vu le doré fautif"
+ },
+ {
+  "id": "loupe-16-saisie",
+  "vert": false,
+  "piece_test": null,
+  "echappe_nomme": "VECTEURS-ROUGES à la pièce du test : V1 : ROUGE : Différence détectée à l'opération 1 (c='9') — le modèle de référence du harnais écrit au journal À CHAQUE chiffre, ignorant le protocole À DEUX CHIFFRES du contrat (Q1 : le premier chiffre pose le nibble, RIEN n'est écrit) : la pièce conforme, l'échappé au harnais de test",
+  "stop_rule": "le plafond atteint au harnais — 5 correctifs / 8 appels : les correctifs 1-4 rendirent le fichier IDENTIQUE (md5 égaux, la boucle libre enrayée), le 5e un remaniement partiel sans diagnostic"
+ }
+]

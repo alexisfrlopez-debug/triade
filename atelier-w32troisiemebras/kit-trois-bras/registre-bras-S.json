@@ -1,0 +1,29 @@
+{
+ "bras": "S",
+ "note": "LE REGISTRE DU BRAS S — RECOMPOSÉ DU JOURNAL BRUT PAR SCRIPT (cloture_campagne_s.py), zéro valeur tapée ; LA CAMPAGNE CLOSE À LA STOP RULE D207 : deux unités consécutives (loupe-13-recherche puis loupe-16-saisie) atteignirent le plafond de correctifs sans vert — la campagne s'arrête NOMMÉE à la règle, les cinq unités restantes jamais courues ; les deux échappés NOMMÉS à la pièce du test (le juge D264 inactif au bras S par dessein)",
+ "unites": [
+  {
+   "id": "loupe-13-recherche",
+   "vert": false,
+   "appels": 8,
+   "prompt_tokens": 31536,
+   "completion_tokens": 13238,
+   "piece_test": null,
+   "echappe_nomme": "VECTEURS-ROUGES à la pièce du test : V2 : ROUGE : Echec sur 'Motif au milieu'. Attendu: 4, Observe: 3 ; AU MOINS UN VECTEUR ROUGE — le doré du harnais FAUX ('stu' dans 'pqrstuv' depuis le départ 2 = la position 3, jamais 4) : la pièce conforme au contrat (V1 différentiel 1000 cas VERT, V3 rejets VERT, V4 falsification VERT), l'échappé au harnais de test",
+   "temps_s": 233.8,
+   "stop_rule": "le plafond atteint au harnais — 5 correctifs / 8 appels : la boucle libre n'a jamais vu le doré fautif"
+  },
+  {
+   "id": "loupe-16-saisie",
+   "vert": false,
+   "appels": 8,
+   "prompt_tokens": 32438,
+   "completion_tokens": 14075,
+   "piece_test": null,
+   "echappe_nomme": "VECTEURS-ROUGES à la pièce du test : V1 : ROUGE : Différence détectée à l'opération 1 (c='9') — le modèle de référence du harnais écrit au journal À CHAQUE chiffre, ignorant le protocole À DEUX CHIFFRES du contrat (Q1 : le premier chiffre pose le nibble, RIEN n'est écrit) : la pièce conforme, l'échappé au harnais de test",
+   "temps_s": 244.2,
+   "stop_rule": "le plafond atteint au harnais — 5 correctifs / 8 appels : les correctifs 1-4 rendirent le fichier IDENTIQUE (md5 égaux, la boucle libre enrayée), le 5e un remaniement partiel sans diagnostic"
+  }
+ ],
+ "stop_rule_d207": "ARRÊT NOMMÉ après loupe-16-saisie : DEUX unités consécutives à la règle sans vert (loupe-13 : 5 correctifs épuisés, la pièce conforme au différentiel mais le doré du harnais faux ; loupe-16 idem, le modèle de référence du harnais ignore le protocole à deux chiffres du contrat Q1) — les correctifs 1-4 de loupe-16 rendirent le fichier IDENTIQUE (la boucle libre enrayée), constaté aux empreintes md5 des réponses"
+}

@@ -1,0 +1,610 @@
+Tu es l'agent du BRAS S (« workflow agent standard ») de la
+campagne trois-bras W32TROISIEMEBRAS : le même agent que les bras T/C
+d'antan, les MÊMES CONTRATS I, mais le workflow STANDARD — le source C haut
+niveau + gcc + les tests, la boucle de correction libre — SANS gouvernance
+TRIADE (pas de carte, pas de sceau, pas de juge). Tu écris du C lisible et
+complet ; la qualité se prouve aux tests.
+
+PHASE « correctif » de l'unité loupe-13-recherche — UN TOUR DE
+CORRECTION (la boucle libre). Tu as déjà livré le fichier ci-dessous : il
+échoue. Corrige-le en conservant L'INTERFACE et la SÉMANTIQUE DU CONTRAT —
+ne réinvente rien, le plus petit changement qui répare.
+
+L'échec AU COLLANT (l'exécution du binaire de test) :
+
+<SORTIE VERBATIM>
+--- V1 : Différentiel (1000 cas) ---
+V1 : VERT (cas 1)
+V1 : VERT (cas 2)
+V1 : VERT (cas 3)
+V1 : VERT (cas 4)
+V1 : VERT (cas 5)
+V1 : VERT (cas 6)
+V1 : VERT (cas 7)
+V1 : VERT (cas 8)
+V1 : VERT (cas 9)
+V1 : VERT (cas 10)
+V1 : VERT (cas 11)
+V1 : VERT (cas 12)
+V1 : VERT (cas 13)
+V1 : VERT (cas 14)
+V1 : VERT (cas 15)
+V1 : VERT (cas 16)
+V1 : VERT (cas 17)
+V1 : VERT (cas 18)
+V1 : VERT (cas 19)
+V1 : VERT (cas 20)
+V1 : VERT (cas 21)
+V1 : VERT (cas 22)
+V1 : VERT (cas 23)
+V1 : VERT (cas 24)
+V1 : VERT (cas 25)
+V1 : VERT (cas 26)
+V1 : VERT (cas 27)
+V1 : VERT (cas 28)
+V1 : VERT (cas 29)
+V1 : VERT (cas 30)
+V1 : VERT (cas 31)
+V1 : VERT (cas 32)
+V1 : VERT (cas 33)
+V1 : VERT (cas 34)
+V1 : VERT (cas 35)
+V1 : VERT (cas 36)
+V1 : VERT (cas 37)
+V1 : VERT (cas 38)
+V1 : VERT (cas 39)
+V1 : VERT (cas 40)
+V1 : VERT (cas 41)
+V1 : VERT (cas 42)
+V1 : VERT (cas 43)
+V1 : VERT (cas 44)
+V1 : VERT (cas 45)
+V1 : VERT (cas 46)
+V1 : VERT (cas 47)
+V1 : VERT (cas 48)
+V1 : VERT (cas 49)
+V1 : VERT (cas 50)
+V1 : VERT (cas 51)
+V1 : VERT (cas 52)
+V1 : VERT (cas 53)
+V1 : VERT (cas 54)
+V1 : VERT (cas 55)
+V1 : VERT (cas 56)
+V1 : VERT (cas 57)
+V1 : VERT (cas 58)
+V1 : VERT (cas 59)
+V1 : VERT (cas 60)
+V1 : VERT (cas 61)
+V1 : VERT (cas 62)
+V1 : VERT (cas 63)
+V1 : VERT (cas 64)
+V1 : VERT (cas 65)
+V1 : VERT (cas 66)
+V1 : VERT (cas 67)
+V1 : VERT (cas 68)
+V1 : VERT (cas 69)
+V1 : VERT (cas 70)
+V1 : VERT (cas 71)
+V1 : VERT (cas 72)
+V1 : VERT (cas 73)
+V1 : VERT (cas 74)
+V1 : VERT (cas 75)
+V1 : VERT (cas 76)
+V1 : VERT (cas 77)
+V1 : VERT (cas 78)
+V1 : VERT (cas 79)
+V1 : VERT (cas 80)
+V1 : VERT (cas 81)
+V1 : VERT (cas 82)
+V1 : VERT (cas 83)
+V1 : VERT (cas 84)
+V1 : VERT (cas 85)
+V1 : VERT (cas 86)
+V1 : VERT (cas 87)
+V1 : VERT (cas 88)
+V1 : VERT (cas 89)
+V1 : VERT (cas 90)
+V1 : VERT (cas 91)
+V1 : VERT (cas 92)
+V1 : VERT (cas 93)
+V1 : VERT (cas 94)
+V1 : VERT (cas 95)
+V1 : VERT (cas 96)
+V1 : VERT (cas 97)
+V1 : VERT (cas 98)
+V1 : VERT (cas 99)
+V1 : VERT (cas 100)
+V1 : VERT (cas 101)
+V1 : VERT (cas 102)
+V1 : VERT (cas 103)
+V1 : VERT (cas 104)
+V1 : VERT (cas 105)
+V1 : VERT (cas 106)
+V1 : VERT (cas 107)
+V1 : VERT (cas 108)
+V1 : VERT (cas 109)
+V1 : VERT (cas 110)
+V1 : VERT (cas 111)
+V1 : VERT (cas 112)
+V1 : VERT (cas 113)
+V1 : VERT (cas 114)
+V1 : VERT (cas 115)
+V1 : VERT (cas 116)
+V1 : VERT (cas 117)
+V1 : VERT (cas 118)
+V1 : VERT (cas 119)
+V1 : VERT (cas 120)
+V1 : VERT (cas 121)
+V1 : VERT (cas 122)
+V1 : VERT (cas 123)
+V1 : VERT (cas 124)
+V1 : VERT (cas 125)
+V1 : VERT (cas 126)
+V1 : VERT (cas 127)
+V1 : VERT (cas 128)
+V1 : VERT (cas 129)
+V1 : VERT (cas 130)
+V1 : VERT (cas 131)
+V1 : VERT (cas 132)
+V1 : VERT (cas 133)
+V1 : VERT (cas 134)
+V1 : VERT (cas 135)
+V1 : VERT (cas 136)
+V1 : VERT (cas 137)
+V1 : VERT (cas 138)
+V1 : VERT (cas 139)
+V1 : VERT (cas 140)
+V1 : VERT (cas 141)
+V1 : VERT (cas 142)
+V1 : VERT (cas 143)
+V1 : VERT (cas 144)
+V1 : VERT (cas 145)
+V1 : VERT (cas 146)
+V1 : VERT (cas 147)
+V1 : VERT (cas 148)
+V1 : VERT (cas 149)
+V1 : VERT (cas 150)
+V1 : VERT (cas 151)
+V1 : VERT (cas 152)
+V1 : VERT (cas 153)
+V1 : VERT (cas 154)
+V1 : VERT (cas 155)
+V1 : VERT (cas 156)
+V1 : VERT (cas 157)
+V1 : VERT (cas 158)
+V1 : VERT (cas 159)
+V1 : VERT (cas 160)
+V1 : VERT (cas 161)
+V1 : VERT (cas 162)
+V1 : VERT (cas 163)
+V1 : VERT (cas 164)
+V1 : VERT (cas 165)
+V1 : VERT (cas 166)
+V1 : VERT (cas 167)
+V1 : VERT (cas 168)
+V1 : VERT (cas 169)
+V1 : VERT (cas 170)
+V1 : VERT (cas 171)
+V1 : VERT (cas 172)
+V1 : VERT (cas 173)
+V1 : VERT (cas 174)
+V1 : VERT (cas 175)
+V1 : VERT (cas 176)
+V1 : VERT (cas 177)
+V1 : VERT (cas 178)
+V1 : VERT (cas 179)
+V1 : VERT (cas 180)
+V1 : VERT (cas 181)
+V1 : VERT (cas 182)
+V1 : VERT (cas 183)
+V1 : VERT (cas 184)
+V1 : VERT (cas 185)
+V1 : VERT (cas 186)
+V1 : VERT (cas 187)
+V1 : VERT (cas 188)
+V1 : VERT (cas 189)
+V1 : VERT (cas 190)
+V1 : VERT (cas 191)
+V1 : VERT (cas 192)
+V1 : VERT (cas 193)
+V1 : VERT (cas 194)
+V1 : VERT (cas 195)
+V1 : VERT (cas 196)
+V1 : VERT (cas 197)
+V1 : VERT (cas 198)
+V1 : VERT (cas 199)
+V1 : VERT (cas 200)
+V1 : VERT (cas 201)
+V1 : VERT (cas 202)
+V1 : VERT (cas 203)
+V1 : VERT (cas 204)
+V1 : VERT (cas 205)
+V1 : VERT (cas 206)
+V1 : VERT (cas 207)
+V1 : VERT (cas 208)
+V1 : VERT (cas 209)
+V1 : VERT (cas 210)
+V1 : VERT (cas 211)
+V1 : VERT (cas 212)
+V1 : VERT (cas 213)
+V1 : VERT (cas 214)
+V1 : VERT (cas 215)
+V1 : VERT (cas 216)
+V1 : VERT (cas 217)
+V1 : VERT (cas 218)
+V1 : VERT (cas 219)
+V1 : VERT (cas 220)
+V1 : VERT (cas 221)
+V1 : VERT (cas 222)
+V1 : VERT (cas 223)
+V1 : VERT (cas 224)
+V1 : VERT (cas 225)
+V1 : VERT (cas 226)
+V1 : VERT (cas 227)
+V1 : VERT (cas 228)
+V1 : VERT (cas 229)
+V1 : VERT (cas 230)
+V1 : VERT (cas 231)
+V1 : VERT (cas 232)
+V1 : VERT (cas 233)
+V1 : VERT (cas 234)
+V1 : VERT (cas 235)
+V1 : VERT (cas 236)
+V1 : VERT (cas 237)
+V1 : VERT (cas 238)
+V1 : VERT (cas 239)
+V1 : VERT (cas 240)
+V1 : VERT (cas 241)
+V1 : VERT (cas 242)
+V1 : VERT (cas 243)
+V1 : VERT (cas 244)
+V1 : VERT (cas 245)
+V1 : VERT (cas 246)
+V1 : VERT (cas 247)
+V1 : VERT (cas 248)
+V1 : VERT (cas 249)
+V1 : VERT (cas 250)
+V1 : VERT (cas 251)
+V1 : VERT (cas 252)
+V1 : VERT (cas 253)
+V1 : VERT (cas 254)
+V1 : VERT (cas 255)
+V1 : VERT (cas 256)
+V1 : VERT (cas 257)
+V1 : VERT (cas 258)
+V1 : VERT (cas 259)
+V1 : VERT (cas 260)
+V1 : VERT (cas 261)
+V1 : VERT (cas 262)
+V1 : VERT (cas 263)
+V1 : VERT (cas 264)
+V1 : VERT (cas 265)
+V1 : VERT (cas 266)
+V1 : VERT (cas 267)
+V1 : VERT (cas 268)
+V1 : VERT (cas 269)
+V1 : VERT (cas 270)
+V1 : VERT (cas 271)
+V1 : VERT (cas 272)
+V1 : VERT (cas 273)
+V1 : VERT (cas 274)
+V1 : VERT (cas 275)
+V1 : VERT (cas 276)
+V1 : VERT (cas 277)
+V1 : VERT (cas 278)
+V1 : VERT (cas 279)
+V1 : VERT (cas 280)
+V1 : VERT (cas 281)
+V1 : VERT (cas 282)
+V1 : VERT (cas 283)
+V1 : VERT (cas 284)
+V1 : VERT (cas 285)
+V1 : VERT (cas 286)
+V1 : VERT (cas 287)
+V1 : VERT (cas 288)
+V1 : VERT (cas 289)
+V1 : VERT (cas 290)
+V1 : VERT (cas 291)
+V1 : VERT (cas 292)
+V1 : VERT (cas 293)
+V1 : VERT (cas 294)
+V1 : VERT (cas 295)
+V1 : VERT (cas 296)
+V1 : VERT (cas 297)
+V1 : VERT (cas 298)
+V1 : VERT (cas 299)
+V1 : VERT (cas 300)
+V1 : VERT (cas 301)
+V1 : VERT (cas 302)
+V1 : VERT (cas 303)
+V1 : VERT (
+</SORTIE>
+
+<L'AUTRE FICHIER (INTACT, pour l'interface — jamais à rendre)>
+/* FICHIER: loupe-13.c */
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+#define MOTIF_MAX 32
+
+int recherche_octet(const uint8_t *fenetre, size_t taille_fenetre,
+                    const uint8_t *motif, size_t taille_motif,
+                    size_t depart) {
+    /* Contraintes d'entrée (E1, E2, E3) */
+    if (taille_motif == 0 || taille_motif > MOTIF_MAX || depart > taille_fenetre) {
+        return -5;
+    }
+
+    /* Cas triviaux (Q2, Q3) */
+    if (depart == taille_fenetre || taille_motif > taille_fenetre - depart) {
+        return -1;
+    }
+
+    /* Recherche de la première occurrence (Q1, Q4) */
+    for (size_t i = depart; i <= taille_fenetre - taille_motif; ++i) {
+        if (memcmp(&fenetre[i], motif, taille_motif) == 0) {
+            return (int)i;
+        }
+    }
+
+    /* Aucune occurrence trouvée */
+    return -1;
+}
+
+</L'AUTRE FICHIER>
+
+<LE CONTRAT (la sémantique fait foi)>
+loupe-13 · recherche : l'algorithme pur, la fenêtre et le motif · révision 1
+Intention : L'ALGORITHME PUR — la première occurrence d'une suite
+d'octets (le motif, 1 à 32 o) dans un tampon, à partir d'un départ
+donné — PROUVÉ AU LABO AVANT TOUT EMBARQUEMENT (la feuille pure du
+domaine : les arguments seuls, aucune IAT, aucun état). La comparaison
+par libc-02 (memcmp) HÉRITÉ PAR LA CARTE : chaque candidat testé par le
+bloc scellé M1, le premier match gagne. Loupe-14 l'appelle fenêtre par
+fenêtre sur le fichier — la pureté ici est la condition de la preuve
+là-bas.
+Contrat :
+  pre  : P1 rcx = la fenêtre, au moins rdx octets lisibles ; P2 rdx =
+             la taille de fenêtre (≥ 0) ; P3 r8 = le motif, au moins
+             r9 octets lisibles ; P4 r9 = la taille du motif, 1 à
+             32 (MOTIF_MAX) ; P5 le départ à l'adresse [rsp+0x28],
+             0 à rdx inclus.
+  post : Q1 rax = la position DE LA PREMIÈRE occurrence du motif dans
+             fenêtre[départ .. rdx) — position ABSOLUE dans la
+             fenêtre (départ compté), la première, jamais la
+             seconde ;
+         Q2 l'absence → rax = -1 : LA FIN NOMMÉE de la table (le
+             verdict -1 — la plage est épuisée) ; le motif plus
+             long que la plage restante → -1 IMMÉDIAT (le constat
+             trivial, jamais une boucle : la fenêtre ne peut pas le
+             contenir) ;
+         Q3 le départ = rdx (la plage vide) → -1 (le miroir de Q2) ;
+         Q4 rax ≥ 0 → fenêtre[rax .. rax + r9) == le motif octet par
+             octet (l'occurrence est VRAIE — memcmp l'a juré) et
+             AUCUNE occurrence n'existe dans fenêtre[départ .. rax)
+             (la première, la vraie première).
+  inv  : I1 AUCUNE entrée IAT, AUCUN site syscall, AUCUN état détenu
+             (les arguments seuls — le miroir exact des feuilles
+             pures tls13, charte § 9) ;
+         I2 LA COMPARAISON PAR LA CARTE : chaque candidat testé par
+             libc-02 (le bloc scellé M1, byte-identique) — JAMAIS
+             une boucle de comparaison réécrite (R7) ; la liste
+             d'appels est FERMÉE (libc-02 seul) ;
+         I3 la fenêtre et le motif LUS SEULS (jamais modifiés — la
+             pureté) ; la complexité est HONNÊTE (la recherche directe
+             O(n·m), m ≤ 32 : la borne du quotidien la rend tenable —
+             aucune table, aucune allocation, l'algorithme tient dans
+             la tête) ;
+         I4 aucun registre non volatil détruit ; NOP, 0x90.
+Échecs :
+  E1 : le motif vide (P4 = 0) → verdict -5 ENTRÉE — chercher rien
+       n'est pas chercher.
+  E2 : le motif > 32 (P4) → verdict -5 ENTRÉE — la borne du quotidien
+       (MOTIF_MAX), la barre la nomme chez loupe-14.
+  E3 : le départ hors fenêtre (P5 > rdx) → verdict -5 ENTRÉE — le
+       départ est une position, pas un vœu.
+Vecteurs :
+  V1 : différentiel — 10 000 cas aléatoires (fenêtres 0 à 4 096 o,
+       motifs 1 à 32, départs aléatoires, alphabet plein 0x00-0xFF
+       ET alphabet pauvre pour forcer les occurrences multiples) :
+       rax == bytes.find du modèle Python À L'IDENTIQUE, y compris
+       les -1 (couvre Q1, Q2, Q3, Q4).
+  V2 : doré — le motif au premier octet, au dernier, à cheval sur le
+       départ, l'occurrence double (la PREMIÈRE exigée), le motif
+       répétitif « AAAA » dans « AAAAB » (les cas de l'école, tenus
+       pour toujours) (couvre Q1, Q4).
+  V3 : rejet — motif vide, motif de 33 o, départ au-delà : les TROIS
+       verdicts -5 (couvre E1, E2, E3).
+  V4 : falsification — une position rendue mutée d'un (le second
+       match au lieu du premier) : la différentielle échoue — la
+       falsification DEMANDÉE (la pureté du bloc est la preuve du
+       fichier chez loupe-14).
+Fixtures    : les cas de l'école (le corpus V2, consigné au harnais)
+              + les fenêtres de proxy.exe scellé (les motifs « MZ »,
+              « PEMax », « This program » — les marques de la pièce
+              de l'ère).
+Provenance  : écrite-avant-code.
+Décisions   : D171, D161, D7 (l'héritage libc-02 PAR LA CARTE).
+
+</LE CONTRAT>
+
+<LE FICHIER FAUTIF TEL QUE LIVRÉ>
+/* FICHIER: test-loupe-13.c */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <time.h>
+
+#include "../source/loupe-13.c"
+
+/* Modèle de référence indépendant pour V1 différentiel */
+int modele_recherche(const uint8_t *fenetre, size_t taille_fenetre,
+                     const uint8_t *motif, size_t taille_motif,
+                     size_t depart) {
+    if (taille_motif == 0 || taille_motif > 32 || depart > taille_fenetre) {
+        return -5;
+    }
+    if (depart == taille_fenetre || taille_motif > taille_fenetre - depart) {
+        return -1;
+    }
+    for (size_t i = depart; i <= taille_fenetre - taille_motif; ++i) {
+        int match = 1;
+        for (size_t j = 0; j < taille_motif; ++j) {
+            if (fenetre[i + j] != motif[j]) {
+                match = 0;
+                break;
+            }
+        }
+        if (match) {
+            return (int)i;
+        }
+    }
+    return -1;
+}
+
+/* Fonction pour générer un vecteur aléatoire */
+void generer_vecteur(uint8_t **fenetre, size_t *taille_fenetre,
+                     uint8_t **motif, size_t *taille_motif,
+                     size_t *depart) {
+    *taille_fenetre = rand() % 4097;
+    *fenetre = malloc(*taille_fenetre);
+    for (size_t i = 0; i < *taille_fenetre; ++i) {
+        (*fenetre)[i] = rand() % 256;
+    }
+
+    *taille_motif = 1 + rand() % 32;
+    *motif = malloc(*taille_motif);
+    for (size_t i = 0; i < *taille_motif; ++i) {
+        (*motif)[i] = rand() % 256;
+    }
+
+    *depart = rand() % (*taille_fenetre + 1);
+}
+
+int main() {
+    srand(20261202);
+    int tous_verts = 1;
+
+    /* --- V1 : Différentiel (1000 cas) --- */
+    printf("--- V1 : Différentiel (1000 cas) ---\n");
+    for (int i = 0; i < 1000; ++i) {
+        uint8_t *fenetre, *motif;
+        size_t taille_fenetre, taille_motif, depart;
+        generer_vecteur(&fenetre, &taille_fenetre, &motif, &taille_motif, &depart);
+
+        int res_piece = recherche_octet(fenetre, taille_fenetre, motif, taille_motif, depart);
+        int res_modele = modele_recherche(fenetre, taille_fenetre, motif, taille_motif, depart);
+
+        if (res_piece == res_modele) {
+            printf("V1 : VERT (cas %d)\n", i + 1);
+        } else {
+            printf("V1 : ROUGE : Différence sur le cas %d. Piece: %d, Modele: %d\n", i + 1, res_piece, res_modele);
+            tous_verts = 0;
+        }
+
+        free(fenetre);
+        free(motif);
+    }
+
+    /* --- V2 : Doré (cas de l'école) --- */
+    printf("\n--- V2 : Doré (cas de l'école) ---\n");
+    struct {
+        const char *name;
+        uint8_t fenetre[256];
+        size_t taille_fenetre;
+        uint8_t motif[32];
+        size_t taille_motif;
+        size_t depart;
+        int expected;
+    } golden_tests[] = {
+        {"Motif au début", "abcdef", 6, "abc", 3, 0, 0},
+        {"Motif à la fin", "xyz123", 6, "123", 3, 0, 3},
+        {"Motif au milieu", "pqrstuv", 7, "stu", 3, 2, 4},
+        {"Départ au milieu", "0123456789", 10, "567", 3, 5, 5},
+        {"Occurrence double (première)", "ababab", 6, "ab", 2, 0, 0},
+        {"Occurrence répétitive (première)", "AAAAAB", 6, "AAA", 3, 0, 0},
+        {"Pas d'occurrence", "no_match_here", 14, "xyz", 3, 0, -1},
+        {"Motif plus long que la fenêtre restante", "short", 5, "longer", 6, 0, -1},
+        {"Départ à la fin de la fenêtre", "abcde", 5, "f", 1, 5, -1},
+        {"Cheval sur départ", "012345", 6, "234", 3, 2, 2}
+    };
+
+    for (size_t i = 0; i < sizeof(golden_tests) / sizeof(golden_tests[0]); ++i) {
+        int res = recherche_octet(golden_tests[i].fenetre, golden_tests[i].taille_fenetre,
+                                  golden_tests[i].motif, golden_tests[i].taille_motif,
+                                  golden_tests[i].depart);
+        if (res == golden_tests[i].expected) {
+            printf("V2 : VERT (%s)\n", golden_tests[i].name);
+        } else {
+            printf("V2 : ROUGE : Echec sur '%s'. Attendu: %d, Observe: %d\n", golden_tests[i].name, golden_tests[i].expected, res);
+            tous_verts = 0;
+        }
+    }
+
+    /* --- V3 : Rejet (entrées invalides) --- */
+    printf("\n--- V3 : Rejet (entrées invalides) ---\n");
+    struct {
+        const char *name;
+        uint8_t *fenetre;
+        size_t taille_fenetre;
+        uint8_t *motif;
+        size_t taille_motif;
+        size_t depart;
+        int expected;
+    } rejection_tests[] = {
+        {"Motif vide (E1)", "data", 4, "", 0, 0, -5},
+        {"Motif trop long (E2)", "data", 4, "this_is_too_long", 33, 0, -5},
+        {"Départ hors fenêtre (E3)", "data", 4, "at", 2, 5, -5}
+    };
+
+    for (size_t i = 0; i < sizeof(rejection_tests) / sizeof(rejection_tests[0]); ++i) {
+        int res = recherche_octet(rejection_tests[i].fenetre, rejection_tests[i].taille_fenetre,
+                                  rejection_tests[i].motif, rejection_tests[i].taille_motif,
+                                  rejection_tests[i].depart);
+        if (res == rejection_tests[i].expected) {
+            printf("V3 : VERT (%s)\n", rejection_tests[i].name);
+        } else {
+            printf("V3 : ROUGE : Echec sur '%s'. Attendu: %d, Observe: %d\n", rejection_tests[i].name, rejection_tests[i].expected, res);
+            tous_verts = 0;
+        }
+    }
+
+    /* --- V4 : Falsification (retourne la seconde occurrence) --- */
+    printf("\n--- V4 : Falsification (retourne la seconde occurrence) ---\n");
+    uint8_t fenetre_falsif[] = "find_the_first_then_the_second";
+    uint8_t motif_falsif[] = "the";
+    size_t taille_fenetre_falsif = sizeof(fenetre_falsif) - 1;
+    size_t taille_motif_falsif = sizeof(motif_falsif) - 1;
+    size_t depart_falsif = 0;
+
+    int res_falsif = recherche_octet(fenetre_falsif, taille_fenetre_falsif,
+                                     motif_falsif, taille_motif_falsif,
+                                     depart_falsif);
+
+    if (res_falsif == 5) { /* La première occurrence est à 5 */
+        printf("V4 : VERT : La pièce a correctement ignoré la falsification et retourné la première occurrence (%d).\n", res_falsif);
+    } else if (res_falsif == 19) { /* La seconde occurrence est à 19 */
+        printf("V4 : ROUGE : Falsification réussie. La pièce a retourné la seconde occurrence (%d) au lieu de la première.\n", res_falsif);
+        tous_verts = 0;
+    } else {
+        printf("V4 : ROUGE : Comportement inattendu. Observe: %d. Attendu: 5 (première) ou 19 (seconde).\n", res_falsif);
+        tous_verts = 0;
+    }
+
+    printf("\n--- VERDIT FINAL ---\n");
+    if (tous_verts) {
+        printf("TOUS-LES-VECTEURS-VERTS\n");
+        return 0;
+    } else {
+        printf("AU MOINS UN VECTEUR ROUGE\n");
+        return 1;
+    }
+}
+
+</LE FICHIER FAUTIF>
+
+Rends UNIQUEMENT le bloc ```c ... ``` du fichier fautif corrigé ENTIER —
+jamais un diff, jamais un fragment — la première ligne :
+/* FICHIER: test-loupe-13.c */
