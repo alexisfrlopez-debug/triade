@@ -1,0 +1,17 @@
+{
+ "famille": "qwen14b",
+ "empreintes": {
+  "tokenizer.json": {
+   "octets": 7031645,
+   "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "config.json": {
+   "octets": 663,
+   "sha256": "9051fe83840dcd3a0f7e9f5b3372fc3927419eb56983273eac2dc635a5da7eae"
+  },
+  "Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf": {
+   "octets": 8988111072,
+   "sha256": "2946d28c9e1bb2bcae6d42e8678863a31775df6f740315c7d7e6d6b6411f5937"
+  }
+ }
+}

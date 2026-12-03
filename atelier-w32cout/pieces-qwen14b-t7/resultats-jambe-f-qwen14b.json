@@ -1,0 +1,212 @@
+{
+ "famille": "qwen14b",
+ "gguf": "/root/.cache/huggingface/hub/models--bartowski--Qwen2.5-Coder-14B-Instruct-GGUF/snapshots/5b379ec4bf71bafecb5f9081ad28b19939128988/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
+ "endpoint": "http://127.0.0.1:8000/v1",
+ "gate": {
+  "schema_ok": true,
+  "cache_persistant_ok": true,
+  "cached_temoins": [
+   177,
+   189
+  ],
+  "prefixe_sonde": 177,
+  "jambe_f": "VIVANTE",
+  "horodatage": "2026-12-03T19:14:20Z"
+ },
+ "horodatage": "2026-12-03T19:40:08Z",
+ "reprises": 1,
+ "cible_preinscrite": {
+  "amorti_nominal_max": 150,
+  "faisabilite_min": 15,
+  "note": "INCHANGÉE (le plan W32COUT d'origine, mot pour mot)"
+ },
+ "resultats": [
+  {
+   "bloc": "loupe-07-cumul",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 224,
+   "cached_tokens": 175,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-11-defilement",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 223,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-02-lire",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 225,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-12-aller",
+   "vert": true,
+   "completion_tokens": 46,
+   "prompt_tokens": 225,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-03-fermer",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 224,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-10-peinture",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 223,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-09-ecran",
+   "vert": true,
+   "completion_tokens": 48,
+   "prompt_tokens": 225,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-17-sauver",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 223,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-16-saisie",
+   "vert": true,
+   "completion_tokens": 49,
+   "prompt_tokens": 228,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-13-recherche",
+   "vert": true,
+   "completion_tokens": 45,
+   "prompt_tokens": 221,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-14-suivant",
+   "vert": true,
+   "completion_tokens": 46,
+   "prompt_tokens": 225,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-18-quitter",
+   "vert": true,
+   "completion_tokens": 44,
+   "prompt_tokens": 221,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-06-md5",
+   "vert": true,
+   "completion_tokens": 48,
+   "prompt_tokens": 231,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-15-curseur",
+   "vert": true,
+   "completion_tokens": 50,
+   "prompt_tokens": 229,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-04-cadre",
+   "vert": true,
+   "completion_tokens": 48,
+   "prompt_tokens": 226,
+   "cached_tokens": 181,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-08-ligne",
+   "vert": true,
+   "completion_tokens": 44,
+   "prompt_tokens": 219,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-01-ouvrir",
+   "vert": true,
+   "completion_tokens": 47,
+   "prompt_tokens": 229,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  },
+  {
+   "bloc": "loupe-05-sha256",
+   "vert": true,
+   "completion_tokens": 56,
+   "prompt_tokens": 233,
+   "cached_tokens": 182,
+   "tours": 1,
+   "repairs_locaux": 0
+  }
+ ],
+ "agregat": {
+  "bras": "f-amorti-v3",
+  "verts": 18,
+  "n": 18,
+  "appels": 18,
+  "prefixe_p": 181,
+  "prefixe_sonde": 177,
+  "amorti_nominal": 101.7,
+  "amorti_refacture": 272.6,
+  "amorti_effectif": 91.6,
+  "ic95_refacture": [
+   270.1,
+   275.4
+  ],
+  "ic95_effectif": [
+   88.9,
+   94.4
+  ],
+  "mediane_completion": 47.0,
+  "mediane_marginal": 90.0,
+  "cached_total": 3259,
+  "repairs_locaux": 0
+ },
+ "verdict_cible": "TENUE",
+ "lecture": "l'amorti NOMINAL 101.7 ≤ 150 (le préfixe 181 amorti une fois, ôté aux 18 appels + la marginale médiane 90.0) · la faisabilité 18/18 ≥ 15 — la cible TENUE ; CÔTÉ À CÔTÉ : le refacturé 272.6 (la lecture d'antan, le préfixe refacturé à chaque appel) · l'effectif 91.6 (cached_tokens 3259 déduits)"
+}
