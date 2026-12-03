@@ -1,5 +1,7 @@
 # OÙ TROUVER LES LIVRABLES — TRIADE
 
+*Mise à jour : 03/12/2026 au soir (Entrée 508 — LE CORRECTIF DE LA CIBLE AMORTI MANQUÉE : le compte v3 qui AMORTIT le préfixe persistant [le refacturé d'antan et l'effectif publiés côte à côte] + la charge utile [l'empreinte 64hex éliminée du bord] + le gabarit L1 — la jambe f au kit v4 [68ab72dd…] et la VIVANTE T7 [dc57d76c…] au /livrables, recopiés byte-byte ; l'essai au bac : le bouchon 18/18 amorti 119,3 ≤ 150 TENUE, le 1,5B 5/18 la frontière connue publiée telle quelle, la marge des vertes 96 jetons → l'amorti si 18/18 à un tour : 106,1] — la suite : le geste T4 du maître, une famille par run, le verdict tel que)*
+
 
 *Mise à jour : 03/12/2026 au midi (Entrée 507 — LA CAMPAGNE COUT W32 CLOSE : les trois runs relancés par le maître sur la voie T6 [qwen14b close 10:16Z · qwen7b 10:47Z · sftdpo 10:53Z — chacun VÉCU SA COUPURE À 2 H ET REPRIS à l'acquis, reprises : 1, zéro perte], les pièces au /test [TRIADE_cout_w32_qwen14b/qwen7b/sftdpo_preuves.zip — FAISABILITÉ 18/18 VERT ×3 · tours 1 · repairs 0 · la grammaire refusée morte ; LA CIBLE AMORTI ≤150 MANQUÉE telle quelle : nominal 501,8/496,9/491,6 · effectif 290,3/285,4/280,2, la dette CIB-EDIT-AMORTI nommée] — la suite : l'oracle 14b à la VIVANTE T6 du /livrables, les coupures ne perdent plus rien)*
 

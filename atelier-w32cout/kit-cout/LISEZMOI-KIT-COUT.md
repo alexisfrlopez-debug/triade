@@ -83,3 +83,30 @@ DU 02/12 AU SOIR (qwen7b fermé en ~30 s, sftdpo jamais lancée)
    étrangère » — la fermeture prématurée des runs qwen7b/sftdpo sur la pièce
    de la famille précédente — vivent au NOTEBOOK : voir RAPPORT-
    CORRECTIONS-T6.md à atelier-w32essai-cli/.)
+
+
+## W32AMORTI-V3 (03/12/2026) — LE CORRECTIF DE LA CIBLE AMORTI MANQUÉE
+
+la commande du maître « Cible amorti ≤150 MANQUÉE — il faut corriger ce
+problème » — le plan gelé PLAN-W32AMORTI-V3.md (à l'atelier) :
+
+1. **L'AMORTISSEMENT RÉALISÉ AU COMPTE (V1)** : le préfixe persistant,
+   REFACTURÉ 18 fois par l'agrégat d'antan (3 816 jetons, 42 % du nominal
+   501,8 — la faute F3 lue au diagnostic DIAGNOSTIC-AMORTI-T7.json), est
+   désormais AMORTI UNE FOIS : amorti NOMINAL = (P + Σ marginales)/vertes ;
+   le REFACTURÉ (la lecture d'antan, Σ tokens ÷ vertes — la loi §2.4 du
+   PLAN-W32COUT) et l'effectif (cached déduits) publiés CÔTÉ À CÔTÉ ;
+2. **LA CHARGE UTILE (V2)** : le message user porte le bloc · N · la classe
+   · la paire « ancienne » → « nouvelle » (~43 jetons contre ~240) ;
+   l'empreinte 64hex ÉLIMINÉE du bord (57 jetons/tâche jamais rendue par le
+   modèle — le contrôle EMPREINTE-DIVERGENTE reconduit côté harnais) ;
+3. **LE GABARIT L1 (V3)** : la borne AU gabarit (« offset » :
+   <index 0..N-1>) — la voie PLAN-HARNAIS-V2 ;
+4. **LES LEVIERS CLOS RECONDUITS (V4)** : whitespace_flexible (la faute n°9),
+   json_schema au bord, les checkpoints T6 (la faute n°10), le journal des
+   réponses brutes (L4).
+
+LA JAMBE f (jambe_f.py — la pièce du kit) : LA CIBLE INCHANGÉE (l'amorti ≤150
++ la faisabilité ≥ 15/18) — COURSE au lieu d'être manquée, jamais re-tirée ;
+les verdicts clos du 03/12 demeurent publiés tels quels, la mesure v3 vit
+CÔTÉ À CÔTÉ.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""genere_notebook_cout.py — le notebook de la campagne du coût nominal W32
-(prompt D, la jambe e) : l'AVEUGLE (dépôt) + la VIVANTE (coffre). Le patron
-des notebooks W31 reconduit ; UNE FAMILLE PAR RUN (qwen14b · qwen7b · sftdpo).
+"""genere_notebook_cout.py — le notebook du CORRECTIF V3 de la cible amorti
+(W32AMORTI, la jambe f — le plan gelé PLAN-W32AMORTI-V3.md) : l'AVEUGLE
+(dépôt) + la VIVANTE (coffre). UNE FAMILLE PAR RUN (qwen14b · qwen7b · sftdpo).
 """
 import json
 import pathlib
@@ -13,7 +13,7 @@ KIT_W31_SHA = "8cf354fd47e45568ef83c4653e4f6b0a1102c8240c7f2e30da29758579b3cb99"
 KIT_W31_ID = "1AFWH3nxrHyid43Mx2eynrsuVe5njd0iT"
 # (W32CORRECTIONS-T5 : le kit cout v2 — la grammaire whitespace_flexible
 #  [la faute n°9] + le checkpoint de reprise à la jambe e [la faute n°10])
-KIT_COUT_SHA = "b78891ce2d139c81d9d85f5dd69dd5624898e12ec0c220f4211e7cdc337562d0"
+KIT_COUT_SHA = "68ab72ddd7c5c6bcbf9a844644bdfe506e2ce5e76e511829d54d43f9a1c75565"
 KIT_COUT_ID = "184JPB7_co9iieiPrCBChGbo5YpgP5ZJK"
 TEST_ID = "1KeJIMwpsT7GshcjIJy0Sf8KzsOBjimU0"
 REPRISE_ID = "1ITnUFR1iCU2E1RlMIMjQCpI9vQojlHeW"
@@ -28,19 +28,24 @@ def code(t):
             "outputs": [], "source": t.splitlines(True)}
 
 
-TITRE = """# TRIADE — LA CAMPAGNE COUT W32 (le prompt D de la vague 32) — LE COÛT TOKEN NOMINAL ≤ 150 AUX LEVIERS COMBINÉS — {nom}
+TITRE = """# TRIADE — LA CAMPAGNE COUT W32 (le prompt D de la vague 32) — LE CORRECTIF V3 DE LA CIBLE AMORTI ≤ 150 — {nom}
 
-**LA CIBLE PRÉ-ENREGISTRÉE** (le plan gelé PLAN-W32COUT.md, sha256 2bb089be…) : l'amorti **NOMINAL ≤ 150** tokens
-par changement validé ET la faisabilité **≥ 15/18** — aux TROIS familles open-weights, la convention cached_tokens
-PUBLIÉE (nominal et effectif côte à côte). CIB-EDIT-AMORTI n'est PAS re-tirée ; la présente est la campagne du NOMINAL.
+**LA CIBLE PRÉ-ENREGISTRÉE INCHANGÉE** (le plan gelé PLAN-W32COUT.md, sha256 2bb089be…) : l'amorti **≤ 150** tokens
+par changement validé ET la faisabilité **≥ 15/18** — aux TROIS familles open-weights. La campagne close du 03/12
+publia la cible MANQUÉE (nominal 501,8/496,9/491,6) — le correctif v3 (le plan gelé PLAN-W32AMORTI-V3.md, à
+l'atelier) la COURSE au lieu de la manquer : **LA JAMBE f**.
 
-**LES TROIS LEVIERS** : (1) LE PRÉFIXE PERSISTANT — le message système STABLE aux 18 tâches (le cache vit À TRAVERS
-les tâches) ; (2) LE MASQUE CLIENT — llguidance 1.9.1 (la voie W29DECCO/W31OPT21), la réparation LOCALE jamais un
-tour du bord ; (3) JSON_SCHEMA AU BORD. **LA VOIE** : « Tout exécuter », UNE FAMILLE PAR RUN — changer FAMILLE
-ci-dessous (qwen14b · qwen7b · sftdpo) puis relancer ; la grille OPT-16 étendue (graine 20261117, l'ordre JAMAIS
-re-tiré), la boucle ≤ 3 tours.
+**LES QUATRE LEVIERS V3** : (1) L'AMORTISSEMENT RÉALISÉ AU COMPTE — le préfixe persistant AMORTI UNE FOIS
+(amorti = préfixe P + les marginales, le refacturé d'antan et l'effectif publiés CÔTÉ À CÔTÉ) ; (2) LA CHARGE
+UTILE — le bloc · N · la classe · la paire « ancienne » → « nouvelle » (~43 jetons contre ~240, l'empreinte
+64hex ÉLIMINÉE du bord) ; (3) LE GABARIT L1 — la borne au gabarit (<index 0..N-1>) ; (4) LES LEVIERS CLOS
+RECONDUITS — llguidance whitespace_flexible, json_schema au bord, les checkpoints, le journal des réponses brutes.
 
-*MANQUÉE publiée si la cible n'est pas tenue, jamais re-tirée — le verdict TEL QUEL.*"""
+**LA VOIE** : « Tout exécuter », UNE FAMILLE PAR RUN — changer FAMILLE ci-dessous (qwen14b · qwen7b · sftdpo)
+puis relancer ; la grille OPT-16 étendue (graine 20261117, l'ordre JAMAIS re-tiré), la boucle ≤ 3 tours.
+
+*MANQUÉE publiée si la cible n'est pas tenue, jamais re-tirée — le verdict TEL QUEL ; les verdicts clos du 03/12
+demeurent publiés tels quels, la mesure v3 vit côte à côte.*"""
 
 CELL1 = '''# CELLULE 1 — LE POSTE : le verdict de l'environnement + LES PARAMÈTRES.
 # UNE FAMILLE PAR RUN : qwen14b (le run principal) · qwen7b (le second serving
@@ -425,7 +430,7 @@ print(f"[serving] LA PORTE DE PAROLE VERTE — {endpoint} "
       f"(cache-reuse {'oui' if CACHE_REUSE else 'ABSENT — nommé'})")
 print(f"[horloge] serving : {time.time() - T0_SERVING:.1f} s")'''
 
-CELL6 = '''# CELLULE 6 — LE LANCEUR : LA JAMBE e DÉTACHÉE AU BORD (le gate aux deux
+CELL6 = '''# CELLULE 6 — LE LANCEUR : LA JAMBE f DÉTACHÉE AU BORD (le gate aux deux
 # sondes RETENTIES à la jambe v3). Le lancement AU FLUSH (python3 -u +
 # PYTHONUNBUFFERED) ; LE CHECKPOINT ARMÉ ; ET (W32CORRECTIONS-T6, la faute
 # n°13) LE RETRAIT DE L'ACQUIS AU COFFRE : l'état du run vit AUSSI au
@@ -447,9 +452,9 @@ import urllib.request
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 FAMILLE = PARAM["famille"]
 DOS_REPRISE = "''' + REPRISE_ID + '''"
-PIECE = f"resultats-jambe-e-{FAMILLE}.json"
-CHECKPOINT = f"checkpoint-jambe-e-{FAMILLE}.json"
-JOURNAL_USAGE = f"journal-jambe-e-{FAMILLE}.jsonl"
+PIECE = f"resultats-jambe-f-{FAMILLE}.json"
+CHECKPOINT = f"checkpoint-jambe-f-{FAMILLE}.json"
+JOURNAL_USAGE = f"journal-jambe-f-{FAMILLE}.jsonl"
 
 
 def jeton_relais(essais=3):
@@ -529,7 +534,7 @@ else:
     env["CROSSFAM_MODELE"] = FAMILLE
     env["GRAMMAIRE_TOK"] = "/content/tokenizer.json"
     env["PYTHONUNBUFFERED"] = "1"
-    cmd = ["nohup", "python3", "-u", "/content/kit-cout/jambe_e.py",
+    cmd = ["nohup", "python3", "-u", "/content/kit-cout/jambe_f.py",
            "--famille", FAMILLE,
            "--gguf", pathlib.Path("/content/gguf-chemin.txt").read_text().strip()]
     with open("/content/campagne.log", "w") as log:
@@ -540,7 +545,7 @@ else:
         origine = "DU COFFRE RETIRÉ — " if acquis["checkpoint"] else ""
         print("[campagne] LE CHECKPOINT " + origine + "PRÉSENT — la reprise "
               "armée : la jambe reprend là où elle était")
-    print("[campagne] la jambe e lancée détachée (pid " + str(proc.pid)
+    print("[campagne] la jambe f lancée détachée (pid " + str(proc.pid)
           + ", NON BUFFERISÉE) — les 18 tâches, la boucle ≤ 3 tours, le "
           "verdict de la cible à la fin")'''
 
@@ -564,9 +569,9 @@ import urllib.request
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 FAMILLE = PARAM["famille"]
 DOS_REPRISE = "''' + REPRISE_ID + '''"
-CHECKPOINT = pathlib.Path("/content/checkpoint-jambe-e-" + FAMILLE + ".json")
-JOURNAL_USAGE = pathlib.Path("/content/journal-jambe-e-" + FAMILLE + ".jsonl")
-PIECE = pathlib.Path("/content/resultats-jambe-e-" + FAMILLE + ".json")
+CHECKPOINT = pathlib.Path("/content/checkpoint-jambe-f-" + FAMILLE + ".json")
+JOURNAL_USAGE = pathlib.Path("/content/journal-jambe-f-" + FAMILLE + ".jsonl")
+PIECE = pathlib.Path("/content/resultats-jambe-f-" + FAMILLE + ".json")
 
 
 def piece_de_la_famille():
@@ -770,13 +775,13 @@ def rp_chercher(tok, nom):
 T0_RETOUR = time.time()
 NOM_ZIP = "TRIADE_cout_w32_" + FAMILLE + "_preuves.zip"
 # (la faute n°16 : les pièces DE LA FAMILLE seule)
-piece = pathlib.Path("/content/resultats-jambe-e-" + FAMILLE + ".json")
+piece = pathlib.Path("/content/resultats-jambe-f-" + FAMILLE + ".json")
 if not piece.exists():
-    raise SystemExit("PIÈCE-ABSENTE : resultats-jambe-e-" + FAMILLE
+    raise SystemExit("PIÈCE-ABSENTE : resultats-jambe-f-" + FAMILLE
                      + ".json introuvable — ne rien monter au /test")
-pieces = ["/content/resultats-jambe-e-" + FAMILLE + ".json",
-          "/content/journal-jambe-e-" + FAMILLE + ".jsonl",
-          "/content/gate-jambe-e-" + FAMILLE + ".json",
+pieces = ["/content/resultats-jambe-f-" + FAMILLE + ".json",
+          "/content/journal-jambe-f-" + FAMILLE + ".jsonl",
+          "/content/gate-jambe-f-" + FAMILLE + ".json",
           "/content/empreintes-modele.json", "/content/rapport-poste.txt",
           "/content/horloge-batterie.txt", "/content/campagne.log",
           "/content/llama-server.log"]
@@ -859,8 +864,8 @@ import subprocess
 
 PARAM = json.loads(pathlib.Path("/content/parametres.json").read_text(encoding="utf-8"))
 FAMILLE = PARAM["famille"]
-journal = pathlib.Path("/content/journal-jambe-e-" + FAMILLE + ".jsonl")
-resultats = pathlib.Path("/content/resultats-jambe-e-" + FAMILLE + ".json")
+journal = pathlib.Path("/content/journal-jambe-f-" + FAMILLE + ".jsonl")
+resultats = pathlib.Path("/content/resultats-jambe-f-" + FAMILLE + ".json")
 
 if journal.exists():
     lignes = [json.loads(x) for x in journal.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -871,8 +876,9 @@ if journal.exists():
           f"cached {cache:,} (le usage natif)")
 if resultats.exists():
     res = json.loads(resultats.read_text(encoding="utf-8"))
-    print(f"[bilan] {res['agregat']['verts']}/18 vertes · nominal "
-          f"{res['agregat']['amorti_nominal']} · effectif "
+    print(f"[bilan] {res['agregat']['verts']}/18 vertes · AMORTI "
+          f"{res['agregat']['amorti_nominal']} · refacturé "
+          f"{res['agregat']['amorti_refacture']} · effectif "
           f"{res['agregat']['amorti_effectif']} · LA CIBLE : "
           f"{res['verdict_cible']}")
     print(f"[bilan] {res['lecture']}")
@@ -897,7 +903,7 @@ CELLS_AVEUGLE = [
     code(CELL4),
     md("## 5 · LE SERVING — les pièces prébattues + LA PORTE DE PAROLE + le --cache-reuse"),
     code(CELL5),
-    md("## 6 · LA JAMBE e DÉTACHÉE — le gate aux deux sondes, les 18 tâches"),
+    md("## 6 · LA JAMBE f DÉTACHÉE (v3) — le gate aux deux sondes, les 18 tâches"),
     code(CELL6),
     code(CELL6BIS),
     md("## 7 · LE RETOUR AU COFFRE — 0 clic : le zip de preuves au /test, recoupé"),
