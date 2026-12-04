@@ -1007,3 +1007,13 @@ atelier-w32essai-cli/ (cout/ + oracle/ + le rapport) au dépôt ; l'Entrée
 504 au worklog ; le bloc au REPRISE.
 
 **W32ORACLE (04/12/2026, l'Entrée 509)** : la campagne oracle W32 close aux deux familles — les pièces au /test du coffre (TRIADE_oracle_w32_qwen14b_preuves.zip 8 875 o sha256 0fd89a6a… · TRIADE_oracle_w32_qwen7b_preuves.zip 26 616 o sha256 aab62afe…) RECOPÉES byte-byte au bac (work/pieces-oracle-w32-cloture/) ; la confrontation trois sources RENOUVELÉE aux deux familles (atelier-w32oracle/confrontation-w32oracle.json) et LE RAPPORT DE CLÔTURE (atelier-w32oracle/RAPPORT-W32ORACLE.md) au dépôt ; LE VERDICT TEL QUEL : 0/128 constantes aux deux familles · 6/18 (qwen14b) · 4/18 (qwen7b) vecteurs d'oracle verts — la régénération depuis les seules définitions impossible, l'hypothèse du plan falsifiée au rejeu ; la reprise à l'acquis vécue au 14B (reprises : 1, zéro perte).
+
+**W34EDITO (04/12/2026, l'Entrée 522)** : le noyau compact de la vague 34 —
+les DEUX pièces au coffre /livrables (TRIADE_manuscrit_noyau_v0.38.0.pdf
+221 828 o sha256 505bec4a… · TRIADE_annexes_v0.38.0.pdf 166 622 o sha256
+2ca68787…) avec LISEZMOI-livrables-v0.38.0.txt et
+empreintes_livrables_v0.38.0.txt ; l'atelier-w34edito au dépôt (les sources
+reproductibles, les cinq scripts, le plan gelé, le rapport, la porte et ses
+cinq contrôles négatifs 5/5) ; NON MINTÉES — l'assemblage du pack v0.38.0 et
+le minting au geste du maître (le prompt B) ; la porte des valeurs : 479
+valeurs, 0 perdue, 0 fabriquée.
