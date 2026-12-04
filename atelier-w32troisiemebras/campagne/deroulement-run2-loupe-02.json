@@ -1,0 +1,13 @@
+[
+ {
+  "id": "loupe-02-lire",
+  "vert": false,
+  "appels": 8,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "piece_test": null,
+  "echappe_nomme": "TESTS-ROUGES (la compilation du harnais) : /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:39:3: error: conflicting types for ‘LARGE_INTEGER’; have ‘union <anonymous>’; /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:57:8: error: conflicting types for ‘CreateFileW’; have ‘void *(const wchar_t *, DWORD,  DWORD,  struct _SECURI",
+  "temps_s": 0.0,
+  "stop_rule": "le plafond atteint au harnais — 5 correctifs / 8 appels"
+ }
+]

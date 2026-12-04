@@ -1,0 +1,26 @@
+$ gcc -O2 -std=c11 -Wall -Wextra /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/binaire-test -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/shim
+In file included from /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:9:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/../source/loupe-08.c: In function ‘composer_ligne’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/../source/loupe-08.c:37:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   37 |         if (i < longueur) {
+      |               ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/../source/loupe-08.c:52:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   52 |         if (i < longueur) {
+      |               ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c: In function ‘composer_ligne_modele’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:27:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   27 |         if (i < len) {
+      |               ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:35:23: warning: value computed is not used [-Wunused-value]
+   35 |         if (i == 7) { *p++; } // Espace médian double
+      |                       ^~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:36:9: warning: value computed is not used [-Wunused-value]
+   36 |         *p++; // Espace séparateur
+      |         ^~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:40:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   40 |         if (i < len) {
+      |               ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c: In function ‘test_v1_incomplet’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/tests/test-loupe-08.c:69:39: warning: initializer-string for array of ‘char’ is too long
+   69 |     char attendue[LIGNE_TAILLE + 1] = "00123456  AA                                                                  .";
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

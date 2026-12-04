@@ -1,0 +1,33 @@
+**Notes d'auteur :**
+
+1.  **Intention :** Calculer le condensé SHA-256 d'un segment de fichier en utilisant l'implémentation TLS 1.3 héritée, sans jamais copier ses octets, en gérant de très gros fichiers via un tampon cumulé.
+
+2.  **Préconditions (P) :**
+    *   P1 : Session fichier valide.
+    *   P2 : Décalage et longueur de gamme valides (≥ 0).
+    *   P3 : La gamme est entièrement dans le fichier.
+    *   P4 : La mémoire de sortie (32 octets) est accessible.
+    **Postconditions (Q) :**
+    *   Q1 : Le condensé SHA-256 du segment est correct (FIPS 180-4).
+    *   Q2 : L'ordre d'appel des fonctions TLS est respecté (init, absorb, final).
+    *   Q3 : Une gamme vide produit le condensé SHA-256 standard du vide.
+    *   Q4 : La fonction retourne 0 en cas de succès.
+
+3.  **Invariants (I) :**
+    *   I1 : Les octets du code TLS 1.3 (tls13-01..04) sont identiques à leur version scellée (R7).
+    *   I2 : Pas de redéclaration de constantes SHA ; le contexte est géré dans tls13-01.
+    *   I3 : La lecture se fait uniquement via TAMPON_CUMUL, préservant la vue du fichier.
+    *   I4 : Le pointeur du fichier est repositionné avant chaque lecture de fenêtre.
+
+4.  **Échecs (E) et verdicts :**
+    *   E1 : Session invalide → verdict -4, rax = -4.
+    *   E2 : Gamme hors des limites du fichier → verdict -3, rax = -3.
+    *   E3 : Pointeur de sortie invalide → verdict -5, rax = -5.
+    *   E4 : Échec d'appel système (ReadFile/Seek) → verdict -6, rax = code d'erreur, sortie inchangée.
+
+5.  **Vecteurs de test (V) :**
+    *   V1 : Différentiel (segments de proxy.exe vs hashlib).
+    *   V2 : Doré (vecteurs FIPS "vide" et "abc").
+    *   V3 : Rejet (E1, E2, E3).
+    *   V4 : Rejet (E4, ex: ReadFile qui échoue).
+    *   V5 : Falsification (mutation de TAMPON_CUMUL pour tester l'intégrité du calcul).

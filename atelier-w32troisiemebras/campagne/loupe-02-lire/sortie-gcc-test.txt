@@ -1,0 +1,43 @@
+$ gcc -O2 -std=c11 -Wall -Wextra /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/binaire-test -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:39:3: error: conflicting types for ‘LARGE_INTEGER’; have ‘union <anonymous>’
+   39 | } LARGE_INTEGER, *PLARGE_INTEGER;
+      |   ^~~~~~~~~~~~~
+In file included from /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/../source/loupe-02.c:4,
+                 from /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:14:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:17:80: note: previous declaration of ‘LARGE_INTEGER’ with type ‘LARGE_INTEGER’
+   17 | typedef union { struct { DWORD LowPart; LONG HighPart; }; LONGLONG QuadPart; } LARGE_INTEGER;
+      |                                                                                ^~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:57:8: error: conflicting types for ‘CreateFileW’; have ‘void *(const wchar_t *, DWORD,  DWORD,  struct _SECURITY_ATTRIBUTES *, DWORD,  DWORD,  void *)’ {aka ‘void *(const int *, long unsigned int,  long unsigned int,  struct _SECURITY_ATTRIBUTES *, long unsigned int,  long unsigned int,  void *)’}
+   57 | HANDLE CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode,
+      |        ^~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:30:8: note: previous declaration of ‘CreateFileW’ with type ‘void *(const wchar_t *, DWORD,  DWORD,  void *, DWORD,  DWORD,  void *)’ {aka ‘void *(const int *, long unsigned int,  long unsigned int,  void *, long unsigned int,  long unsigned int,  void *)’}
+   30 | HANDLE CreateFileW(LPCWSTR, DWORD, DWORD, void*, DWORD, DWORD, void*);
+      |        ^~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:60:6: error: conflicting types for ‘ReadFile’; have ‘BOOL(void *, void *, DWORD,  DWORD *, struct _OVERLAPPED *)’ {aka ‘int(void *, void *, long unsigned int,  long unsigned int *, struct _OVERLAPPED *)’}
+   60 | BOOL ReadFile(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead,
+      |      ^~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:29:6: note: previous declaration of ‘ReadFile’ with type ‘BOOL(void *, void *, DWORD,  DWORD *, void *)’ {aka ‘int(void *, void *, long unsigned int,  long unsigned int *, void *)’}
+   29 | BOOL ReadFile(HANDLE, void*, DWORD, DWORD*, void*);
+      |      ^~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:62:6: error: conflicting types for ‘SetFilePointerEx’; have ‘BOOL(void *, LARGE_INTEGER,  union <anonymous> *, DWORD)’ {aka ‘int(void *, LARGE_INTEGER,  union <anonymous> *, long unsigned int)’}
+   62 | BOOL SetFilePointerEx(HANDLE hFile, LARGE_INTEGER liDistanceToMove,
+      |      ^~~~~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:28:6: note: previous declaration of ‘SetFilePointerEx’ with type ‘BOOL(void *, LARGE_INTEGER,  LARGE_INTEGER *, DWORD)’ {aka ‘int(void *, LARGE_INTEGER,  LARGE_INTEGER *, long unsigned int)’}
+   28 | BOOL SetFilePointerEx(HANDLE, LARGE_INTEGER, LARGE_INTEGER*, DWORD);
+      |      ^~~~~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:64:6: error: conflicting types for ‘GetFileSizeEx’; have ‘BOOL(void *, union <anonymous> *)’ {aka ‘int(void *, union <anonymous> *)’}
+   64 | BOOL GetFileSizeEx(HANDLE hFile, PLARGE_INTEGER lpFileSize);
+      |      ^~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:40:6: note: previous declaration of ‘GetFileSizeEx’ with type ‘BOOL(void *, LARGE_INTEGER *)’ {aka ‘int(void *, LARGE_INTEGER *)’}
+   40 | BOOL GetFileSizeEx(HANDLE, LARGE_INTEGER*);
+      |      ^~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:65:6: error: conflicting types for ‘WriteFile’; have ‘BOOL(void *, const void *, DWORD,  DWORD *, struct _OVERLAPPED *)’ {aka ‘int(void *, const void *, long unsigned int,  long unsigned int *, struct _OVERLAPPED *)’}
+   65 | BOOL WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite,
+      |      ^~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/shim/windows.h:42:6: note: previous declaration of ‘WriteFile’ with type ‘BOOL(void *, const void *, DWORD,  DWORD *, void *)’ {aka ‘int(void *, const void *, long unsigned int,  long unsigned int *, void *)’}
+   42 | BOOL WriteFile(HANDLE, const void*, DWORD, DWORD*, void*);
+      |      ^~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:71:10: fatal error: shim/windows.h: No such file or directory
+   71 | #include "shim/windows.h"
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.

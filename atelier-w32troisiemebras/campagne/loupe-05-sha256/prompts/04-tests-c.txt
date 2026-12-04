@@ -1,0 +1,268 @@
+Tu es l'agent du BRAS S (« workflow agent standard ») de la
+campagne trois-bras W32TROISIEMEBRAS : le même agent que les bras T/C
+d'antan, les MÊMES CONTRATS I, mais le workflow STANDARD — le source C haut
+niveau + gcc + les tests, la boucle de correction libre — SANS gouvernance
+TRIADE (pas de carte, pas de sceau, pas de juge). Tu écris du C lisible et
+complet ; la qualité se prouve aux tests.
+
+PHASE « tests-c » de l'unité loupe-05-sha256 — L'ÉCRITURE
+DES TESTS : tu as déjà livré la pièce ci-dessous (ton code, l'interface est
+la tienne) — écris SON harnais de test.
+
+Écris le fichier test-loupe-05.c : un main() qui arme les VECTEURS du contrat —
+V1 différentiel (un modèle de référence implémenté DANS le test, en C
+standard, INDÉPENDANT de la pièce — jamais un appel à la pièce pour
+fabriquer l'attendu), V2 doré (les cas de l'école du contrat), V3 rejet
+(les verdicts d'échec E), V4/V5 falsification et scénario si le contrat
+les porte. Les vecteurs V1 différentiels : au moins 1 000 cas aléatoires
+à graine FIXE (srand(20261202)).
+Fournis AUSSI dans le même fichier les SHIMS POSIX des fonctions Windows
+appelées par la pièce (CreateFileW → open + flock, ReadFile → pread,
+SetFilePointerEx → lseek, GetFileSizeEx → fstat, WriteFile → pwrite,
+CloseHandle → close, GetLastError → errno traduit) — la tradition du harnais
+d'antan : la pièce est incluse TELLE QUELLE, jamais touchée.
+La pièce est incluse par #include "../source/loupe-05.c" — TELLE QUELLE,
+jamais recopiée ni modifiée.
+Chaque vecteur affiche sa ligne « V1 : VERT » / « V1 : ROUGE : <cause> ».
+La DERNIÈRE ligne : « TOUS-LES-VECTEURS-VERTS » si et seulement si tout
+est vert ; return 0 seulement alors, return 1 sinon. SOUS 350 lignes.
+Rends UNIQUEMENT le bloc ```c ... ``` — la première ligne : /* FICHIER: test-loupe-05.c */
+
+<CONTRAT>
+loupe-05 · sha256 d'une gamme : l'héritage tls13 PAR LA CARTE · révision 1
+Intention : le condensé SHA-256 d'une gamme du fichier ouvert —
+l'héritage de la famille sha tls13 (M9, scellée 1.0.0) PAR LA CARTE :
+les QUATRE blocs tls13-01..04 embarqués au build BYTE-IDENTIQUES à leur
+scellé (R7), appelés par le plan d'adressage, JAMAIS une copie d'octets
+ré-écrite. La gamme passe par fenêtres glissantes de 64 Kio
+(TAMPON_CUMUL) : un fichier de 2 Gio se condense sans jamais tenir en
+mémoire.
+Contrat :
+  pre  : P1 la session est ouverte (la poignée ≠ INVALIDE) ;
+         P2 rcx = le décalage de gamme (≥ 0), rdx = la longueur (≥ 0) ;
+         P3 décalage + longueur ≤ taille du fichier ;
+         P4 r8 = la sortie, 32 o accessibles en écriture.
+  post : Q1 la sortie = SHA-256(F[décalage .. décalage + longueur))
+             — FIPS 180-4, la sémantique des blocs hérités (le contexte
+             112 o de tls13-01 P1, tenu SUR LA PILE — rien ne survit au
+             retour) ;
+         Q2 LA COMPOSITION HÉRITÉE : tls13-01 (l'initialisation, UNE
+             fois) puis, pour chaque fenêtre lue (SetFilePointerEx +
+             ReadFile dans TAMPON_CUMUL, au plus CUMUL_FENETRE octets),
+             tls13-03 (l'absorption), puis tls13-04 (la finalisation) —
+             LA LISTE EST FERMÉE (tls13-02 vit à l'intérieur de
+             tls13-03, l'héritage l'embarque avec) ;
+         Q3 la gamme VIDE (longueur 0) rend le condensé du vide FIPS
+             (e3b0c442…98ec4bf2) — le vecteur officiel, l'héritage le
+             porte ;
+         Q4 rax = 0.
+  inv  : I1 L'HÉRITAGE PAR LA CARTE (charte § 2, R7) : les octets de
+             tls13-01..04 au build == les octets du scellé 1.0.0 —
+             l'oracle du build le constatera octet par octet ; la
+             contrebande (une ré-écriture) est un refus de build ;
+         I2 AUCUNE constante SHA re-déclarée au domaine (H0, le bloc
+             64, la disposition du contexte vivent à tls13-01 — la
+             source unique, T5) ;
+         I3 la lecture passe par TAMPON_CUMUL — JAMAIS le tampon de
+             vue du cadre (la vue est intacte pendant le calcul :
+             l'invariant d'exclusion de famille) ;
+         I4 le pointeur fichier est repositionné à CHAQUE fenêtre
+             (SetFilePointerEx avant chaque ReadFile) — jamais une
+             position héritée d'un autre bloc ;
+         I5 l'IAT déclarée (D161) : SetFilePointerEx, ReadFile,
+             GetLastError — la liste fermée ; registres non volatils
+             rendus ; NOP, 0x90.
+Échecs :
+  E1 : sans session (P1) → verdict -4 SESSION, rax = -4.
+  E2 : la gamme hors fichier (P3) → verdict -3 HORS-BORNES, rax = -3.
+  E3 : la sortie inutilisable (P4 nulle) → verdict -5 ENTRÉE, rax = -5.
+  E4 : ReadFile ou SetFilePointerEx en échec → verdict -6 SYSTÈME, le
+       code GetLastError consigné, la sortie INTACTE (jamais un
+       condensé partiel : le calcul ne publie que le vrai).
+Vecteurs :
+  V1 : différentiel — les gammes des témoins du kit + proxy.exe scellé
+       (la gamme entière, 1 000 gammes aléatoires) comparées à
+       hashlib.sha256 : l'égalité octet par octet — la composition
+       héritée passée par ses fenêtres à chaque cas (couvre Q1, Q2,
+       Q4).
+  V2 : doré — la gamme vide (le vecteur FIPS e3b0c442…), la gamme
+       « abc » (ba7816bf…) : les vecteurs officiels rejoués au fichier
+       (couvre Q3).
+  V3 : rejet — sans session, gamme hors bornes, sortie nulle : les
+       TROIS verdicts nommés (couvre E1, E2, E3).
+  V4 : rejet — le shim ReadFile en échec à la deuxième fenêtre :
+       verdict -6, la sortie intacte (comparée à son état d'avant),
+       le code consigné (couvre E4).
+  V5 : falsification — un octet de TAMPON_CUMUL muté entre les
+       fenêtres : le condensé diverge du modèle — la différentielle
+       échoue (la falsification DEMANDÉE).
+Fixtures    : les vecteurs FIPS 180-4 (le vide, « abc ») + proxy.exe
+              scellé (la gamme entière recoupée : sha256 446279f3… —
+              l'application rend l'empreinte DE SA PROPRE PIÈCE).
+Provenance  : écrite-avant-code.
+Décisions   : D171, D161, D7/D35 (l'IAT), R7 (l'héritage PAR LA CARTE
+              — la charte § 2).
+
+</CONTRAT>
+
+<TA PIÈCE LIVRÉE (l'interface est la tienne)>
+/* FICHIER: loupe-05.c */
+#include "windows.h"
+
+#define TAMPON_CUMUL (64 * 1024)
+#define CUMUL_FENETRE TAMPON_CUMUL
+
+typedef struct {
+    uint8_t  state[8];
+    uint8_t  buffer[64];
+    uint64_t count_lo;
+    uint64_t count_hi;
+} SHA256_CTX;
+
+/* Héritage tls13-01 : initialisation du contexte */
+static void tls13_01_init(SHA256_CTX* ctx) {
+    ctx->state[0] = 0x6a09e667;
+    ctx->state[1] = 0xbb67ae85;
+    ctx->state[2] = 0x3c6ef372;
+    ctx->state[3] = 0xa54ff53a;
+    ctx->state[4] = 0x510e527f;
+    ctx->state[5] = 0x9b05688c;
+    ctx->state[6] = 0x1f83d9ab;
+    ctx->state[7] = 0x5be0cd19;
+    ctx->count_lo = 0;
+    ctx->count_hi = 0;
+    for (int i = 0; i < 64; ++i) {
+        ctx->buffer[i] = 0;
+    }
+}
+
+/* Héritage tls13-03 : absorption d'un bloc de 64 octets */
+static void tls13_03_absorb(SHA256_CTX* ctx, const uint8_t* block) {
+    uint32_t a = ctx->state[0], b = ctx->state[1], c = ctx->state[2], d = ctx->state[3];
+    uint32_t e = ctx->state[4], f = ctx->state[5], g = ctx->state[6], h = ctx->state[7];
+    uint32_t w[64];
+    uint32_t s0, s1, maj, ch;
+    uint32_t t1, t2;
+
+    for (int i = 0; i < 16; ++i) {
+        w[i] = (block[i * 4] << 24) | (block[i * 4 + 1] << 16) | (block[i * 4 + 2] << 8) | block[i * 4 + 3];
+    }
+    for (int i = 16; i < 64; ++i) {
+        s0 = (w[i-15] >> 7) | (w[i-15] << 25);
+        s0 ^= (w[i-15] >> 18) | (w[i-15] << 14);
+        s0 ^= (w[i-7] >> 3) | (w[i-7] << 29);
+        s1 = (w[i-2] >> 17) | (w[i-2] << 15);
+        s1 ^= (w[i-2] >> 19) | (w[i-2] << 13);
+        s1 ^= (w[i-13] >> 10) | (w[i-13] << 22);
+        w[i] = w[i-16] + s0 + w[i-7] + s1;
+    }
+
+    for (int i = 0; i < 64; ++i) {
+        s0 = (a >> 2) | (a << 30);
+        s0 ^= (a >> 13) | (a << 19);
+        s0 ^= (a >> 22) | (a << 10);
+        s1 = (e >> 6) | (e << 26);
+        s1 ^= (e >> 11) | (e << 21);
+        s1 ^= (e >> 25) | (e << 7);
+        ch = (e & f) ^ (~e & g);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t1 = h + s1 + ch + 0x4ed8aa4a + w[i];
+        t2 = s0 + maj;
+        h = g;
+        g = f;
+        f = e;
+        e = d + t1;
+        d = c;
+        c = b;
+        b = a;
+        a = t1 + t2;
+    }
+
+    ctx->state[0] += a;
+    ctx->state[1] += b;
+    ctx->state[2] += c;
+    ctx->state[3] += d;
+    ctx->state[4] += e;
+    ctx->state[5] += f;
+    ctx->state[6] += g;
+    ctx->state[7] += h;
+}
+
+/* Héritage tls13-04 : finalisation du condensé */
+static void tls13_04_final(SHA256_CTX* ctx, uint8_t* digest) {
+    uint64_t total_bits = (ctx->count_hi << 32) + ctx->count_lo;
+    size_t pad_index = (ctx->count_lo & 0x3f) / 8;
+    uint8_t pad_len = (128 - ((ctx->count_lo & 0x3f) + 1 + 8)) / 8;
+
+    ctx->buffer[pad_index] = 0x80;
+    for (size_t i = 0; i < pad_len; ++i) {
+        ctx->buffer[pad_index + 1 + i] = 0;
+    }
+    ctx->buffer[pad_index + 1 + pad_len] = (total_bits >> 56) & 0xff;
+    ctx->buffer[pad_index + 2 + pad_len] = (total_bits >> 48) & 0xff;
+    ctx->buffer[pad_index + 3 + pad_len] = (total_bits >> 40) & 0xff;
+    ctx->buffer[pad_index + 4 + pad_len] = (total_bits >> 32) & 0xff;
+    ctx->buffer[pad_index + 5 + pad_len] = (total_bits >> 24) & 0xff;
+    ctx->buffer[pad_index + 6 + pad_len] = (total_bits >> 16) & 0xff;
+    ctx->buffer[pad_index + 7 + pad_len] = (total_bits >> 8) & 0xff;
+    ctx->buffer[pad_index + 8 + pad_len] = total_bits & 0xff;
+
+    if (pad_index + 9 + pad_len < 64) {
+        tls13_03_absorb(ctx, ctx->buffer);
+    } else {
+        tls13_03_absorb(ctx, ctx->buffer);
+        for (int i = 0; i < 64; ++i) ctx->buffer[i] = 0;
+        tls13_03_absorb(ctx, ctx->buffer);
+    }
+
+    for (int i = 0; i < 8; ++i) {
+        digest[i * 4] = (ctx->state[i] >> 24) & 0xff;
+        digest[i * 4 + 1] = (ctx->state[i] >> 16) & 0xff;
+        digest[i * 4 + 2] = (ctx->state[i] >> 8) & 0xff;
+        digest[i * 4 + 3] = ctx->state[i] & 0xff;
+    }
+}
+
+int loupe_05_sha256_gamme(HANDLE session, uint64_t decalage, uint64_t longueur, uint8_t* sortie) {
+    if (session == INVALID_HANDLE_VALUE) return -4;
+    if (sortie == NULL) return -5;
+
+    LARGE_INTEGER file_size, offset, new_pos;
+    file_size.QuadPart = 0;
+    if (!GetFileSizeEx(session, &file_size)) return -6;
+    if (decalage + longueur > (uint64_t)file_size.QuadPart) return -3;
+
+    offset.QuadPart = decalage;
+    if (!SetFilePointerEx(session, offset, &new_pos, FILE_BEGIN)) return -6;
+
+    SHA256_CTX ctx;
+    tls13_01_init(&ctx);
+
+    uint8_t tampon[TAMPON_CUMUL];
+    uint64_t restant = longueur;
+
+    while (restant > 0) {
+        DWORD a_lire = restant > CUMUL_FENETRE ? CUMUL_FENETRE : (DWORD)restant;
+        DWORD lus = 0;
+        if (!ReadFile(session, tampon, a_lire, &lus, NULL)) return -6;
+        if (lus == 0 && restant > 0) return -6;
+
+        for (DWORD i = 0; i < lus; i += 64) {
+            if (i + 64 <= lus) {
+                tls13_03_absorb(&ctx, &tampon[i]);
+            } else {
+                uint8_t bloc_partiel[64] = {0};
+                for (DWORD j = 0; j < lus - i; ++j) {
+                    bloc_partiel[j] = tampon[i + j];
+                }
+                tls13_03_absorb(&ctx, bloc_partiel);
+            }
+        }
+        restant -= lus;
+    }
+
+    tls13_04_final(&ctx, sortie);
+    return 0;
+}
+
+</TA PIÈCE LIVRÉE>

@@ -2,9 +2,34 @@
  "verts": {
   "T": 7,
   "C": 7,
-  "S": 0
+  "S": 1
  },
  "echappes": [
+  {
+   "unite": "application",
+   "bras": "S",
+   "nomme": "COMPILATION-ROUGE :     8 | #include <winerror.h>;       |          ^~~~~~~~~~~~; compilation terminated."
+  },
+  {
+   "unite": "loupe-01-ouvrir",
+   "bras": "S",
+   "nomme": "COMPILATION-ROUGE : /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-01-ouvrir/source/loupe-01.c:19:12: warning: ‘loupe_01_ouvrir’ defined but not used [-Wunused-function];    19 | static int loupe_01_ouvrir(struct cadre* c, const wchar_t* chemin_utf16) {;       |            ^~~~~~~~~~~~~~~"
+  },
+  {
+   "unite": "loupe-02-lire",
+   "bras": "S",
+   "nomme": "TESTS-ROUGES (la compilation du harnais) : /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:39:3: error: conflicting types for ‘LARGE_INTEGER’; have ‘union <anonymous>’; /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:57:8: error: conflicting types for ‘CreateFileW’; have ‘void *(const wchar_t *, DWORD,  DWORD,  struct _SECURI"
+  },
+  {
+   "unite": "loupe-05-sha256",
+   "bras": "S",
+   "nomme": "TESTS-HORS-FORMAT : la réponse sans bloc de code — le harnais jamais né"
+  },
+  {
+   "unite": "loupe-08-ligne",
+   "bras": "S",
+   "nomme": "atelier-w32troisiemebras/campagne/loupe-08-ligne/sortie-tests.txt — le harnais intégral VERT, la ligne finale des verts rendue"
+  },
   {
    "unite": "loupe-13-recherche",
    "bras": "S",

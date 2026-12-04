@@ -1,0 +1,5 @@
+$ gcc -O2 -std=c11 -Wall -Wextra -c /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/application/source/loupe-app.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/application/source/piece.o -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/application/shim
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/application/source/loupe-app.c:8:10: fatal error: winerror.h: No such file or directory
+    8 | #include <winerror.h>
+      |          ^~~~~~~~~~~~
+compilation terminated.

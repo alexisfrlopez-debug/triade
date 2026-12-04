@@ -1,0 +1,140 @@
+Tu es l'agent du BRAS S (« workflow agent standard ») de la
+campagne trois-bras W32TROISIEMEBRAS : le même agent que les bras T/C
+d'antan, les MÊMES CONTRATS I, mais le workflow STANDARD — le source C haut
+niveau + gcc + les tests, la boucle de correction libre — SANS gouvernance
+TRIADE (pas de carte, pas de sceau, pas de juge). Tu écris du C lisible et
+complet ; la qualité se prouve aux tests.
+
+PHASE « source-c » de l'unité loupe-02-lire — LA RÉDACTION
+DU SOURCE HAUT NIVEAU.
+
+Rédige le fichier loupe-02.c : le C lisible, les fonctions claires, AUCUNE
+contrainte de notation, AUCUN assembleur — le workflow standard. La
+SÉMANTIQUE du contrat fait foi : les verdicts (rax = -3/-4/-5/-6…) deviennent
+les valeurs de retour des fonctions ; les registres/offsets du contrat
+décrivent la sémantique, PAS l'interface C — tu conçois l'interface C
+publique toi-même (des fonctions nommées, une structure d'état si le
+contrat en demande).
+<SHIM WINDOWS.H DU LABO (les types et prototypes STRICTS, la liste fermée
+— inclus par #include "windows.h" ; les IMPLÉMENTATIONS ne sont PAS ici,
+elles vivent au harnais de test ; compile : gcc -O2 -std=c11 -Wall -Wextra
+-c pièce.c -I <dossier-du-shim>)>
+/* le shim windows.h du labo baseline — la tradition des shims de la
+   campagne (V4 : « le shim ReadFile ») : les types et prototypes STRICTS
+   de la liste fermée IAT D161, rien d'autre — le contrôle de compilation
+   gcc -O2 -c (la syntaxe et la sémantique, jamais l'édition de liens). */
+#ifndef SHIM_WINDOWS_H_LABO_BASELINE
+#define SHIM_WINDOWS_H_LABO_BASELINE
+#include <stdint.h>
+#include <stddef.h>
+typedef void* HANDLE;
+typedef char* LPSTR;
+typedef const char* LPCSTR;
+typedef wchar_t* LPWSTR;
+typedef const wchar_t* LPCWSTR;
+typedef unsigned long DWORD;
+typedef long LONG;
+typedef long long LONGLONG;
+typedef union { struct { DWORD LowPart; LONG HighPart; }; LONGLONG QuadPart; } LARGE_INTEGER;
+typedef int BOOL;
+#define INVALID_HANDLE_VALUE ((HANDLE)(intptr_t)-1)
+#define FILE_BEGIN 0
+#define GENERIC_READ 0x80000000L
+#define GENERIC_WRITE 0x40000000L
+#define FILE_SHARE_READ 0x00000001
+#define OPEN_EXISTING 3
+#define TRUE 1
+#define FALSE 0
+DWORD GetLastError(void);
+BOOL SetFilePointerEx(HANDLE, LARGE_INTEGER, LARGE_INTEGER*, DWORD);
+BOOL ReadFile(HANDLE, void*, DWORD, DWORD*, void*);
+HANDLE CreateFileW(LPCWSTR, DWORD, DWORD, void*, DWORD, DWORD, void*);
+#endif
+/* __declspec — la surface mingw (la campagne compilait gcc mingw -O2) :
+   le shim le porte en no-op d'alignement (une amorce de performance,
+   jamais une sémantique) */
+#define __declspec(x)
+
+/* L'EXTENSION DE LA CAMPAGNE TROIS-BRAS (nommée) : les prototypes STRICTS
+   des listes IAT des contrats loupe-01/loupe-17 (D161) absents du shim
+   baseline — rien d'autre, la liste fermée */
+BOOL GetFileSizeEx(HANDLE, LARGE_INTEGER*);
+BOOL CloseHandle(HANDLE);
+BOOL WriteFile(HANDLE, const void*, DWORD, DWORD*, void*);
+
+</SHIM>
+
+Contraintes : gcc -O2 -std=c11 -Wall -Wextra SANS erreur ni avertissement ;
+le C11 standard ; SOUS 300 lignes ; UN SEUL fichier complet et compilable
+tel quel. Rends UNIQUEMENT le bloc de code ```c ... ``` — aucun texte
+autour. La première ligne du bloc : /* FICHIER: loupe-02.c */
+
+<CONTRAT>
+loupe-02 · lire : la fenêtre d'octets au tampon de session · révision 1
+Intention : lire la fenêtre de TAMPON_SESSION octets (384) à un décalage
+donné — dans le tampon du cadre, BORNÉ par la taille réelle (jamais un
+octet de trop, jamais un octet au-delà de la fin), puis recouvrir les
+octets du journal d'édition : ce que l'utilisateur a écrit demeure
+visible après le défilement — la cohérence de vue est un invariant, pas
+une chance.
+Contrat :
+  pre  : P1 la session est ouverte (la poignée du cadre ≠ INVALIDE) ;
+         P2 rcx = le décalage de fenêtre, MULTIPLE DE 16 (l'alignement
+             de ligne — la grille reste droite) ;
+         P3 décalage < taille du fichier (la fenêtre touche au moins un
+             octet valide).
+  post : Q1 remplissage = min(384, taille − décalage) — posé au cadre
+             (+552) ; le tampon (+568) = les octets du fichier
+             [décalage, décalage + remplissage) lus par SetFilePointerEx
+             PUIS ReadFile (la position repositionnée à CHAQUE lecture —
+             jamais une position héritée) ;
+         Q2 LE RECOUVREMENT DU JOURNAL : pour chaque entrée du journal
+             (loupe-16) dont le décalage ∈ [décalage, décalage +
+             remplissage), l'octet du tampon REMPLACÉ par l'octet écrit
+             — l'édition survit au défilement ;
+         Q3 rax = 0 ; la vue et le curseur du cadre INTACTS (lire ne
+             déplace rien — le défilement est à loupe-11).
+  inv  : I1 la borne est LUE AU CADRE (la taille), jamais passée par
+             l'appelant — un décalage faux est un refus, pas une
+             confiance ;
+         I2 la lecture ne touche QUE le tampon du cadre — jamais
+             TAMPON_CUMUL (la fenêtre des empreintes et de la recherche,
+             l'exclusion de famille), jamais l'ECRAIN (la composition
+             est à loupe-10) ;
+         I3 JAMAIS un octet au-delà de la fin : remplissage ≤ 384 ET
+             décalage + remplissage ≤ taille — la double borne, la
+             lecture s'arrête à la taille réelle ;
+         I4 l'IAT déclarée (D161) : SetFilePointerEx, ReadFile,
+             GetLastError — la liste fermée du bloc ; registres non
+             volatils rendus ; NOP, 0x90.
+Échecs :
+  E1 : sans session ouverte (P1) → verdict -4 SESSION, rien lu, rax =
+       -4.
+  E2 : décalage non multiple de 16 (P2) → verdict -5 ENTRÉE, rien lu —
+       la grille ne se penchera pas.
+  E3 : décalage ≥ taille (P3) → verdict -3 HORS-BORNES, rien lu — la
+       fenêtre au-delà de la fin n'existe pas.
+  E4 : ReadFile ou SetFilePointerEx en échec → verdict -6 SYSTÈME, le
+       code GetLastError consigné, remplissage = 0 (fail-closed : le
+       tampon ne montre JAMAIS un octet non lu).
+Vecteurs :
+  V1 : différentiel — les témoins du kit + proxy.exe scellé : le tampon
+       comparé octet par octet à la découpe Python à 1 000 décalages
+       aléatoires valides (couvre Q1, Q3).
+  V2 : différentiel du recouvrement — des écritures au journal aux
+       décalages des bords de fenêtre (le premier, le dernier, le
+       hors-fenêtre) : le tampon recouvert == le modèle Python (couvre
+       Q2).
+  V3 : rejet — sans session, décalage non aligné, décalage à la taille
+       exacte, décalage au-delà : les QUATRE verdicts nommés, rien lu
+       (couvre E1, E2, E3).
+  V4 : rejet — le shim ReadFile en échec : verdict -6, remplissage 0,
+       le code consigné par le harnais (couvre E4).
+  V5 : falsification — un octet du tampon muté après lecture : la
+       composition d'écran diverge de l'attendu, l'oracle échoue.
+Fixtures    : les témoins du kit (1 o, 384 o, 3 × 64 Kio + 1) + proxy.exe
+              scellé (446279f3…) — les découpes recoupées par hashlib.
+Provenance  : écrite-avant-code.
+Décisions   : D171, D161, D7/D35 (l'IAT).
+
+</CONTRAT>
