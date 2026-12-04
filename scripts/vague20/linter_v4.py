@@ -51,12 +51,21 @@ BORDS = ("EN-LIGNE", "HORS-LIGNE", "LES-DEUX")
 
 
 def pieces(pack):
-    """Les cinq pièces se lisent par MOTIF : le linter suit l'édition, il ne la code pas."""
+    """Les pièces se lisent par MOTIF : le linter suit l'édition, il ne la code pas.
+
+    La correction du 04/12/2026 (l'assemblage v0.38.0 — l'éditorial) : le manuscrit
+    vit en DEUX fichiers depuis l'édition v0.38.0 — LE NOYAU IMRAD et sa PIÈCE
+    COMPAGNE (les annexes) ; la clé « manuscrit » désigne le noyau (la pièce
+    d'antan d'un seul fichier demeure lisible), la clé « annexes » la pièce
+    compagne — l'UNION des deux, lue dans cet ordre par charge(), EST la pièce
+    manuscrit de l'édition."""
     def _un(dossier, motif):
         c = sorted((pathlib.Path(pack) / dossier).glob(motif))
         return c[-1] if c else pathlib.Path(pack) / dossier / "absent.pdf"
+    noyau = _un("1-manuscrit", "TRIADE_manuscrit_noyau_v*.pdf")
     return {
-        "manuscrit": _un("1-manuscrit", "TRIADE_manuscrit_v*.pdf"),
+        "manuscrit": noyau if noyau.exists() else _un("1-manuscrit", "TRIADE_manuscrit_v*.pdf"),
+        "annexes": _un("1-manuscrit", "TRIADE_annexes_v*.pdf"),
         "specification": _un("2-specification", "Protocole_TRIADE_v*_Specification.pdf"),
         "livre": _un("3-coffre-fort", "Livre_du_Coffre_*.pdf"),
         "preuves": _un("4-preuves-calculs", "TRIADE_preuves_et_calculs_v*.pdf"),
@@ -84,7 +93,13 @@ def texte(p):
 
 
 def charge(pack):
-    return {k: texte(v) for k, v in pieces(pack).items()}
+    t = {k: texte(v) for k, v in pieces(pack).items()}
+    # la correction du 04/12/2026 (l'édition v0.38.0) : l'UNION noyau ∪ annexes EST la
+    # pièce manuscrit — les classes qui lisent le manuscrit voient l'intégralité (le
+    # ratio 3.22 à la note D.4, le changelog gelé, la table des statuts : aux annexes)
+    if t.get("annexes"):
+        t["manuscrit"] = t["manuscrit"] + "\n" + t.pop("annexes")
+    return t
 
 
 def charge_manifeste(pack):
@@ -116,7 +131,9 @@ def _versions(pack):
             if m:
                 return m.group(1)
         return ""
-    return (v(r"TRIADE_manuscrit_(v[0-9.]+)\.pdf"),
+    # la correction du 04/12/2026 (l'édition v0.38.0) : le manuscrit vit en noyau +
+    # pièce compagne — la version se lit du noyau, le motif d'antan en secours
+    return (v(r"TRIADE_manuscrit(?:_noyau)?_(v[0-9.]+)\.pdf"),
             v(r"Protocole_TRIADE_(v[0-9.]+)_Specification"),
             v(r"CF1-CF3_(v[0-9.]+)\.pdf"))
 
@@ -217,9 +234,21 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
     # C8 — CHANGELOG-ORDER (dates croissantes)
     entrees = re.findall(r"\\item v(\d+\.\d+(?:\.\d+)?) \((\d{1,2}) (\w+) (\d{4})\)", t["manuscrit"])
     if not entrees:
-        # pdftotext perd les \\item : on relit la source si le PDF ne porte pas la forme brute
-        src = (RACINE / "edition-v0230" / "main.tex").read_text(encoding="utf-8")
-        entrees = re.findall(r"\\item v(\d+\.\d+(?:\.\d+)?) \((\d{1,2}) (\w+) (\d{4})\)", src)
+        # pdftotext perd les \\item : la SOURCE DE L'ÉDITION COURANTE se relit — la
+        # correction du 04/12/2026 (l'assemblage v0.38.0) : la faille latente nommée au
+        # rapport W34EDITO (la source d'antan edition-v0230 PÉRIMAIT quand l'édition
+        # avançait — la v0.37.0 ne fut pas attrapée pour son entrée au sommet du
+        # changelog précisément par ce fallback) ; la source suit l'édition : les
+        # annexes de l'atelier w34edito d'abord (le changelog gelé y vit), la source
+        # d'antan en dernier recours
+        for _src in (RACINE / "atelier-w34edito" / "sources" / "annexes.tex",
+                     RACINE / "edition-v0230" / "main.tex"):
+            if _src.exists():
+                entrees = re.findall(
+                    r"\\item v(\d+\.\d+(?:\.\d+)?) \((\d{1,2}) (\w+) (\d{4})\)",
+                    _src.read_text(encoding="utf-8"))
+                if entrees:
+                    break
     mois = {m: i for i, m in enumerate(
         ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
     # la correction du 02/12/2026 (l'assemblage v0.36.0) : la comparaison CHRONOLOGIQUE
@@ -859,11 +888,21 @@ def _titres_pieces(racine):
         return out
 
     spec, liv = dernier("scripts/spec_v*"), dernier("scripts/livre_v*")
-    return {
+    # la correction du 04/12/2026 (l'édition v0.38.0) : la source du manuscrit suit
+    # l'édition — le noyau et sa pièce compagne de l'atelier w34edito d'abord, aux
+    # listes SÉPARÉES (l'éditorial les scinda en deux pièces : les doublons de titres
+    # se cherchent PAR pièce), la source d'antan en dernier recours
+    _noyau = racine / "atelier-w34edito" / "sources" / "noyau.tex"
+    _annexes = racine / "atelier-w34edito" / "sources" / "annexes.tex"
+    out = {
         "specification": extraire([*sorted(spec.glob("*.tex"))]) if spec else [],
         "livre": extraire([*sorted(liv.glob("*.tex"))]) if liv else [],
-        "manuscrit": extraire([racine / "edition-v0230" / "main.tex"]),
+        "manuscrit": (extraire([_noyau]) if _noyau.exists()
+                      else extraire([racine / "edition-v0230" / "main.tex"])),
     }
+    if _annexes.exists():
+        out["manuscrit_annexes"] = extraire([_annexes])
+    return out
 
 
 EN_SEQ = re.compile(

@@ -48,13 +48,30 @@ EDITION = os.environ.get("TRIADE_EDITION") or _edition_du_pack()
 def _piece(dossier, motif):
     return next(iter(sorted((PACK / dossier).glob(motif))), PACK / dossier / "absent.pdf")
 
-PIECES = {
-    "manuscrit": _piece("1-manuscrit", "TRIADE_manuscrit_v*.pdf"),
-    "specification": _piece("2-specification", "Protocole_TRIADE_v*_Specification.pdf"),
-    "livre": _piece("3-coffre-fort", "Livre_du_Coffre_*.pdf"),
-    "preuves": _piece("4-preuves-calculs", "TRIADE_preuves_et_calculs_v*.pdf"),
-    "presentation": _piece("5-presentation", "TRIADE_presentation_v*.pdf"),
-}
+
+def _pieces():
+    p = {
+        "manuscrit": _piece("1-manuscrit", "TRIADE_manuscrit_v*.pdf"),
+        "specification": _piece("2-specification", "Protocole_TRIADE_v*_Specification.pdf"),
+        "livre": _piece("3-coffre-fort", "Livre_du_Coffre_*.pdf"),
+        "preuves": _piece("4-preuves-calculs", "TRIADE_preuves_et_calculs_v*.pdf"),
+        "presentation": _piece("5-presentation", "TRIADE_presentation_v*.pdf"),
+    }
+    # la correction du 04/12/2026 (l'édition v0.38.0 — l'éditorial) : le manuscrit vit
+    # en DEUX fichiers — LE NOYAU IMRAD et sa PIÈCE COMPAGNE (les annexes) ; le témoin
+    # d'époque couvre les DEUX (seuls les motifs présents entrent au témoin : les
+    # éditions d'un seul fichier demeurent couvertes telles quelles)
+    for cle, motif in (("manuscrit_noyau", "TRIADE_manuscrit_noyau_v*.pdf"),
+                       ("manuscrit_annexes", "TRIADE_annexes_v*.pdf")):
+        trouves = sorted((PACK / "1-manuscrit").glob(motif))
+        if trouves:
+            p[cle] = trouves[-1]
+    if not (PACK / "1-manuscrit" / p["manuscrit"].name).exists():
+        del p["manuscrit"]       # l'édition v0.38.0 : le manuscrit vit en noyau + annexes
+    return p
+
+
+PIECES = _pieces()
 TSAS = ["https://freetsa.org/tsr"]
 CA = "https://freetsa.org/files/cacert.pem"
 
@@ -151,7 +168,11 @@ def negatifs():
     recu = json.loads((DOSSIER / "ancrage-recu.json").read_text())
     tf = DOSSIER / recu["temoin"]; sauvegarde = tf.read_bytes()
     try:
-        t = json.loads(sauvegarde); t["pieces"]["manuscrit"] = "0" * 64
+        t = json.loads(sauvegarde)
+        # la correction du 04/12/2026 (l'édition v0.38.0) : la clé manuscrit peut vivre
+        # en noyau + annexes — la mutation vise la première clé de pièce du témoin
+        cle_m = "manuscrit" if "manuscrit" in t["pieces"] else sorted(t["pieces"])[0]
+        t["pieces"][cle_m] = "0" * 64
         tf.write_text(json.dumps(t, indent=1))
         try:
             verifier(); essais.append(("témoin muté", False, "aucun refus"))
