@@ -1,0 +1,35 @@
+LISEZMOI — atelier-w33kitrepl (la vague 33, le prompt B : le kit de réplication)
+===============================================================================
+
+LE KIT PUBLIÉ : TRIADE_kit_replication_v1.0.0.zip (475 966 o, 223 fichiers,
+sha256 48a79ddfdbd47f07fbf71ac58e29ff0e76a8b9d1028bc3fc78aaf2f9a51b3570) —
+publié au /livrables du coffre, l'annonce aux canaux du maître à SA commande.
+
+LE CONTENU : le GUIDE PAS-À-PAS français (GUIDE-PAS-A-PAS.md) + LE GUIDE EN
+ANGLAIS STANDARD (STEP-BY-STEP-GUIDE.md — l'exigence propre de l'évaluation :
+la traduction fidèle du M0'-M2') + le README anglais + LE PROMPT-AGENT-NEUTRE
+(le prompt autonome à transmettre à la session vierge) + l'oracle dérivé de la
+couche I (oracle-graine-20261201-w33.txt — 6 156 cas verts à l'empreinte
+c82fa518152c9e59 IDENTIQUE au consigné) + le témoin κ (annotateur-fl — le
+calculateur, la grille, la règle d'acceptation pré-enregistrée κ ≥ 0,61) + la
+cible M3-HTTP (206 pièces, l'application cible ≠ Loupe) + l'extracteur du
+journal append-only + le modèle de rapport de réplication.
+
+LA RÉPONSE À LA QUESTION DU MAÎTRE (portée au PROMPT-AGENT-NEUTRE) : un agent
+Z neuf CONVIENT à l'épreuve du kit (la session vierge sans accès aux registres)
+; pour la réplication N=2, la réserve nommée — la famille de modèle partagée :
+le second réplicateur devra être d'une autre famille au jugement du maître.
+
+LES DEUX TÉMOINS re-rendus VERTS au bac de finalisation : le κ aux quatre
+accords exacts (+1,0000 · −1,0000 · +0,4000 · +0,6400 à n=50) · l'oracle
+6 156 cas à l'empreinte c82fa518152c9e59 IDENTIQUE au consigné — les pièces à
+verification-w33/.
+
+L'ERRATUM NOMMÉ : instructions3.txt porte « c82fa818 » pour l'empreinte de
+l'oracle — le typo du document d'analyse ; le kit et le run réel rendent
+c82fa518152c9e59, le LISEZMOI d'antan correct. Le document demeurant append-only,
+l'erratum vit ici.
+
+LA REPRISE : l'atelier d'antan périt au recyclage du bac avant le push — le zip
+RESTAURÉ DU /livrables DU COFFRE à l'empreinte recoupée byte-byte, le contenu
+déplié à kit/ (223 pièces, testzip OK).

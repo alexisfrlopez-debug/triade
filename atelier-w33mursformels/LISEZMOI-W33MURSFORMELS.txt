@@ -1,0 +1,28 @@
+LISEZMOI — atelier-w33mursformels (la vague 33, le prompt D : les murs formels)
+=============================================================================
+
+LE CONTENU : le kit (CF3-v3.pv scellé 98d8e6d1… · CF3-v3-amende.pv 8d350b0d… ·
+CF3-v3.spthy · CF3-v3d.spthy · CF3-v3-negatif.spthy · test_occ.spthy), les
+SORTIES BRUTES des huit runs (l'entête : durée, exit, ulimit), la synthèse du
+run Colab (12,7 Go, le geste du maître au notebook 0-clic, le 04/12 01:38Z),
+l'AMENDEMENT-PORT-PROVERIF.txt (les dix fautes de l'instrument nommées, le
+diff intégral consigné) et le notebook 0-clic Campagne-MursFormels-0CLIC.ipynb
+(106 698 o — les pièces embarquées aux sha256 épinglés fail-closed,
+l'installation automatique, les budgets du kit, la sauvegarde incrémentale au
+Drive ; testé de bout en bout au bac avant livraison : 6 verdicts corrects).
+
+LES VERDICTS : q2 VRAIE (la corroboration inter-prouveurs née — un prouveur
+indépendant confirme le miroir de L2a) · q3 VRAIE (la destruction après la
+falsification) · q1 FAUSSE au témoin trivial nommé (l'écart de scoping du
+port, réalisé et mesuré — pas une attaque) ; les rejeus L3/L1c/L2a/test_occ
+IDENTIQUES aux consignés ; L1a/L2/le négatif AU MUR — 4 Gio au bac, 12,7 Go au
+Colab (le mur nommé à sa taille ; la machine 25,5 Go la voie suivante).
+
+LA VOIE COLAB CLI : IMPOSSIBLE — aucune API d'exécution sans navigateur (le
+compte de service GCP sans Compute Engine activé, la VM distante fermée) — le
+notebook 0-clic est la voie livrée (la cellule unique, Run-all).
+
+LA REPRISE : l'atelier d'antan périt au recyclage du bac avant le push (l'Entrée
+518 commita six fois, jamais poussé) — les pièces RESTAURÉES DU COFFRE aux
+empreintes recoupées byte-byte (voir AMENDEMENT-PORT-PROVERIF.txt, la note de
+reprise). PREUVES-STATUTS.json mis à jour DEPUIS ces sorties.
