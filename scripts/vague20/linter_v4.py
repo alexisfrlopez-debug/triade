@@ -722,6 +722,18 @@ def controles_w27(t, racine, override=None):
             if _cite_defaut(avant) or any(k in (avant + m.group(0)) for k in
                                            ("still said", "disait", "portait", "traversait")):
                 continue        # la citation d'un défaut n'est pas le défaut (l'histoire datée non plus)
+            # la reprise du 04/12/2026 (l'édition v0.37.0, au patron de la correction C8 de
+            # la v0.36.0) : la phrase de statut du CHANGELOG d'édition de la spécification —
+            # « les verdicts symboliques se dérivent du registre de preuve (PREUVES-STATUTS.
+            # json : … ProVerif livré et non exécuté) » — fut refusée à tort au premier bascu-
+            # lement du registre à EXÉCUTÉ (la vague 33) : la parenthèse CITE le registre à
+            # son état d'époque (v0.15.16), l'entrée de changelog est l'histoire datée ; la
+            # citation du registre fermée à sa parenthèse n'est pas la revendication de la
+            # pièce — l'épreuve ad hoc : la VRAIE contradiction (un « non exécuté » hors
+            # citation du registre) demeure REFUSÉE, la citation datée ADMISE.
+            avant_citation = texte[max(0, m.start() - 240):m.start()]
+            if "PREUVES-STATUTS.json" in avant_citation and texte[m.end():m.end() + 3].lstrip(" ").startswith(")"):
+                continue        # la citation datée du registre (la parenthèse fermée) : l'histoire, pas l'état courant
             if re.search(r"\(D\d{2,3}\)", apres):
                 continue        # une référence de décision DATE l'énoncé : l'histoire, pas l'état courant
             if "poste réel" in avant and "configuré" in m.group(0):

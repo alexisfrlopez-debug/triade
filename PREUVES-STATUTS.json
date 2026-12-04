@@ -3,28 +3,28 @@
     "outil": "tamarin-prover 1.12.0 + Maude 3.4 (INSTALLÉS AU BAC à la vague 27 — binaire statique + paquets, la procédure §3.5 du REPRISE)",
     "modele": "CF3-v3",
     "verdicts": {
-      "L3": "VERIFIED (1 122 pas — rejeu bit-identique à la vague 27, 30,5 s)",
-      "L1": "INCOMPLETE au mur mémoire 4 Gio (l'étage connaissance L1a : OOM à 97-104 s au bac, avec et sans induction)",
-      "L2": "INCOMPLETE au mur mémoire 4 Gio (le lemme composé inductif : OOM à 145 s au bac)"
+      "L3": "VERIFIED (1 122 pas — rejeu bit-identique à la vague 27 ; re-vérifié à la vague 33 au bac 29,7 s puis au Colab 12,7 Go 46,96 s, exit 0)",
+      "L1": "INCOMPLETE au mur mémoire — 4 Gio au bac (OOM à 97-104 s, avec et sans induction) ; au Colab 12,7 Go (la vague 33, le geste du maître au notebook) : exit 251 « out of memory » à 645,686 s — le mur nommé à sa taille, la machine 25,5 Go (RAM élevée) la voie suivante",
+      "L2": "INCOMPLETE au mur mémoire — 4 Gio au bac (le lemme composé inductif : OOM à 145 s) ; au Colab 12,7 Go : exit 251 « out of memory » à 645,686 s (le 04/12 01:57Z)"
     },
     "decomposition_v3d": {
       "fichier": "atelier-w27preuv/CF3-v3d.spthy",
       "L1c": "VERIFIED (52 pas, 17,6 s — le pont des parts : toute reconstitution est précédée des trois fuites tenues)",
       "L2a": "VERIFIED (7 pas, 16,8 s — la chaîne des phrases hôtes par induction : toute consommation remonte à une naissance)",
-      "L1a": "au mur (OOM) — l'étage connaissance attend la machine réelle",
+      "L1a": "au mur (OOM) — 79,0 s au bac 4 Gio ; au Colab 12,7 Go : INCOMPLETE sans verdict (exit 0, 5,5 s — les derivation checks closes sans preuve) — l'étage connaissance attend la machine 25,5 Go",
       "L2b": "la première formulation (PhraseHote @ #j < #i) REFUTÉE — la sémantique d'occurrence de tamarin 1.12.0 (le fait s'ancre à sa consommation ; le modèle-témoin test_occ.spthy le démontre en 3 pas) — PAS une attaque du protocole ; l'étage immédiat attend la machine réelle pareil",
       "composition": "L2 = L2a (vérifié) + la disjointure des actions (aucune règle ne tire PhraseVivante ET CleUtilisateurEmployee) — l'argument consigné au rapport ; L1 = L1a (au mur) + L1c (vérifié)"
     },
-    "negatif": "le témoin du modèle négatif demeure au mur (OOM à 100-123 s, DFS et BFS — fidèle au constat original de la vague 15, preuve-NEGATIF-lemme1.txt)",
-    "statut": "partiel — L3 vérifié (rejeu), la décomposition porte L1c et L2a vérifiés au bac ; L1a et les lemmes entiers L1/L2 au mur 4 Gio, le run à la machine réelle",
-    "source": "atelier-qa3k5putf (vague 15) + atelier-w27preuv (vague 27)",
-    "disponibilite": "installés au bac à la vague 27 ; le mur mémoire du bac (4 Gio) demeure pour L1a/L2"
+    "negatif": "le témoin du modèle négatif demeure au mur — 102,4 s au bac 4 Gio (DFS et BFS, fidèle au constat original de la vague 15, preuve-NEGATIF-lemme1.txt) ; au Colab 12,7 Go : exit 251 « out of memory » à 368,689 s — le mur nommé à sa taille",
+    "statut": "partiel — L3 vérifié (rejeu aux deux bords), la décomposition porte L1c et L2a vérifiées (52 et 7 pas, rejeu aux deux bords) ; L1a et les lemmes entiers L1/L2 AU MUR — 4 Gio au bac (79,0 · 65,6 s), 12,7 Go au Colab (exit 251 « out of memory » à 645,7 s · L1a sans verdict) ; le négatif pareil (102,4 s au bac · exit 251 à 368,7 s au Colab) — la machine 25,5 Go (RAM élevée) la voie suivante ; la sortie brute des huit runs à atelier-w33mursformels/runs/",
+    "source": "atelier-qa3k5putf (vague 15) + atelier-w27preuv (vague 27) + atelier-w33mursformels (vague 33)",
+    "disponibilite": "installés au bac à la vague 27 ; le mur mémoire du bac (4 Gio) demeura pour L1a/L2 à la vague 33 ; le run Colab 12,7 Go vécu le 04/12 au notebook 0-clic (le geste du maître) : le mur demeure, nommé à sa taille"
   },
   "proverif": {
-    "outil": "port livré (CF3-v3.pv, six requêtes, six écarts de sémantique nommés)",
-    "statut": "run NON exécuté — prouveur ABSENT du bac (les voies de téléchargement refusées : releases 404, paquet absent, bproversuite injoignable)",
-    "source": "atelier-qa3k5putf",
-    "disponibilite": "port livré ; prouveur absent du bac ; le kit de run machine réelle à empreinte consignée (atelier-w27preuv/kit-run-reel.txt)"
+    "outil": "ProVerif 2.05 bâti de la source officielle au bac de la vague 33 (sha256 4871f53c… conforme à l'empreinte opam) — le port amende aux DIX fautes de l'instrument (CF3-v3-amende.pv)",
+    "statut": "EXÉCUTÉ à la vague 33 — LES TROIS REQUÊTES TRANCHÉES en 0,011 s au bac, re-vérifiées au Colab 12,7 Go (0,032 s, le 04/12 01:46Z) : q1 FAUSSE au témoin trivial nommé (l'attaquant forge sa propre phrase typée — l'écart de scoping n° 1 du port RÉALISÉ ET MESURÉ, pas une attaque du protocole) · q2 VRAIE (event(CleUtilisateurEmployee(h(p))) ==> event(PhraseVivante(p)) — UN PRouveur INDÉPENDANT CONFIRME LE MIROIR DE L2a : la corroboration inter-prouveurs) · q3 VRAIE (la destruction après la falsification)",
+    "source": "atelier-qa3k5putf (le port scellé) + atelier-w33mursformels (l'amende, les runs, le notebook)",
+    "disponibilite": "proverif 2.05 bâti au bac sans root à la vague 33 ; le notebook 0-clic Colab (Campagne-MursFormels-0CLIC.ipynb — 12,7 Go requis, les pièces embarquées aux sha256 épinglés fail-closed) livré au coffre ; le run vécu AU BAC puis AU COLAB (le geste du maître)"
   },
   "nv": {
     "statut": "simulateur 12/12, run matériel EN ATTENTE",
