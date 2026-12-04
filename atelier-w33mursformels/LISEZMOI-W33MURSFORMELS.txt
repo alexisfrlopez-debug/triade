@@ -1,3 +1,23 @@
+LE PORTAGE MULTI-MILIEUX (l'Entrée 525, le 04/12/2026 au soir) : le notebook
+Campagne-MursFormels-0CLIC-multienv.ipynb (117,234 o, sha256 80c4777412eb1874…) —
+le MÊME 0-clic aux TROIS milieux : Colab nuage, Colab connecté au runtime
+local (WSL Ubuntu) et Jupyter local. La cellule 1 détecte le milieu (la sonde
+d'écriture à /content : inscriptible = nuage ; sinon le dossier
+campagne-murs-formels/ créé à côté du notebook). AUCUNE pièce du kit touchée
+(la cellule 3 reprise OCTET POUR OCTET, les six empreintes sha256 épinglées
+demeurent). Maude s'installe SANS root (l'extraction locale des debs Debian +
+le wrapper LD_LIBRARY_PATH) ; ProVerif exige l'UNIQUE commande sudo locale
+(une fois par machine — l'équivalent local de la fenêtre OAuth Colab) ; le zip
+est porté aux Téléchargements Windows sous WSL (/mnt/c/Users/*/Downloads).
+LA FAUTE DE L'ORIGINAL CORRIGÉE : l'URL de repli libbdd (pool libb/libbdd)
+était MORTE — le paquet source est buddy ; la branche n'avait jamais été
+éprouvée (apt en root suffisait au Colab). ÉPROUVÉ DE BOUT EN BOUT au bac
+sans root (Debian 13, 3,9 Go — le mur RAM nommé, l'assert ≥ 8 du notebook
+livré demeure) : rejeu-L3 30,98 s · decomp-L1c 18,78 s VERIFIED aux verdicts
+IDENTIQUES au run Colab consigné, temoins-occ FALSIFIED, le kit aux
+empreintes CONFORMES, le zip sain. Le notebook 0-clic d'origine (106 698 o)
+demeure inchangé : la voie Colab nuage pure.
+
 LISEZMOI — atelier-w33mursformels (la vague 33, le prompt D : les murs formels)
 =============================================================================
 
