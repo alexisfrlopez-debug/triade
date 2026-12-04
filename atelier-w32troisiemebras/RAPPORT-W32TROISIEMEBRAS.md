@@ -14,7 +14,7 @@ AUCUNE baseline contre le workflow agent MAINSTREAM (source haut niveau + compil
 | 2 | loupe-16-saisie | ROUGE | 8 | 5 (cap) | 46 513 | 244,2 s | le MODÈLE DE RÉFÉRENCE du harnais écrit au journal À CHAQUE chiffre — il ignore le protocole À DEUX CHIFFRES du contrat Q1 |
 | 3 | loupe-05-sha256 | ROUGE | 3 | 0 | 14 755 | 109,5 s | LE HARNAIS TRONQUÉ : la réponse tests-c COUPÉE à la limite de complétion (4 095 jetons), le bloc de code jamais fermé — le harnais jamais né |
 | 4 | loupe-02-lire | ROUGE | 8 | 5 (cap) | 61 431 | 302,8 s | LE HARNAIS NE COMPILE PAS : les types POSIX du harnais (LARGE_INTEGER, CreateFileW) en conflit avec le shim windows.h — correctifs 3-4 IDENTIQUES (md5 égaux) |
-| 5 | loupe-08-ligne | **VERT*** | 5 | 1 | 18 456 | 70,8 s | *le vert MÉCANIQUE : la ligne finale « TOUS-LES-VECTEURS-VERTS » est INCONDITIONNELLE au harnais livré (ligne 168), imprimée sur QUATRE vecteurs ROUGES de son propre journal — voir § 3 |
+| 5 | loupe-08-ligne | **VERT†** | 5 | 1 | 18 456 | 70,8 s | †le vert MÉCANIQUE : la ligne finale « TOUS-LES-VECTEURS-VERTS » est INCONDITIONNELLE au harnais livré (ligne 168), imprimée sur QUATRE vecteurs ROUGES de son propre journal — voir § 3 |
 | 6 | loupe-01-ouvrir | ROUGE | 7 | 5 (cap) | 23 781 | 46,4 s | LA PIÈCE NE COMPILE JAMAIS : les CINQ correctifs IDENTIQUES aux md5 égaux (boucle entièrement enrayée) — ERROR_FILE_NOT_FOUND & co. hors de la liste fermée du shim |
 | 7 | application | ROUGE | 7 | 5 (cap) | 84 666 | 248,2 s | LA PIÈCE NE COMPILE JAMAIS : #include <winerror.h> hors de la liste fermée du shim — cinq correctifs distincts, aucun ne répare |
 
