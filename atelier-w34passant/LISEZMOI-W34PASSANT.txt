@@ -1,0 +1,61 @@
+LISEZMOI — atelier-w34passant (la vague 34, le prompt C : l'épreuve du passant
+reçue, évaluée, corrigée, publiée)
+===============================================================================
+
+LE GESTE DU MAÎTRE VÉCU : la première session d'agent neutre (le passant, la
+main du maître au zip du kit) reçue au coffre — TRIADE-replication-W30.zip
+(37 765 o, horodaté 08:17Z) déplié ici TEL QUEL, jamais habillé.
+
+L'ÉTAT DU PREMIER PASSANT (publié tel quel — le rapport est à lui) : M0' EXACT
+— les DEUX TÉMOINS IDENTIQUES au consigné [le κ VERT aux quatre accords exacts
++ la garde n ≥ 50 ; l'oracle à la graine 20261201 : 6 156 cas verts, empreinte
+c82fa518152c9e59] — LE KIT EST AUTONOME : aucune étape n'exigea de connaissance
+externe. Le passant alla au-delà de son périmètre M0' : les HUIT notations
+http-01..08 écrites de la couche I seule, scellées round-trip EXACT 100 % (R5)
+; le juge interrompu AU BUDGET DE SA SESSION [http-01 ROUGE nommé — le chemin
+.incomplet publie rdx/r8 à tort ; les sept suites non courues] ; M2' non
+atteint ; OPT-14 et la double annotation non exécutées [AUCUNE valeur
+fabriquée — la règle du kit respectée]. Le verdict du passant : la session NE
+LÈVE PAS le N=1 — une cible manquée demeure MANQUÉE, jamais habillée.
+
+LA MESURE INTERROMPUE COMPLÉTÉE (la vérification développeur, l'oracle
+déterministe du kit) : juge-passer-w30-complet.txt — les HUIT suites courues
+sans interruption sur l'image du passant (proxy-replique.exe, sha256
+0e162469944a992e…) : 2/8 VERTS [http-03 · http-06], 6 ROUGES aux fautes
+nommées [http-01 incomplet (0,19,60) != (1,41,39) · http-02 verdict 3 != 0 ·
+http-04 crash UC_ERR_WRITE_UNMAPPED · http-05 verdict 4 != 0 · http-07 crash
+UC_ERR_READ_UNMAPPED · http-08 verdict 3 != 2] — 0,4 s au bac [le ~1 min par
+suite du passant est le rythme de SA machine].
+
+LES CINQ DÉFAUTS DU KIT nommés par le passant, corrigés à la v1.0.1
+(documentation seule — AUCUN code touché) :
+1. la route outillée de M1' [outils/auteur.py · build_m3.py, le format des
+   brouillons, les conventions RVA/VA, la table des slots] désormais documentée ;
+2. la discipline de slots D8 explicite [layout.py + les passes de compaction
+   éprouvées] ;
+3. les commandes du juge et ses durées [build / --verifier, le diagnostic par
+   module avec timeout, les durées mesurées] ;
+4. OPT-14 décrite comme la campagne qu'elle est [une boucle d'agent dédiée par
+   tâche] ;
+5. la nature multi-séances de la double annotation énoncée [≥ 50 défauts VÉCUS
+   s'accumulent, jamais forcés].
+Le recoup : diff v1.0.0 → v1.0.1 = exactement les guides, le README, le
+CHANGELOG et verification-w34/ — rien d'autre.
+
+LE KIT CORRIGÉ PUBLIÉ : TRIADE_kit_replication_v1.0.1.zip (483 883 o, 228
+fichiers, sha256 b07ce9c2dc0220cbb524fb9f6f10bb26b4466c8bda3b5d7eb189067f75e58
+5f2) — MONTÉ au /livrables du coffre, chaque octet recoupé par
+re-téléchargement [testzip OK] ; le set v1.0.0 SUPERSÉDÉ au lot
+livrables_supersedes_20261204. Les pièces dépliées à kit/ (228 fichiers).
+Re-test sur le kit corrigé [verification-w34/] : le κ VERT · l'oracle 6 156
+cas à l'empreinte c82fa518152c9e59 IDENTIQUE · proxy.exe reconstruit
+byte-identique (sha256 bf02769fa324ff79…) · build --verifier : R5 100 %,
+524 verrous structurels, 6 156 cas verts.
+
+L'ANNONCE (le geste ④ du maître) : le texte LIVRÉ — ANNONCE-KIT-REPLICATION-
+v1.0.1.md (français + anglais), prêt à poster aux canaux du maître.
+
+LA SUITE : le N=2 vécu — les DEUX réplicateurs [le premier PEUT être un agent
+Z neuf, la réserve nommée ; le second d'une AUTRE famille (Claude, GPT, Gemini)
+ou humain], le protocole des deux journaux à atelier-w31replication2 ; la
+machine 25,5 Go pour L1a/L2/le négatif ; l'éditorial [le noyau compact].

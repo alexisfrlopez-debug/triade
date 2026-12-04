@@ -1,0 +1,17 @@
+=== build (extrait) ===
+[oracle] differentiel : 153036 cas verts ; falsification : defauts injectes detectes
+[carte] generation 5 ecrite : 4 fragments chiffres, signature Ed25519, 38 blocs indexes sur 4 artefacts
+[R8] verrou croise : signature OK, racine OK, 38 empreintes reverifiees, artefact 0.4.0-dev.2
+[tableau] tableau de bord ecrit (carte/tableau-de-bord.txt)
+[B] proxy.exe scelle : sha256:bf02769fa324ff79b07550c5f31fe6e8f7b0611489e710d16ee07afa73c070af
+=== M3-dev (oracle vert) : 0.4.0-dev.2 — proxy transparent curl en attente (etape c) ===
+
+=== verifier --graine 20261201 --volume reduit (extrait) ===
+[R5] e50012 (http-12:R1) : 438 o, round-trip 96/96 = 100 %
+[R5] e50013 (tcp-13:R1) : 402 o, round-trip 82/82 = 100 %
+[oracle] structurel : 524 verrous PASS (contrats I verifies par bloc)
+[oracle] differentiel : 6156 cas verts
+[R6] cristallisation : a10002=2/10, a10003=2/10, b20001=2/10, b20002=2/10, b20003=2/10, b20004=2/10, …
+[R8] verrou croise : 38 empreintes conformes ; artefact 0.4.0-dev.2
+
+bf02769fa324ff79b07550c5f31fe6e8f7b0611489e710d16ee07afa73c070af  proxy.exe
