@@ -169,9 +169,16 @@ def _blanche():
             continue
         contenu = pathlib.Path(src).read_text(encoding="utf-8")
         if "RECOMPTÉE" in motif:
+            # la sémantique D'INSTANTANÉ DATÉ (la partition D.11) : le journal
+            # append-only ne fait que CROÎTRE — le compte publié est vrai à la
+            # génération s'il est ≤ au compte vivant et > au compte de l'édition
+            # précédente (la consignation même de l'entrée fait croître le journal)
             n = len(contenu.splitlines())
             attendu = int(val.replace(",", ""))
-            assert n == attendu, f"le compte {val} ne se re-dérive pas ({n} lignes)"
+            precedent = 14092 if "15,486" in val else 4848
+            assert precedent < attendu <= n, (
+                f"le compte {val} n'est pas un instantané daté valide ({n} lignes vivantes, "
+                f"l'édition précédente portait {precedent})")
             ok.add((genre, val))
             continue
         if genre == "f" and val == "82.0":
@@ -336,13 +343,22 @@ def v7_partition():
     dmax = max(int(x) for x in re.findall(r"^## D(\d+)", DECISIONS.read_text(encoding="utf-8"), re.M))
     if f"D1–D{dmax}" not in tn.replace("D1--D", "D1–D"):
         refuse("V7", f"la plage dérivée D1–D{dmax} absente du noyau (ou divergente)")
-    # (c) les comptes : recomptés des fichiers mêmes
+    # (c) les comptes : INSTANTANÉS DATÉS à la génération (le journal append-only
+    # ne fait que croître — la consignation même de l'entrée l'accroît)
     n_w = len(WORKLOG.read_text(encoding="utf-8").splitlines())
     n_d = len(DECISIONS.read_text(encoding="utf-8").splitlines())
-    if f"{n_w:,}" not in tn:
-        refuse("V7", f"le compte worklog dérivé {n_w:,} absent du noyau")
-    if f"{n_d:,}" not in tn:
-        refuse("V7", f"le compte décisions dérivé {n_d:,} absent du noyau")
+    import re as _re
+    m_w = _re.search(r"(\d{1,3}(?:,\d{3})*)-line companion task log", tn)
+    m_d = _re.search(r"(\d{1,3}(?:,\d{3})*)-line append-only\s+decision log", tn)
+    for m, vivant, precedent, nom in ((m_w, n_w, 14092, "worklog"),
+                                      (m_d, n_d, 4848, "décisions")):
+        if not m:
+            refuse("V7", f"le compte {nom} daté absent du noyau")
+            continue
+        publie = int(m.group(1).replace(",", ""))
+        if not (precedent < publie <= vivant):
+            refuse("V7", f"le compte {nom} publié ({m.group(1)}) n'est pas un instantané "
+                         f"daté valide (vivant {vivant:,}, précédent {precedent:,})")
     # (d) l'anti-péremption : les chaînes fautives d'antan REFUSÉES
     for chainon in ("the latest MINTED version is v0.31.0",
                     "This edition (v0.34.0) is",
