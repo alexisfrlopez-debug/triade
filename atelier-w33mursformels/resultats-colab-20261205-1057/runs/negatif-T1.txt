@@ -1,0 +1,18 @@
+=== RUN negatif-T1 DEBUT 2026-12-05T10:58:56Z duree_s=686.736 exit=251 ulimit_v_kio=23068672 ===
+
+--- STDERR ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory CF3negatif] Theory loaded
+[Theory CF3negatif] Theory translated
+[Theory CF3negatif] Derivation checks started
+[Theory CF3negatif] Derivation checks ended
+[Theory CF3negatif] Theory closed
+searching for attacks at depth: 1
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+tamarin-prover: out of memory

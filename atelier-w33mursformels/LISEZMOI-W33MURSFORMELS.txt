@@ -1,3 +1,47 @@
+LA QUESTION DU MAÎTRE RÉPONDUE — POURQUOI LA JAUGE RAM N'ATTEINT JAMAIS 100 %
+( l'Entrée 528, le 05/12/2026 à midi trente — le maître : « encore des murs
+mémoire alors que j'ai alloué 24Go et durant L1a je surveillais le
+gestionnaire de taches et je n'ai pas atteint 100% de ram consommée » )
+
+LE MUR EST VIRTUEL ET VOLONTAIRE : le notebook pose lui-même, avant chaque
+run « mur », un budget de mémoire VIRTUELLE — ulimit -v = RAM détectée −
+1,5 Gio (22,0 Gio sur le run Colab de 23,5 Go ; 22,5 Gio sur un WSL à
+24 Go). Tamarin meurt à CE budget-là, pas à la RAM physique. Trois raisons
+pour que la jauge ne frôle jamais 100 % :
+(a) ulimit -v borne l'ESPACE D'ADRESSAGE VIRTUEL — GHC/Tamarin réserve la
+    mémoire par gros morceaux, le virtuel dépasse le résident ;
+(b) le budget est posé 1,5 Gio SOUS le plafond (94 % maximum par construction) ;
+(c) le gestionnaire de taches Windows compte la MACHINE HÔTE, pas la VM :
+    Vmmem à ~22 Go sur un hôte de 32 Go = 69 %, jamais 100 %.
+POURQUOI CE MUR : mourir PROPREMENT au budget nommé (exit 251, « out of
+memory ») au lieu du tueur OOM (exit 137, sans journal) ou du swap qui
+gèle la machine — c'est le protocole même de la campagne : « le mur nommé
+à sa taille ».
+
+LE VÉCU 23,5 GO (le 05/12 10:57Z, consigné à resultats-colab-20261205-1057/)
+: LE PREMIER RUN LÉGITIME DE L1A — 572,4 s de recherche réelle (les sources
+saturées, la recherche arrière entamée) avant le mur : la correction de
+l'Entrée 527 est VÉCUE, l'étage connaissance dépasse vraiment 22 Gio. Le
+négatif atteint la profondeur 4 (contre 3 à 14,3 Gio) en 686,7 s ; mur-L2
+tient 1 053,7 s (contre 618 s) — plus de mémoire tient plus loin, le mur
+superlinéaire demeure. Les cinq verdicts conformes encore : L3 40,9 s ·
+L1c 25,9 s · L2a 24,3 s VERIFIED · occ FALSIFIED · l'amende RUN COMPLET.
+
+LES VOIES RÉELLES POUR L1a/L2/le négatif : (1) une machine plus grande —
+mais la machine 25,5 Go prévue n'apporte que +1,5 Gio et ne suffira
+probablement pas au mur superlinéaire : la VM 64 Go la vraie échelle ;
+(2) la réduction côté théorie — les FAITS BOUCLANTS nommés aux contrôles
+de bon format (Coffre/2, MediaPiege/1, PartSurMedia/1, PhraseHote/1,
+SerrureMachine/1) sont le terrain classique des LEMMES SOURCES de Tamarin :
+un travail de recherche qui changerait le protocole et briserait les
+empreintes épinglées du kit ; (3) accepter les murs comme le résultat
+honnête de la campagne — ils sont la mesure, pas un accident.
+
+LE NOTEBOOK à jour : le verdict nomme désormais le budget (« INCOMPLETE —
+MUR MÉMOIRE VIRTUELLE 22,0 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique
+reste < 100 %, le mur tranche avant le plafond, par construction) »),
+l'annonce du run le dit d'emblée, le bilan l'explique en trois lignes.
+
 LA CORRECTION L1A ET LA MÉMOIRE WSL (l'Entrée 527, le 05/12/2026 à midi) : le
 run mur-L1a demandait « l1a_connaissance_par_reconstruction » — le lemme de
 la théorie est « l1a_connaissance_par_reconstitution ». Tamarin rendait son
