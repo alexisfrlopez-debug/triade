@@ -1,3 +1,55 @@
+LE RUN A100 83,5 GO — LE 4e POINT DE LA COURBE, LE MUR TIENT
+( l'Entrée 534, le 05/12/2026 au soir — le maître : « le run murs formels
+83.5Go terminé » — le zip TRIADE-murs-formels-colab-20261205-1436.zip au
+coffre [42 939 o, sha256 a2168ee27840a381…], le kit aux SIX pièces
+byte-identique aux scellés [CF3-v3.pv 98d8e6d1… · l'amende 8d350b0d…] )
+
+LA MACHINE : le runtime A100 Colab Pro+ — 83,5 Go de RAM SYSTÈME détectée
+par la cellule 1 (Ubuntu 24.04.4 LTS, milieu colab-nuage), le budget virtuel
+posé par le notebook lui-même : ulimit -v = 85 983 232 Kio = 82,0 Gio
+(RAM − 1,5 Gio, la règle adaptative tenue) — LE NOTEBOOK CORRIGÉ [e8d3b1a0…]
+tourna TEL QUEL, la cellule 1 dit « EMPRISE : 83,5 Go RAM » et le budget
+suivit. La machine dépasse la VM 64 Go conseillée à l'Entrée 531 : la voie 1
+fut éprouvée PLUS GRANDE que conseillé.
+
+LES CINQ REJEUX CONFORMES (aux verdicts identiques aux consignés) : rejeu-L3
+VERIFIED 31,097 s [1 122 pas] · decomp-L1c VERIFIED 17,429 s · decomp-L2a
+VERIFIED 16,967 s · temoins-occ FALSIFIED [3 pas] 0,144 s · proverif-amende
+RUN COMPLET [q1 FAUSSE · q2 VRAIE · q3 VRAIE] 0,013 s.
+
+LES TROIS MURS — ILS TIENNENT À 82 GIO : mur-L1a [l1a_connaissance_par_
+reconstitution, le NOM CORRIGÉ — le run est légitime] : exit 251 « out of
+memory » à 805,461 s (budget 14 400 s : le mur tranche AVANT le budget —
+tamarin-prover meurt à la saturation des sources dépassée, l'alloc échoue à
+82 Gio) ; mur-L2 [l2_compose_induction] : exit 251 à 1 745,010 s (budget
+7 200 s : le mur tranche AVANT) ; negatif-T1 : TIMEOUT au budget de 1 800 s
+(1 802,212 s) — LA CONTRAINTE CHANGE À CETTE ÉCHELLE : le négatif ne meurt
+plus à la mémoire dans son budget, il demeure INCOMPLETE au TEMPS.
+
+LA COURBE DU MUR À QUATRE TAILLES (mur-L2, le point le plus lisible) :
+11,2 Gio → 645,7 s · 14,3 Gio → 618,0 s · 22,0 Gio → 1 053,7 s ·
+82,0 Gio → 1 745,0 s. Plus de mémoire tient plus loin — jamais au bout.
+L1a : 572,4 s à 22 Gio → 805,5 s à 82 Gio. LE MUR N'EST PAS UNE ARTEFACT
+DE TAILLE : il est structurel, la superlinéarité démontrée sur un ordre de
+grandeur de plus (×3,7 la mémoire). La voie 3 de l'Entrée 531 (publier la
+frontière comme le résultat honnête) est RENFORCÉE ET INATTAQUABLE — le
+reproche « pas essayé plus grand » est CLOS : 82 Gio AU-DELÀ des 62,5 Gio
+de la VM 64 Go conseillée.
+
+L'ÉCART D'ENVIRONNEMENT NOMMÉ : le runtime A100 porte Ubuntu 24.04.4 et
+Maude 3.2 par apt (les Colab d'antan : Ubuntu 26.04.1, Maude 3.5.1 ; le kit
+épingle maude 3.4-1) — tamarin rend son WARNING « unsupported version
+'3.2' » et procède : les cinq rejeux rendent les verdicts IDENTIQUES aux
+consignés aux CINQ environnements [bac · 12,7 · 15,5 · 23,5 · 83,5 Go] —
+la corroboration tient, l'écart nommé, jamais habillé.
+
+LES PIÈCES : le zip TEL QUEL + resultats-colab-20261205-1436/ [kit · runs
+aux HUIT sorties brutes · synthese-preuves-colab.json] à l'atelier ;
+PREUVES-STATUTS.json mis à jour DEPUIS ces sorties ; l'ÉCART NOMMÉ AU
+REGISTRE d'antan : la ligne L1 citait « 645,686 s au Colab 12,7 Go » — c'est
+la donnée du mur-L2 (le L1 entier ne courut jamais au Colab), la ligne
+corrigée à la dérivation.
+
 LA QUESTION DU MAÎTRE RÉPONDUE — POURQUOI LA JAUGE RAM N'ATTEINT JAMAIS 100 %
 ( l'Entrée 528, le 05/12/2026 à midi trente — le maître : « encore des murs
 mémoire alors que j'ai alloué 24Go et durant L1a je surveillais le
