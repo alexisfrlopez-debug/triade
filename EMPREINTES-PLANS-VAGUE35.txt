@@ -1,1 +1,8 @@
-c2802634d8bd672a680a98051f1fe00843dd61ed3fce761c83a0a7b4651eca66  PLAN-W35FRONTIERE.md (l'édition de la frontière — la voie 3 + le prompt 1, gelé avant tout geste, 06/12/2026)
+LES EMPREINTES DES PLANS GELÉS — LA VAGUE 35 (l'état 537 ; chaque sha256
+consigné AVANT toute mesure, le commit AVANT le geste)
+
+PLAN-W35P3ADD.md   sha256 d5a458768ba0fbb22dab735631e423b7fe2c2bb4e3fe4b36a86997ac34fc2636  (le prompt 3 — la faisabilité « ajouter » sous contrainte client ; gelé avant toute mesure ; le commit 38af15c)
+PLAN-W35P4VAES.md  sha256 c633332001c45d4bb0b344adda4d2552d9d0651f98fabc003cc16017373958ee  (le prompt 4 — le couloir entrelacé profond PIPE-MCA ; gelé avant toute génération ; le commit 38af15c)
+PLAN-W35P5MURS.md  sha256 45bb83c264114b1e5a7cfc47071eaa1bff68863612dfa284b01bea74d9eed136  (le prompt 5 — la décomposition par sous-ensembles + les kits ; l'exploration du générateur précéda le gel — NOMMÉ ; le gel précède tout run de vérification ; le commit d51f884)
+PLAN-W35P6E2E.md   sha256 542a369d1f188c8f52a7e22b45686f8c8c25d55f6500775b5cc6f9f8c5dde0cd  (le prompt 6 — l'E2E composé ; gelé avant toute mesure ; le commit efc20ec)
+(le prompt 8 : l'extraction documentée au SPEC versionné — atelier-w35p8transfer/terrain-evidence — le chantier versionné au git b32315b ; aucun plan de mesure pré-enregistré requis : l'évaluation avant/après vit au PROTOCOLE-RL.md, AU GESTE DU MAÎTRE)

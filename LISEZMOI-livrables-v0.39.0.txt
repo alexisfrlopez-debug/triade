@@ -85,24 +85,36 @@ résultat · les MÉTADONNÉES-STATUT dérivées des registres à la génératio
 D.11), JAMAIS une prose figée · le journal append-only · les éditions d'antan
 archivées, jamais réécrites · aucun secret affiché ni commis.
 
-L'ÉTAT DES PROMPTS DE LA VAGUE 35 (l'évaluation aux huit prompts)
-1 LA PARTITION — VÉCUE à la présente édition (le DOI réservé avant compilation, la
+L'ÉTAT DES PROMPTS DE LA VAGUE 35 (l'évaluation aux huit prompts — l'état 537)
+1 LA PARTITION — VÉCUE à l'édition v0.39.0 (le DOI réservé avant compilation, la
   dérivation tenue à la naissance) ;
 2 la réplication N=2 d'une AUTRE famille ou humain — AU MAÎTRE (le protocole des
   deux journaux à atelier-w31replication2 ; le premier réplicateur mené à son
   terme) ;
-3 la faisabilité « ajouter » sous contrainte client — le harnais prêt
-  (atelier-w27decco), le bord au maître ;
-4 le couloir AES VAES512 entrelacé profond — le labo métal (llvm-mca le guide,
-  l'entrelacement le levier) ;
-5 les kits matériels — les gestes au maître (fence.i sur RV64, le compteur NV, le
-  dudect n≥10 × ≥2 machines, la bascule concurrente, la 3e machine Loupe) ;
-6 le moteur natif E2E — la cible pré-enregistrée à poser avant la mesure ;
+3 la faisabilité « ajouter » sous contrainte client — VÉCUE (l'Entrée 537,
+  atelier-w35p3add : CIB-ADD-STRUC TENUE 18/18 à 656 tokens médians — le plan gelé
+  d5a45876…, le gate SERVING-ABSENT nommé, la fidélité 10 sorties zéro
+  hors-schéma, les contrôles 7/7, la clôture recomposée) ;
+4 le couloir AES VAES512 entrelacé profond — VÉCU AU MÉTAL (l'Entrée 537,
+  atelier-w35p4vaes : PIPE-MCA le gain −11,1 %/−11,3 % au runner EPYC 9V45, la
+  parité FIPS 197 256/256 NOUVELLE, CIB-AES-512-INTER MANQUÉE à 4,29×/4,12× —
+  l'écart exact publié, le mur vaesenc STRUCTUREL) ;
+5 les kits matériels — LA DÉCOMPOSITION PAR PAIRES LIVRÉE (l'Entrée 537,
+  atelier-w35p5murs : le rejeu L3 à la sixième environment, les dix modèles
+  CF3-v3e, la consigne-maître gravée) ; les gestes au maître (fence.i sur RV64,
+  le compteur NV, le dudect n≥10 × ≥2 machines, la bascule concurrente, la 3e
+  machine Loupe, la machine 25,5 Go aux dix paires) ;
+6 le moteur natif E2E — VÉCU (l'Entrée 537, atelier-w35p6e2e : CIB-E2E-COMPOSE
+  TENUE à 14,90 × C — la composition memo v2 + cache de verdict + cristallisation
+  R6, la froide 87,5 × C publiée côte à côte, l'entrée OPT-22) ;
 7 LA GARDE DE RELEASE fail-closed (JETON-ABSENT · JETON-NON-VERIFIE ·
   ANCRE-INCOHERENTE · LISTE-NON-SIGNEE) — MÉCANISABLE au dépôt, livré au rapport de
   session ;
-8 les artefacts transférables (le framework terrain-evidence, le linter de
-  provenance, le corpus RL) — le chantier versionné.
+8 les artefacts transférables — VÉCUS EN EXTRACTION (l'Entrée 537,
+  atelier-w35p8transfer : le framework terrain-evidence à la SPEC, le linter de
+  provenance autonome — la démonstration externe 6 VERT 0 ROUGE, les contrôles
+  4/4 —, le protocole RL à récompense typée ; l'entraînement au compute du
+  maître).
 
 La réplication kit v1.0.1, la participation v1.3.0, le train v1.1.0 et le kit dev
 v1.4.1 demeurent à leurs dépôts propres (mintés à leurs gestes).
