@@ -651,19 +651,30 @@ def controles_w26(t, racine, cibles_texte=None):
     for l in lignes:
         c = [x.strip() for x in l.strip("|").split("|")]
         reg[c[0]] = c
-    if len(reg) != 17:   # la reprise du 01/12/2026 (v0.34.0) : dix-sept cibles depuis la vague 29 (CIB-VOL-SESSION, CIB-AES-512, CIB-EDIT-FAISAB, CIB-EDIT-AMORTI)
-        refus.append(("C25", "cibles", f"{len(reg)} cibles au registre, 17 attendues"))
+    if len(reg) != 18:   # la reprise du 06/12/2026 (v0.40.0) : dix-huit cibles depuis la vague 35 (CIB-AES-512-INTER, D277 ; d'antan : dix-sept depuis la vague 29)
+        refus.append(("C25", "cibles", f"{len(reg)} cibles au registre, 18 attendues"))
     preuves = re.sub(r"\s+", " ", t.get("preuves", ""))
     if "REGISTRE DES CIBLES" not in preuves.upper():
         refus.append(("C25", "preuves", "le registre des cibles n'est pas publié"))
     # chaque ligne du registre est publiée UNE fois, avec sa mesure ET son verdict, tels quels
+    def _index_ligne(cid, mot_verdict):
+        # la ligne PROPRE, deux gardes : (1) la collision de préfixe nommée
+        # (CIB-AES-512 vs CIB-AES-512-INTER, la vague 35 — jamais celle du
+        # nom prolongé) ; (2) la CITATION d'une cible à la ligne d'une autre
+        # (la note d'CIB-AES-ENTRELACE cite CIB-AES-512) — l'occurrence
+        # retenue porte le SÉPARATEUR DE TÊTE et le mot de verdict
+        for m in re.finditer(re.escape(cid) + r"(?![\w-])", preuves):
+            fen = preuves[m.end():m.end() + 60]
+            if fen.startswith(" —") and mot_verdict in fen:
+                return m.start()
+        return -1
     for cid, c in reg.items():
         mes, verdict = c[4], c[5]
-        n = preuves.count(cid)
+        n = len(re.findall(re.escape(cid) + r"(?![\w-])", preuves))
         if n < 1:
             refus.append(("C25", "preuves", f"{cid} n'est pas publiée"))
             continue
-        deb = preuves.index(cid)
+        deb = _index_ligne(cid, verdict.split(" ")[0])
         ln = preuves[deb:deb + 240]   # la reprise du 27/11/2026 : 240 (la ligne VOL-REGIME porte sa mesure à 187+4)
         if mes and mes not in ("—", "-") and mes.split(" ")[0] not in ln:
             refus.append(("C25", "preuves", f"{cid} : mesure « {mes} » absente de sa ligne"))
@@ -681,7 +692,7 @@ def controles_w26(t, racine, cibles_texte=None):
         perimetre = c[2]
         if perimetre in ("—", "-"):
             continue
-        deb = preuves.index(cid) if cid in preuves else -1
+        deb = _index_ligne(cid, c[5].split(" ")[0])
         ln = preuves[deb:deb + 640] if deb >= 0 else ""   # la reprise du 27/11/2026 : 640 (AES-105 porte son périmètre à 446+)
         if re.sub(r"\s+", " ", perimetre) not in re.sub(r"\s+", " ", ln):
             refus.append(("C25", "preuves", f"{cid} : le périmètre n'est pas publié sur sa ligne"))
@@ -1224,10 +1235,19 @@ def controles_w35(t, racine):
     try:
         _dec = rac / "docs" / "DECISIONS.md"
         _dmax = max(int(x) for x in re.findall(r"^## D(\d+)", _dec.read_text(encoding="utf-8"), re.M))
-        for m37 in re.finditer(r"D1[\s]*[-–—][\s]*D(\d+)", manuscrit):
+        # la prose vivante seulement : le changelog gelé (aux annexes) porte
+        # les planges DATÉES des éditions d'antan — l'histoire citée
+        _vivant = manuscrit.split("Edition changelog (frozen)")[0]
+        _plage_vivante = False
+        for m37 in re.finditer(r"D1[\s]*[-–—][\s]*D(\d+)", _vivant):
             if int(m37.group(1)) != _dmax:
                 refus.append(("C37", "manuscrit",
                               f"la plage D1–D{m37.group(1)} diverge du journal (D1–D{_dmax}) — STATUT-DÉRIVÉ"))
+            else:
+                _plage_vivante = True
+        if not _plage_vivante:
+            refus.append(("C37", "manuscrit",
+                          f"la plage dérivée D1–D{_dmax} absente de la prose vivante — STATUT-DÉRIVÉ"))
     except (OSError, ValueError):
         pass
 
@@ -1238,7 +1258,11 @@ def controles_w35(t, racine):
     #     not minted ») REFUSÉES nommément.
     try:
         depots = [_json.loads(l) for l in (rac / "DEPOTS.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        courant = next(d for d in depots if d["statut"] == "publie" and d["version"].startswith("v0.3"))
+        def _cle_edition(d):
+            m = re.match(r"v(\d+)\.(\d+)(?:\.(\d+))?$", d["version"])
+            return tuple(int(x) for x in m.groups(default="0")) if m else None
+        _cands = [d for d in depots if d["statut"] == "publie" and _cle_edition(d)]
+        courant = max(_cands, key=_cle_edition) if _cands else None
         m = re.search(r"the latest MINTED version is (v[\d.]+)", manuscrit)
         if m and m.group(1) != courant["version"]:
             refus.append(("C37", "manuscrit",
@@ -1288,4 +1312,148 @@ def controles_w35(t, racine):
             if not re.search(r"1[  ]?896", fenetre) and "1 895,67" not in fenetre:
                 refus.append(("C39", nom,
                               "la médiane OPT-16 sans son amorti (1 896 / 1 895,67) à la fenêtre — LECTURE-TRIPLE"))
+    return refus
+
+
+def controles_w40(t, racine):
+    """C40..C40 — CLAIM-SCALE (la requalification D278, le prompt P1 de la
+    vague 35 la suite) : TOUT QUALIFICATIF D'ÉCHELLE PORTE SES OPÉRANDES ET UN
+    TEST DE RECOMPOSITION. (a) Les qualificatifs d'antan bannis refusés HORS
+    CITATION. (b) Tout opérande Gio/GiB publié aux pièces RECOMPOSE de la
+    table consignée (lue des sorties brutes — le module partagé
+    atelier-w35p1requal/table_operandes.py, la même source de vérité que le
+    générateur). (c) Les grandeurs dérivées publiées RECOMPOSENT des opérandes
+    (l'ajustement log-log, les ratios de plage et de segment) ; « ×10 »
+    (l'ordre de grandeur) ne recompose JAMAIS — refus. (d) LA COURBE À CINQ
+    TAILLES complète au manuscrit."""
+    import importlib.util as _ilu
+    refus = []
+    rac = pathlib.Path(racine)
+    manuscrit = t.get("manuscrit", "")
+    preuves = t.get("preuves", "")
+    presentation = t.get("presentation", "")
+    specification = t.get("specification", "")
+    pieces_echelle = {"manuscrit": manuscrit, "preuves": preuves,
+                      "presentation": presentation, "specification": specification}
+
+    sp = _ilu.spec_from_file_location(
+        "table_operandes", str(rac / "atelier-w35p1requal/table_operandes.py"))
+    to = _ilu.module_from_spec(sp)
+    sp.loader.exec_module(to)
+    G = to.grandeurs()
+
+    def _en_citation(txt, pos):
+        # une chaîne CITÉE n'est pas une prose vivante — les guillemets
+        # ÉPOUSSENT la phrase citée (la fenêtre ±100 : la prose dense de la
+        # requalification cite plusieurs bannis d'antan à PROXIMITÉ sans que
+        # la phrase vivante en soit une)
+        fen = txt[max(0, pos - 100):pos + 100]
+        return (fen.count("«") + fen.count("»") + fen.count("``") + fen.count("''")
+                + fen.count("\u201c") + fen.count("\u201d") + fen.count('"')) >= 2
+
+    # --- (a) les qualificatifs d'échelle bannis, hors citation ---------------
+    for nom, piece in pieces_echelle.items():
+        bas = piece.lower()
+        for banni in to.BANNIS:
+            pos = bas.find(banni.lower())
+            while pos >= 0:
+                if not _en_citation(piece, pos):
+                    refus.append(("C40", nom,
+                                  f"le qualificatif d'échelle banni vit hors citation : "
+                                  f"{banni!r} — CLAIM-SCALE (la requalification D278)"))
+                    break
+                pos = bas.find(banni.lower(), pos + 1)
+
+    # --- (b) les opérandes de la courbe recomposent de la table consignée ----
+    def _budget_ok(v):
+        try:
+            x = float(v.replace(",", "."))
+        except ValueError:
+            return False
+        return x in {1.5, 2.0, 4.0, 8.0, 11.2, 14.0, 22.0, 49.5, 62.5, 82.0}
+    budgets_consignés = {("%.1f" % p["gio"]) for p in G["l2"]} | {
+        ("%.1f" % p["gio"]).replace(".", ",") for p in G["l2"]} | {
+        "4.0", "4", "62.5", "11,2", "14,0", "22,0", "49,5", "82,0", "4,0"}
+    paires_consignées = {(("%.1f" % p["gio"]).replace(".", "."), p["s"])
+                         for p in G["l2"] + G["l1a"] + G["negatif"]}
+    pat_gib = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:GiB|Gio)")
+    pat_paire_en = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:GiB|Gio)\s+(?:after|après)\s+"
+                              r"(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)|\d+(?:[.,]\d+)?)\s*s\b")
+    pat_paire_fr = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:GiB|Gio)\s*(?:→|->)\s*"
+                              r"(\d{1,3}(?:[ ,]\d{3})*(?:[.,]\d+)|\d+(?:[.,]\d+)?)\s*s\b")
+
+    def _norm_nombre(x):
+        # pdftotext : l'anglais « 1,053.744 », le français « 1 053,744 » — la
+        # convention du millier est retirée, le séparateur décimal unifié au point
+        x = x.replace(" ", "").replace("\u202f", "").replace("\u00a0", "")
+        if "," in x and "." in x:
+            x = x.replace(",", "") if x.rfind(",") < x.rfind(".") else x.replace(".", "").replace(",", ".")
+        elif "," in x:
+            x = x.replace(",", ".")
+        return float(x)
+
+    for nom, piece in pieces_echelle.items():
+        for m in pat_gib.finditer(piece):
+            val = m.group(1)
+            if val not in budgets_consignés and not _budget_ok(val) \
+                    and not _en_citation(piece, m.start()):
+                refus.append(("C40", nom,
+                              f"l'opérande {val} Gio/GiB ne se recompose pas de la table "
+                              f"consignée — CLAIM-SCALE"))
+        for m in list(pat_paire_en.finditer(piece)) + list(pat_paire_fr.finditer(piece)):
+            gio, duree = _norm_nombre(m.group(1)), _norm_nombre(m.group(2))
+            ok = any(abs(gio - p["gio"]) < 0.05 and abs(duree - p["s"]) < 0.01
+                     for p in G["l2"] + G["l1a"] + G["negatif"])
+            if not ok and not _en_citation(piece, m.start()):
+                refus.append(("C40", nom,
+                              f"la paire ({m.group(1)} Gio ; {m.group(2)} s) ne se "
+                              f"recompose pas des sorties brutes — CLAIM-SCALE"))
+
+    # --- (c) les grandeurs dérivées : publiées ET recomposées ----------------
+    deriveses = [("la plage mémoire ×7,32", G["plage_memoire_x"], ("7,32", "7.32")),
+                 ("la plage temps ×2,70", G["plage_temps_x"], ("2,70", "2.70", "2,7", "2.7")),
+                 ("le segment mémoire ×3,73", G["seg_22_82_memoire_x"], ("3,73", "3.73", "3,7", "3.7")),
+                 ("le segment temps ×1,66", G["seg_22_82_temps_x"], ("1,66", "1.66")),
+                 ("l'exposant b = 0,47", G["b_l2"], ("0,47", "0.47")),
+                 ("le R² = 0,87", G["r2_l2"], ("0,87", "0.87")),
+                 ("l'exposant L1a b = 0,25", G["b_l1a"], ("0,25", "0.25")),
+                 ("le R² L1a = 0,97", G["r2_l1a"], ("0,97", "0.97"))]
+    union_echelle = manuscrit + "\n" + preuves + "\n" + presentation
+    for nom_lu, val, formats in deriveses:
+        if not any(f in union_echelle for f in formats):
+            refus.append(("C40", "manuscrit",
+                          f"la grandeur dérivée absente des pièces : {nom_lu} — "
+                          f"CLAIM-SCALE (la lecture doit être publiée, opérandes en main)"))
+    for nom, piece in pieces_echelle.items():
+        for m in re.finditer(r"×\s*10(?![−\-/\d])", piece):
+            fen = piece[max(0, m.start() - 120):m.end() + 120]
+            if any(k in fen for k in ("mur", "wall", "Gio", "GiB", "mémoire", "memory")):
+                refus.append(("C40", nom,
+                              "« ×10 » ne se recompose d'AUCUN opérande de la courbe "
+                              "(l'ordre de grandeur banni) — CLAIM-SCALE"))
+        for m in re.finditer(r"R2?\s*=\s*(\d[.,]\d+)", piece):
+            if _norm_nombre(m.group(1)) not in (G["r2_l2"], G["r2_l1a"]):
+                refus.append(("C40", nom,
+                              f"le R² publié ({m.group(1)}) ne se recompose pas "
+                              f"({G['r2_l2']} / {G['r2_l1a']}) — CLAIM-SCALE"))
+        for m in re.finditer(r"(?<![A-Za-z])M\s*\^?\s*(\d[.,]\d+)", piece):
+            if _norm_nombre(m.group(1)) not in (G["b_l2"], G["b_l1a"]):
+                refus.append(("C40", nom,
+                              f"l'exposant publié (M^{m.group(1)}) ne se recompose pas "
+                              f"({G['b_l2']} / {G['b_l1a']}) — CLAIM-SCALE"))
+
+    # --- (d) la courbe à CINQ tailles complète au manuscrit ------------------
+    for p in G["l2"]:
+        gio_formats = {("%.1f" % p["gio"]), ("%.1f" % p["gio"]).replace(".", ",")}
+        brut = p["s"]
+        duree_formats = {("%g" % brut), str(brut),
+                         ("{:,.3f}".format(brut)),              # 1,053.744 (l'anglais)
+                         ("{:,.3f}".format(brut)).replace(",", " ").replace(".", ","),  # 1 053,744
+                         str(brut).replace(".", ",")}           # 617,98 (le français)
+        trouve = any(g in manuscrit for g in gio_formats) and any(
+            d in manuscrit for d in duree_formats)
+        if not trouve:
+            refus.append(("C40", "manuscrit",
+                          f"le point {p['gio']} Gio → {p['s']} s absent du manuscrit "
+                          f"— la courbe à CINQ tailles doit être complète"))
     return refus

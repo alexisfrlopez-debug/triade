@@ -148,7 +148,7 @@
    "n": null,
    "source": {
     "chemin": "docs/JOURNAL_OPTIMISATION.md",
-    "sha256": "b0316e0d2283227861d40741506ac3eb0018c25f0ba2329122c13d7c38a96eee"
+    "sha256": "5b75827b7ca87731b1443862af6e606058511638d30914d375d9306a122d30d2"
    },
    "statut": "documenté (journal OPT-16, mesures du 15/11/2026 ; VM, pas métal nu)",
    "unite": "× (cycles/bloc mesurés ÷ cycles/bloc au plancher ; médianes non arrondies)",

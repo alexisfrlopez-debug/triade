@@ -1,0 +1,148 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Vision et objectifs}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Fonction objectif hiérarchisée — invariant de révision}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Périmètre et non-objectifs}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Ce que change la v0.4.0}{5}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Ce que change la v0.5.0}{5}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Ce que change la v0.5.1}{5}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Ce que change la v0.5.2}{5}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Ce que change la v0.6.0}{6}{subsection.1.7}%
+\contentsline {subsection}{\numberline {1.8}Ce que change la v0.6.1}{6}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1.9}Ce que change la v0.7.0}{6}{subsection.1.9}%
+\contentsline {subsection}{\numberline {1.10}Ce que change la v0.9.0}{7}{subsection.1.10}%
+\contentsline {subsection}{\numberline {1.11}Ce que change la v0.10.0}{8}{subsection.1.11}%
+\contentsline {subsection}{\numberline {1.12}Ce que change la v0.11.0}{9}{subsection.1.12}%
+\contentsline {subsection}{\numberline {1.13}Ce que change la v0.12.0}{9}{subsection.1.13}%
+\contentsline {subsection}{\numberline {1.14}Ce que change la v0.13.0}{10}{subsection.1.14}%
+\contentsline {subsection}{\numberline {1.15}Ce que change la v0.14.0}{11}{subsection.1.15}%
+\contentsline {subsection}{\numberline {1.16}Ce que change la v0.15.0}{12}{subsection.1.16}%
+\contentsline {subsection}{\numberline {1.17}Ce que change la v0.15.1}{13}{subsection.1.17}%
+\contentsline {subsection}{\numberline {1.18}Ce que change la v0.15.2}{13}{subsection.1.18}%
+\contentsline {subsection}{\numberline {1.19}Ce que change la v0.15.10}{14}{subsection.1.19}%
+\contentsline {subsection}{\numberline {1.20}Ce que change la v0.15.11}{14}{subsection.1.20}%
+\contentsline {subsection}{\numberline {1.21}Ce que change la v0.15.12}{14}{subsection.1.21}%
+\contentsline {subsection}{\numberline {1.22}Ce que change la v0.15.13}{14}{subsection.1.22}%
+\contentsline {subsection}{\numberline {1.23}Ce que change la v0.15.16 — les six résidus (D274)}{14}{subsection.1.23}%
+\contentsline {subsection}{\numberline {1.24}Ce que change la v0.15.16 — la prose de statut dérivée (D275)}{15}{subsection.1.24}%
+\contentsline {subsection}{\numberline {1.25}Ce que change la v0.15.17}{15}{subsection.1.25}%
+\contentsline {subsection}{\numberline {1.26}Ce que change la v0.15.18}{15}{subsection.1.26}%
+\contentsline {subsection}{\numberline {1.27}Ce que change la v0.15.19}{15}{subsection.1.27}%
+\contentsline {subsection}{\numberline {1.28}Ce que change la v0.15.20}{16}{subsection.1.28}%
+\contentsline {section}{\numberline {2}La couche I : format normalisé des spécifications}{16}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Identifiants stables}{16}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Gabarit obligatoire}{16}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Révision et cycle de vie}{17}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Fixtures contractuelles partagées}{17}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Taxonomie des défauts de contrat non écrit}{17}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Les trois couches : architecture et traçabilité}{17}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Traçabilité I $\leftrightarrow $ C $\leftrightarrow $ B $\leftrightarrow $ tests}{18}{subsection.3.1}%
+\contentsline {section}{\numberline {4}La carte : fragmentation et budgets}{18}{section.4}%
+\contentsline {paragraph}{Norme de fragmentation.}{18}{paragraph*.1}%
+\contentsline {paragraph}{Budgets par type d’opération.}{18}{paragraph*.2}%
+\contentsline {subsection}{\numberline {4.1}Ce que change la v0.15.3}{20}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Ce que change la v0.15.4}{20}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Ce que change la v0.15.5}{20}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Les règles du protocole}{21}{section.5}%
+\contentsline {section}{\numberline {6}La boucle de mise à jour}{22}{section.6}%
+\contentsline {paragraph}{Localisation par intention (norme v0.4.0).}{22}{paragraph*.3}%
+\contentsline {paragraph}{Patch à chaud du profil primaire.}{22}{paragraph*.4}%
+\contentsline {section}{\numberline {7}La stratégie de vérification}{22}{section.7}%
+\contentsline {paragraph}{L’oracle éphémère.}{22}{paragraph*.5}%
+\contentsline {paragraph}{Le round-trip de notation.}{23}{paragraph*.6}%
+\contentsline {paragraph}{La cristallisation.}{23}{paragraph*.7}%
+\contentsline {subsection}{\numberline {7.1}Vecteurs de vérification}{23}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}La validation terrain — la boucle d'évidence}{23}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Taxonomie étendue — les défauts invisibles à l'émulation (X1--X8)}{24}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Suite de conformité par profil}{24}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Parité inter-profils à contrat constant}{24}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Ce que garantit réellement la primitive de publication (D253)}{25}{subsection.7.6}%
+\contentsline {paragraph}{Les cinq aléas résiduels du rendez-vous (D261).}{25}{paragraph*.8}%
+\contentsline {subsection}{\numberline {7.7}La racine de confiance au chargement — ce que R10 garantit, et ce qu’il ne garantit pas (D254)}{26}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}La liste blanche fermée du prescriptif (D262)}{26}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Le compteur NV comme ancre de fraîcheur (D263)}{26}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}L'expansion sous schéma structuré (D264)}{27}{subsection.7.10}%
+\contentsline {subsection}{\numberline {7.11}L'ancrage de transparence des témoins d'époque (D267)}{27}{subsection.7.11}%
+\contentsline {section}{\numberline {8}Cristallisation et pré-versions}{27}{section.8}%
+\contentsline {section}{\numberline {9}Binaires scellés hérités : reverse-specs}{28}{section.9}%
+\contentsline {paragraph}{Définition.}{28}{paragraph*.9}%
+\contentsline {paragraph}{Règles.}{28}{paragraph*.10}%
+\contentsline {section}{\numberline {10}Optimisation mesurée et journal d’optimisation}{28}{section.10}%
+\contentsline {section}{\numberline {11}Profils de cible}{29}{section.11}%
+\contentsline {paragraph}{Les domaines du programme d'après M7 (D160), l'épreuve du TGN en plus (D171).}{29}{paragraph*.11}%
+\contentsline {paragraph}{Profil primaire, ABI Microsoft x64.}{29}{paragraph*.12}%
+\contentsline {paragraph}{Différences entre profils.}{29}{paragraph*.13}%
+\contentsline {section}{\numberline {12}Souveraineté cryptographique — le programme v0.6.0}{29}{section.12}%
+\contentsline {paragraph}{Positionnement du programme.}{30}{paragraph*.14}%
+\contentsline {subsection}{\numberline {12.1}La hiérarchie des gardes — quatre secrets, quatre menaces}{30}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}CF2 — la clé maîtresse répartie (D86)}{31}{subsection.12.2}%
+\contentsline {paragraph}{Le découpage Shamir (normatif).}{31}{paragraph*.15}%
+\contentsline {paragraph}{Fragments et gardes.}{31}{paragraph*.16}%
+\contentsline {paragraph}{La sentinelle, puis la porte D120.}{31}{paragraph*.17}%
+\contentsline {subsection}{\numberline {12.3}CF3 — la serrure à triple scellement (D121)}{32}{subsection.12.3}%
+\contentsline {paragraph}{Les trois éléments (normatif).}{32}{paragraph*.18}%
+\contentsline {paragraph}{Dérivation et conteneur.}{32}{paragraph*.19}%
+\contentsline {paragraph}{Le fichier piège.}{32}{paragraph*.20}%
+\contentsline {paragraph}{La sentinelle instantanée — l'ordre est la loi.}{33}{paragraph*.21}%
+\contentsline {paragraph}{Le cycle en deux actes.}{33}{paragraph*.22}%
+\contentsline {paragraph}{Anti-retour-en-arrière et bornes.}{33}{paragraph*.23}%
+\contentsline {subsection}{\numberline {12.4}Le sceau de l'Intention (D87)}{33}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Le niveau du coffre neuf — un arbitrage du développeur (D137)}{35}{subsection.12.5}%
+\contentsline {paragraph}{Le guide de l'arbitrage (recommandation, pas contrainte).}{35}{paragraph*.24}%
+\contentsline {paragraph}{La sentinelle, au niveau CF3.}{36}{paragraph*.25}%
+\contentsline {subsection}{\numberline {12.6}Bornes honnêtes consolidées du programme}{36}{subsection.12.6}%
+\contentsline {section}{\numberline {13}Les cérémonies et le kit du terrain}{36}{section.13}%
+\contentsline {subsection}{\numberline {13.1}La chaîne des cérémonies}{36}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Le maître de cérémonie graphique et le trio D122}{36}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Le kit Drive — identité par construction (D130)}{38}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}La preuve terrain de la chaîne réelle (30--31 octobre 2026)}{38}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Les cérémonies d'ère du sceau de l'Intention (5 novembre 2026)}{39}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}La frontière des secrets — git, \texttt {.keys}, sachet}{39}{subsection.13.6}%
+\contentsline {subsection}{\numberline {13.7}Référence des commandes}{40}{subsection.13.7}%
+\contentsline {paragraph}{Cycle de vie d'un coffre neuf.}{40}{paragraph*.26}%
+\contentsline {section}{\numberline {14}Gouvernance}{40}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Journal des décisions — format normalisé}{40}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Tableau de bord de conformité}{40}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Continuité et anti-enfermement}{42}{subsection.14.3}%
+\contentsline {paragraph}{Le coffre-fort des phrases maîtresses (D75).}{42}{paragraph*.27}%
+\contentsline {section}{\numberline {15}Menaces et limites}{43}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Modèle de menace (étendu en v0.4.0, D20)}{43}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Limites assumées}{43}{subsection.15.2}%
+\contentsline {section}{\numberline {16}Critères d'acceptation des jalons M0 à M10}{43}{section.16}%
+\contentsline {paragraph}{Le programme d'après M7 (D160).}{46}{paragraph*.28}%
+\contentsline {paragraph}{Le test grandeur nature (D171).}{46}{paragraph*.29}%
+\contentsline {paragraph}{Archivé (D133, pour mémoire).}{46}{paragraph*.30}%
+\contentsline {section}{\numberline {17}Correspondance des versions}{46}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Traçabilité des évolutions}{46}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Modifications explicitement rejetées}{46}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Correspondance v0.4.0 $\to $ v0.5.0}{46}{subsection.17.3}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.5.0).}{46}{paragraph*.31}%
+\contentsline {subsection}{\numberline {17.4}Correspondance v0.5.0 $\to $ v0.5.1}{46}{subsection.17.4}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.5.1).}{46}{paragraph*.32}%
+\contentsline {subsection}{\numberline {17.5}Correspondance v0.5.1 $\to $ v0.5.2}{49}{subsection.17.5}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.5.2).}{49}{paragraph*.33}%
+\contentsline {subsection}{\numberline {17.6}Correspondance v0.5.2 $\to $ v0.6.0}{49}{subsection.17.6}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.6.0).}{49}{paragraph*.34}%
+\contentsline {subsection}{\numberline {17.7}Correspondance v0.6.0 $\to $ v0.6.1}{49}{subsection.17.7}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.6.1).}{49}{paragraph*.35}%
+\contentsline {subsection}{\numberline {17.8}Correspondance v0.6.1 $\to $ v0.7.0}{49}{subsection.17.8}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.7.0).}{49}{paragraph*.36}%
+\contentsline {subsection}{\numberline {17.9}Correspondance v0.7.0 $\to $ v0.8.0}{49}{subsection.17.9}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.8.0).}{49}{paragraph*.37}%
+\contentsline {subsection}{\numberline {17.10}Correspondance v0.8.0 $\to $ v0.8.1}{54}{subsection.17.10}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.8.1).}{54}{paragraph*.38}%
+\contentsline {subsection}{\numberline {17.11}Correspondance v0.8.1 $\to $ v0.8.2}{54}{subsection.17.11}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.8.2).}{56}{paragraph*.39}%
+\contentsline {subsection}{\numberline {17.12}Correspondance v0.8.2 $\to $ v0.8.3}{56}{subsection.17.12}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.8.3).}{56}{paragraph*.40}%
+\contentsline {subsection}{\numberline {17.13}Correspondance v0.8.3 $\to $ v0.8.4}{56}{subsection.17.13}%
+\contentsline {paragraph}{Modifications explicitement rejetées (v0.8.4).}{56}{paragraph*.41}%
+\contentsline {subsection}{\numberline {17.14}Correspondance v0.8.4 $\to $ v0.9.0}{56}{subsection.17.14}%
+\contentsline {subsection}{\numberline {17.15}Correspondance v0.9.0 $\to $ v0.10.0}{59}{subsection.17.15}%
+\contentsline {subsection}{\numberline {17.16}Correspondance v0.10.0 $\to $ v0.11.0}{59}{subsection.17.16}%
+\contentsline {subsection}{\numberline {17.17}Correspondance v0.11.0 $\to $ v0.12.0}{61}{subsection.17.17}%
+\contentsline {subsection}{\numberline {17.18}Correspondance v0.12.0 $\to $ v0.13.0}{61}{subsection.17.18}%
+\contentsline {subsection}{\numberline {17.19}Correspondance v0.13.0 $\to $ v0.14.0}{62}{subsection.17.19}%
+\contentsline {subsection}{\numberline {17.20}Correspondance v0.14.0 $\to $ v0.15.0}{62}{subsection.17.20}%
+\contentsline {section}{\numberline {18}Journal des décisions}{62}{section.18}%
+\contentsline {section}{\numberline {A}Empreintes sha-256 des modules du dépôt}{66}{appendix.A}%
+\contentsline {section}{\numberline {B}Tableau décisionnel du coffre-fort (D75--D278)}{67}{appendix.B}%
