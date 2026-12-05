@@ -151,10 +151,19 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
     if "11/11 refus nommés rendus" in t["presentation"]:
         refus.append(("C1", "presentation", "« 11/11 refus » non corrigé"))
 
-    # C2 — plages de décisions
-    if not re.search(r"D75\s*[-–]+\s*D268", t["specification"]):
-        refus.append(("C2", "specification", "la plage D75–D268 est absente de l'annexe B"))
-    for d in ("D261", "D262", "D263", "D264", "D267", "D268"):
+    # C2 — plages de décisions (la vague 35 : la borne DÉRIVÉE du journal —
+    # le linter suit l'édition, il ne la code plus en dur : l'annexe B de la
+    # spécification couvre D75 jusqu'à la DERNIÈRE décision vivante)
+    _dec = pathlib.Path(pack).parents[0] / "docs" / "DECISIONS.md"
+    _dmax = max(int(x) for x in re.findall(r"^## D(\d+)",
+                                           _dec.read_text(encoding="utf-8"), re.M)) if _dec.exists() else 268
+    m_range = re.search(r"D75\s*[-–]+\s*D(\d+)", t["specification"])
+    if not m_range:
+        refus.append(("C2", "specification", "la plage D75–D… est absente de l'annexe B"))
+    elif int(m_range.group(1)) != _dmax:
+        refus.append(("C2", "specification",
+                      f"l'annexe B s'arrête à D{m_range.group(1)} — la plage réelle du journal est D{_dmax}"))
+    for d in ("D261", "D262", "D263", "D264", "D267", f"D{_dmax}"):
         if d not in t["specification"]:
             refus.append(("C2", "specification", f"la ligne {d} est absente"))
     if "D251" in t["manuscrit"]:
@@ -266,7 +275,7 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
 
     # C9 — NUMEROTATION : une seule convention, sur la PARTIE NARRATIVE des preuves
     # (les rapports d'atelier sont lus verbatim : ils peuvent citer une règle du linter)
-    narratif = t["preuves"].split("W24AUDT —")[0].split("W25DERV —")[0].split("W23PROP —")[0].split("W27RECON —")[0]
+    narratif = t["preuves"].split("rapports de l'écart")[0].split("W24AUDT —")[0].split("W25DERV —")[0].split("W23PROP —")[0].split("W27RECON —")[0]
     fautifs = [m for m in re.finditer(r"§\s*(?!spec\b)\d+\.\d+", narratif)
                if not any(x in narratif[max(0, m.start() - 40):m.end() + 60]
                           for x in ("de la spécification", "de la spec", "Spécification",
@@ -381,7 +390,7 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
 
     # C15 — READER-TEST-COUNT : le compte se recompose de ses cas énumérés
     pre = t["preuves"]
-    m = re.search(r"Test du lecteur\s*:\s*(\d+)/(\d+)", pre)
+    m = re.search(r"Test\s+du\s+lecteur\s*:\s*(\d+)/(\d+)", pre)
     if not m:
         refus.append(("C15", "preuves", "compte du test du lecteur introuvable"))
     else:
@@ -1197,4 +1206,86 @@ def controles_w31a(t, racine):
                 refus.append(("C36", nom,
                               f"le delta « à {m.group(1)} token près » ne se recompose pas de "
                               f"{operands.group(1)} contre {operands.group(2)} — DELTA-PROSE"))
+    return refus
+
+
+def controles_w35(t, racine):
+    """C37..C39 — les classes de la vague 35 (l'édition de la frontière : la
+    partition valeurs/statuts du prompt 1)."""
+    import json as _json
+    refus = []
+    rac = pathlib.Path(racine)
+    manuscrit = t.get("manuscrit", "")
+    preuves = t.get("preuves", "")
+    presentation = t.get("presentation", "")
+
+    # --- C37 : STATUT-DÉRIVÉ — la plage D du manuscrit dérivée du journal des
+    #     décisions (la partition : la plage est une MÉTADONNÉE-STATUT)
+    try:
+        _dec = rac / "docs" / "DECISIONS.md"
+        _dmax = max(int(x) for x in re.findall(r"^## D(\d+)", _dec.read_text(encoding="utf-8"), re.M))
+        for m37 in re.finditer(r"D1[\s]*[-–—][\s]*D(\d+)", manuscrit):
+            if int(m37.group(1)) != _dmax:
+                refus.append(("C37", "manuscrit",
+                              f"la plage D1–D{m37.group(1)} diverge du journal (D1–D{_dmax}) — STATUT-DÉRIVÉ"))
+    except (OSError, ValueError):
+        pass
+
+    # --- C37 : STATUT-DÉRIVÉ — la prose de statut du manuscrit SE DÉRIVE du
+    #     registre des dépôts : « the latest MINTED version is vX » doit être la
+    #     première ligne « publie » du registre ; les chaînes périmées d'antan
+    #     (« latest MINTED version is v0.31.0 », « This edition (v0.34.0) is
+    #     not minted ») REFUSÉES nommément.
+    try:
+        depots = [_json.loads(l) for l in (rac / "DEPOTS.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        courant = next(d for d in depots if d["statut"] == "publie" and d["version"].startswith("v0.3"))
+        m = re.search(r"the latest MINTED version is (v[\d.]+)", manuscrit)
+        if m and m.group(1) != courant["version"]:
+            refus.append(("C37", "manuscrit",
+                          f"« latest MINTED {m.group(1)} » diverge du registre "
+                          f"({courant['version']}) — STATUT-DÉRIVÉ"))
+        if not m:
+            refus.append(("C37", "manuscrit",
+                          "la ligne « the latest MINTED version is » absente — STATUT-DÉRIVÉ"))
+        if courant["doi_version"] not in manuscrit:
+            refus.append(("C37", "manuscrit",
+                          f"le DOI courant du registre ({courant['doi_version']}) absent — STATUT-DÉRIVÉ"))
+    except StopIteration:
+        pass
+    def _en_citation(txt, pos):
+        # une chaîne CITÉE (guillemets français ou anglais, la note D.11 cite
+        # la prose fautive d'antan) n'est pas une prose vivante
+        fen = txt[max(0, pos - 200):pos + 200]
+        return fen.count("«") + fen.count("``") + fen.count('"') + fen.count("\u201c") + fen.count("\u201d") >= 2
+    for chainon in ("the latest MINTED version is v0.31.0",
+                    "This edition (v0.34.0) is \\emph{not}",
+                    "This edition (v0.34.0) is not"):
+        pos = manuscrit.find(chainon)
+        if pos >= 0 and not _en_citation(manuscrit, pos):
+            refus.append(("C37", "manuscrit",
+                          f"la chaîne périmée d'antan vit encore : {chainon!r} — STATUT-DÉRIVÉ"))
+
+    # --- C38 : TÊTE-DE-LIGNE — toute tête compacte du registre des cibles se
+    #     recompose de sa ligne intégrale (verdict + mesure courante +
+    #     périmètre) — la règle partagée recomposer_tetes.py
+    import importlib.util as _ilu
+    sp = _ilu.spec_from_file_location("recomposer_tetes",
+                                      str(rac / "scripts/vague35/recomposer_tetes.py"))
+    rt = _ilu.module_from_spec(sp)
+    sp.loader.exec_module(rt)
+    for _r in rt.verifier_correspondance(preuves, rac / "CIBLES.md"):
+        refus.append(("C38", _r[1], _r[2]))
+
+    # --- C39 : LECTURE-TRIPLE — toute médiane OPT-16 publiée (79,5) aux
+    #     preuves et à la présentation porte SA FAISABILITÉ (9/18) et SON
+    #     AMORTI (1 896) à sa fenêtre — les trois lectures côte à côte.
+    for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
+        for m in re.finditer(r"79,5 tokens natifs médians", piece):
+            fenetre = piece[max(0, m.start() - 500):m.end() + 500]
+            if "9/18" not in fenetre:
+                refus.append(("C39", nom,
+                              "la médiane OPT-16 sans sa faisabilité (9/18) à la fenêtre — LECTURE-TRIPLE"))
+            if not re.search(r"1[  ]?896", fenetre) and "1 895,67" not in fenetre:
+                refus.append(("C39", nom,
+                              "la médiane OPT-16 sans son amorti (1 896 / 1 895,67) à la fenêtre — LECTURE-TRIPLE"))
     return refus
