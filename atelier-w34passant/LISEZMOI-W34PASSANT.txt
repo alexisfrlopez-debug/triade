@@ -1,10 +1,43 @@
 LISEZMOI — atelier-w34passant (la vague 34, le prompt C : l'épreuve du passant
-reçue, évaluée, corrigée, publiée)
+reçue, évaluée, corrigée, publiée — ET MENÉE À SON TERME à la v3)
 ===============================================================================
 
-LE GESTE DU MAÎTRE VÉCU : la première session d'agent neutre (le passant, la
-main du maître au zip du kit) reçue au coffre — TRIADE-replication-W30.zip
-(37 765 o, horodaté 08:17Z) déplié ici TEL QUEL, jamais habillé.
+LE LIVRABLE FINAL DU PASSANT (l'Entrée 530, le 05/12) : TRIADE-replication-
+W30-v3.zip (62 360 o, sha256 9479d215…, horodaté 12:27Z au coffre) — la
+reprise du kit corrigé v1.0.1 vécue JUSQU'AU BOUT en deux séances de plus
+[3 séances au total, la cible < 5 tenue] : M1' 8/8 notations rédigées,
+scellées R5 100 % ET JUGÉES VERTES au volume complet graine 1 [20 000/
+15 000 cas par la table des blocs] ; M2' juge bouclé [build officiel : R5
+100 % sur les 13 blocs, 545 verrous, oracle 6 156 cas verts, empreinte
+c82fa518152c9e59 IDENTIQUE, proxy.exe scellé 668c3b44…] ; OPT-14 exécuté
+[18 tâches, 16 vertes : localiser 1 558 tokens (×2,5 le publié) · éditer
+2 486 (×3,7, les deux échecs réels de l'agent mesurés au 3e tour compris) ·
+ajouter 1 443 (×0,66 — SOUS le budget) ; total 38 026] ; la double
+annotation F/L exécutée [κ = +0,3144 à n = 35 : LA RÈGLE NE SE REND PAS,
+n < 50 — le κ consigné, le verdict attend la taille ; l'arbitrage des 20
+litiges : frontière L1/L2 réellement ambiguë, l'amendement motivé mais
+suspendu]. LA VÉRIFICATION DÉVELOPPEUR (verification-w30-v3.md +
+juge-passer-w30-v3.txt) : le κ RECALCULÉ depuis les seules pièces —
+IDENTIQUE (+0,3144) ; l'OPT-14 recoupé au token près ; LE JUGE REJOUÉ AU
+BAC : 8/8 VERTS en 18,4 s au volume complet graine 1 sur l'image du
+passant ; LE BUILD DE VÉRIFICATION : les notations du passant substituées,
+le build officiel rend un proxy.exe BYTE-IDENTIQUE au sien (668c3b44…) —
+le build est déterministe, l'image est exactement celle que ses notations
+produisent. LES QUATRE ÉCARTS NOMMÉS : la charge du second annotateur (la
+pièce dit 9 728 tokens, le rapport citait ~4 600 — la pièce fait foi) · le
+compte des tableaux (37 contre le journal livré 36 : la note de clôture
+manque au livré) · la section finale du rapport restée à l'état v1 (14
+événements, l'empreinte 0e162469… de la v1) · la grille gelée OPT-14
+(9bc0ce30…) absente du zip — la campagne n'est pas rejouable depuis les
+seules pièces, contrairement au κ et au juge. LA PORTÉE (le passant le dit
+lui-même) : cette réplication NE LÈVE PAS le N=1 — le premier réplicateur
+(agent Z, famille GLM) a mené M0'-M2' à son terme ; le N=2 attend le second
+d'une AUTRE famille (Claude, GPT, Gemini) ou humain.
+
+LE GESTE DU MAÎTRE VÉCU (la v1, l'Entrée 521) : la première session d'agent
+neutre (le passant, la main du maître au zip du kit) reçue au coffre —
+TRIADE-replication-W30.zip (37 765 o, horodaté 08:17Z) déplié ici TEL QUEL,
+jamais habillé.
 
 L'ÉTAT DU PREMIER PASSANT (publié tel quel — le rapport est à lui) : M0' EXACT
 — les DEUX TÉMOINS IDENTIQUES au consigné [le κ VERT aux quatre accords exacts
@@ -55,7 +88,9 @@ byte-identique (sha256 bf02769fa324ff79…) · build --verifier : R5 100 %,
 L'ANNONCE (le geste ④ du maître) : le texte LIVRÉ — ANNONCE-KIT-REPLICATION-
 v1.0.1.md (français + anglais), prêt à poster aux canaux du maître.
 
-LA SUITE : le N=2 vécu — les DEUX réplicateurs [le premier PEUT être un agent
-Z neuf, la réserve nommée ; le second d'une AUTRE famille (Claude, GPT, Gemini)
-ou humain], le protocole des deux journaux à atelier-w31replication2 ; la
-machine 25,5 Go pour L1a/L2/le négatif ; l'éditorial [le noyau compact].
+LA SUITE : le N=2 vécu — le PREMIER réplicateur EST MENÉ À SON TERME (la v3 :
+M0'-M2' complet, la cible < 5 jours tenue en 3 séances) ; le SECOND attendu
+d'une AUTRE famille (Claude, GPT, Gemini) ou humain, le protocole des deux
+journaux à atelier-w31replication2 ; le registre des défauts vécus en
+croissance vers la passe κ à n ≥ 50 ; la machine 25,5 Go pour L1a/L2/le
+négatif ; l'annonce du kit aux canaux.
