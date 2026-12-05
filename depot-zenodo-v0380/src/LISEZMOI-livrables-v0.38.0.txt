@@ -2,8 +2,7 @@ LIVRABLES POUR ÉVALUATION — TRIADE v0.38.0 (l'édition de LA VAGUE 34 — l'�
 du passant au kit autonome, le noyau compact de l'éditorial, la dette des
 jetons RFC 3161 nommée et son remède appliqué, 4 décembre 2026 au soir)
 ====================================================================================
-COURANTS (cette édition — NON MINTÉE : le minting par la voie API est au geste
-du maître, la ligne v0.38.0 du registre des dépôts attend le DOI)
+COURANTS (cette édition — MINTÉE le 05/12 : DOI 10.5281/zenodo.24865992)
 - TRIADE_manuscrit_noyau_v0.38.0.pdf (LE NOYAU IMRAD COMPACT — 21 pages,
   221 828 o, sha256 505bec4a608d100c… : la réduction de la v0.37.0 [36 pages]
   à son cœur — Abstract/Résumé · Introduction · Methods · Results [RQ1–RQ4 +
@@ -49,11 +48,15 @@ du maître, la ligne v0.38.0 du registre des dépôts attend le DOI)
   605d3b34… consigné au même geste que le journal], LE RÉSIDU Data
   availability REPORTÉ — la loi du plan gelé l'interdisait, jamais habillé)
 - TRIADE_soumission_v0.38.0.zip · TRIADE_presentation_v0380.zip ·
-  TRIADE_complet_v0.38.0.zip (ASSEMBLÉS le 04/12 au soir à la porte verte —
-  LE MINTING PAR LA VOIE API à la décision du maître [le prompt B ; la voie
-  vécue au kit dev v1.4.1 : brouillon → le bucket → les métadonnées →
-  PUBLISH, le md5 recoupé au bord AVANT le publish] ; le concept
-  10.5281/zenodo.24367343, le parent v0.37.0 = 24810408 résolu au bord)
+  TRIADE_complet_v0.38.0.zip (MINTÉS le 05/12 au record 24865992, DOI
+  10.5281/zenodo.24865992, concept 10.5281/zenodo.24367343 — CONFORMES
+  byte-byte 3/3 : les md5 du bord [f602dc55… · ed243f10… · e4ae70b3…] ==
+  les md5 du MANIFESTE au dépôt, la lecture par la voie publique [doi.org
+  200] ; LA VOIE API VÉCUE à la commande du maître : brouillon né du record
+  v0.37.0 [24810408] → le bucket [application/octet-stream] → les
+  métadonnées [la porte records : titre/version/description/créateurs ; la
+  porte deposits : licence busl-1.1 + la note] → LE RECOUP 3/3 AVANT LE
+  PUBLISH → PUBLISH)
 - TRIADE_kit_replication_v1.0.1.zip : PUBLIÉ au /livrables (483 883 o, 228
   fichiers, sha256 b07ce9c2… — le set v1.0.0 supersédé au lot
   livrables_supersedes_20261204) — l'annonce aux canaux du maître à SA COMMANDE
@@ -93,9 +96,12 @@ OÙ TROUVER LE RESTE
   consignée avant tout geste · le rapport RAPPORT-W34EDITO.md) ; l'épreuve du
   passant à l'atelier-w34passant (le zip du passant TEL QUEL + le juge complété
   + le kit v1.0.1 et ses 228 pièces dépliées + l'annonce).
-- Les éditions mintées : le concept 10.5281/zenodo.24367343, la v0.37.0 au DOI
-  10.5281/zenodo.24810408 (le manuscrit complet 36 pages y demeure la pièce de
-  référence).
+- Les éditions mintées : le concept 10.5281/zenodo.24367343 — la v0.38.0 au
+  DOI 10.5281/zenodo.24865992 (la présente, le manuscrit en deux fichiers),
+  la v0.37.0 au DOI 10.5281/zenodo.24810408 (le manuscrit complet 36 pages y
+  demeure la pièce de référence), la v0.36.0 au DOI 10.5281/zenodo.24741962
+  (supersédée — le set v0.37.0 porté au lot livrables_supersedes_20261205
+  au coffre).
 - L'ÉVALUATION DU PROJET à la présente session : EVALUATION-PROJET-v0380.md au
   dépôt (le bilan de la trajectoire, les dettes nommées, la trajectoire
   restante).
