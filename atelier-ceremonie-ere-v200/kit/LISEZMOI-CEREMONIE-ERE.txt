@@ -1,0 +1,128 @@
+================================================================================
+TRIADE — LE PACK COMPLET DE LA CÉRÉMONIE D'ÈRE DE couloir-vaes512.asm (v200)
+================================================================================
+
+LE PACK COMPLET (la commande du maître, le 06/12/2026) : le kit v100 ENTIER —
+le moteur, la GUI, le signeur autopporteur, le harnais scellé, le .bat — PLUS
+L'EXE 1-CLIC, PLUS LE FICHIER À SIGNER DÉJÀ DEDANS. La charge est PRÉPARÉE au
+laboratoire (les empreintes RECALCULÉES des octets mêmes) et a-emporter/ est
+DÉJÀ ASSEMBLÉ : le maître peut aller DIRECTEMENT à la signature hors-ligne.
+(Le bouton 1 re-prépare la charge à l'identique — le harnais scellé la
+détermine byte-byte ; le moteur refuse toute pièce divergente.)
+
+LA DETTE NOMMÉE À LA NAISSANCE (PLAN-W29VAES512, la vague 29) : « l'ère n'est
+scellée que par la clé hors-ligne du développeur — le laboratoire ne signe
+jamais (D87/D183) ». La notation couloir-vaes512.asm (sha256 a2c3a393…) vit
+SUR COPIE LABORATOIRE, exécutable et éprouvée (la porte CAVP 20/20 contre
+EVP octet pour octet aux deux bras) ; le sceau d'ère ne vit QUE des mains du
+maître. LA CONTINUITÉ DE CLÉ (D163) : l'ère se signe À LA MÊME CLÉ que le
+sceau de l'Intention — la clé qui signe les 14 arbres (m0-m8, tls13, loupe,
+demo, terrain, v06) signe l'ère.
+
+--------------------------------------------------------------------------------
+§ 1 — LE CLIC UNIQUE (L'EXE) ET LES QUATRE BOUTONS
+--------------------------------------------------------------------------------
+
+  LE CLIC : CEREMONIE-1CLIC.exe (l'exe 1-clic, Windows x64 — PE32+ console) :
+  il trouve Python 3.8+ (py -3, puis python), ouvre la GUI — tkinter seul,
+  AUCUNE dépendance à installer — et nomme le geste si Python manque. La
+  logique reprend CEREMONIE-ICI.bat PAS À PAS ; le .bat DEMEURE le repli
+  éprouvé du v100 ; CEREMONIE-ICI.sh est le clic du laboratoire (Linux/mac).
+  La source de l'exe vit au pack : sources-exe/CEREMONIE-1CLIC.c (compilée
+  au bac : zig cc 0.17.1, cible x86_64-windows-gnu — la commande exacte à
+  sources-exe/NOTE-COMPILATION.txt, la limitation nommée aussi). L'exe est
+  LA PORTE ; le moteur porte tout le poids du geste.
+
+  1 · PRÉPARER LA CHARGE — DÉJÀ FAITE AU PACK : ere-vaes512-a-signer.txt (la
+      charge, les empreintes RECALCULÉES des octets mêmes) ; le bouton
+      re-prépare à l'identique et re-assemble a-emporter/ (la charge + la
+      notation + le signeur autopporteur + la clé publique + le pas-à-pas) ;
+  2 · GUIDER LA SIGNATURE — le guide affiché (le flux ci-dessous § 2) ;
+  3 · VÉRIFIER LA SIGNATURE — chaque signature contre la charge + LA CLÉ
+      PUBLIQUE I (la continuité : une signature d'une autre clé est refusée
+      nommément SIGNATURE-INVALIDE) ;
+  4 · INSTALLER LE SCEAU D'ÈRE — ere-vaes512-sceau.txt (la charge + les
+      signatures + la vérification + l'horodatage) + le zip
+      preuves-ceremonie-<horodatage>.zip À DÉPOSER AU COFFRE /test.
+
+--------------------------------------------------------------------------------
+§ 2 — LA SIGNATURE HORS-LIGNE (le geste du maître, jamais du laboratoire)
+--------------------------------------------------------------------------------
+
+  1. a-emporter/ est DÉJÀ ASSEMBLÉ au pack : copiez CE DOSSIER vers la
+     machine hors ligne (clef USB, papier) — la clé privée n'entre JAMAIS
+     au bac à sable de l'assistant ;
+  2. À la machine hors ligne, RE-VÉRIFIEZ la notation (le sceau honnête) :
+     l'empreinte sha256 de couloir-vaes512.asm doit être a2c3a393… (celle
+     de la charge) :
+       python3 signeur_hors_ligne.py autotest
+       certutil -hashfile couloir-vaes512.asm SHA256     (Windows)
+  3. SIGNEZ la charge À VOTRE CLÉ du sceau (la continuité D163) — LA CHARGE
+     EST DÉJÀ AU PACK :
+       python3 signeur_hors_ligne.py signer ere-vaes512-a-signer.txt cle-I-privee.txt
+     — ou l'OUTIL DU DÉPÔT (v06/ceremonie_hors_ligne.py, la référence) : la
+       charge « nom balise empreinte » est SA FORME même, il la signe TELLE
+       QUELLE, sans adaptation ;
+     -> signatures-I.txt (chaque signature auto-vérifiée avant écriture ;
+        l'autotest RFC 8032 § 7.1 doit passer avant tout geste — fail-closed) ;
+  4. Rapportez signatures-I.txt au kit : le bouton 3 puis le bouton 4.
+
+  LA GARDE (D87/D183) : le LABORATOIRE NE SIGNE JAMAIS — l'autotest du kit
+  s'éprouve à la CLÉ DE TEST (la graine publique constante : sa non-sécurité
+  EST la preuve de l'état laboratoire) ; le sceau de test vit en zone
+  éphémère, jamais confondu avec le sceau réel ; la clé privée réelle
+  n'entre jamais au bac ; aucun secret n'est committé.
+
+--------------------------------------------------------------------------------
+§ 3 — LES COMMANDES EXACTES (le moteur en CLI, la GUI ne fait que l'appeler)
+--------------------------------------------------------------------------------
+
+  python3 moteur_ceremonie.py --preparer
+  python3 moteur_ceremonie.py --verifier [signatures-I.txt]
+  python3 moteur_ceremonie.py --installer [signatures-I.txt]
+  python3 moteur_ceremonie.py --autotest        # la clé de test, ~15 secondes
+  python3 signeur_hors_ligne.py autotest        # les vecteurs RFC 8032
+
+  Hors ligne (dans a-emporter/) :
+  python3 signeur_hors_ligne.py signer ere-vaes512-a-signer.txt cle-I-privee.txt
+
+--------------------------------------------------------------------------------
+§ 4 — LE RETOUR AU COFFRE
+--------------------------------------------------------------------------------
+
+  Le zip preuves-ceremonie-<horodatage>.zip (le sceau + la charge + les
+  signatures + le manifeste) → le coffre Drive, dossier /test. Le labo y
+  lira le sceau, le committera au dépôt (atelier-w29vaes512/ere-vaes512-sceau.txt)
+  et consignera l'Entrée — l'ère VAES512 zmm sera scellée.
+
+--------------------------------------------------------------------------------
+LES PIÈCES DU PACK (v200)
+--------------------------------------------------------------------------------
+  CEREMONIE-1CLIC.exe        LE CLIC UNIQUE (Windows x64, PE32+ console :
+                              trouve Python, ouvre la GUI, nomme le manque)
+  CEREMONIE-ICI.bat          le repli éprouvé du v100 (inchangé byte-byte)
+  CEREMONIE-ICI.sh           le clic du laboratoire (Linux/mac)
+  gui_ceremonie.py           la GUI (tkinter, zéro pip — 4 boutons, le
+                              journal) — aux marqueurs v200, le reste du v100
+  moteur_ceremonie.py        LE MOTEUR (préparer · vérifier · installer ·
+                              autotest) — INCHANGÉ byte-byte du v100,
+                              l'autotest TOUT VERT re-vécu au bac au geste
+                              du pack (deux passages complets)
+  signeur_hors_ligne.py      le signeur AUTOPORTEUR hors-ligne (l'Ed25519
+                              RFC 8032 de la référence v06, l'autotest
+                              fail-closed) — INCHANGÉ byte-byte du v100
+  ere-vaes512-a-signer.txt   LE FICHIER À SIGNER (la charge, 4 lignes, les
+                              empreintes recalculées des octets mêmes)
+  a-emporter/                DÉJÀ ASSEMBLÉ (5 pièces : la charge, la
+                              notation, le signeur, la clé publique, le
+                              pas-à-pas hors-ligne)
+  harnais/                   les pièces de l'ère au MANIFESTE sha256
+                              (inchangées byte-byte) : couloir-vaes512.asm
+                              (a2c3a393…), couloir_sched512.S,
+                              couloir_vaes512.c, vecteurs-dores-nist.json,
+                              cle-publique-I.txt (LA CLÉ DU SCEAU, la
+                              continuité D163), MANIFESTE-ere.txt
+  sources-exe/               la source C de l'exe + la commande de
+                              compilation exacte + la limitation nommée
+  LISEZMOI-CEREMONIE-ERE.txt le présent pas-à-pas (v200)
+================================================================================
