@@ -1,3 +1,36 @@
+LE PORTAGE v2 (l'Entrée 526, le 05/12/2026 au matin) : LES TROIS FAUTES DE
+SOURCES du multienv v1 NOMMÉES ET RÉPARÉES — le vécu WSL du maître fut le 404
+du repli Maude sans root. (1) LE POOL DE GMP : l'URL de repli pool/main/libg/
+libgmp/ N'EXISTE PAS — le paquet source s'appelle gmp, le pool est g/gmp ; la
+branche ne s'était jamais ouverte au bac v1 (libgmp.so.10 et libgmpxx.so.4 y
+étaient présentes) — le WSL du maître, lui, n'a pas libgmpxx : la branche
+s'ouvrit et mourut au 404, listage de secours compris (le répertoire 404).
+(2) L'ÉPOQUE DANS LE NOM : les noms de fichiers .deb n'emportent JAMAIS
+l'époque Debian (« 2: ») — libgmpxx4ldbl_2%3a6.3.0+dfsg-2+b1_amd64.deb était
+doublement morte ; les gels portés aux versions vivantes du pool
+(libgmp10/libgmpxx4ldbl 6.3.0+dfsg-5+b2 — les symboles glibc vérifiés ≤ 2.38,
+Ubuntu 24.04 passe ; le gel maude_3.4-1 inchangé, au pool). (3) PROVERIF À
+SOURCE UNIQUE : proverif.inria.fr mort (DNS puis 503), bblanche.gitlabpages.
+inria.fr 503 — TOUT l'hébergement gitlabpages INRIA en panne ce jour ; LA
+CASCADE de trois sources à l'empreinte IDENTIQUE (INRIA canonique → bblanche
+→ LE MIROIR GENTOO distfiles.gentoo.org), le sha256 épinglé 4871f53c… TRANCHANT
+avant toute compilation. Les corrections de fond au passage : le tri du
+listage compare désormais les NUMÉROS DE VERSION (jamais les noms entiers),
+le repli maude attrape TOUTE 3.x, les Téléchargements Windows excluent
+Public/Default, utcnow déprécié porté à now(timezone.utc), le délai de socket
+posé (240 s), tarfile au filtre data. Le « remède » snapshot.debian.org de
+l'autre assistance ÉCARTÉ : il répond 509 (bandwidth exceeded). ÉPROUVÉ AU
+BAC DE BOUT EN BOUT SANS ROOT, LA COMPILATION PROVERIF COMPRIS (l'épreuve
+manquante du v1 — la chaîne ocaml bâtie en espace utilisateur) : la cascade
+exercée en panne réelle [DNS mort → 503 → le miroir Gentoo servit, le tarball
+à l'empreinte compilé], maude 3.4 sans root, la fumée VERT, le kit CONFORME,
+rejeu-L3 VERIFIED 30,085 s · decomp-L1c VERIFIED 17,533 s · decomp-L2a
+VERIFIED 18,750 s · temoins-occ FALSIFIED · proverif-amende RUN COMPLET ·
+negatif-T1/mur-L2 AU MUR 2,4 Gio · mur-L1a INCOMPLETE 5,2 s — aux verdicts du
+consigné ; le zip 44 810 o sain ; les sorties brutes à runs/bac-v2/. Le
+notebook v2 : 120544 o, sha256 05fed3150bc630ee… — le notebook 0-clic
+d'origine (106 698 o) et le kit demeurent INTACTS.
+
 LE PORTAGE MULTI-MILIEUX (l'Entrée 525, le 04/12/2026 au soir) : le notebook
 Campagne-MursFormels-0CLIC-multienv.ipynb (117,234 o, sha256 80c4777412eb1874…) —
 le MÊME 0-clic aux TROIS milieux : Colab nuage, Colab connecté au runtime
