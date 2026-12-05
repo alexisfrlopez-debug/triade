@@ -1,0 +1,18 @@
+--- ctr4mca CAVP ---
+PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)
+--- ctr4mca ROUNDTRIP ---
+ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT
+--- ctr4mca SESSION ---
+SESSION (schedule-v2) : la convention recoupée octet pour octet VERT
+--- ctr4mca MUTANT REFUSÉ ---
+NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)
+--- ctr4mca PARITÉ FIPS 197 (256/256) ---
+PARITÉ FIPS 197 (la clé canonique C.3, 15 clés de ronde, pilote vs OpenSSL) : VERT
+PARITÉ FIPS 197 (256 clés aléatoires vs AES_set_encrypt_key) : 256/256
+PORTE FIPS 197 : VERT (1/1 + 256/256)
+--- ctr4 CAVP (re-pasée) ---
+PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)
+--- ctr4 MUTANT REFUSÉ (re-pasé) ---
+NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)
+--- v2 CAVP (re-pasée) ---
+PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)
