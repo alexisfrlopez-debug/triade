@@ -1,0 +1,61 @@
+RAPPORT-V140 — LES HUIT COMMANDES DE L'ÉVALUATION VÉCUES AU BAC (06/12/2026, l'Entrée 539)
+l'arbre : TRIADE_complet_v0.39.0.zip extrait + complement-v0390 déposé (cp -r complement-v0390/* .)
+================================================================================
+
+### 1. python3 scripts/vague35/porte_generation_v0390.py
+[VERT] preuves        TRIADE_preuves_et_calculs_v0.39.0.pdf
+[VERT] presentation   TRIADE_presentation_v0390.pdf
+------------------------------------------------------------------------------
+[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · V5 aucun secret · V6 ancrage v0.39.0 · V7 tableau
+[VERT] L1..L39 — trente-neuf classes, zéro résidu (C37 STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE comprises)
+
+### 2. python3 scripts/vague35/porte_generation_v0390.py --controle-negatif
+[VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
+[VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
+31/31
+
+### 3. python3 scripts/vague17/provenance_tableaux.py --verifier
+----------------------------------------------------------------------------------------------------
+12 lignes — aucune grandeur (a)-(d) n'est additionnée ni comparée à une autre
+CONFORME — chaque ligne se recompose depuis sa source canonique
+
+### 4. python3 scripts/vague17/provenance_tableaux.py --controle-negatif
+[VERT] mutation de classe STATUT → refus : [('STATUT', 'tpl_v5')]
+------------------------------------------------------------------------------
+4/4 contrôles négatifs rendus
+
+### 5. python3 scripts/vague18/garde_prescriptif.py --scan
+[prescriptif] hors liste : README.txt — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] hors liste : vague15/PLAN-6KBFRPN7K.md — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] SCAN : 2 consigne(s) active(s) hors liste — 106 sources autorisées
+
+### 6. python3 v06/sceau_I.py verifier
+[sceau-I] v06: vert (a8166442abe2d98f…)
+[sceau-I] verifier : 14 arbres VERTS — cle deposee reelle (ceremonie hors-ligne, D87)
+
+### 7. python3 scripts/vague35/garde_release.py
+[VERT] les sources prescrites : chaque empreinte recoupée
+==============================================================================
+LA GARDE EST VERTE — la release passe les portes fail-closed (jetons présents et vérifiés hors ligne, témoin recoupé, liste prescriptive tenue)
+
+### 8. python3 scripts/vague35/garde_release.py --negatifs
+==============================================================================
+GARDE DE RELEASE — LES CINQ CONTRÔLES NÉGATIFS (le prompt 7, tâche 1-2)
+==============================================================================
+[VERT] le jeton .tsr retiré (copie du sec) → attendu JETON-ABSENT : temoin-epoch-v0.39.0.tsr
+[VERT] le jeton .tsr muté (8 octets finaux) → attendu JETON-NON-VERIFIE : openssl refuse le jeton muté
+[VERT] la liste modifiée sans signature (copie) → attendu LISTE-NON-SIGNEE : la liste prescriptive fut MODIFIÉE sans signature (l'état consigné 5b3b971baf1e59c3… ≠ courant f457b3bdcb925f56…)
+[VERT] un fichier prescrit à l'empreinte mutée (copie) → attendu SOURCE-NON-PRESCRIPTIVE : REPRISE_PROJET.md : l'empreinte diverge
+[VERT] le dump de clé non zéroisé (un octet vivant) → attendu DUMP-NON-ZEROISÉ : le dump dump.bin porte des octets non zéroisés
+5/5
+
+### 9 (sans extraction du complet). python3 kits/kit-replication/annotateur-fl/calculateur_kappa.py
+  desaccord total     : k = -1.0000 (attendu < 0) po=0.000 pe=0.500 n=10 -> OK
+  accord partiel      : k = +0.4000 (attendu +0,4000) po=0.700 pe=0.500 n=10 -> OK
+  cas n=50 construit  : k = +0.6400 (attendu +0,6400) po=0.820 pe=0.500 n=50 -> OK ; règle : SUBSTANTIEL : κ = +0.6400 ≥ 0,61 sur n = 50 — l'acceptation D189 REMPLIE
+  garde de taille     : κ=0,9 à n=10 -> n = 10 < 50 — LA RÈGLE D'ACCEPTATION NE SE REND PAS … -> OK
+[autotest] VERT — le calculateur est PRÊT ; l'acceptation pré-enregistrée demeure κ ≥ 0.61 (Landis-Koch modéré/substantiel) SUR n ≥ 50 items doubles
+
+### LE TEST DE RESTAURATION (bonus) — la garde --rejouer-v0380
+LE TEST DE RESTAURATION — les jetons v0.38.0 re-vérifiés hors ligne :
+  [VERT] openssl ts -verify : OK — les jetons v0.38.0 REJOUABLES (le remède aux jetons de la vague 34 tient, une vague plus tard)

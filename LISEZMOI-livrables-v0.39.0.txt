@@ -116,5 +116,18 @@ L'ÉTAT DES PROMPTS DE LA VAGUE 35 (l'évaluation aux huit prompts — l'état 5
   4/4 —, le protocole RL à récompense typée ; l'entraînement au compute du
   maître).
 
-La réplication kit v1.0.1, la participation v1.3.0, le train v1.1.0 et le kit dev
-v1.4.1 demeurent à leurs dépôts propres (mintés à leurs gestes).
+LES AUTRES PACKS (l'état à l'Entrée 539, le 06/12 — la commande du maître « fais
+les mises à jour si nécessaire ») :
+- LA PARTICIPATION v1.4.0 — MINTÉE au record 24871564 (DOI 10.5281/zenodo.
+  24871564, concept 10.5281/zenodo.24497299) : LA MISE À JOUR NÉCESSAIRE
+  (l'INDEX-DOI de la v1.3.0 pointait v0.34.0 et le kit dev v1.4.0,
+  supersédés) — les cinq kits aux versions courantes, le kit de réplication
+  v1.0.1, LE COMPLÉMENT v0390 (les jetons RFC 3161 v0.38.0/v0.39.0, la garde
+  de release, les 95 plans prescrits), les HUIT commandes vécues ; LA
+  RELEASE PASSÉE PAR LA GARDE (le prompt 7 : le refus nommé → l'acte
+  délibéré → la garde verte → publish) ; le set v1.3.0 SUPERSÉDÉ ;
+- le corpus v2.1 (24479882), le train v1.1.0 (24701223) et le kit dev
+  v1.4.1 (24803703) : AUCUNE MISE À JOUR NÉCESSAIRE — vérifiés courants au
+  bord (les données scellées immuables ; les pièces propres inchangées ;
+  l'unique pièce divergente du kit dev demeure la dernière) ; le kit de
+  réplication v1.0.1 vit au /livrables et dans le pack de participation.

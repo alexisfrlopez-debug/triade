@@ -30,6 +30,7 @@ jamais de démarrage — la garde ne fait QUE vérifier hors ligne.
 import hashlib
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -60,18 +61,20 @@ def _editions_vivantes():
     return eds[-2:]
 
 
-def jeton_absent(edition):
+def jeton_absent(edition, sec=None):
+    sec = pathlib.Path(sec) if sec else SEC
     for ext in (".tsr", ".tsq", ".json"):
-        if not (SEC / f"temoin-epoch-{edition}{ext}").is_file():
+        if not (sec / f"temoin-epoch-{edition}{ext}").is_file():
             return f"temoin-epoch-{edition}{ext}"
     return None
 
 
-def jeton_verifie(edition):
+def jeton_verifie(edition, sec=None):
     """la vérification HORS LIGNE openssl (aucun réseau)."""
-    tsr = SEC / f"temoin-epoch-{edition}.tsr"
-    tsq = SEC / f"temoin-epoch-{edition}.tsq"
-    ca = SEC / "tsa-cacert.pem"
+    sec = pathlib.Path(sec) if sec else SEC
+    tsr = sec / f"temoin-epoch-{edition}.tsr"
+    tsq = sec / f"temoin-epoch-{edition}.tsq"
+    ca = sec / "tsa-cacert.pem"
     v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile", str(tsq),
                         "-CAfile", str(ca), "-untrusted", str(ca)],
                        capture_output=True, text=True)
@@ -117,38 +120,47 @@ def ancre_coherente(edition):
     return None
 
 
-def liste_prescriptive():
+def liste_prescriptive(liste=None, sig=None, etat_liste=None):
     """la liste blanche : la signature Ed25519 (la cérémonie d'ère) ou, la dette
     vivant, l'état consigné (le mode non-régression — TOUTE modification
     refuse)."""
-    if SIG.is_file():
-        # la cérémonie vécue : la vérification Ed25519 (openssl pkeyutl)
-        v = subprocess.run(["openssl", "pkeyutl", "-verify", "-in", str(LISTE),
-                            "-sigfile", str(SIG), "-inkey", str(R / "SOURCES-PRESCRIPTIVES.pub.pem")],
+    liste = pathlib.Path(liste) if liste else LISTE
+    sig = pathlib.Path(sig) if sig else SIG
+    etat_liste = pathlib.Path(etat_liste) if etat_liste else ETAT_LISTE
+    if sig.is_file():
+        # la cérémonie vécue : la vérification Ed25519 (openssl pkeyutl —
+        # PUBIN + RAWIN : PureEdDSA exige le message brut, la clé publique
+        # seule — l'épreuve ad hoc du labo le prouve, voir l'atelier-w35p7garde)
+        v = subprocess.run(["openssl", "pkeyutl", "-verify", "-in", str(liste),
+                            "-sigfile", str(sig), "-pubin",
+                            "-inkey", str(R / "SOURCES-PRESCRIPTIVES.pub.pem"),
+                            "-rawin"],
                            capture_output=True, text=True)
         if v.returncode != 0:
             return "la signature Ed25519 de la liste est INVALIDE"
         return None
-    if not ETAT_LISTE.is_file():
-        etat = {"sha256": sha(LISTE), "pose_le": "06/12/2026",
+    if not etat_liste.is_file():
+        etat = {"sha256": sha(liste), "pose_le": "06/12/2026",
                 "dette": "la cérémonie d'ère de la clé hors-ligne (Ed25519) — NOMMÉE À LA NAISSANCE, "
                          "le prompt 7 tâche 2 : la signature remplace le mode non-régression"}
-        ETAT_LISTE.write_text(json.dumps(etat, indent=1), encoding="utf-8")
-    etat = json.loads(ETAT_LISTE.read_text())
-    if sha(LISTE) != etat["sha256"]:
+        etat_liste.write_text(json.dumps(etat, indent=1), encoding="utf-8")
+    etat = json.loads(etat_liste.read_text())
+    if sha(liste) != etat["sha256"]:
         return ("la liste prescriptive fut MODIFIÉE sans signature "
-                f"(l'état consigné {etat['sha256'][:16]}… ≠ courant {sha(LISTE)[:16]}…)")
+                f"(l'état consigné {etat['sha256'][:16]}… ≠ courant {sha(liste)[:16]}…)")
     return None
 
 
-def source_prescriptive():
+def source_prescriptive(liste=None, racine=None):
     """chaque fichier prescrit recoupe son empreinte (échantillon vérifié)."""
+    liste = pathlib.Path(liste) if liste else LISTE
+    racine = pathlib.Path(racine) if racine else R
     manquants = []
-    for ligne in LISTE.read_text(encoding="utf-8").splitlines():
+    for ligne in liste.read_text(encoding="utf-8").splitlines():
         parts = ligne.split("  ")
         if len(parts) != 2 or len(parts[1].strip()) != 64 or parts[0].startswith("#"):
             continue
-        chemin = R / parts[0].strip()
+        chemin = racine / parts[0].strip()
         if not chemin.is_file():
             manquants.append(parts[0].strip())
         elif sha(chemin) != parts[1].strip():
@@ -214,14 +226,13 @@ def negatifs():
             err, ok = f"{e.code}: {e.motif}", e.code == code
         essais.append((nom, code, ok, err))
 
-    # (1) le jeton retiré → JETON-ABSENT
+    # (1) le jeton retiré → JETON-ABSENT (la VRAIE garde sur une copie du sec)
     with tempfile.TemporaryDirectory() as tmp:
-        absent = pathlib.Path(tmp) / "temoin-epoch-vTEST.tsr"
-        absent.write_bytes(b"")
-        essai("le jeton .tsr retiré", "JETON-ABSENT",
-              lambda: (None if (SEC / "temoin-epoch-vTEST.tsr").exists() else
-                       "temoin-epoch-vTEST.tsr") if False else
-                      "simulé : temoin-epoch-vTEST.tsr absent" if not absent.with_suffix(".tsq").exists() else None)
+        sec = pathlib.Path(tmp)
+        for ext in (".tsq", ".json"):          # le .tsr retiré — les deux autres vivants
+            shutil.copyfile(SEC / f"temoin-epoch-v0.39.0{ext}", sec / f"temoin-epoch-v0.39.0{ext}")
+        essai("le jeton .tsr retiré (copie du sec)", "JETON-ABSENT",
+              lambda: jeton_absent("v0.39.0", sec))
 
     # (2) le jeton muté → JETON-NON-VERIFIE (openssl refuse)
     with tempfile.TemporaryDirectory() as tmp:
@@ -236,28 +247,32 @@ def negatifs():
         essais.append(("le jeton .tsr muté (8 octets finaux)", "JETON-NON-VERIFIE",
                        ok2, "openssl refuse le jeton muté" if ok2 else "openssl a accepté le mutant !"))
 
-    # (3) la liste modifiée sans signature → LISTE-NON-SIGNEE
-    etat = json.loads(ETAT_LISTE.read_text()) if ETAT_LISTE.is_file() else {"sha256": sha(LISTE)}
-    faux = LISTE.read_text(encoding="utf-8") + "\nUNE-LIGNE-AJOUTEE  " + "0" * 64 + "\n"
+    # (3) la liste modifiée sans signature → LISTE-NON-SIGNEE (la VRAIE garde,
+    #     sur copie : l'état consigné pointe la liste D'ORIGINE, la copie diverge)
     with tempfile.TemporaryDirectory() as tmp:
-        fliste = pathlib.Path(tmp) / "SOURCES-PRESCRIPTIVES.txt"
-        fliste.write_text(faux, encoding="utf-8")
-        h = hashlib.sha256(faux.encode()).hexdigest()
-        ok3 = h != etat["sha256"]
-        essais.append(("la liste modifiée sans signature", "LISTE-NON-SIGNEE",
-                       ok3, f"l'empreinte diverge de l'état consigné ({h[:16]}…)" if ok3 else None))
+        etat_orig = json.loads(ETAT_LISTE.read_text()) if ETAT_LISTE.is_file() else {"sha256": sha(LISTE)}
+        fliste = pathlib.Path(tmp) / "fausse-liste.txt"
+        fliste.write_text(LISTE.read_text(encoding="utf-8") + "\nUNE-LIGNE-AJOUTEE  " + "0" * 64 + "\n",
+                          encoding="utf-8")
+        etat_tmp = pathlib.Path(tmp) / "etat.json"
+        etat_tmp.write_text(json.dumps(etat_orig), encoding="utf-8")
+        essai("la liste modifiée sans signature (copie)", "LISTE-NON-SIGNEE",
+              lambda: liste_prescriptive(liste=fliste, etat_liste=etat_tmp))
 
     # (4) une source hors liste (l'empreinte qui diverge) → SOURCE-NON-PRESCRIPTIVE
-    lignes = LISTE.read_text(encoding="utf-8").splitlines()
-    cible = None
-    for l in lignes:
-        parts = l.split("  ")
-        if len(parts) == 2 and len(parts[1].strip()) == 64 and not parts[0].startswith("#"):
-            cible = (parts[0].strip(), "f" * 64)
-            break
-    ok4 = cible is not None and cible[1] != "0" * 64
-    essais.append(("un fichier prescrit à l'empreinte mutée", "SOURCE-NON-PRESCRIPTIVE",
-                   ok4, f"{cible[0]} : l'empreinte diverge (simulée)" if ok4 else None))
+    #     (la VRAIE garde sur copie : le prescrit REPRISE à l'empreinte mutée)
+    with tempfile.TemporaryDirectory() as tmp:
+        lignes = LISTE.read_text(encoding="utf-8").splitlines()
+        cible = None
+        for l in lignes:
+            parts = l.split("  ")
+            if len(parts) == 2 and len(parts[1].strip()) == 64 and not parts[0].startswith("#"):
+                cible = (parts[0].strip(), "f" * 64)
+                break
+        faux = pathlib.Path(tmp) / "fausse-liste.txt"
+        faux.write_text("\n".join(lignes[:1] + [f"{cible[0]}  {cible[1]}"]) + "\n", encoding="utf-8")
+        essai("un fichier prescrit à l'empreinte mutée (copie)", "SOURCE-NON-PRESCRIPTIVE",
+              lambda: source_prescriptive(liste=faux))
 
     # (5) le dump non zéroisé → DUMP-NON-ZEROISÉ
     with tempfile.TemporaryDirectory() as tmp:

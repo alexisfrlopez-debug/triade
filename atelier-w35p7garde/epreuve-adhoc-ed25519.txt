@@ -1,0 +1,16 @@
+ÉPREUVE AD HOC — LA VOIE ED25519 DE LA GARDE (clé de labo jetable)
+====================================================================
+1) la signature vérifiée à LA COMMANDE EXACTE DE LA GARDE :
+Signature Verified Successfully
+   → VERT (Signature Verified Successfully)
+2) la liste MUTÉE (une ligne ajoutée) :
+40B70E2CFA7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ED25519 digest_verify:
+Signature Verification Failure
+   → REFUSÉ (Signature Verification Failure) — la garde refusera LISTE-NON-SIGNEE
+3) la signature MUTÉE (un octet retourné) :
+4047A05B3E7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ED25519 digest_verify:
+Signature Verification Failure
+   → REFUSÉ — la garde refusera LISTE-NON-SIGNEE
+4) la clé privée de labo ne quitte jamais ce répertoire temporaire :
+   (aucun fichier de clé commis au dépôt — la règle de la cérémonie)
+   labkey.pem détruite — seul .sig/.pub subsistent dans le temporaire
