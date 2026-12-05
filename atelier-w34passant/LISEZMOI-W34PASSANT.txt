@@ -1,6 +1,22 @@
 LISEZMOI — atelier-w34passant (la vague 34, le prompt C : l'épreuve du passant
-reçue, évaluée, corrigée, publiée — ET MENÉE À SON TERME à la v3)
+reçue, évaluée, corrigée, publiée — ET MENÉE À SON TERME à la v3 — la grille
+gelée reçue à la 532)
 ===============================================================================
+
+LA GRILLE OPT-14 GELÉE REÇUE ET RECOUPÉE (l'Entrée 532, le 05/12 13:32Z) :
+TRIADE-replication-W30-v3-grille.zip (69 811 o, sha256 f736f28e…, md5
+5c6d96d8…) — le reçu du maître comble L'ÉCART N° 4 de la 530 : le zip v3 +
+DEUX pièces nouvelles [opt14_grille.py — sha256 9bc0ce30… IDENTIQUE à
+l'empreinte gelée AVANT mesure consignée au journal du réplicateur ; opt14-
+grille-gelee.md — les 18 énoncés verbatim + attendus + vérificateurs]. LA
+VÉRIFICATION (grille-w30-verif.md) : l'empreinte IDENTIQUE ; les 18 tâches
+de la grille == les 18 ids des résultats (suffixe = position de définition,
+le 19ᵉ appel « t( » étant un print) ; les 27 pièces du v3 byte-identiques
+sauf tableaux-rapport.md [la note d'ajout de la grille + le compte 38].
+LA CAMPAGNE OPT-14 EST DÉSORMIS REJOUBABLE DEPUIS LES SEULES PIÈCES. Les
+autres écarts : n° 2 DÉPLACÉ (le tableaux dit 38, le journal livré demeure
+36) · n° 1 et n° 3 DEMEURENT tels quels (la pièce fait foi · la section
+finale du rapport à l'état v1). Déplié à replication-v3-grille/ (29 pièces).
 
 LE LIVRABLE FINAL DU PASSANT (l'Entrée 530, le 05/12) : TRIADE-replication-
 W30-v3.zip (62 360 o, sha256 9479d215…, horodaté 12:27Z au coffre) — la

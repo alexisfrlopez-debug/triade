@@ -1,0 +1,47 @@
+ARBITRAGE DES LITIGES (§ 3 du protocole gelé) — pièce SÉPARÉE :
+les deux CSV demeurent INTACTS ; le κ officiel reste k = +0,3144
+à n = 35 (la règle d'acceptation ne se rend pas sous n ≥ 50).
+
+D01 (L1 vs L2) → ARBITRE : L1
+    motif : Le défaut concerne une faute de notation où la sémantique du bloc contredit son contrat de couche I, comme défini dans L1.
+D02 (L1 vs L2) → ARBITRE : L1
+    motif : La faute réside dans la logique de la notation elle-même, où la sémantique du balayage contredit son contrat de couche I en confondant "longueur restante" et "longueur utile absolue".
+D04 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'agencement des blocs et l'ordre des écritures dans la table des méthodes, ce qui relève de la structure de l'orchestration.
+D05 (L1 vs L2) → ARBITRE : L1
+    motif : La faute concerne la logique de la méthode elle-même, où l'utilisation incorrecte du registre al corrompt un pointeur, ce qui relève d'un défaut de notation plutôt que d'un problème d'orchestration.
+D07 (F1 vs L2) → ARBITRE : F1
+    motif : Le défaut concerne directement la structure du format d'image (PE) et l'interprétation incorrecte des offsets dans les tables, ce qui relève de la compréhension du format d'image (F1).
+D08 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'agencement des registres dans la boucle méthode, un problème d'orchestration structurelle.
+D09 (L1 vs L2) → ARBITRE : L1
+    motif : La faute réside dans la logique du code où une variable (v_len) est écrasée par une autre valeur (0x2830) dans un registre (r9), contredisant son contrat de stockage.
+D10 (L1 vs L2) → ARBITRE : L1
+    motif : Le défaut concerne une contradiction entre la sémantique de publication et le contrat de couche, ce qui relève d'une faute de notation logique.
+D11 (L1 vs L2) → ARBITRE : L1
+    motif : La cause racine est une erreur de logique dans la sémantique du bloc, rendant un verdict incorrect au lieu de la cause réelle.
+D14 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'orchestration du test de division qui détruit un registre essentiel au contrat de fonction, un problème d'agencement des opérations.
+D15 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'agencement des blocs et l'ordre des opérations, où l'écriture se produit après la sauvegarde, causant une corruption d'état partagé.
+D16 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'agencement des blocs et l'ordre des écritures, entraînant une validation incorrecte d'un port fantôme.
+D17 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'orchestration des opérations (destruction de edx entre la validation et la publication du port), ce qui relève de l'agencement des blocs et des états partagés.
+D18 (L1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'orchestration du test (ordre des vérifications) plutôt qu'une erreur de notation logique.
+D19 (F1 vs L2) → ARBITRE : L2
+    motif : Le défaut concerne l'agencement du code (codage en dur d'une constante au lieu d'utiliser un symbole résolu), ce qui relève de la structure de l'implémentation.
+D20 (L3 vs L1) → ARBITRE : L3
+    motif : Le défaut concerne l'instrument de mesure (keystone/capstone) et son comportement de normalisation, qui relève du harnais de test.
+D21 (L3 vs L1) → ARBITRE : L1
+    motif : Le défaut concerne une incohérence dans la notation elle-même (non WYSIWYG), ce qui relève d'une faute de logique dans la notation plutôt que de l'instrument de mesure.
+D26 (L3 vs L1) → ARBITRE : ?
+    motif : erreur API (l'arbitrage note l'échec)
+D30 (F1 vs F4) → ARBITRE : ?
+    motif : erreur API (l'arbitrage note l'échec)
+D33 (L3 vs F4) → ARBITRE : ?
+    motif : erreur API (l'arbitrage note l'échec)
+
+BILAN : l'arbitre suit ann1 sur 8 litiges, ann2 sur 9, autre/échoué 3.
+Distribution des verdicts d'arbitrage : {'?': 3, 'F1': 1, 'L1': 7, 'L2': 8, 'L3': 1}
