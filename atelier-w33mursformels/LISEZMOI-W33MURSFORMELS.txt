@@ -1,3 +1,37 @@
+LA CORRECTION L1A ET LA MÉMOIRE WSL (l'Entrée 527, le 05/12/2026 à midi) : le
+run mur-L1a demandait « l1a_connaissance_par_reconstruction » — le lemme de
+la théorie est « l1a_connaissance_par_reconstitution ». Tamarin rendait son
+WARNING « do(es) not correspond to a specified lemma » et le notebook
+l'affichait « INCOMPLETE (sans verdict) » : le mur L1a N'A JAMAIS ÉTÉ
+ÉPROUVÉ, ni au Colab ni aux bacs. Corrigé aux deux notebooks ; le parseur
+crie désormais « ERREUR — LEMME INTROUVABLE » à toute faute de --lemma.
+REJOUER mur-L1a au v2 corrigé (budget 14 400 s).
+
+LA MÉMOIRE WSL — LE .wslconfig N'EXISTE PAS par défaut, IL SE CRÉE :
+1. PowerShell : « notepad $env:USERPROFILE\.wslconfig » — le Bloc-notes
+   propose de le créer, répondre Oui. (L'emplacement : C:\Users\<nom>\.wslconfig,
+   soit %UserProfile% — le CÔTÉ WINDOWS, jamais le système Linux.)
+2. Le contenu (machine 16 Go → 12 Go ; machine 32 Go → 24 Go) :
+
+   [wsl2]
+   memory=12GB
+   processors=4
+   swap=24GB
+
+3. L'appliquer : PowerShell « wsl --shutdown », attendre ~10 s, rouvrir
+   Ubuntu (ou reconnecter le runtime local). Le fichier n'est lu QU'AU
+   DÉMARRAGE de WSL.
+4. Vérifier depuis Ubuntu : « free -h » doit montrer la nouvelle taille.
+
+LES PIÈGES : l'Explorateur MASQUE les extensions — « .wslconfig.txt » est LA
+faute classique (afficher les extensions, ou passer par le Bloc-notes) ;
+memory=8GB est le minimum de l'assert du notebook ; WSL2 seulement
+(« wsl --version »). LE LIEN AU VÉCU : le run Colab du 05/12 (15,5 Go) a tenu
+rejeu-L3/L1c/L2a et l'amende, mais negatif-T1 et mur-L2 sont morts au mur
+14,3 Gio (exit 251) — 12 Go locaux NE LES CASSERONT PAS : la machine 25,5 Go
+demeure la voie pour ces deux-là ; mur-L1a, lui, se rejoue à toute taille au
+nom corrigé.
+
 LE PORTAGE v2 (l'Entrée 526, le 05/12/2026 au matin) : LES TROIS FAUTES DE
 SOURCES du multienv v1 NOMMÉES ET RÉPARÉES — le vécu WSL du maître fut le 404
 du repli Maude sans root. (1) LE POOL DE GMP : l'URL de repli pool/main/libg/
