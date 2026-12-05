@@ -97,3 +97,4 @@ lab/
 # Entrée 132 ; le motif étendu à l'Entrée 461 après l'inventaire : aucun
 # fichier suivi n'y vivait, le git add -A aveugle ne pourra plus l'avaler)
 work/
+node_modules/

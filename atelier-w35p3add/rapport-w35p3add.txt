@@ -1,0 +1,99 @@
+ATELIER W35P3ADD — LA CAMPAGNE « AJOUTER » SOUS CONTRAINTE CÔTÉ CLIENT : LA CIBLE
+CIB-ADD-STRUC TENUE (18/18 VERTS À 656 TOKENS MÉDIANS), LE BORD PRINCIPAL
+INDÉPENDANT, LA FAILLE SERVING-ABSENT CONTOURNÉE PAR LA CONTRAINTE AU CLIENT (6
+décembre 2026, le prompt 3 de la vague 35)
+====================================================================================================
+
+Le prompt 3 de l'évaluation vague 35 — le plan gelé PLAN-W35P3ADD.md sha256
+d5a458768ba0fbb2… consigné AVANT toute mesure (empreinte-plan.txt). Aucun
+chiffre fabriqué ; la cible pré-enregistrée est FALSIFIABLE et n'a PAS été
+re-tirée.
+
+1. LE GATE AVANT LA CAMPAGNE (la tâche 2 du prompt : la sonde de fidélité
+   d'abord). LA SONDE schema_ok re-frappée au schéma fermé
+   opcode/opérande/offset (gate-schema.mjs, la pièce gate-schema.json) : le
+   bord principal (glm-4-plus) accepte le champ response_format strict ET NE
+   L'APPLIQUE PAS — les DEUX violations ordonnées (op hors enum + offset hors
+   bornes ; type d'opérande hors enum) repassent INTÉGRALES. VERDICT :
+   SERVING-ABSENT, reconduit d'antan (W27DECCO/W31OPT21) — LA CONSÉQUENCE
+   PRÉ-ENREGISTRÉE VÉCUE : le bras vit AU CLIENT SEUL. JAMAIS une mesure
+   habillée en contrainte de bord. — LA FIDÉLITÉ DE CONTRAINTE SUR PIÈCES
+   (gate-constrainte.json) : DIX sorties réelles du bord à travers le pipeline
+   contraint — les SEPT honnêtes (tâches réelles de la grille) TOUTES
+   acceptées ET dans le schéma ; les TROIS violations ordonnées TOUTES
+   refusées par nom (GRAMMAIRE-REFUSÉ). **ZÉRO sortie hors-schéma acceptée**
+   — l'exigence du prompt, tenue sur pièces.
+
+2. LE BRAS (le plan § 3) : le décodage contraint CÔTÉ CLIENT — llguidance
+   1.9.1 + le tokenizer Qwen2.5-Coder-7B (sha256 c0382117… consigné,
+   TOKENIZER-MODIFIÉ = refus), le schéma fermé compilé à
+   whitespace_flexible=True (la faute n°9 d'antan ne revient pas : les formes
+   indentées passent, les violations réelles restent refusées — 8/8 aux
+   contrôles du matcher). TROIS étages par complétion : (a) la réparation
+   LOCALE des clôtures ```json et blancs (l'habillage HORS-FORMAT,
+   journalisé, jamais un tour du bord) ; (b) le MATCHER compilé (la complétion
+   entière au schéma compilé) ; (c) la validation D264 du schéma fermé. Le
+   schéma est POSÉ AU BORD à chaque appel (bridge.mjs, response_format strict
+   — le bord l'ignore, le gate le nomme, on ne le cache pas). AUCUNE mutation
+   du pointeur côté client : le texte du modèle passe au juge TEL QUEL.
+
+3. LA CAMPAGNE VÉCUE (journal-w35p3.jsonl, append-only ; garde-brut-w35p3.jsonl,
+   les réponses API brutes entières) : les 18 pointeurs honnêtes du juge D264
+   (la graine 20261124 consignée DANS le juge, l'ordre JAMAIS re-tiré), la
+   boucle ≤ 3 tours au bord (le refus exact + le contre-exemple réinjectés),
+   le juge expandeur_add.py importé À EMPREINTE 9fc325e2… (INTACT, jamais
+   touché). RÉSULTAT : **18/18 VERTS, CHACUN AU TOUR 1** — la boucle de
+   réparation n'a pas eu un tour à donner : le schéma fermé dans le prompt + la
+   contrainte client suffisent à la grille pointeur-seul. Le compte est le LOG
+   (usage lu de la réponse API à chaque appel, 18 appels de campagne).
+
+4. LES LECTURES PUBLIÉES CÔTE À CÔTE (le plan § 5, défini avant la mesure) :
+   - FAISABILITÉ : **18/18** (la cible ≥ 15/18 — TENUE, l'écart +3).
+   - COÛT PAR CHANGEMENT VALIDÉ (Σ total_tokens de TOUS les appels de la
+     tâche, médiane sur les vertes) : **656 tokens** (la cible ≤ 3 000 —
+     TENUE, l'écart ×4,6 sous la borne).
+   - LA MÉDIANE SUR LES 18 : 656 (aucun refus : les deux conventions
+     s'accordent).
+   - L'AMORTI ÉCHECS INCLUS : 651,28 (Σ 11 723 tokens / 18 verts) ; IC
+     bootstrap 95 % [645,6 ; 656,1] (graine 20261206, 10 000 rééchantillonnages,
+     l'unité LA TÂCHE).
+   - LA DISTRIBUTION : min 618 · Q1 655 · médiane 656 · Q3 659 · max 661.
+   - LA RE-TOKENISATION INDÉPENDANTE : écart max 0 (≤ 1 exigé) sur les 18
+     textes verts.
+
+5. LES CONTRÔLES NÉGATIFS AVANT LA CAMPAGNE (controles-verdict.json) : 7/7
+   VERTS — JUGE-MODIFIÉ (l'empreinte divergente refuse la session) ;
+   GRAMMAIRE-REFUSÉ (la violation ordonnée refusée au matcher compilé) ;
+   SCHÉMA-VIOLÉ ×2 (l'offset hors bornes ; le champ hors schéma) ;
+   APPEL-MANQUANT (l'agrégateur refuse à 17/18) ; COMPTEUR-DIVERGENT (la
+   re-tokenisation à +2 refuse) ; L'HONNÊTE (le pointeur canonique accepté).
+
+6. L'ÉTAPE DE VÉRIFICATION CONSOLIDÉE (cloture_w35p3, la pièce recomposée par
+   script — zéro valeur tapée) : le journal brut RECOMPOSE les coûts par tâche
+   aux 18/18 EXACTS (écart 0 partout) ; les agrégats (verts, médianes, amorti)
+   se recomposent des résultats ; l'IC bootstrap se REJOUE à l'identique à la
+   graine 20261206 ; les fixtures 18/18 au juge avec rejeu bit-identique. LA
+   DRIFT DU BORD, DONNÉE NOMMÉE : le bord est un service vivant — la
+   stabilité bit-identique des complétions n'est PAS revendiquée (la donnée
+   d'antan W31OPT21 : 17/18 hier, 11/18 aujourd'hui, publiée telle quelle) ;
+   la reproductibilité revendiquée est celle des PIÈCES (journal brut,
+   verdicts recomposables, contrôles rejouables). La présente mesure vit CÔTÉ
+   À CÔTÉ des verdicts clos (CIB-ADD-FAISAB 5/18 MANQUÉE au TPL-ADD-v2 : le
+   pointeur-seul contraint est UN AUTRE périmètre — la ligne du registre
+   CIBLES le nomme).
+
+7. LA CONSIGNATION : la ligne CIB-ADD-STRUC du registre porte le verdict TENUE
+   (18/18, 656 médians, l'atelier, la décision D277) ; CIB-ADD-FAISAB (le
+   TPL-ADD-v2, 5/18) DEMEURE MANQUÉE TEL QUEL — jamais re-tiré, jamais habillé
+   : le prompt 3 visait la faisabilité SOUS CONTRAINTE, la cible d'antan au
+   protocole notation-étendue demeure ce qu'elle est. Les pièces de la
+   présente note : le plan gelé, les deux gates, les 7 contrôles, le journal
+   append-only, la garde brute, les résultats, la clôture, ce rapport.
+
+LA LECTURE HONNÊTE : la contrainte côté client + le schéma fermé énoncé au
+prompt + le juge D264 intact rendent la grille pointeur-seul TRIVIALEMENT
+VERTE pour le bord actuel (glm-4-plus, chaque tâche au tour 1) — c'est le
+résultat, publié tel quel ; la limite nommée demeure : le pointeur-seul est le
+périmètre LE PLUS PROCHE du bord (la sérialisation d'un diff déjà décrit), pas
+l'écriture machine libre (le TPL-ADD-v2 à 5/18 reste le juge de cette
+frontière) ; et le N=1 de bord demeure (une famille GLM, la drift nommée).

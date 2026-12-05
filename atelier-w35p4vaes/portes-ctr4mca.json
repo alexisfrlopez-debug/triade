@@ -1,0 +1,36 @@
+{
+ "horodatage": "2026-12-05T17:47:13+00:00",
+ "variante": "ctr4-mca (PIPE-MCA, dérivée de ctr4-kar8-unroll1)",
+ "portes": {
+  "compilation": "VERT",
+  "CAVP 20/20 (les vecteurs dorés NIST reconduits, octet pour octet, le tag compris)": {
+   "verdict": "VERT",
+   "derniere_ligne": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)"
+  },
+  "ROUNDTRIP (chiffre → EVP déchiffré, l'identité + le tag)": {
+   "verdict": "VERT",
+   "derniere_ligne": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT"
+  },
+  "SESSION (la convention recoupée octet pour octet)": {
+   "verdict": "VERT",
+   "derniere_ligne": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT"
+  },
+  "MUTANT REFUSÉ (la mutation pointée off_b 0x040→0x048)": {
+   "verdict": "VERT",
+   "derniere_ligne": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)"
+  },
+  "PARITÉ FIPS 197 (canonique C.3 + 256 clés vs OpenSSL)": {
+   "verdict": "VERT",
+   "dernieres_lignes": [
+    "PARITÉ FIPS 197 (la clé canonique C.3, 15 clés de ronde, pilote vs OpenSSL) : VERT",
+    "PARITÉ FIPS 197 (256 clés aléatoires vs AES_set_encrypt_key) : 256/256",
+    "PORTE FIPS 197 : VERT (1/1 + 256/256)"
+   ]
+  },
+  "LA BORNE DU PLI (cmp r15,8 / jb — la garde structurelle conservée)": {
+   "verdict": "VERT",
+   "note": "l'écart nommé : le garde-fou rax=-2 du plan vit au couloir AVX2 (D249) ; la garde VAES512 effective est la borne de boucle, vérifiée au désassemblage + le KAT comportemental"
+  }
+ },
+ "resume": "7/7 portes VERTES"
+}
