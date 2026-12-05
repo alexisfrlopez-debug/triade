@@ -9,8 +9,8 @@
   },
   "decomposition_v3d": {
    "fichier": "atelier-w27preuv/CF3-v3d.spthy",
-   "L1c": "VERIFIED (52 pas, 17,6 s — le pont des parts : toute reconstitution est précédée des trois fuites tenues)",
-   "L2a": "VERIFIED (7 pas, 16,8 s — la chaîne des phrases hôtes par induction : toute consommation remonte à une naissance)",
+   "L1c": "VERIFIED (52 pas, 17,6 s au bac — le pont des parts : toute reconstitution est précédée des trois fuites tenues ; re-vérifié au Colab le 05/12 : 33,944 s à 15,5 Go puis 25,928 s à 23,5 Go, exit 0)",
+   "L2a": "VERIFIED (7 pas, 16,8 s au bac — la chaîne des phrases hôtes par induction : toute consommation remonte à une naissance ; re-vérifié au Colab le 05/12 : 24,737 s à 15,5 Go puis 24,335 s à 23,5 Go, exit 0 — le miroir q2 de ProVerif le corrobore)",
    "L1a": "au mur (OOM) — 79,0 s au bac 4 Gio ; au Colab 12,7 Go : INCOMPLETE sans verdict (exit 0, 5,5 s — LA FAUTE DU NOM démasquée à l'Entrée 527 : le lemme demandé n'existait pas, rien ne fut prouvé) ; LE PREMIER RUN LÉGITIME (le nom corrigé, le 05/12 11:10Z, Colab 23,5 Go) : exit 251 au mur virtuel 22,0 Gio après 572,393 s de recherche réelle (les sources saturées, la recherche arrière entamée) — l'étage connaissance dépasse VRAIMENT 22 Gio",
    "L2b": "la première formulation (PhraseHote @ #j < #i) REFUTÉE — la sémantique d'occurrence de tamarin 1.12.0 (le fait s'ancre à sa consommation ; le modèle-témoin test_occ.spthy le démontre en 3 pas) — PAS une attaque du protocole ; l'étage immédiat attend la machine réelle pareil",
    "composition": "L2 = L2a (vérifié) + la disjointure des actions (aucune règle ne tire PhraseVivante ET CleUtilisateurEmployee) — l'argument consigné au rapport ; L1 = L1a (au mur) + L1c (vérifié)"
