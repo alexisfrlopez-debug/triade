@@ -1,0 +1,142 @@
+# LE REGISTRE DES GROS FICHIERS — TRIADE
+
+*(le registre des fichiers volumineux du projet — où ils vivent, leur taille, leur date ; né à l'Entrée 551 le 06/12/2026 à la commande du maître « éventuellement un fichier de registre pour les gros fichiers du projet » ; LE SEUIL : ≥ 100 000 octets au coffre Drive ; les tailles sont les octets bruts du quota Drive (quotaBytesUsed), les dates en UTC ; le dépôt GitHub est LA source — le coffre Drive en est le relais)*
+
+## LES RÈGLES DE LECTURE (les trois notes d'antan, toujours vives)
+
+- **La NOTE 263** : les fichiers à exe du coffre sont CACHÉS aux comptes non propriétaires (la quarantaine malware de Drive) — le relais OAuth du coffre `Tokens/` est la vue de référence ; JAMAIS conclure à une absence depuis le seul listing du compte de service.
+- **La NOTE 267** : un listing de dossier peut RETARDER (~15 min parfois) — on CROISE les canaux (listing, recherche par nom, lecture directe) AVANT de conclure à une absence.
+- **La NOTE 268** : une étiquette « tronquée » dans un texte ne se lit JAMAIS à l'œil (l'affichage avale « [m » suivi d'une lettre) — dump od ou comptage d'octets.
+
+## 1. LES TRÈS GROS DU COFFRE (≥ 10 Mo)
+
+| fichier | taille | emplacement | modifié (UTC) | note |
+| --- | --- | --- | --- | --- |
+| cudart-prebati.tar.gz | 594 378 579 o (~567 Mo) | /livrables | 2026-12-01 | le CUDA runtime prébâti — l'ère GPU des notebooks W31/W32 (l'upload au Colab sans le pip) |
+| triade-history-20261202.bundle | 471 434 848 o (~450 Mo) | TRIADE-sauvegarde-git/ | 2026-12-02 | LE BUNDLE GIT DU MIROIR — la tête à l'Entrée 502 (commit d71d82bb…) ; la régénération en dette outillée (l'Entrée 551 : la plage 502→551 pèse ~443 Mo, hors plafond du relais de session) |
+| llama-bin-prebati.tar.gz | 229 221 738 o (~219 Mo) | /livrables | 2026-12-01 | les binaires llama.cpp prébâtis — le serving local des campagnes W31/W32 |
+| TRIADE_complet_v0.40.0.zip | 93 101 326 o (~89 Mo) | /livrables | 2026-12-05 | L'ÉDITION COURANTE — la requalification D278 [identique au dépôt depot-zenodo-v0400/] |
+| TRIADE_participer_v1.4.0.zip | 86 419 363 o (~82 Mo) | /livrables | 2026-12-05 | le pack de participation v1.4.0 [identique au dépôt atelier-participation-v140/] |
+
+## 2. LE COFFRE PAR EMPLACEMENT (100 Ko → 10 Mo)
+
+### La racine du coffre (les registres et pièces courantes)
+
+| fichier | taille | modifié (UTC) | note |
+| --- | --- | --- | --- |
+| worklog.md | 2 112 821 o (état 550) → porté à l'état 551 | 2026-12-06 | LA SOURCE DE VÉRITÉ du journal [id Drive 1xzimZP6yGHNZZfMiv5ThNI7rqEkld4V9] |
+| OU-TROUVER-LES-LIVRABLES.md | 360 281 o (état 550) → porté à l'état 551 | 2026-12-06 | la carte des livrables [id 14IQhq7V1qlDn4uEiryQwjGKDopmRawW4] |
+| REPRISE_PROJET.md | 224 007 o (état 549) → porté aux blocs 550+551 | 2026-12-06 | le fichier de reprise [id 1unlmueFuYkWMN8o5adQkTW7Fe4oYgEqY] |
+| TRIADE-corpus-v22-v23-20261206.zip | 500 509 o | 2026-12-06 | le corpus arbitré v2.2 + réparé v2.3 au coffre |
+| TRIADE-continuite-multiprofils-0.9.0-20261105T115943Z.bin | 779 272 o | 2026-11-05 | le coffre de continuité multiprofils |
+| TRIADE_manuscrit_v0.37.0.pdf | 314 644 o (DEUX copies à la racine) | 2026-12-04 | l'édition v0.37.0 au format pièce |
+| TRIADE_kit_ceremonie_ere_v200.zip | 163 958 o | 2026-12-05 | le kit de cérémonie d'ère v2.0.0 (l'ère VAES512) |
+
+### Le /livrables (les kits et pièces au maître)
+
+| fichier | taille | modifié (UTC) | note |
+| --- | --- | --- | --- |
+| TRIADE_presentation_v0400.zip | 2 344 924 o | 2026-12-05 | le pack de présentation v0.40.0 |
+| Protocole_TRIADE_v0.15.20_Specification.pdf | 1 003 640 o | 2026-12-05 | la spécification (pièce de l'édition) |
+| Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf | 845 509 o | 2026-12-05 | le Livre du Coffre CF1-CF3 |
+| TRIADE_manuscrit_v0.33.0.pdf | 297 160 o | 2026-11-26 | l'édition v0.33.0 au format pièce |
+| TRIADE_manuscrit_noyau_v0.40.0.pdf | 235 938 o | 2026-12-05 | le manuscrit noyau v0.40.0 |
+| TRIADE_annexes_v0.40.0.pdf | 174 995 o | 2026-12-05 | les annexes v0.40.0 |
+| TRIADE_preuves_et_calculs_v0.40.0.pdf | 120 242 o | 2026-12-05 | les preuves et calculs v0.40.0 |
+| TRIADE_kit_replication_v1.0.1.zip | 483 883 o | 2026-12-04 | le kit de réplication v1.0.1 (la version corrigée du v1.0.0) |
+| TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
+| TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
+| TRIADE_kit_developpement_v1.4.1.zip | 270 042 o | 2026-12-03 | le kit développeur v1.4.1 |
+| *(sous le seuil mais pièces du chantier RL : le notebook v3 44 731 o · le kit paires-à-jouer 16 181 o · le kit gestes matériels 76 845 o)* | | | |
+
+### Le miroir TRIADE-sauvegarde-git/
+
+| fichier | taille | modifié (UTC) | note |
+| --- | --- | --- | --- |
+| triade-history-20261202.bundle | 471 434 848 o | 2026-12-02 | voir § 1 — LA RESTAURATION : `git clone triade-history-20261202.bundle` |
+| OU-TROUVER-LES-LIVRABLES.md | 324 916 o (l'état du 02/12) → RÉGÉNÉRÉ à l'état 551 | 2026-12-02 | la copie miroir de la carte |
+| DEPOTS.jsonl | 2 120 o (l'état du 02/12) → RÉGÉNÉRÉ | 2026-12-02 | la copie miroir du registre des dépôts |
+| CIBLES.md | 13 948 o | 2026-12-05 | la copie miroir (à jour) |
+
+### L'/archive (les notables ≥ 100 Ko — l'histoire conservée)
+
+| fichier | taille | modifié (UTC) |
+| --- | --- | --- |
+| TRIADE_complet_v0.23.4.zip (DEUX copies) | 8 565 449 o | 2026-11-24 |
+| TRIADE_presentation_v0.23.3.zip | 2 223 923 o | 2026-11-24 |
+| worklog.md (l'archivé) | 2 109 312 o | 2026-12-06 |
+| TRIADE_complet_v0.14.0.zip | 1 956 602 o | 2026-11-11 |
+| TRIADE_complet_v0.13.0.zip | 1 912 851 o | 2026-11-11 |
+| TRIADE_complet_v0.12.0.zip | 1 835 598 o | 2026-11-11 |
+| TRIADE_complet_v0.11.0.zip | 1 824 926 o | 2026-11-11 |
+| TRIADE_complet_v0.10.0.zip | 1 763 089 o | 2026-11-11 |
+| TRIADE_soumission_v0.23.3.zip | 300 682 o | 2026-11-24 |
+| Protocole_TRIADE_v0.5.0_Specification.pdf | 288 629 o | 2026-10-27 |
+| TRIADE_soumission_v0.14.0.zip | 177 335 o | 2026-11-11 |
+| TRIADE_soumission_v0.13.0.zip | 170 028 o | 2026-11-11 |
+| TRIADE_soumission_v0.12.0.zip | 149 323 o | 2026-11-11 |
+| TRIADE_soumission_v0.11.0.zip | 133 824 o | 2026-11-11 |
+| TRIADE_soumission_v0.10.0.zip | 121 630 o | 2026-11-11 |
+
+*(les /archive/test [la cérémonie Ed25519 : le kit 40 530 o, les preuves 8 796 o] et /replication [les cinq pièces de la réplique N=2, toutes < 20 Ko] demeurent SOUS le seuil — leurs pièces sont citées à l'OU-TROUVER)*
+
+## 3. LE DÉPÔT GITHUB — alexisfrlopez-debug/triade (PUBLIC, D220)
+
+**11 699 fichiers** à la tête 3e07ca46 (l'état 550) — le clone frais de la présente l'a recoupé au coffre racine OCTET POUR OCTET. Les plus gros (les packs Zenodo au dépôt dominent) :
+
+| fichier au dépôt | taille |
+| --- | --- |
+| depot-zenodo-v0400/TRIADE_complet_v0.40.0.zip | 93 101 326 o |
+| atelier-participation-v140/TRIADE_participer_v1.4.0.zip | 86 419 363 o |
+| depot-zenodo-v0390/TRIADE_complet_v0.39.0.zip | 83 524 451 o |
+| depot-zenodo-v0380/TRIADE_complet_v0.38.0.zip | 74 340 980 o |
+| depot-zenodo-v0370/TRIADE_complet_v0.37.0.zip | 70 095 544 o |
+| depot-zenodo-v0360/TRIADE_complet_v0.36.0.zip | 65 462 551 o |
+| depot-zenodo-v0350/TRIADE_complet_v0.35.0.zip | 62 261 991 o |
+| depot-zenodo-v0340/TRIADE_participer_v1.3.0.zip | 56 723 890 o |
+| depot-zenodo-v0340/TRIADE_complet_v0.34.0.zip | 52 830 338 o |
+| depot-zenodo-v0331/TRIADE_complet_v0.33.1.zip | 43 951 257 o |
+
+## 4. ZENODO — LES DÉPÔTS PUBLIÉS (recoupé de DEPOTS.jsonl, l'état consigné)
+
+**La vérification vivante de la session 551 a BUTÉ** [zenodo.org injoignable du bac de session — timeout ; la page concept résout à un cache v0.36.0] : l'état ci-dessous est le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 542] ; le recoup vivant demeure au geste du maître.
+
+| version | DOI | date | note |
+| --- | --- | --- | --- |
+| v0.40.0 | 10.5281/zenodo.24875436 | 2026-12-06 | l'édition de la requalification (D278) — concept 10.5281/zenodo.24367343 |
+| participation v1.4.0 | 10.5281/zenodo.24871564 | 2026-12-06 | le prompt 7 + l'INDEX-DOI porté aux versions courantes |
+| v0.39.0 | 10.5281/zenodo.24867638 | 2026-12-06 | la frontière publiée (la voie 3, la courbe du mur à quatre tailles) |
+| v0.38.0 | 10.5281/zenodo.24865992 | 2026-12-05 | la vague 34 + les jetons RFC 3161 |
+| kit dev v1.4.1 | 10.5281/zenodo.24803703 | 2026-12-04 | la batterie au témoin inéliminable (W31) — concept 24457514 |
+| v0.37.0 | 10.5281/zenodo.24810408 | 2026-12-04 | la reprise (les packs d'antan périrent au bac) |
+| v0.36.0 | 10.5281/zenodo.24741962 | 2026-12-02 | la vague 31 close |
+| v0.35.0 | 10.5281/zenodo.24701234 | 2026-12-01 | la vague 30 close ; participation v1.3.0 = 24701284 |
+| v0.34.0 | 10.5281/zenodo.24694311 | 2026-12-01 | train v1.1.0 = 24701223 ; supersédée le même jour |
+| v0.31.0 | 10.5281/zenodo.24545339 | 2026-11-26 | les vagues 20-26 ; participation v1.2.0 = 24545356 |
+| v0.26.0 | 10.5281/zenodo.24499428 | 2026-11-24 | kit v1.3.0 = 24499840, participation v1.1.0 = 24499847 |
+| v0.25.0 | 10.5281/zenodo.24497211 | 2026-11-24 | la vague 18 |
+| v0.23.3 | 10.5281/zenodo.24450872 | 2026-11-23 | la release de la vague 15 |
+| v0.23.2 | 10.5281/zenodo.24442951 | 2026-11-22 | la corrective |
+| v0.23.1 | 10.5281/zenodo.24442241 | 2026-11-22 | — |
+| v0.23.0 | 10.5281/zenodo.24438614 | 2026-11-22 | la vague 13 |
+| v0.22.1 | 10.5281/zenodo.24420007 | 2026-11-21 | — |
+| v0.22.0 | 10.5281/zenodo.24407701 | 2026-11-20 | la vague 11 |
+| v0.21.0 | 10.5281/zenodo.24397623 | 2026-11-20 | la vague 10 |
+| v0.19.5 | 10.5281/zenodo.24382460 | 2026-11-20 | la clôture de la vague 7 |
+| v0.19.4 | 10.5281/zenodo.24379173 | 2026-11-19 | — |
+| v0.19.0 | 10.5281/zenodo.24367344 | 2026-11-19 | la première du concept édition |
+| kit dev v1.0.0 | 10.5281/zenodo.24457515 | 2026-11-23 | concept 24457514 |
+| corpus v1 | 10.5281/zenodo.24457525 | 2026-11-23 | concept 24457524 ; le corpus v2 au record 24463681 ; v2.1 au record 24479882 |
+
+## 5. HUGGINGFACE — LES MODÈLES (recoupé VIVANT le 06/12/2026 à la mi-journée, l'API anonyme)
+
+| dépôt | état | fichiers | téléchargements | dernière modif |
+| --- | --- | --- | --- | --- |
+| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 | public, non gated | 7 | 795 | 2026-11-29 |
+| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 | public, non gated | 4 [adapter-rlvr-v2-lora.gguf · manifeste-piece-lora-v2.json · README · .gitattributes] | 87 | 2026-11-30 |
+
+## 6. LE MIROIR GIT DU COFFRE — LA RESTAURATION
+
+- **Le plein** : `git clone triade-history-20261202.bundle` — restaure le dépôt ENTIER à l'état de l'Entrée 502 (journal, worklog, jalons, livrables — 471,4 Mo).
+- **L'écart nommé (l'Entrée 551)** : le bundle demeure à la tête du 02/12 alors que le dépôt GitHub avança jusqu'à l'état 551 [la plage 502 → 551 : 1 407 fichiers neufs, ~443 Mo — les packs v0.39.0/v0.40.0/participer v1.4.0 dominent] ; la régénération du plein EXCÈDE le plafond d'upload du relais de la présente session (~8 Mo par geste) — ELLE ATTEND LE RELAIS COMPLET [le bac du maître, scripts/drive_sync.py]. **En attendant : le dépôt GitHub public est la source vivante** ; les fichiers de reprise du miroir (l'OU-TROUVER, DEPOTS.jsonl, les fichiers neufs) sont portés à la main.
+- **La dette inscrite au chantier** : CHANTIERS-EN-COURS.md au CHANTIER 6.

@@ -1,0 +1,23 @@
+LISEZMOI-BUNDLE — le miroir git du coffre (état au 06/12/2026 à la mi-journée, l'Entrée 551)
+============================================================================================
+
+LE BUNDLE PLEIN : triade-history-20261202.bundle [471 434 848 o]
+  La tête : l'Entrée 502 (commit d71d82bb…, le 02/12/2026 12:32Z).
+  La restauration : git clone triade-history-20261202.bundle
+  (le dépôt ENTIER à l'état 502 : journal, worklog, jalons, livrables.)
+
+L'ÉCART NOMMÉ (l'Entrée 551, le 06/12/2026) :
+  Le dépôt GitHub [alexisfrlopez-debug/triade, PUBLIC] avança jusqu'à
+  l'état 551 ; la plage 502 -> 550 porte 1 442 fichiers changés dont
+  1 407 neufs (~442,7 Mo — les packs depot-zenodo-v0390/v0400 et le pack
+  de participation v1.4.0 dominent). LA RÉGÉNÉRATION DU BUNDLE PLEIN
+  EXCÈDE LE PLAFOND DU RELAIS DE LA SESSION [~8 Mo par upload] : elle
+  attend LE RELAIS COMPLET [le bac du maître, scripts/drive_sync.py].
+
+EN ATTENDANT :
+  - LE DÉPÔT GITHUB EST LA SOURCE VIVANTE [le clone frais recoupé au
+    coffre racine octet pour octet à la présente Entrée] ;
+  - les fichiers de reprise du miroir sont portés à la main [l'OU-TROUVER
+    · DEPOTS.jsonl · CHANTIERS-EN-COURS.md · WORKLOG-SYNTHESE.md ·
+    REGISTRE-GROS-FICHIERS.md — à l'état 551] ;
+  - la dette est inscrite au CHANTIER 6 de CHANTIERS-EN-COURS.md.
