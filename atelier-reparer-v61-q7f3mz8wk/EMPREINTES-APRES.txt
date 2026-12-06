@@ -1,0 +1,10 @@
+LES EMPREINTES APRÈS (recoupées après le geste)
+============================================================
+le juge INTACT :
+  atelier-gym-3x9cf4e5d/triade_gym.py  sha256 8871070bfbec66e3049b658e4bed1857773fdfab530301939882d2bce14aca1c
+  atelier-ajouter-v4-842vqyy1k/campagne_v4.py  sha256 566935b2229841b921d987bc8ecf979576f5589097ad4e70756dbae97f949a1e
+  atelier-ajouter-v3-5nwnwoceo/client_v3.py  sha256 36c30b54b9e3edd1b8d6853fbe7a7b2114188fc0288282545d251a6d55469b6a
+  atelier-ajouter-v2-pgodgk35l/client_v2.py  sha256 acf6e4575764fd75235a011604000d9f235e132bc44c65a9c90213ff3e70a9eb
+  atelier-gabarits-o5apue194/client_gabarits.py  sha256 3f7bee7f4ecfac098c6be0c4fcb8c93b40ccd0d576fcf524edc707a7afff3757
+  atelier-opt05-pe6iv71fj/client_hunks.py  sha256 deae1e9f1a6c52176f5d771e507232c88f350bc82b48111bcda74c9196691317
+  atelier-opt05-pe6iv71fj/client_hunks_v2.py  sha256 0030467da749d240616591357274ea768850af07a7961d441ae83e91a6bd4fda

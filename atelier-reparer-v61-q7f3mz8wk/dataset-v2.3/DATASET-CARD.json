@@ -1,0 +1,29 @@
+{
+ "nom": "TRIADE-CORPUS-v2.3",
+ "provenance": "le corpus v2.2 ARBITRÉ + L'ATELIER RÉPARER v6.1 (q7f3mz8wk) — les trois cibles v6 refusées à la chaîne réparées au canonique nommé (le plan gelé), prouvées 5.0/5.0 au juge du gym ; les paires ré-ouvertes aux mêmes rejetés ; le manifeste VRAI (les empreintes des octets livrés)",
+ "licence": "BSL-1.1 (le depot) ; le sous-ensemble permissif CC-BY-4.0 separe",
+ "splits_en_contrats": {
+  "TRAIN": 14,
+  "DEV": 2,
+  "TEST": 2
+ },
+ "splits_en_lignes": {
+  "TRAIN": 126,
+  "DEV": 24,
+  "TEST": 19
+ },
+ "paires_dpo": 44,
+ "continuite": "le TEST est NU (validateurs seuls) et AUCUN contrat du TEST ne vit au TRAIN — l'étanchéité PAR CONTRAT préservée (recoupée au v2.3) ; les 4 porteurs conservés",
+ "canari": "la phrase unique au TRAIN (la sonde)",
+ "cible_headline": "re-scopee au TEST corrige (19 lignes / 2 contrats : loupe-15, loupe-16)",
+ "reparation_v61": {
+  "cibles_reparees": [
+   "ajouter-v6.1-i26111702-t1",
+   "ajouter-v6.1-i26111704-t0"
+  ],
+  "convergence": "la réparation de ajouter-v6-i26111702-t0 et celle de -t1 convergent aux mêmes octets (sha256 744e6dd0ff0b65bf…) — UNE cible livrée (la généalogie au registre)",
+  "paires_re_ouvertes": 12,
+  "preuve": "chaque cible 5.0/5.0 à la chaîne (journal-reparation-v61.jsonl) ; le rejeu des 44 paires : journal-paires-jouees-v23.jsonl",
+  "instrument": "instrument_v61.py — les règles (e) (f) (g) : la grammaire ne admet plus ce que keystone/capstone refusent"
+ }
+}
