@@ -1,0 +1,85 @@
+LES AMENDEMENTS DE LA GRILLE F/L — NÉS DE LA SESSION DE CALIBRATION DU N=2
+====================================================================================
+(la pièce intégrale des amendements consignés au PV du maître
+[CONFRONTATION-CALIBRATION-FL-N2.md § 6] ; le dépôt : cette pièce vit à
+annotateur-fl/ auprès de grille-fl.csv, dans CHAQUE copie du kit — append-
+only ; les rangées de la grille demeurent INTACTES (le CSV n'est jamais
+retouché, le zip scellé 1c20d64c… demeure) ; les trois clauses GOUVERNENT
+les passes d'annotation futures — la passe n ≥ 50 s'y calibre, le κ de la
+passe courante demeure TEL QUEL, jamais un mélange ancien/amendé).
+
+AMENDEMENT N° 1 — date : 2026-12-06T04:42Z (UTC)
+  révélé par le désaccord sur : C04 · motivé par : le « ? » du réplicateur
+  (hors grille / F5 / L3) contre le F5 du développeur original
+  la sous-spécification : la grille ne disait pas si un ÉVÉNEMENT du poste
+  qui INTERROMPT la campagne de mesure (machine lente, budget temps de
+  séance) est un défaut codable — la lecture « aucun défaut, un simple
+  événement » demeurait ouverte.
+  le texte ajouté à la grille (la clause F5) : « ce qui INTERROMPT ou
+  fausse la campagne de mesure vit au monde du défaut : F5 quand c'est le
+  poste (machine, budget temps, environnement) — la coupure de séance y
+  vit ; un "simple événement" qui coupe la mesure EST un défaut du monde
+  F5, jamais un hors-grille. »
+  la raison datée : la session de calibration du N=2 (2026-12-06) —
+  l'annotateur neuf s'arrêta au « ? » faute de la clause ; l'original
+  codait F5 sur le précédent E8 (la vitrine morte par le journal
+  d'événements, F5 : le propre du poste) sans que la règle de
+  l'interruption fût écrite.
+  conséquence : le κ de la passe courante demeure TEL QUEL ; l'amendement
+  vit à la passe suivante.
+
+AMENDEMENT N° 2 — date : 2026-12-06T04:42Z (UTC)
+  révélé par le désaccord sur : C07 · motivé par : le L3 « outillage du
+  labo » du réplicateur contre le F4 de l'original ; l'accord C05 (L3 pur)
+  ancre l'autre bord
+  la sous-spécification : la frontière L3/F4 quand l'APPELANT fautif est
+  l'outil du laboratoire lui-même — la faute vit-elle au monde violé (la
+  convention d'API) ou à l'employé qui la faussa (l'instrument) ?
+  le texte ajouté à la grille (la clause L3/F4) : « F4 quand une convention
+  d'API RÉELLE est violée par l'appel (exigence de format, typage, code
+  d'erreur documenté) — MÊME quand l'appelant fautif est l'outil du
+  laboratoire (le précédent E3 [FREE-SANS-TYPE]) ; L3 quand l'instrument
+  invoque ce qui N'EXISTE PAS ou se brise de lui-même (fonction inexistante,
+  compteur fautif, scénario périmé) ; la classe décrit LE MONDE de la
+  faute, jamais l'employé qui la commit. »
+  la raison datée : la session de calibration du N=2 (2026-12-06) — le
+  PATCH au corps vide (no-op documenté de l'API Drive) lut L3 « script du
+  labo » chez l'annotateur neuf ; l'original tenait F4 sur le précédent E3
+  (un appel correct dans son principe violant le typage d'une API réelle,
+  F4, même quand l'appelant était la sonde ctypes du labo) ; la clause
+  écrit la règle que les deux lectures suivaient déjà sans qu'elle vécût à
+  la grille.
+  conséquence : le κ de la passe courante demeure TEL QUEL ; l'amendement
+  vit à la passe suivante.
+
+AMENDEMENT N° 3 — date : 2026-12-06T04:42Z (UTC)
+  révélé par le désaccord sur : C09 · motivé par : le F2 « pile/ABI » du
+  réplicateur (hésitations F4/L1 nommées) contre le L1 de l'original
+  la sous-spécification : la frontière L1/F2/F4 quand une faute de la
+  notation se VOIT en refus nommé du réel — où vit la classe quand le
+  symptôme (le refus -6 du vrai noyau) et la cause (la pose non canonique
+  au plan de la notation) habitent des mondes différents ?
+  le texte ajouté à la grille (la clause du symptôme terrain) : « quand la
+  RÉPARATION de la notation (la preuve A/B, noyau inchangé) TUE le refus
+  du réel, la faute vit à la notation (L1) — le refus nommé est la
+  MANIFESTATION, jamais la faute ; F2 tient seulement si la norme violée
+  vit à l'ABI du NOYAU et non au contrat de couche I de la notation ; F4
+  tient quand le refus EST la faute (aucune réparation de la notation ne
+  le tue). »
+  la raison datée : la session de calibration du N=2 (2026-12-06) —
+  l'erratum n° 9 (la pose canonique 0x68, buf à +8) lut F2 « convention
+  d'appel » chez l'annotateur neuf ; l'original tenait L1 : la pose
+  canonique vivait AU PLAN de la notation, l'A/B des trois octets (le
+  journal du run 5 == celui du run 4 moins la ligne « sys-05 rend -6 »,
+  noyau inchangé — les Entrées 184–188) est définitoire — la classe décrit
+  la CAUSE RACINE, le symptôme se consigne en remarque.
+  conséquence : le κ de la passe courante demeure TEL QUEL ; l'amendement
+  vit à la passe suivante.
+
+LA LOI DES AMENDEMENTS (la feuille de session § 5, reconduite) : nul
+amendement ne s'écrit SEUL — chacun naît d'un désaccord NOMMÉ, motivé par
+l'item qui le révéla, daté ; jamais d'ajustement silencieux ; jamais pour
+l'amour d'un κ plus haut. Les frontières qui S'ACCORDÈRENT (la frontière
+L1/L2 de C03 · la cause/conséquence de C08 · la reproductibilité F4/F5 de
+C10) ne portent AUCUN amendement : leurs clauses demeurent candidates au
+scellé du maître, DORMANTES jusqu'à ce qu'un désaccord futur les réveille.
