@@ -1,0 +1,26 @@
+LA COMPILATION EXACTE DE RESIGNER-1CLIC.exe (v110)
+====================================================
+
+LE BAC (le 06/12/2026 au soir) : zig 0.17.1 (le paquet pip « ziglang », le
+compilateur croisé embarquant mingw-w64 — la voie du v200), la cible
+Windows :
+
+  python3 -m ziglang cc -target x86_64-windows-gnu -O2 \
+      -o RESIGNER-1CLIC.exe RESIGNER-1CLIC.c
+
+LE PRODUIT (recoupé au bac par « file ») : PE32+ executable for MS Windows
+6.00 (console), x86-64, 7 sections, 222 208 octets —
+sha256 977533d03169a8078ae537d036ae439ba9d88536fca599c47a74fd582a266e50.
+
+LA SOURCE EST LA RÉFÉRENCE : sources-exe/RESIGNER-1CLIC.c — l'adaptation
+PAS À PAS du patron v200 (atelier-ceremonie-ere-v200/kit/sources-exe/
+CEREMONIE-1CLIC.c, la substitution contrôlée par script : les noms
+changent — RESIGNER-1CLIC.bat, moteur_resignature_v110.py --gui — la
+logique demeure octet pour octet par ailleurs : le dossier de l'exe est le
+dossier du kit ; py -3 puis python, le contrôle de version 3.8+ ; la GUI
+lancée à -X utf8 ; le pause aux erreurs ; le message si Python manque).
+
+LA LIMITATION NOMMÉE (le v200 reconduit) : l'exe ne fut PAS EXÉCUTÉ au bac
+(pas de Windows au bac — nommé, jamais habillé) : la logique est celle du
+.bat éprouvé, le .bat DEMEURE LE REPLI. L'exe attend son premier geste au
+poste du maître.

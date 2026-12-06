@@ -1,0 +1,154 @@
+================================================================================
+TRIADE — LE KIT DE LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE (v110)
+================================================================================
+
+LA COMMANDE DU MAÎTRE (le 06/12/2026 au soir) : « d'abord la re-signature ».
+LE KIT : le second geste de la cérémonie d'ère Ed25519 — LA RÈGLE 4 VÉCUE :
+« toute mise à jour future de la liste exige la clé ». La liste signée à la
+550 gèle les empreintes prescrites à l'état 542 [REPRISE d6fafd2d…] tandis
+que les fichiers avancèrent aux Entrées 543-552 — l'écart
+SOURCE-NON-PRESCRIPTIVE nommé depuis. LE KIT PORTE : la liste RÉGÉNÉRÉE aux
+empreintes courantes [l'acte délibéré D262 reconduit : 110 sources, SEULE
+REPRISE recalée d6fafd2d… → d2b0db6c…, le recoup à la consignation], le
+batch 1-clic + l'exe, le moteur qui vérifie à LA COMMANDE EXACTE DE LA
+GARDE et RECOUPE LA LIGNÉE de la clé, et a-emporter/ DÉJÀ ASSEMBLÉ pour la
+machine hors ligne.
+
+--------------------------------------------------------------------------------
+§ 1 — LE CLIC UNIQUE (LE BATCH 1-CLIC + L'EXE)
+--------------------------------------------------------------------------------
+
+  RESIGNER-1CLIC.exe (ou RESIGNER-1CLIC.bat, le repli éprouvé) — il trouve
+  Python 3.8+ (py -3, puis python), ouvre le moteur (la GUI tkinter — ZÉRO
+  pip, le repli menu console est automatique si tkinter manque), et nomme
+  le geste si Python manque. Le moteur connaît cinq commandes (la GUI et le
+  menu ne font que les appeler) :
+
+    --constater    l'intégrité du kit (le MANIFESTE recoupé pièce à pièce)
+                   + l'empreinte du fichier à signer (4322ffca… attendue)
+                   + LA LIGNÉE : la clé publique au kit == la clé d'ère
+                   consignée D279 (ac6be798…)
+    --verifier     LA COMMANDE EXACTE DE LA GARDE :
+                   openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt
+                     -sigfile SOURCES-PRESCRIPTIVES.sig -pubin
+                     -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+                   attendu : « Signature Verified Successfully » PUIS le
+                   recoup de lignée : la clé rapportée == la clé d'ère D279
+                   — UNE CLÉ NEUVE EST REFUSÉE NOMMÉMENT (la lignée brisée)
+    --consigner    le PV-RESIGNATURE-ED25519.txt + le zip
+                   preuves-resignature-ed25519-<horodatage>.zip
+    --autotest     l'épreuve ad hoc 3/3 (clé de LABORATOIRE jetable,
+                   détruite au terme — JAMAIS la clé d'ère)
+    --guide        le pas-à-pas en cinq gestes
+
+  NOTE : openssl est requis aux commandes VÉRIFIER/AUTOTEST/CONSIGNER
+  (Git pour Windows l'embarque — voir le LISEZMOI-HORS-LIGNE § si openssl
+  manque) ; CONSTATER vit sans lui.
+
+--------------------------------------------------------------------------------
+§ 2 — LE FICHIER À SIGNER (DÉJÀ DEDANS — la liste RÉGÉNÉRÉE)
+--------------------------------------------------------------------------------
+
+  SOURCES-PRESCRIPTIVES.txt — 9 616 octets — sha256
+  4322ffca16cd67eb9eb6b896aacfd59419b6279daaeb1f4883881dc296122c36
+  (la liste RÉGÉNÉRÉE aux empreintes de l'état 552 : 110 sources — SEULE
+  REPRISE_PROJET.md recalée, l'écart nommé depuis la 542 ; les 109 autres
+  sources intactes, le recoup vécu au régénérateur de l'atelier). La copie
+  vit AUSSI à a-emporter/ (byte-byte) : c'est ELLE qui part à la machine
+  hors ligne. L'empreinte est RECOUPÉE avant la signature (le pas-à-pas
+  hors-ligne § le recoup ; le bouton CONSTATER du moteur).
+
+  LA RÈGLE 4 (CEREMONIE-ERE-ED25519.md) : la liste régénérée ne prend JAMAIS
+  la racine du dépôt seule — LE COMMIT PORTERA LISTE + SIGNATURE ENSEMBLE
+  au retour du maître (une liste sans signature casserait la garde :
+  LISTE-NON-SIGNEE). Jusqu'au retour, la racine PORTE la liste signée de la
+  550 [30322dff… — la signature ec778394… VIVANTE, l'écart
+  SOURCE-NON-PRESCRIPTIVE nommé] : l'état consigné, jamais habillé.
+
+--------------------------------------------------------------------------------
+§ 3 — LA SIGNATURE HORS-LIGNE (LE GESTE DU MAÎTRE — la règle 4, la lignée)
+--------------------------------------------------------------------------------
+
+  1. copier a-emporter/ vers la machine HORS LIGNE (clef USB, papier) —
+     la clé privée n'entre JAMAIS au bac, au dépôt, au coffre ni à Zenodo ;
+  2. à la machine hors ligne, RECOUPER la liste (le sceau honnête) :
+       certutil -hashfile SOURCES-PRESCRIPTIVES.txt SHA256    (Windows)
+       sha256sum SOURCES-PRESCRIPTIVES.txt                    (Linux/mac)
+     attendu : 4322ffca… — si l'empreinte diverge, NE PAS SIGNER ;
+  3. SIGNER À LA MÊME CLÉ D'ÈRE que la cérémonie de la 550 (openssl 3.x ;
+     l'aide interactive signer-ere.bat / signer-ere.sh vit au dossier
+     emporté — la clé triade-cle-ere-ed25519.pem RESSERT, elle est NÉE à la
+     550 ; JAMAIS une clé neuve — le moteur refusera la lignée brisée) :
+       openssl pkeyutl -sign -in SOURCES-PRESCRIPTIVES.txt \
+           -inkey triade-cle-ere-ed25519.pem -rawin -out SOURCES-PRESCRIPTIVES.sig
+       openssl pkey -in triade-cle-ere-ed25519.pem -pubout -out SOURCES-PRESCRIPTIVES.pub.pem
+  4. RAPPORTER SEULEMENT DEUX FICHIERS :
+       SOURCES-PRESCRIPTIVES.sig      (la signature, 64 octets)
+       SOURCES-PRESCRIPTIVES.pub.pem  (la clé publique d'ère — LA MÊME)
+     Les déposer au dossier du kit → RESIGNER-1CLIC.bat → VÉRIFIER (le
+     bouton 2, attendu VERT + la lignée recoupée) → CONSIGNER (le bouton 3).
+
+  LA GARDE (D87/D183) : LE LABORATOIRE NE SIGNE JAMAIS — l'autotest du kit
+  s'éprouve à la clé de laboratoire jetable ; aucune clé privée ne vit au
+  kit ; aucun secret commis. La clé PUBLIQUE d'ère vit au kit (elle est
+  publique au dépôt depuis la 550 — le recoup de lignée l'exige).
+
+--------------------------------------------------------------------------------
+§ 4 — LE RETOUR AU COFFRE ET AU DÉPÔT
+--------------------------------------------------------------------------------
+
+  LE ZIP : preuves-resignature-ed25519-<horodatage>.zip (la liste régénérée
+  + la signature + la clé publique + le PV + le manifeste) → LE COFFRE
+  DRIVE, DOSSIER /archive/test (la route du maître, le 06/12/2026). Le
+  labo y lira le zip, recoupera les pièces, consignera l'Entrée.
+
+  LE COMMIT (au geste suivant, avec le labo) : LA LISTE RÉGÉNÉRÉE + LA
+  SIGNATURE + la clé publique ENSEMBLE (JAMAIS la clé privée) — la liste
+  prend la racine, la signature la sienne ; la garde (scripts/vague35/
+  garde_release.py) vérifie l'Ed25519 au .sig détecté : l'écart
+  SOURCE-NON-PRESCRIPTIVE disparaît avec l'état gelé, le pre-commit
+  prescriptif REDEVIENT VERT (sa source de refus — la divergence REPRISE —
+  meurt avec elle).
+
+  LE REGISTRE : l'entrée D2xx au registre des décisions (le bloc
+  prêt-à-coller vit au PV, composé par le moteur au § CONSIGNER).
+
+--------------------------------------------------------------------------------
+§ 5 — LE GESTE MACHINE EN PARALLÈLE (l'autre moitié de la commande)
+--------------------------------------------------------------------------------
+
+  L'AUTRE MOITIÉ de la commande du maître (« un exe 0 clic autonome pour le
+  geste machine sur la mienne ») vit AU KIT FRÈRE :
+  TRIADE_kit_geste1_machine_0clic_v100.zip AU COFFRE /livrables — le
+  GESTE 1 des six gestes matériels rendu 0 clic (les dix paires puis la
+  composition L1a, la chaîne bâtie seule, les preuves scellées au zip du
+  retour). Ses rapports vont AUSSI au /archive/test du coffre. Les gestes
+  2 à 6 demeurent AU GESTE DU MAÎTRE (du matériel réel — le
+  CONSIGNE-MAITRE.txt du kit w35p5 reste LA référence).
+
+--------------------------------------------------------------------------------
+§ 6 — LES PIÈCES DU KIT (les empreintes au MANIFESTE-KIT.txt)
+--------------------------------------------------------------------------------
+
+  RESIGNER-1CLIC.exe          L'EXE 1-CLIC (zig cc 0.17.1, x86_64-windows,
+                              PE32+ console — le patron v200 adapté pas à
+                              pas ; compilé au bac, NON exécuté au bac —
+                              la limitation nommée du v200 reconduite)
+  RESIGNER-1CLIC.bat          LE BATCH 1-CLIC (le repli éprouvé)
+  RESIGNER-1CLIC.sh           le clic du laboratoire (Linux/mac)
+  moteur_resignature_v110.py  LE MOTEUR (constater · vérifier · consigner ·
+                              autotest · guide — la GUI et le menu l'appellent)
+  SOURCES-PRESCRIPTIVES.txt   LE FICHIER À SIGNER (9 616 o, 4322ffca… —
+                              la liste RÉGÉNÉRÉE de l'état 552)
+  SOURCES-PRESCRIPTIVES.pub.pem  LA CLÉ D'ÈRE PUBLIQUE (la lignée D279 —
+                              le recoup de lignée du moteur l'exige)
+  CEREMONIE-ERE-ED25519.md    la spécification d'origine (byte-byte de
+                              l'atelier-w35p7garde — la règle 4 y vit)
+  epreuve_adhoc_ed25519.sh    l'épreuve ad hoc (la copie du kit v100,
+                              byte-byte — le chemin seul change)
+  a-emporter/                 LE DOSSIER À COPIER HORS LIGNE (5 pièces :
+                              la liste régénérée, la spécification, le
+                              pas-à-pas, les deux aides au signateur)
+  MANIFESTE-KIT.txt           les empreintes sha256 de chaque pièce (le
+                              recoup au bouton CONSTATER)
+================================================================================

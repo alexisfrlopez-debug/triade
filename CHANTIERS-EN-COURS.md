@@ -2,9 +2,9 @@
 
 *(le fichier de reprise rapide : les chantiers OUVERTS uniquement — ce qui est fait, ce qui reste, le prochain geste, où vit la pièce ; né à l'Entrée 551 le 06/12/2026 à la commande du maître « un fichier indiquant les chantiers en cours uniquement, avec ce qui est fait et ce qui reste à faire pour faciliter les reprises rapides » ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque session de reprise, JAMAIS une source)*
 
-## L'ÉTAT EN UNE LIGNE (au 06/12/2026 à la mi-journée — l'Entrée 551)
+## L'ÉTAT EN UNE LIGNE (au 06/12/2026 au soir — l'Entrée 552)
 
-**N=2 DÉCLARÉ au registre** [le κ = +0,7971 à n = 52, la règle pré-enregistrée κ ≥ 0,61 remplie — le réplicateur Gemini 4 Hydrogen] ; **la cérémonie d'ère Ed25519 VÉCUE** [la liste prescriptive SOURCES-PRESCRIPTIVES.txt signée à la clé hors-ligne du maître, la garde « signature Ed25519 VIVANTE », l'entrée D279 — l'Entrée 550] ; **l'édition courante v0.40.0** mintée au DOI 10.5281/zenodo.24875436 ; **le corpus v2.3** [44 paires DPO prouvées au juge] ; **le notebook RL v3** au /livrables [la matière au chemin] ; le dépôt GitHub == le coffre racine.
+**N=2 DÉCLARÉ au registre** [le κ = +0,7971 à n = 52, la règle pré-enregistrée κ ≥ 0,61 remplie — le réplicateur Gemini 4 Hydrogen] ; **LA RE-SIGNATURE PRÉPARÉE** [la liste régénérée 4322ffca… au kit v110 à la racine du coffre — l'atelier + le rapport au dépôt ; AU MAÎTRE : la clé d'ère de la 550 ressert] ; **L'EXE 0 CLIC DU GESTE MACHINE LIVRÉ** [TRIADE_kit_geste1_machine_0clic_v100.zip au /livrables — les dix paires + la composition, la chaîne se bâtit seule] ; **la cérémonie d'ère Ed25519 VÉCUE** [la liste prescriptive SOURCES-PRESCRIPTIVES.txt signée à la clé hors-ligne du maître, la garde « signature Ed25519 VIVANTE », l'entrée D279 — l'Entrée 550] ; **l'édition courante v0.40.0** mintée au DOI 10.5281/zenodo.24875436 ; **le corpus v2.3** [44 paires DPO prouvées au juge] ; **le notebook RL v3** au /livrables [la matière au chemin] ; le dépôt GitHub == le coffre racine.
 
 ---
 
@@ -24,8 +24,8 @@
 - **GESTE 4 — dudect n ≥ 10 par N ∈ {60, 200, 400} sur ≥ 2 machines** : FAIT 2 runs · 1 machine ; RESTE la seconde machine et le n ≥ 10 [le protocole pré-enregistré : fréquence fixée, affinité cœur, témoin signé, l'agrégat fail-closed].
 - **GESTE 5 — la bascule concurrente métal nu** : FAIT le kit pré-enregistré [atelier-w19-metal] ; RESTE le run [7 états + rendez-vous + 5 aléas D261, ≥ 2 machines, 30 cas].
 - **GESTE 6 — la loupe T0→T7+S0 à la 3ᵉ machine** : RESTE [le passage complet].
-- **LE PROCHAIN GESTE** : la machine 25,5 Go du maître (GESTE 1 d'abord — le mur formel), puis les siliciums.
-- **OÙ VIT LA PIÈCE** : dépôt atelier-w35p5murs/ ; coffre /livrables [le zip, id Drive 1adizbA7dQsVrdqa5gaB-zZbIBUyAPznj] ; les statuts dérivés à PREUVES-STATUTS.json [tamarin · proverif · nv · metal · dudect · fence_i].
+- **LE PROCHAIN GESTE** : AU MAÎTRE d'UN DOUBLE-CLIC — TRIADE_kit_geste1_machine_0clic_v100.zip au /livrables [l'Entrée 552 : GESTE1-0CLIC.exe — les dix paires puis la composition courent SEULS, la chaîne tamarin+maude se bâtit en espace utilisateur, le zip des preuves au dossier du kit, le retour au /archive/test ; si le WSL voit moins que l'hôte : le .wslconfig nommé par le moteur] ; puis les siliciums (GESTES 2 à 6 — le matériel réel, la CONSIGNE du kit w35p5).
+- **OÙ VIT LA PIÈCE** : dépôt atelier-w35p5murs/ + atelier-geste1-0clic-v100/ [l'Entrée 552 : le plan gelé, le moteur, l'exe, le rapport du bac] ; coffre /livrables [le kit w35p5 id 1adizbA7dQsVrdqa5gaB-zZbIBUyAPznj + LE KIT 0-CLIC TRIADE_kit_geste1_machine_0clic_v100.zip] ; les statuts dérivés à PREUVES-STATUTS.json [tamarin · proverif · nv · metal · dudect · fence_i].
 
 ## CHANTIER 3 — LE MINTING DE L'ÉDITION SUIVANTE (la déclaration N=2 + le κ aux registres)
 
@@ -34,13 +34,13 @@
 - **LE PROCHAIN GESTE** : la commande du maître ; puis la porte de génération, le DOI réservé avant compilation, la vérification anonyme.
 - **OÙ VIT LA PIÈCE** : DEPOTS.jsonl (le registre des dépôts) ; scripts/vague35/porte_generation_v0400.py (la porte de l'ère v0.40.0 — le patron de la suivante).
 
-## CHANTIER 4 — LA RÉGÉNÉRATION + RE-SIGNATURE DE LA LISTE PRESCRIPTIVE
+## CHANTIER 4 — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE (la régénération VÉCUE à la 552)
 
 - **CE QUI EST FAIT** : la cérémonie d'ère Ed25519 vécue [l'Entrée 550 — SOURCES-PRESCRIPTIVES.txt 9 616 o sha256 30322dff… signée PureEdDSA à la clé du maître, la signature .sig ec778394… + la clé publique .pub.pem ac6be798… au dépôt, la garde scripts/vague35/garde_release.py au mode signature « VIVANTE », l'entrée D279 au registre des décisions].
-- **CE QUI RESTE** : la régénération de la liste aux empreintes courantes [l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 542 : la liste signée gèle les empreintes à l'état 542 — d6fafd2d… — tandis que worklog · REPRISE · OU-TROUVER avancèrent aux états 543 → 551] PUIS la re-signature à la clé d'ère hors-ligne du maître [règle 4 : toute mise à jour future de la liste exige la clé — le geste vit au kit de cérémonie].
-- **LE PROCHAIN GESTE** : au maître — la machine hors ligne, la signature de la liste régénérée ; au labo — la régénération à la commande.
-- **NOTE** : l'Entrée 551 au REPRISE fut portée À LA COMMANDE DU MAÎTRE (le différé de la 550 levé) — l'écart demeure nommé, la re-signature demeure LA SUITE.
-- **OÙ VIT LA PIÈCE** : SOURCES-PRESCRIPTIVES.txt + .sig + .pub.pem à la racine du dépôt ; CEREMONIE-ERE-ED25519.md ; le kit au coffre /archive/test.
+- **CE QUI EST FAIT (l'Entrée 552)** : LA LISTE RÉGÉNÉRÉE aux empreintes de l'état 552 [l'acte délibéré D262 reconduit : 110 sources, la membresance identique, SEULE REPRISE recalée d6fafd2d… → d2b0db6c… — la liste sha256 4322ffca…] ; LE KIT v110 ASSEMBLÉ ET ÉPROUVÉ [TRIADE_kit_ceremonie_ere_ed25519_v110.zip à la racine du coffre : l'exe + le moteur à LA GARDE DE LIGNÉE — une clé neuve est refusée nommément, code 7 prouvé au bac — + a-emporter/ ; les épreuves 4/4].
+- **CE QUI RESTE** : LA SIGNATURE AU MAÎTRE [la machine hors ligne — LA CLÉ D'ÈRE DE LA 550 ressert (triade-cle-ere-ed25519.pem, la clé D279), JAMAIS une clé neuve ; seuls .sig et .pub.pem reviennent] PUIS le retour [le zip preuves-resignature-*.zip au /archive/test] PUIS le commit LISTE + SIGNATURE ENSEMBLE au dépôt [règle 4 — l'écart SOURCE-NON-PRESCRIPTIVE meurt avec lui, le pre-commit redevient vert].
+- **LE PROCHAIN GESTE** : au maître — RESIGNER-1CLIC.exe au coffre racine → CONSTATER → a-emporter/ à la machine hors ligne → signer-ere → rapporter .sig et .pub.pem → VÉRIFIER + CONSIGNER → le zip au /archive/test.
+- **OÙ VIT LA PIÈCE** : la liste régénérée à l'atelier-ceremonie-resignature-v110/ + au kit v110 [coffre racine] — JAMAIS à la racine du dépôt avant le retour ; la liste signée de la 550 + .sig + .pub.pem à la racine du dépôt [l'état vivant jusqu'au retour].
 
 ## CHANTIER 5 — L'ERRATUM DU KIT DE RÉPLICATION N2 (la faute de documentation)
 
@@ -62,6 +62,8 @@
 - **LE RÉPLICATEUR N=3 ÉVENTUEL** — aucune règle ne le commande [N=2 déclaré, l'acceptation D189 remplie ; le protocole des deux journaux gouvernait la passe close].
 
 ## LES CHANTIERS RÉCEMMENT CLOS (mémoire courte — le détail au worklog)
+
+- **552 (06/12 soir)** — la re-signature préparée + l'exe 0 clic du geste machine livré (les deux ateliers, les deux kits).
 
 - **550 (06/12)** — la cérémonie d'ère Ed25519 : la liste prescriptive signée, la dette de la 539 soldée, D279.
 - **549 (06/12)** — la déclaration N=2 au registre : la levée officielle N=1 → N=2.
