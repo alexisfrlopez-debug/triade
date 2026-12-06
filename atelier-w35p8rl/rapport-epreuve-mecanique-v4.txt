@@ -1,0 +1,69 @@
+LE RAPPORT DE L'ÉPREUVE DU MÉCANISME v4 — au bac, le 07/12/2026
+=================================================================
+
+LA COMMANDE DU MAÎTRE : « go kit v110 et notbook v4 » — le kit v110 livré
+à la racine du coffre (l'écart nommé : la livraison de la 552 n'y était
+jamais parvenue) ; LE NOTEBOOK v4 BÂTI (batir_notebook_v4_corrige.py →
+Entrainement-Colab-RL-v1-RECOMPENSE-TYPIEE-corrige-v4.ipynb, 48 219 o,
+sha256 c02ff47e…, 23 cellules) ; LA PRÉSENTE : l'épreuve du MÉCANISME
+seul — la loi du bac : un autotest n'éprouve que le mécanisme, jamais la
+machine. torch 2.15.0+cpu.
+
+LE REMÈDE ÉPROUVÉ (prescrit à l'Entrée 553 : le backward PAR ÉCHANTILLON,
+la perte linéaire en les K termes, les gradients accumulés À L'IDENTIQUE,
+la mémoire bornée à UN forward vivant, AUCUN chiffre de la loi touché) :
+
+  ÉPREUVE 1 — L'IDENTITÉ DES GRADIENTS (dropout 0,5 ACTIF, K=4, beta=0,1)
+    la voie v3 (les 4 log-probs aux graphes vivants, la perte sommée, UN
+    backward) CONTRE la voie v4 (le backward PAR ÉCHANTILLON + la DPO au
+    coefficient des valeurs seules), les DEUX voies parties du MÊME état
+    du générateur — les masques de dropout identiques aux mêmes positions :
+    VERT — écart max 1,19e-07 puis 2,38e-07 (l'ordre de sommation seul,
+    tolérance 1e-06), à deux tirages de récompenses ; les valeurs de
+    perte identiques au 1e-5.
+
+  ÉPREUVE 2 — LE REPLAY DES MASQUES (le générateur snappé/reposé)
+    la valeur de la passe de gradient == la valeur de la passe de valeur,
+    BIT POUR BIT (quatre témoins sur les deux tirages) : le coefficient
+    de la DPO correspond EXACTEMENT au graphe qui rend le gradient —
+    jamais une valeur d'une réalisation et un gradient d'une autre.
+
+  ÉPREUVE 3 — LE SAUT DE L'AVANTAGE NUL (dropout ÉTEINT)
+    r_k == base rend une contribution NULLE au gradient comme à la valeur :
+    la passe sautée est EXACTE (écart max 5,96e-08 avec deux passes
+    sautées sur quatre) ; le cas dégénéré (les K récompenses égales)
+    rend la partie RL NULLE (écart 0,0 exact).
+
+  ÉPREUVE 4 — LA MÉMOIRE (le même modèle gras, chaque voie en son
+    PROPRE processus ; largeur 4 096, émission 4 096 tokens, K=4)
+    la voie v3 : pic RSS 987 Mio — les QUATRE graphes vivants jusqu'à la
+    perte ;
+    la voie v4 : pic RSS 656 Mio — UN SEUL forward vivant à la fois ;
+    LE MÉCANISME DÉMONTRÉ à l'échelle du bac (−331 Mio, −34 % pour la
+    part des activations) ; l'arithmétique du T4 (quatre graphes de
+    plusieurs Gio contre un seul) est l'affaire du rerun du maître.
+
+LES DEUX PÊCHES DE L'ÉPREUVE (attrapées AVANT le rerun du maître — la
+raison d'être du bac) :
+  1. F.logsigmoid EXIGE un Tensor (un float Python refuse : TypeError) —
+     corrigé au générateur ET à l'épreuve (torch.tensor(beta*delta)) ;
+  2. LE COEFFICIENT DE LA DPO PORTAIT LE MAUVAIS SIGNE : la dérivée de
+     -logsigmoid(beta*delta) est -beta*sigmoid(-beta*delta)*d(delta)/dw —
+     le sigma de L'ARGUMENT NÉGATIF, pas le sigma direct. La première
+     écriture (-beta*sigma(beta*delta)) eût POUSSÉ LE PLUS FORT quand la
+     marge est déjà gagnée et JAMAIS quand elle est perdue — l'inverse
+     de la loi. Pêchée par l'épreuve 1 (écart 1,9e-02), corrigée,
+     re-éprouvée VERTE.
+
+LA DIFF v3 → v4 (recoupée cellule par cellule au build) : CINQ cellules
+touchées sur 23 — l'en-tête (le titre), la cellule 1 (UNE ligne : [V4]),
+la cellule 8 (le markdown du remède + LE CODE de la mécanique du
+backward : la matière v2.3, les gardes, les chiffres de la loi — K=4,
+lr=2e-5, beta=0,1, PAS=240, la graine 20261206, le budget d'émission —
+et le FORMAT du journal INTACTS), la cellule 11 (l'étiquette du rapport :
+la v3 portait encore « CORRIGÉE v2 », la v4 porte son propre nom) ; les
+DIX-HUIT autres cellules BYTE-IDENTIQUES.
+
+LA SUITE AU MAÎTRE : le SMOKE (CPU, la miniature 0,5 B — la plomberie du
+remède) PUIS LE RUN au GPU (la graine 20261206, les quatre gardes, l'éval
+avant/après au MÊME juge) — le notebook v4 au coffre /livrables.
