@@ -24,13 +24,14 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
-| worklog.md | 2 112 821 o (état 550) → porté à l'état 551 | 2026-12-06 | LA SOURCE DE VÉRITÉ du journal [id Drive 1xzimZP6yGHNZZfMiv5ThNI7rqEkld4V9] |
-| OU-TROUVER-LES-LIVRABLES.md | 360 281 o (état 550) → porté à l'état 551 | 2026-12-06 | la carte des livrables [id 14IQhq7V1qlDn4uEiryQwjGKDopmRawW4] |
-| REPRISE_PROJET.md | 224 007 o (état 549) → porté aux blocs 550+551 | 2026-12-06 | le fichier de reprise [id 1unlmueFuYkWMN8o5adQkTW7Fe4oYgEqY] |
+| worklog.md | 2 112 821 o (état 550) → porté aux états 551-552 | 2026-12-06 | LA SOURCE DE VÉRITÉ du journal [id Drive 1xzimZP6yGHNZZfMiv5ThNI7rqEkld4V9] |
+| OU-TROUVER-LES-LIVRABLES.md | 360 281 o (état 550) → porté aux états 551-552 | 2026-12-06 | la carte des livrables [id 14IQhq7V1qlDn4uEiryQwjGKDopmRawW4] |
+| REPRISE_PROJET.md | 224 007 o (état 549) → porté aux blocs 550-552 | 2026-12-06 | le fichier de reprise [id 1unlmueFuYkWMN8o5adQkTW7Fe4oYgEqY] |
 | TRIADE-corpus-v22-v23-20261206.zip | 500 509 o | 2026-12-06 | le corpus arbitré v2.2 + réparé v2.3 au coffre |
 | TRIADE-continuite-multiprofils-0.9.0-20261105T115943Z.bin | 779 272 o | 2026-11-05 | le coffre de continuité multiprofils |
 | TRIADE_manuscrit_v0.37.0.pdf | 314 644 o (DEUX copies à la racine) | 2026-12-04 | l'édition v0.37.0 au format pièce |
 | TRIADE_kit_ceremonie_ere_v200.zip | 163 958 o | 2026-12-05 | le kit de cérémonie d'ère v2.0.0 (l'ère VAES512) |
+| TRIADE_kit_ceremonie_ere_ed25519_v110.zip | 153 938 o | 2026-12-06 | LE KIT DE RE-SIGNATURE v110 (l'Entrée 552) : la liste régénérée 4322ffca… + l'exe RESIGNER-1CLIC + la garde de lignée — la clé d'ère de la 550 ressert |
 
 ### Le /livrables (les kits et pièces au maître)
 
@@ -43,6 +44,7 @@
 | TRIADE_manuscrit_noyau_v0.40.0.pdf | 235 938 o | 2026-12-05 | le manuscrit noyau v0.40.0 |
 | TRIADE_annexes_v0.40.0.pdf | 174 995 o | 2026-12-05 | les annexes v0.40.0 |
 | TRIADE_preuves_et_calculs_v0.40.0.pdf | 120 242 o | 2026-12-05 | les preuves et calculs v0.40.0 |
+| TRIADE_kit_geste1_machine_0clic_v100.zip | 210 011 o | 2026-12-06 | LE KIT DU GESTE MACHINE 0 CLIC (l'Entrée 552) : GESTE1-0CLIC.exe + le moteur autonome — les dix paires puis la composition, la chaîne se bâtit seule |
 | TRIADE_kit_replication_v1.0.1.zip | 483 883 o | 2026-12-04 | le kit de réplication v1.0.1 (la version corrigée du v1.0.0) |
 | TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
 | TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
