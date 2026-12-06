@@ -1,7 +1,7 @@
 # SOURCES-PRESCRIPTIVES — les SEULS fichiers autorisés à prescrire un geste
 # (chemin relatif racine puis deux espaces puis sha256 ; régénéré par un acte délibéré)
 
-REPRISE_PROJET.md  d6fafd2ddc961a099db2e59f151959036377c38a0969083dd9c8b3664a78aa0c
+REPRISE_PROJET.md  d2b0db6cb1e854e75a9615ab7318c28494eee923f3e1759d9f01cd82ea65362f
 PLAN-0G3400VQL.md  caab6f481ab3799f13d53d04ee36392151b2489f31fffffaeb9681165e77aa0c
 PLAN-0I4PKZBYR.md  aaf84f1f52ec232e707c187fe5e90895f7661a77886b951a12738bc668121875
 PLAN-0J7YWZA2H.md  04aa6f973320c5ff8abceaa31b7f56b6f781db246acee1da114298b4a1dcd850
