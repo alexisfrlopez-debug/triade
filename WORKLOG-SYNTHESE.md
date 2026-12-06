@@ -2,21 +2,21 @@
 
 *(la vue de reprise rapide du worklog.md — né à l'Entrée 551 le 06/12/2026 à la commande du maître « idem pour le worklog » ; le worklog INTÉGRAL demeure LA SOURCE DE VÉRITÉ [~2,1 Mo, à la racine du dépôt, du coffre et du miroir] — le présent fichier est un DÉRIVÉ à régénérer à chaque session : l'état en un paragraphe, la suite courante, les entrées récentes condensées, l'index mécanique des Entrées, les repères de l'histoire ancienne)*
 
-## OÙ EN EST LE PROJET (l'Entrée 552, le 06/12/2026 au soir)
+## OÙ EN EST LE PROJET (l'Entrée 553, le 06/12/2026 au soir tard)
 
-Le registre porte **N=2 DÉCLARÉ** [le κ = +0,7971 à n = 52 — le réplicateur Gemini 4 Hydrogen, famille étrangère à GLM ; la règle pré-enregistrée κ ≥ 0,61 sur n ≥ 50 remplie ; l'acceptation D189 remplie ; aucune donnée mesurée touchée]. La **cérémonie d'ère Ed25519** est vécue [l'Entrée 550 : la liste prescriptive SOURCES-PRESCRIPTIVES.txt signée à la clé hors-ligne du maître — 30322dff…, la signature PureEdDSA ec778394…, la clé publique ac6be798… ; la garde au mode signature « VIVANTE » ; l'entrée D279 au registre des décisions ; le mode non-régression prend fin]. Le **corpus v2.3** est né [44 paires DPO TOUTES PROUVÉES au juge — l'atelier réparer v6.1 ; le manifeste vrai]. L'**édition v0.40.0** est mintée [DOI 10.5281/zenodo.24875436 — la requalification d'échelle D278, la courbe du mur à cinq tailles]. Le **notebook RL v3** attend le compute du maître [la matière v2.3 AU CHEMIN — l'écart du SMOKE corrigé à la source]. L'Entrée 552 (la commande du maître « d'abord la re-signature et un exe 0 clic autonome pour le geste machine sur la mienne ») livre LES DEUX MOITIÉS : la liste prescriptive RÉGÉNÉRÉE [110 sources, seule REPRISE recalée — 4322ffca…] au kit v110 [coffre racine, l'exe + la garde de lignée : une clé neuve refusée nommément] et L'EXE 0 CLIC DU GESTE MACHINE [TRIADE_kit_geste1_machine_0clic_v100.zip au /livrables — les dix paires + la composition, la chaîne se bâtit seule en espace utilisateur, zéro clic, zéro sudo].
+Le registre porte **N=2 DÉCLARÉ** [le κ = +0,7971 à n = 52 — le réplicateur Gemini 4 Hydrogen, famille étrangère à GLM ; la règle pré-enregistrée κ ≥ 0,61 sur n ≥ 50 remplie ; l'acceptation D189 remplie ; aucune donnée mesurée touchée]. La **cérémonie d'ère Ed25519** est vécue [l'Entrée 550 : la liste prescriptive SOURCES-PRESCRIPTIVES.txt signée à la clé hors-ligne du maître — 30322dff…, la signature PureEdDSA ec778394…, la clé publique ac6be798… ; la garde au mode signature « VIVANTE » ; l'entrée D279 au registre des décisions ; le mode non-régression prend fin]. Le **corpus v2.3** est né [44 paires DPO TOUTES PROUVÉES au juge — l'atelier réparer v6.1 ; le manifeste vrai]. L'**édition v0.40.0** est mintée [DOI 10.5281/zenodo.24875436 — la requalification d'échelle D278, la courbe du mur à cinq tailles]. Le **notebook RL v3** attend le compute du maître [la matière v2.3 AU CHEMIN — l'écart du SMOKE corrigé à la source]. L'Entrée 553 (la parole du maître « run geste terminé, preuves dans /archive/test du drive ») reçoit LE RETOUR DU GESTE MACHINE : **LE GESTE 1 VÉCU À LA MACHINE DU MAÎTRE** [le kit 0-clic au WSL 23,5 Gio, le mur virtuel 22,0 Gio : LES DIX PAIRES INCOMPLETE (sans verdict) au budget prescrit 600 s — 0/10, LA CONTRAINTE CHANGE (le bac mourait à la mémoire, la machine vit encore au budget — le temps tranche avant le mur), LA COMPOSITION N'A PAS COURU — LA FRONTIÈRE GAGNE SON POINT, publié tel quel (la doctrine v0.39.0) ; les empreintes 12/12 VERT, le kit 17/17, les paires == le dépôt 10/10 ; les preuves au /archive/test + à l'atelier geste1 du dépôt, PREUVES-STATUTS.json à la clé decomposition_v3e]. L'ENTRÉE LIT AUSSI LE DÉPÔT RL DE LA CELLULE 8 [cellule 8.txt au /instructions : la matière v2.3 ARRIVA (44 paires prouvées au juge — la route de la 548 vérifiée par le run même) PUIS le run buta à l'OOM [logprob_sequence, le forward pleine séquence avec gradients] — le remède nommé : le notebook v4 à la commande du maître].
 
-## LA SUITE AU MAÎTRE (la liste courante — portée par la 552)
+## LA SUITE AU MAÎTRE (la liste courante — portée par la 553)
 
-1. **LA RE-SIGNATURE** [le kit v110 à la racine du coffre — a-emporter/ à la machine hors ligne, LA CLÉ D'ÈRE DE LA 550 ressert (jamais une neuve), seuls .sig et .pub.pem reviennent, le zip au /archive/test].
-2. **LE GESTE MACHINE 0 CLIC** [TRIADE_kit_geste1_machine_0clic_v100.zip au /livrables — GESTE1-0CLIC.exe : les dix paires puis la composition courent seuls ; si le WSL voit moins que l'hôte, le .wslconfig nommé par le moteur ; le zip des preuves au /archive/test].
+1. **LA RE-SIGNATURE** [le kit v110 à la racine du coffre — a-emporter/ à la machine hors ligne, LA CLÉ D'ÈRE DE LA 550 ressert (jamais une neuve), seuls .sig et .pub.pem reviennent, le zip au /archive/test — la boucle referme l'écart SOURCE-NON-PRESCRIPTIVE au dépôt].
+2. **Le notebook RL v4** [le remède de l'OOM nommé au chantier 1 : le backward PAR ÉCHANTILLON, la mémoire bornée à UN forward — à la commande du maître] puis le rerun [la graine 20261206, les quatre gardes, l'éval avant/après au MÊME juge, la pièce au /test].
 3. **Le minting de l'édition suivante** [la déclaration N=2 et le κ aux registres].
-4. **Le run RL au compute** [le notebook v3, la graine 20261206, les quatre gardes, l'éval avant/après au MÊME juge, la pièce au /test].
+4. **La vague suivante** [instructions.txt au /instructions — l'analyse de la v0.39.0, à la commande du maître].
 5. **Les gestes matériels 2 à 6** [le RV64 physique fence.i ; le compteur NV au silicium ; dudect n ≥ 10 par N ∈ {60, 200, 400} sur ≥ 2 machines ; la bascule concurrente métal nu ; la loupe T0→T7+S0 à la 3ᵉ machine].
 
 *(le détail à jour des chantiers : CHANTIERS-EN-COURS.md)*
 
-## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 552)
+## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 553)
 
 - **Entrée 535** — 06/12/2026, la session de la frontière — LA COMMANDE DU MAÎTRE « VOIE 3 PUIS ON COMMENCE LES PROMPTS DE LA VAGUE 35 » EXÉCUTÉE : L'ÉDITION DE LA FRON…
 - **Entrée 536** — 06/12/2026 au matin, le contrôle prévu de la campagne murs formels — 01:45 +08:00 — LA CLÔTURE DU CONTRÔLE DE L'ENTRÉE 534 : LE RUN 83,5 GO TERMINÉ E…
@@ -35,9 +35,10 @@ Le registre porte **N=2 DÉCLARÉ** [le κ = +0,7971 à n = 52 — le réplicate
 - **Entrée 549** — LA DÉCLARATION N=2 AU REGISTRE VÉCUE : LA LEVÉE OFFICIELLE N=1 → N=2 (le geste du maître, à sa commande « fais la déclaration N=2 au registre », le 0…
 - **Entrée 550** — LA CÉRÉMONIE D'ÈRE ED25519 VÉCUE : LA LISTE PRESCRIPTIVE SIGNÉE À LA CLÉ HORS-LIGNE DU MAÎTRE, LE MODE NON-RÉGRESSION PREND FIN (la dette nommée à la…
 - **551** — LES FICHIERS DE REPRISE PORTÉS À L'ÉTAT 550 + LES TROIS OUTILS DE REPRISE RAPIDE NÉS : CHANTIERS-EN-COURS.md · WORKLOG-SYNTHESE.md · REGISTRE-GROS-FICHIERS.md — le différé de la 550 levé à la commande du maître, les miroirs recoupés (le dépôt == le coffre racine ; le miroir Drive porté ; Zenodo/HF au registre des gros fichiers).
+- **553** — LE RETOUR DU GESTE MACHINE REÇU ET VÉRIFIÉ : les dix paires INCOMPLETE au temps [0/10 au budget 600 s, la machine 23,5 Gio — la contrainte change : le bac mourait à la mémoire, la machine vit encore au budget], la composition ne court pas — LA FRONTIÈRE GAGNE SON POINT publié tel quel ; + le dépôt RL de la cellule 8 lu [la matière v2.3 arrivée 44 paires, l'OOM nommé, le remède v4].
 - **552** — LA RE-SIGNATURE PRÉPARÉE + L'EXE 0 CLIC DU GESTE MACHINE LIVRÉ : la liste régénérée [110 sources, seule REPRISE recalée, 4322ffca…] au kit v110 [coffre racine — l'exe RESIGNER-1CLIC + la garde de lignée : une clé neuve REFUSÉE nommément, prouvé au bac code 7] ; le kit geste1 0-clic au /livrables [GESTE1-0CLIC.exe, la chaîne se bâtit seule, le mur éprouvé aux deux signatures au bac, la faute latente du lecteur W33 corrigée].
 
-## L'INDEX DES ENTRÉES (298 → 552, parsé mécaniquement du worklog)
+## L'INDEX DES ENTRÉES (298 → 553, parsé mécaniquement du worklog)
 
 *(l'index des en-têtes ; les numéros manquants vivent au corps des sections composites — une session consignant parfois plusieurs Entrées sous un même chapeau)*
 
@@ -238,7 +239,8 @@ Le registre porte **N=2 DÉCLARÉ** [le κ = +0,7971 à n = 52 — le réplicate
 - **548** — LE RUN RL SMOKE DU MAÎTRE REÇU : L'ÉCART NOMMÉ DE LA CELLULE 8, LA CAUSE TROUVÉE À LA ROUTE (l'atelier réparer v6.…
 - **549** — LA DÉCLARATION N=2 AU REGISTRE VÉCUE : LA LEVÉE OFFICIELLE N=1 → N=2 (le geste du maître, à sa commande « fais la …
 - **552** — LA RE-SIGNATURE PRÉPARÉE + L'EXE 0 CLIC DU GESTE MACHINE LIVRÉ : la liste régénérée au kit v110 (la clé d'ère de la 550 ressert…
-- **550** — LA CÉRÉMONIE D'ÈRE ED25519 VÉCUE : LA LISTE PRESCRIPTIVE SIGNÉE À LA CLÉ HORS-LIGNE DU MAÎTRE, LE MODE NON-RÉGRESS…
+- **550** — LA CÉRÉMONIE D'ÈRE ED25519 VÉCUE : LA LISTE PRESCRIPTIVE SIGNÉE À LA CLÉ HORS-LIGNE DU MAÎTRE, LE MODE NON-RÉGRESS
+- **553** — LE RETOUR DU GESTE MACHINE REÇU ET VÉRIFIÉ : LES DIX PAIRES INCOMPLÈTES AU TEMPS, LA COMPOSITION NE COURT PAS — LA FRONTIÈRE GAGNE SON POINT À LA MACHINE DU MAÎTRE (la 553 — le dépôt RL de la cellule 8 lu : la matière v2.3 arrivée, l'OOM nommé, le remède v4).…
 
 ## L'HISTOIRE ANCIENNE (avant l'Entrée 298 — l'ère Task ID)
 

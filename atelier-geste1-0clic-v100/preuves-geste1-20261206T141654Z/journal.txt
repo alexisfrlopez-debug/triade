@@ -1,0 +1,32 @@
+[2026-12-06T14:16:54Z] LE CONSTAT D'ABORD (fail-closed — jamais courir un kit vérolé).
+[2026-12-06T14:16:54Z] [VERT] le kit recoupé — les modèles sont ceux du dépôt.
+[2026-12-06T14:16:54Z] L'EMPRISE : 23.5 Gio visibles au WSL · l'hôte Windows : MUETTE (l'interop WSL/Windows indisponible — nommé, jamais habillé) · Linux 6.18.58.1-microsoft-standard-WSL2 · glibc 2.43.
+[2026-12-06T14:16:54Z] LE MUR VIRTUEL : ulimit -v = 23040092 Kio (22.0 Gio = 23.5 − 1.5) — la jauge physique n'atteindra PAS 100 %, c'est voulu.
+[2026-12-06T14:16:54Z] LA CHAÎNE (espace utilisateur, zéro sudo — la procédure du bac § 3.5).
+[2026-12-06T14:16:54Z]   tamarin au poste : tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Si
+[2026-12-06T14:16:54Z]   maude au poste : 3.5.1
+[2026-12-06T14:16:54Z] les modèles recopiés au travail (/home/alek/triade-geste1-20261206T141654Z/modele) — empreintes au scellé.
+[2026-12-06T14:16:54Z] LES DIX PAIRES — budget 600s chacune (l'ordre du CONSIGNE)
+[2026-12-06T14:16:54Z] [RUN] paire-12 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T14:26:55Z]   paire 12 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.637s)
+[2026-12-06T14:26:55Z] [RUN] paire-13 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T14:36:56Z]   paire 13 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.666s)
+[2026-12-06T14:36:56Z] [RUN] paire-14 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T14:46:56Z]   paire 14 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.617s)
+[2026-12-06T14:46:56Z] [RUN] paire-15 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T14:56:57Z]   paire 15 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.623s)
+[2026-12-06T14:56:57Z] [RUN] paire-23 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:06:57Z]   paire 23 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.606s)
+[2026-12-06T15:06:57Z] [RUN] paire-24 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:16:58Z]   paire 24 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.597s)
+[2026-12-06T15:16:58Z] [RUN] paire-25 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:26:59Z]   paire 25 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.623s)
+[2026-12-06T15:26:59Z] [RUN] paire-34 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:36:59Z]   paire 34 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.597s)
+[2026-12-06T15:36:59Z] [RUN] paire-35 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:47:00Z]   paire 35 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.583s)
+[2026-12-06T15:47:00Z] [RUN] paire-45 — budget 600s — mur virtuel 22.0 Gio
+[2026-12-06T15:57:00Z]   paire 45 : INCOMPLETE (sans verdict) (exit TIMEOUT, 600.63s)
+[2026-12-06T15:57:00Z] LES DIX N'ONT PAS TOUTES VÉRIFIÉ (0/10) — LA COMPOSITION NE COURT PAS :
+[2026-12-06T15:57:00Z]   la frontière gagne son point — publié tel quel (la doctrine v0.39.0).
+[2026-12-06T15:57:00Z] LE SCELLÉ : les sorties brutes + le journal + les empreintes + la synthèse.
