@@ -1,0 +1,173 @@
+{
+  "schema": "TRIADE-ARBITRAGE-v2.2",
+  "horodatage": "2026-12-06 01:48:27",
+  "regle": "DPO : la paire n'entre que si son chosen est PROUVÉ 5.0/5.0 à la chaîne au rejeu et son rejected refusé ; SFT : la cible VERT n'entre que si prouvée à la chaîne (les v3/v4 le sont par construction — les campagnes les ont jugés) ; fail-closed : sans preuve, pas de cible",
+  "entrees": {
+    "corpus_v21": {
+      "train.jsonl": "c6f416cf26669e95aad9408ed138373c4b3533d592a9259518a7201c0e5406e7",
+      "dev.jsonl": "38da09a358cef7087efb84fc8aff963e6e49e75f70e4065f3f769c46eaa37930",
+      "test.jsonl": "9c6ce7db17be910cf1f2ced49bf767577e579e12b85891c8a94ceff08fc7a3eb",
+      "permissif-ccby.jsonl": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "sonde-contamination.json": "a170d9e23ef090ce1f4a07be6837c2c3798de4f46fd642e6fbeec7e6eeaeee07",
+      "dpo-paires.jsonl": "15ac6408a7822d0935feaa93865aed0d3c4ee06c83cf2c5c7bb2135fdf3eba2a"
+    },
+    "journaux": [
+      {
+        "fichier": "journal-paires-jouees.jsonl",
+        "sha256": "ee628f8d6c68960d291805914ae28fdde1c0b9205d6ba0c33a4d749a02981a41",
+        "lignes": 96
+      },
+      {
+        "fichier": "journal-orphelins-v6.jsonl",
+        "sha256": "a6919fc37cadb767a0886b76995cec2e88745b0e3f2c1da8f562d202df14d58b",
+        "lignes": 2
+      }
+    ],
+    "ecarts_livraison_v21": [
+      {
+        "fichier": "permissif-ccby.jsonl",
+        "manifeste": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+        "livre": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "note": "la pièce livrée (Git et Zenodo à l'identique) ne porte pas l'empreinte du MANIFESTE v2.1 — L'ÉCART DE LA LIVRAISON, copiée TELLE QUELLE, jamais maquillée"
+      },
+      {
+        "fichier": "sonde-contamination.json",
+        "manifeste": "a170d9e23ef090ce1f4a07be6837c2c3798de4f46fd642e6fbeec7e6eeaeee07",
+        "livre": "a483c08394a362944080aba8d44887c429cac6063008560a94c7aaa253b2d2c0",
+        "note": "la pièce livrée (Git et Zenodo à l'identique) ne porte pas l'empreinte du MANIFESTE v2.1 — L'ÉCART DE LA LIVRAISON, copiée TELLE QUELLE, jamais maquillée"
+      }
+    ]
+  },
+  "dpo": {
+    "gardees": 32,
+    "ecartees": [
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t0",
+        "triple_refus": "ajouter-v3-i26111702-t0",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'and r14, 0xfffffff0'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t0",
+        "triple_refus": "ajouter-v3-i26111702-t1",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'and r14, 0xfffffff0'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t0",
+        "triple_refus": "ajouter-v3-i26111702-t2",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'and r14, 0xfffffff0'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t0",
+        "triple_refus": "ajouter-v3-i26111702-t3",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'and r14, 0xfffffff0'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t1",
+        "triple_refus": "ajouter-v3-i26111702-t0",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov qword ptr [rbx + 0x48], r13d'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t1",
+        "triple_refus": "ajouter-v3-i26111702-t1",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov qword ptr [rbx + 0x48], r13d'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t1",
+        "triple_refus": "ajouter-v3-i26111702-t2",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov qword ptr [rbx + 0x48], r13d'"
+      },
+      {
+        "contrat": "loupe-11",
+        "triple_vert": "ajouter-v6-i26111702-t1",
+        "triple_refus": "ajouter-v3-i26111702-t3",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov qword ptr [rbx + 0x48], r13d'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v3-i26111704-t0",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v3-i26111704-t1",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v3-i26111704-t2",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v3-i26111704-t3",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v4-i26111704-t0",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v4-i26111704-t1",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v4-i26111704-t2",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      },
+      {
+        "contrat": "loupe-12",
+        "triple_vert": "ajouter-v6-i26111704-t0",
+        "triple_refus": "ajouter-v4-i26111704-t3",
+        "cause": "chosen refusé à la chaîne : HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      }
+    ]
+  },
+  "sft": {
+    "cibles_v6_gardees": [
+      "ajouter-v6-i26111705-t0",
+      "ajouter-v6-i26111702-t2",
+      "ajouter-v6-i26111704-t1",
+      "ajouter-v6-i26111710-t0"
+    ],
+    "cibles_v6_ecartees": [
+      {
+        "triple": "ajouter-v6-i26111702-t0",
+        "bloc": "loupe-11-defilement",
+        "cause": "HORS-FORMAT: ligne inassemblable : 'and r14, 0xfffffff0'"
+      },
+      {
+        "triple": "ajouter-v6-i26111702-t1",
+        "bloc": "loupe-11-defilement",
+        "cause": "HORS-FORMAT: ligne inassemblable : 'mov qword ptr [rbx + 0x48], r13d'"
+      },
+      {
+        "triple": "ajouter-v6-i26111704-t0",
+        "bloc": "loupe-12-aller",
+        "cause": "HORS-FORMAT: ligne inassemblable : 'mov r12, byte ptr [rsp + 0x38]'"
+      }
+    ]
+  },
+  "controles": {
+    "canari": "présent 1/1 au TRAIN gardé",
+    "etancheite": "groupes-de-contrat TRAIN ∩ TEST : VIDE",
+    "porteurs": "{'loupe-05': 8, 'loupe-11': 8, 'loupe-12': 8, 'loupe-18': 8}",
+    "sans_preuve": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "TRIADE-CORPUS-v2.2",
+  "correction": "l arbitrage au rejeu local — seules entrent les paires et cibles PROUVEES a la chaine du juge (16 paires et 3 cibles v6 ecartees)",
+  "graine": 20261126,
+  "proportion_contrats": {
+    "train": 14,
+    "dev": 2,
+    "test": 2
+  },
+  "fichiers": {
+    "train.jsonl": "24fdcfe2ce1b5c06f27e1d7999d5b0228db722c952c9a2d195b17e243bc45b22",
+    "dev.jsonl": "38da09a358cef7087efb84fc8aff963e6e49e75f70e4065f3f769c46eaa37930",
+    "test.jsonl": "9c6ce7db17be910cf1f2ced49bf767577e579e12b85891c8a94ceff08fc7a3eb",
+    "permissif-ccby.jsonl": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "sonde-contamination.json": "a483c08394a362944080aba8d44887c429cac6063008560a94c7aaa253b2d2c0",
+    "dpo-paires.jsonl": "762e408343890a5895555bae69478a2161f694c9b1659d2fc27055032874d0bb"
+  },
+  "lignes": {
+    "train": 124,
+    "dev": 24,
+    "test": 19,
+    "dpo_paires": 32
+  },
+  "vecteur_de_versions": {
+    "protocole": "v0.23.3",
+    "campagnes": [
+      "v3",
+      "v4",
+      "v6"
+    ],
+    "graine": 20261126,
+    "arbitrage": "rejeu local kit v1 (96 membres) + orphelins v6 (2 membres)"
+  },
+  "canari": "UNIQUE au TRAIN (la sonde au /poste)",
+  "paires_dpo": "CHOSEN prouve 5.0/5.0 a la chaine au rejeu / REJECTED prouve refuse — la discrimination pleine, la porte P2 byte-byte (sha256 par membre)",
+  "gaps_nommes": [
+    "l instrument v6 (GBNF) admet des formes que keystone refuse — la reparation a l atelier v6.1",
+    "les 16 paires et 3 cibles v6 ecartees restent recuperables par rejugement (jamais retappees)",
+    "la livraison v2.1 porte permissif-ccby.jsonl VIDE (1 octet) et une sonde-contamination.json hors empreinte du MANIFESTE — l'écart de la livraison, hérité TEL QUEL au v2.2",
+    "la sonde AU POSTE",
+    "le dual-use exclu par construction (aucun binaire intercepteur au corpus)",
+    "les 11 appels de relance v6 et les 60 appels v5 EXCLUS (la doctrine reconduite du v2)",
+    "la campagne v6 constrained-decoding NON COURUE (l instrument livre, l ecart nomme)",
+    "la regeneration des cinq pieces (86d3ushrr A/D/E) attend tectonic + weasyprint"
+  ]
+}
