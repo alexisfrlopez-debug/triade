@@ -1,0 +1,98 @@
+[
+ {
+  "pas": 1,
+  "bloc": "loupe-07-cumul",
+  "r_moy": 0.75,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": -7.0747,
+  "perte_dpo": 0.6931,
+  "t": 879.3,
+  "t_cumule": 879.3,
+  "pic_gio": 11.87
+ },
+ {
+  "pas": 2,
+  "bloc": "loupe-11-defilement",
+  "r_moy": 1.0,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": 0.0,
+  "perte_dpo": 0.5784,
+  "t": 1459.9,
+  "t_cumule": 1459.9,
+  "pic_gio": 11.95
+ },
+ {
+  "pas": 3,
+  "bloc": "loupe-02-lire",
+  "r_moy": 0.75,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": -11.8834,
+  "perte_dpo": 0.4564,
+  "t": 2386.8,
+  "t_cumule": 2386.8,
+  "pic_gio": 11.96
+ },
+ {
+  "pas": 4,
+  "bloc": "loupe-12-aller",
+  "r_moy": 1.75,
+  "r_max": 5.0,
+  "niveaux_verts_max": 5,
+  "perte_rl": -110.9856,
+  "perte_dpo": 0.3639,
+  "t": 3404.5,
+  "t_cumule": 3404.5,
+  "pic_gio": 12.1
+ },
+ {
+  "pas": 5,
+  "bloc": "loupe-03-fermer",
+  "r_moy": 2.0,
+  "r_max": 5.0,
+  "niveaux_verts_max": 5,
+  "perte_rl": -5.6615,
+  "perte_dpo": 0.5208,
+  "t": 4149.3,
+  "t_cumule": 4149.3,
+  "pic_gio": 12.17
+ },
+ {
+  "pas": 6,
+  "bloc": "loupe-10-peinture",
+  "r_moy": 0.5,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": -13.1716,
+  "perte_dpo": 0.488,
+  "t": 5260.3,
+  "t_cumule": 5260.3,
+  "pic_gio": 12.69
+ },
+ {
+  "pas": 7,
+  "bloc": "loupe-09-ecran",
+  "r_moy": 1.0,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": 0.0,
+  "perte_dpo": 0.4862,
+  "t": 5917.3,
+  "t_cumule": 5917.3,
+  "pic_gio": 12.22
+ },
+ {
+  "pas": 8,
+  "bloc": "loupe-17-sauver",
+  "r_moy": 1.0,
+  "r_max": 1.0,
+  "niveaux_verts_max": 1,
+  "perte_rl": 0.0,
+  "perte_dpo": 0.4098,
+  "t": 6507.1,
+  "t_cumule": 6507.1,
+  "pic_gio": 12.22
+ }
+]
