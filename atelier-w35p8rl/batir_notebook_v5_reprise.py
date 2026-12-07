@@ -389,9 +389,9 @@ SORTIES = (_MONTE / "sorties-rl-v1" if _MONTE.is_dir()
            else REPO.parent / "sorties-rl-v1")
 SORTIES.mkdir(parents=True, exist_ok=True)
 print(f"[sorties] {SORTIES} — "
-      ("AU DRIVE MONTÉ : les points de reprise SURVIVENT aux sessions"
-       if _MONTE.is_dir() and SORTIES == _MONTE / "sorties-rl-v1"
-       else "ÉPHÉMÈRES : monter le Drive (ou copier le dossier) pour la reprise"))
+      + ("AU DRIVE MONTÉ : les points de reprise SURVIVENT aux sessions"
+         if _MONTE.is_dir() and SORTIES == _MONTE / "sorties-rl-v1"
+         else "ÉPHÉMÈRES : monter le Drive (ou copier le dossier) pour la reprise"))
 
 EMPREINTES_AVANT = {j: sha(REPO / j) for j in JUGES}
 ep_loupe, n_loupe = empreinte_arbre(REPO / "loupe")
