@@ -16,7 +16,9 @@ Le **run RL au compute du maître** vit sa DEUXIÈME itération de remède : le 
 
 *(le détail à jour des chantiers : CHANTIERS-EN-COURS.md)*
 
-## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 557)
+## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 558)
+
+- **Entrée 558** — 07/12/2026 au soir, la suite de la 557 : L'ID « /livrables » NOMMÉ — l'ID consigné à la 556 était LE FICHIER notebook v3, jamais le dossier [HttpError 403 parentNotAFolder] — le remède vécu : le dossier résolu PAR NOM, la pièce corrigée PORTÉE au vrai dossier [58 176 o, ad656dca…], le recoup VERT [le coffre porte la pièce corrigée]…
 
 - **Entrée 557** — 07/12/2026 au soir, la parole du maître « déjà une erreur sur le notebook au lancement » + « vérifie s'il n'y en a pas d'autres » : LA PÊCHE AU LANCEMENT — le TypeError « 'str' object is not callable » à la ligne 36 de la cellule 8 [le '+' manquant au print des sorties] — le v5 CORRIGÉ ET RELIVRÉ [58 176 o, ad656dca… ; une seule cellule touchée, aucun chiffre de la loi touché] ; la garde de syntaxe scan_syntaxe_notebooks.py née à l'atelier : UNE SEULE erreur de cette famille aux SIX notebooks, v1/v2/v3/v4 propres — l'épreuve mécanique est une transposition, jamais les cellules mêmes : la cause nommée, la garde courue avant toute livraison à venir…
 
@@ -45,7 +47,7 @@ Le **run RL au compute du maître** vit sa DEUXIÈME itération de remède : le 
 
 - **Entrée 555** — 07/12/2026, la parole « fichier signé dans /archive/test du drive » — LA RE-SIGNATURE VÉCUE : le retour du maître vérifié [les deux pièces au /archive/test, le retour minimal], la signature « Signature Verified Successfully » à la clé d'ère de la 550 (la lignée), le commit LISTE + SIGNATURE ENSEMBLE — l'écart 543-552 soldé, le cycle neuf nommé (REPRISE aux blocs 554-555), D280, le PV + le zip composés par le moteur public au retour…
 
-## L'INDEX DES ENTRÉES (298 → 557, parsé mécaniquement du worklog)
+## L'INDEX DES ENTRÉES (298 → 558, parsé mécaniquement du worklog)
 
 *(l'index des en-têtes ; les numéros manquants vivent au corps des sections composites — une session consignant parfois plusieurs Entrées sous un même chapeau)*
 
@@ -253,6 +255,7 @@ Le **run RL au compute du maître** vit sa DEUXIÈME itération de remède : le 
 - **556** — le run v4 trop long pour une session et l'OOM de fragmentation : la v5 de la reprise par points bâtie et éprouvée six fois verte (la reprise exacte bit pour bit, le pas rejoué, le cache, le lavage) + la re-signature consolidée à la 555
 - **555** — LA RE-SIGNATURE VÉCUE : LE RETOUR DU MAÎTRE VÉRIFIÉ À LA CLÉ D'ÈRE, LE COMMIT LISTE + SIGNATURE ENSEMBLE — L'ÉCART 543-552 SOLDÉ, LE CYCLE NEUF NOMMÉ (D280)…
 - **557** — la pêche au lancement : le '+' manquant au print de la cellule 8 du v5 — une seule erreur de la famille aux six notebooks, le v5 corrigé et relivré, la garde de syntaxe née à l'atelier
+- **558** — l'ID « /livrables » nommé : l'ID de la 556 était le fichier v3, jamais le dossier — le dossier résolu par nom, la pièce corrigée portée au coffre, le recoup vert
 
 ## L'HISTOIRE ANCIENNE (avant l'Entrée 298 — l'ère Task ID)
 
