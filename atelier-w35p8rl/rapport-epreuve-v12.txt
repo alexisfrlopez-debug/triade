@@ -28,3 +28,32 @@ L'ÉPREUVE CINQ FOIS VERTE — la valeur et les gradients EXACTS (A, B, B2, B3 :
 [P3] les logits du modèle posé contre le modèle vierge (les mêmes poids) : écart max 2.09e-07
 [P4] le gradient : la perte 3.313982 vs 3.313979 (écart 2.38e-06) ; le gradient max 3.05e-05
 [P] LA POSE QUATRE FOIS VERTE — le registre 5.x PRIS, le dispatch COMPTÉ, les logits à l'ulpe, le gradient à l'ulpe : la pièce peut être posée au Colab telle quelle
+
+
+L'ADDENDUM 570 — LE HARNAIS REMIS (08/12 à la nuit, la suite de la 569 — le crash du bac
+Colab lu, le contrat 5.x nommé contre le harnais, le remède posé, re-éprouvé aux DEUX
+contrats et consigné)
+la pièce : 74f0ac03200c86c0872f22059a18e2ceeaf2ee81641a337638efb88070eef3f4 (140,754 octets, 25 cellules, la 16 seule touchée — torch 2.15.0+cpu au bac)
+[le fait]   le bac Colab du maître (T4, transformers 5.x) : l'auto-test v11 EXACT (écart
+            0,00e+00 ; gradients 2,98e-08) ; la sonde NOMMA l'éléphant (flash REFUSÉ ·
+            efficace-mémoire REFUSÉ · le math PRIS au bf16 — sm 7,5) ; la garde VIVANTE
+            (28 appels au micro-forward) — puis le crash à la ligne 378 : « The size of
+            tensor a (4) must match the size of tensor b (96) at non-singleton
+            dimension 2 »
+[le mal]    LE CONTRAT 5.x CONTRE LE HARNAIS : la voie paliers REND [B, L, H, D] à la
+            5.x (la transposition conditionnelle _V12_TRANSPOSE, posée à la 569 pour le
+            dispatch du module) — l'auto-test de la cellule 16 appelait la voie et buvait
+            sa sortie au [B, H, L, D] du bac : _pal [1, 96, 4, 32] contre _do [1, 4, 96, 32]
+            — le 4 = les TÊTES, le 96 = les positions, l'écart nommé à la dimension 2 ;
+            la faute de la 569 : le contrat fut posé au dispatch et prouvé à la pose (P3,
+            2,09e-07), jamais porté au HARNAIS de l'auto-test
+[le remède] DEUX insertions à la cellule 16, le harnais SEUL (les sous-tests A fp32 et
+            B bf16) : la sortie REMISE au [B, H, L, D] du bac quand _V12_TRANSPOSE — la
+            doctrine, _AttentionPaliers, la loi : INTACTES (la diff = 4 lignes nommées)
+[A/crash]    le harnais d'origine au contrat 5.x simulé : le crash du Colab REPRODUIT au bac — « The size of tensor a (4) must match the size of tensor b (96) at non-singleton dimension 2 » — l'identité même du bac du maître
+[B/remède]   le harnais REMIS au contrat 5.x (celui du Colab) : la valeur littérale -2.74924469 vs paliers -2.74922180 (écart max 4.17e-07) ; dq·dk·dv max 1.43e-06 ; le bf16 vécu : la valeur 1.17e-02, le gradient 2.34e-02 — la mémoire à moitié EXACTE
+[C/remède]   le harnais REMIS au contrat 4.x : la valeur littérale -2.74924469 vs paliers -2.74922180 (écart max 4.17e-07) ; dq·dk·dv max 1.43e-06 ; le bf16 vécu : la valeur 1.17e-02, le gradient 2.34e-02 — la pièce court à l'UN comme à l'autre convention
+[D/câblage] VERT : 25 cellules, 24 byte-identiques à la pièce d'avant, la 16 seule touchée (1 cellule) ; la diff = les 4 lignes nommées ; ast.parse VERT ; MODE_EXACT_ATTENTION = False ; LE_PALIER = [512] ; PAS=240 · K=4 · lr=2e-5 · beta=0,1 · la graine 20261206 INTACTS
+LE VERDICT : le crash était au HARNAIS de l'épreuve, jamais à la doctrine — le remède
+est 4 lignes, la valeur et les gradients EXACTS aux DEUX contrats (5.x transposé,
+4.x droit), le câblage et la loi intacts — la pièce re-lançable au Colab telle quelle.
