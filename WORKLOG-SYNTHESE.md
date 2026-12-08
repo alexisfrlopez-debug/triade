@@ -2,17 +2,19 @@
 
 *(la vue de reprise rapide du worklog.md — né à l'Entrée 551 le 06/12/2026 à la commande du maître « idem pour le worklog » ; le worklog INTÉGRAL demeure LA SOURCE DE VÉRITÉ [~2,1 Mo, à la racine du dépôt, du coffre et du miroir] — le présent fichier est un DÉRIVÉ à régénérer à chaque session : l'état en un paragraphe, la suite courante, les entrées récentes condensées, l'index mécanique des Entrées, les repères de l'histoire ancienne)*
 
-## OÙ EN EST LE PROJET (l'Entrée 565, le 08/12/2026 au matin)
+## OÙ EN EST LE PROJET (l'Entrée 566, le 08/12/2026 au matin)
 
-Le **run v8 est MORT AU PAS 9** — la sortie collée par le maître : l'OOM à l'essai 2/2 (le `raise` du code : l'exception affichée au Colab ne peut être qu'une non-captée). LE MUR NOMMÉ : la paire du pas 9 (paire_idx 8 : loupe-11 v6.1, prompt 11 538 + LE REJETÉ 7 816 caractères — la plus lourde des 44, la même qui tua le v4 au même pas) refuse le morceau de tête de 150 Mio [256 tokens × 152 000 vocab × 4 o] à 17 Mio près [14,14 Gio alloués, 133,81 Mio libres + 151,73 Mio fragmentés] — le lavage d'essai 1 rend trop peu, l'essai 2 rejoue les mêmes tirages au même mur. **LE REMÈDE v9 LIVRÉ AU /livrables** [97 359 o, sha256 06a24fd1… — LA RÉFÉRENCE : LE MORCEAU ÉLASTIQUE à la cellule des outils — sur OOM le morceau de logprob_sequence SE DIVISE (256 → 128 → 64 → 32, le cache lavé), LA VALEUR EXACTE (le log_softmax est PAR POSITION ; l'ordre des additions oscille d'un ulp — mesuré 1,2e-4, nommé) ; 22/25 cellules byte-identiques au v8, aucun chiffre de la loi touché ; l'épreuve QUATRE FOIS VERTE (la syntaxe 0 problème · la valeur bit pour bit à même morceau · le gradient bit pour bit · le demi-morceau vécu au faux OOM injecté) ; les murs à venir (paires 16-21, pas 17-22) couverts aussi]. Le point DU PAS 8 demeure intact au dossier des sorties, l'éval avant SAUVÉE (la 564) — la relance du v9 reprend au pas 9 sans rien rejouer. L'histoire d'antan demeure : la dette documentaire éteinte à la 564 (les addenda intégrés, les registres portés) ; les Entrées 561-563 (le v7 du Drive au jeton, le jeton de relais renouvelé, le v8 du jeton téléversé) ; le dossier de reprise de la 560 ; la v6 de la 559 ; la v5 de la 556-557 ; le v4 mort à CE MÊME PAS 9 (la même paire). La re-signature VÉCUE à la 555. N=2 DÉCLARÉ [κ = +0,7971 à n = 52] ; l'édition courante v0.40.0 [DOI 10.5281/zenodo.24875436] ; le corpus v2.3 [44 paires prouvées au juge].
+Le maître colla DE NOUVEAU la sortie du run au chat — **LA MÊME VAGUE que la 565** [la reprise au pas 8 (l'horloge cumulée 6 519 s), la matière v2.3 aux 44 paires, la garde 2 verte, l'OOM du pas 9 à l'essai 1/2, le traceback OutOfMemoryError] : **LA RELANCE DU MATIN (07:08Z) FUT LE v8 ENCORE, MORTE AU MÊME MUR** [la preuve au traceback même : la boucle « for … morceau » du v8 — le v9 porte « while … m » divisé ; AUCUNE ligne « [RL/morceau] » : l'élastique n'engagea jamais ; la sonde double : les poussées d'ouverture au dossier [07:08:34/07:08:35Z], eval-avant rechargée, MAIS etat.pt + journal muets — AUCUN point du pas 9]. Le mur du pas 9 est DÉTERMINISTE — le v8 y meurt TOUJOURS (DEUX fois prouvé) ; **LE v9 DU MORCEAU ÉLASTIQUE DEMEURE LA PIÈCE À LANCER** [97 359 o, 06a24fd1…, au /livrables : sur OOM le morceau se divise (256 → 128 → 64 → 32, le cache lavé), la valeur exacte — la ligne « [RL/morceau] … DEMI » sera LA SIGNATURE du v9 vivant]. Le vault fut VÉRIFIÉ à l'état 565 avant la présente [les huit écrits des miroirs recoupés au md5, le git HEAD au même état, le /instructions relu — rien de neuf] ; les registres portés à la 566 [worklog · OU-TROUVER · CHANTIERS · la présente synthèse] ; **LA DETTE REPRISE_PROJET.md ÉTEINTE** [le bloc d'état porté de la 560 à la 566]. L'histoire d'antan demeure : la 564 (la dette documentaire éteinte, la vigie ouverte, l'éval avant sauvée) ; la 565 (l'OOM tua le v8, le v9 livré) ; les 561-563 (le v7, le jeton renouvelé, le v8 téléversé) ; la 560 (le dossier de reprise) ; la v5 de la 556-557. N=2 DÉCLARÉ [κ = +0,7971 à n = 52] ; l'édition courante v0.40.0 [DOI 10.5281/zenodo.24875436] ; le corpus v2.3 [44 paires prouvées au juge].
 
-## LA SUITE AU MAÎTRE (la liste courante — portée par la 565)
+## LA SUITE AU MAÎTRE (la liste courante — portée par la 566)
 
-1. **Relancer le run au v9** [ouvrir le v9 du /livrables [97 359 o, 06a24fd1…] : JETON_DRIVE = "UPLOAD" → le sélecteur → oauth_token_relais.json (Reprise/Tokens du coffre) — le point du pas 8 rapatrié, l'éval avant RECHARGÉE (jamais rejouée), le run REPRIS au pas 9 : le morceau élastique franchit le mur ; LE v8 NE DOIT PLUS ÊTRE RELANCÉ (il y meurt de façon déterministe)].
+1. **Lancer le run au v9 — CETTE FOIS** [ouvrir LE v9 du /livrables [97 359 o, 06a24fd1…] : JETON_DRIVE = "UPLOAD" → le sélecteur → oauth_token_relais.json (Reprise/Tokens du coffre) — le point du pas 8 rapatrié, l'éval avant RECHARGÉE (jamais rejouée), le run REPRIS au pas 9 : le morceau élastique franchit le mur [« [RL/morceau] OOM — le morceau 256 DEMI à 128… » s'imprimera] ; LE v8 NE DOIT PLUS ÊTRE RELANCÉ — il est mort DEUX fois au même mur].
 2. **Au run fini (240 pas)** : l'analyse au squelette du bac [scripts/analyser_run_rl.py — la table par pas, l'AVANT → APRÈS] ; l'adapter + le rapport au /test ; le labo consigne.
 3. Le minting de l'édition suivante [N=2 + le κ aux registres] ; la vague suivante [instructions.txt] ; les gestes matériels 2 à 6.
 
-## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 565)
+## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 566)
+
+- **Entrée 566** — 08/12/2026 au matin, la suite de la 565 : la vague répétée — la relance du 07:08Z fut le v8 (morte au même mur du pas 9 : le traceback porte la boucle du v8, aucune ligne « [RL/morceau] ») ; le vault vérifié à l'état 565, les registres portés à la 566, la dette REPRISE_PROJET.md éteinte…
 
 - **Entrée 565** — 08/12/2026 au matin, la suite de la 564 : l'OOM du pas 9 tua le run v8 (la paire au rejeté de 7 816 caractères, l'essai 2 au même mur, le `raise`) — LE v9 DU MORCEAU ÉLASTIQUE bâti, éprouvé quatre fois verte, livré au /livrables [97 359 o, 06a24fd1…]…
 
@@ -59,7 +61,7 @@ Le **run v8 est MORT AU PAS 9** — la sortie collée par le maître : l'OOM à 
 
 - **Entrée 560** — 07/12/2026 au soir, la parole du maître « je t'ai mis un fichier de sauvegarde des pas du run RL dans le dossier /livrables » + « crée le dossier de reprise sur le drive afin que le prochain run puisse redémarrer sur ce point de sauvegarde » — LE DOSSIER DE REPRISE AU COFFRE : la pièce du maître [121 393 979 o, 8517bcb8…] LUE ET VÉRIFIÉE [version 5, pas_fait 8 → LE v6 REPREND AU PAS 9/240, t_cumule 6 518,7 s, le LoRA + l'optimiseur + les quatre RNG + le journal des 8 pas], TOUT PORTÉ PAR LE RELAIS OAUTH [le maître propriétaire — le compte de service ne crée plus de gros fichiers : 403 nommé], Triade/sorties-rl-v1/ [reprise-rl/etat.pt + journal-rl.json + LISEZMOI du geste unique], LE RECOUP À L'EMPREINTE, l'original intact au /livrables…
 
-## L'INDEX DES ENTRÉES (298 → 565, parsé mécaniquement du worklog)
+## L'INDEX DES ENTRÉES (298 → 566, parsé mécaniquement du worklog)
 
 *(l'index des en-têtes ; les numéros manquants vivent au corps des sections composites — une session consignant parfois plusieurs Entrées sous un même chapeau)*
 
@@ -277,6 +279,8 @@ Le **run v8 est MORT AU PAS 9** — la sortie collée par le maître : l'OOM à 
 - **564** — la dette documentaire éteinte (les addenda intégrés, les fichiers portés, le push git) + la vigie du run v8 (l'écart du miroir nommé, le squelette d'analyse posé)…
 
 - **565** — l'OOM du pas 9 tua le run v8 (la paire au rejeté de 7 816 caractères) : LE v9 du morceau élastique bâti, éprouvé et livré (256 → 128 → 64 → 32 sur OOM, la valeur exacte)…
+
+- **566** — la vague répétée : la relance du 07:08Z fut le v8, morte au même mur (le traceback à l'appui) — le v9 demeure la pièce à lancer ; le vault vérifié à l'état 565, les registres portés, la dette REPRISE_PROJET.md éteinte…
 
 ## L'HISTOIRE ANCIENNE (avant l'Entrée 298 — l'ère Task ID)
 
