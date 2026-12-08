@@ -2,17 +2,17 @@
 
 *(la vue de reprise rapide du worklog.md — né à l'Entrée 551 le 06/12/2026 à la commande du maître « idem pour le worklog » ; le worklog INTÉGRAL demeure LA SOURCE DE VÉRITÉ [~2,1 Mo, à la racine du dépôt, du coffre et du miroir] — le présent fichier est un DÉRIVÉ à régénérer à chaque session : l'état en un paragraphe, la suite courante, les entrées récentes condensées, l'index mécanique des Entrées, les repères de l'histoire ancienne)*
 
-## OÙ EN EST LE PROJET (l'Entrée 567, le 08/12/2026 au matin)
+## OÙ EN EST LE PROJET (l'Entrée 568, le 08/12/2026 à la mi-journée)
 
-Le maître répondit « c'est pourtant bien la v9 que j'ai lancé (voir capture d'écran) » — LA CAPTURE LUE : **LE MAÎTRE AVAIT RAISON** [la ligne « [RL/morceau] OOM — le morceau 256 DEMI à 128 » s'imprima : LA SIGNATURE du v9 vivant ; la 566 se trompait — le traceback « for … morceau » collé vit AUSSI au v9, la ligne de signature ne figurait pas au collage]. **LE SECOND MUR NOMMÉ** : le premier mur (la tête log_softmax) FRANCHI [le morceau demi] ; l'essai 1/2 tripa la garde du pas [un OOM hors de la tête] ; le REJEU (essai 2/2) MOURUT AU PREFILL de generer — **lp/terme tenaient le graphe de la passe manquée** [des Gio d'états vivants, inatteignables au lavage]. **LE v10 DE L'ÉLASTIQUE PARTOUT BÂTI, ÉPROUVÉ CINQ FOIS VERT, LIVRÉ AU /LIVRABLES** [105 734 o, sha256 3057ee6b…, Drive id 1MvXjoQp3bqM2xmTBYwcPQKS4CirzU6pi : le quartet RNG pris/reposé DANS les outils, l'émission élastique (le prefill rejoué à l'identique), le corps élastique (le forward rejoué à l'identique), LE GRAPHE RELÂCHÉ à la garde du pas (lp/terme posés à None) — cinq cellules touchées, vingt byte-identiques au v9, AUCUN chiffre de la loi touché]. **LES DOUBLONS DE LA VAGUE 566 ÔTÉS** [la 565 deux fois au worklog et à l'OU-TROUVER, la 564 deux fois condensée ici même]. L'histoire d'antan demeure : la 566 (la vague crue v8 — corrigée par la capture) ; la 565 (l'OOM tua le v8, le v9 livré) ; la 564 (la dette documentaire éteinte, la vigie ouverte) ; les 561-563 (le v7, le jeton renouvelé, le v8 téléversé) ; la 560 (le dossier de reprise). N=2 DÉCLARÉ [κ = +0,7971 à n = 52] ; l'édition courante v0.40.0 [DOI 10.5281/zenodo.24875436] ; le corpus v2.3 [44 paires prouvées au juge].
+Le v10 lancé à la 567 mourut au pas 9 — LA CAPTURE COMPLÈTE LUE : **LE SOCLE TENAIT TOUT** [14,22 Gio de tenseurs vivants alloués, 199 Mo seuls lavables, le morceau 32 refusé à 11,81 Mo libres — l'échelle 256→128→64→32 morte-née à chaque palier]. L'autopsie numérique (analyse_oom.py) rend son verdict : le lavage impuissant par construction, l'échelle mathématiquement morte, TRIADE INNOCENTÉ — la question du maître « es-tu sûr que le problème vient du notebook et non de Triade ? » tranchée : LE NOTEBOOK, et LE POSTE NOMMÉ : chaque morceau retenait au graphe son log_softmax fp32 [m, V] (~1,5 Gio à la passe du rejeté de 7 816 caractères). La route de l'optimiseur 8 bits (2,79-5,59 Gio, mais la trajectoire dévierait) écartée au profit de **LA MÉMOIRE À MOITIÉ** : le log_softmax n'est plus retenu — les logits bf16 seuls, le softmax recalculé au backward, la valeur et le gradient EXACTS. LE v11 bâti, éprouvé QUATRE fois vert (valeur 0.00e+00 ; gradient 9.54e-07 sous un quantum bf16 ; retenue 3,99× mesurée ; câblage neuf verts), livré au /livrables — LA PIÈCE À LANCER. Le cliquet du morceau et le journal qui tranche (décès nommé, LECTURE A/B) accompagnent. Aucun chiffre de la loi touché ; le pas 8 du v10 repris d'office.
+## LA SUITE AU MAÎTRE (la liste courante — portée par la 568)
 
-## LA SUITE AU MAÎTRE (la liste courante — portée par la 567)
-
-1. **Lancer le run au v10 — CETTE FOIS** [ouvrir LE v10 du /livrables [105 734 o, 3057ee6b…, Drive id 1MvXjoQp3bqM2xmTBYwcPQKS4CirzU6pi] : JETON_DRIVE = "UPLOAD" → le sélecteur → oauth_token_relais.json (Reprise/Tokens du coffre) — le point du pas 8 rapatrié, l'éval avant RECHARGÉE (jamais rejouée), le run REPRIS au pas 9 : LES DEUX MURS COUVERTS [le morceau demi ; puis l'élastique partout — le graphe relâché, l'émission et le corps rejoués à l'identique] ; LE v9 NE DOIT PLUS ÊTRE RELANCÉ — il mourut au prefill du rejeu ; le v8 non plus — le premier mur].
+1. **Lancer le run au v11 — CETTE FOIS** [ouvrir LE v11 du /livrables [120 572 o, 471392f4…, Drive id 1Q-u5MX1WhE3vYECzTSgolZjWHDfezsF-] : JETON_DRIVE = "UPLOAD" → le sélecteur → oauth_token_relais.json (Reprise/Tokens du coffre) — le point du pas 8 rapatrié, l'éval avant rechargée, le run repris au pas 9/240 ; l'auto-test à la cellule 16 ; au premier OOM : le morceau demi PUIS le cliquet posé ; le décès, s'il vient, NOMMÉ ; le diagnostic LECTURE A/B en fin de boucle].
 2. **Au run fini (240 pas)** : l'analyse au squelette du bac [scripts/analyser_run_rl.py — la table par pas, l'AVANT → APRÈS] ; l'adapter + le rapport au /test ; le labo consigne.
 3. Le minting de l'édition suivante [N=2 + le κ aux registres] ; la vague suivante [instructions.txt] ; les gestes matériels 2 à 6.
+## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 568)
 
-## LES ENTRÉES RÉCENTES CONDENSÉES (535 → 567)
+- **Entrée 568** — 08/12/2026 à la mi-journée, la suite de la 567 : le v10 lui-même mort au pas 9 (le socle tenait tout : 14,22 Gio vivants, 199 Mo lavables, l'échelle morte-née à chaque palier) ; l'autopsie numérique (le lavage impuissant, l'échelle mathématiquement morte, TRIADE innocenté, le poste nommé : le log_softmax fp32 retenu au graphe) ; LE v11 DE LA MÉMOIRE À MOITIÉ bâti, éprouvé quatre fois vert (0.00e+00 ; retenue 3,99×), livré au /livrables [120 572 o, 471392f4…] + le rapport ; le cliquet du morceau, le journal qui tranche ; l'atelier Git retrouve la convention de la v6…
 
 - **Entrée 567** — 08/12/2026 au matin, la suite de la 566 : la capture du maître lue — la relance fut LE v9 vivant (le maître avait raison, la 566 corrigée) ; le second mur nommé (le rejeu mort au prefill de generer : lp/terme tenaient le graphe) ; LE v10 DE L'ÉLASTIQUE PARTOUT bâti, éprouvé cinq fois vert, livré au /livrables [105 734 o, 3057ee6b…, Drive id 1MvXjoQp3bqM2xmTBYwcPQKS4CirzU6pi] ; les doublons 565/564 de la vague 566 ôtés…
 
@@ -61,7 +61,7 @@ Le maître répondit « c'est pourtant bien la v9 que j'ai lancé (voir capture 
 
 - **Entrée 560** — 07/12/2026 au soir, la parole du maître « je t'ai mis un fichier de sauvegarde des pas du run RL dans le dossier /livrables » + « crée le dossier de reprise sur le drive afin que le prochain run puisse redémarrer sur ce point de sauvegarde » — LE DOSSIER DE REPRISE AU COFFRE : la pièce du maître [121 393 979 o, 8517bcb8…] LUE ET VÉRIFIÉE [version 5, pas_fait 8 → LE v6 REPREND AU PAS 9/240, t_cumule 6 518,7 s, le LoRA + l'optimiseur + les quatre RNG + le journal des 8 pas], TOUT PORTÉ PAR LE RELAIS OAUTH [le maître propriétaire — le compte de service ne crée plus de gros fichiers : 403 nommé], Triade/sorties-rl-v1/ [reprise-rl/etat.pt + journal-rl.json + LISEZMOI du geste unique], LE RECOUP À L'EMPREINTE, l'original intact au /livrables…
 
-## L'INDEX DES ENTRÉES (298 → 566, parsé mécaniquement du worklog)
+## L'INDEX DES ENTRÉES (298 → 568, parsé mécaniquement du worklog)
 
 *(l'index des en-têtes ; les numéros manquants vivent au corps des sections composites — une session consignant parfois plusieurs Entrées sous un même chapeau)*
 
@@ -281,6 +281,8 @@ Le maître répondit « c'est pourtant bien la v9 que j'ai lancé (voir capture 
 - **565** — l'OOM du pas 9 tua le run v8 (la paire au rejeté de 7 816 caractères) : LE v9 du morceau élastique bâti, éprouvé et livré (256 → 128 → 64 → 32 sur OOM, la valeur exacte)…
 
 - **566** — la vague répétée : la relance du 07:08Z fut le v8, morte au même mur (le traceback à l'appui) — le v9 demeure la pièce à lancer ; le vault vérifié à l'état 565, les registres portés, la dette REPRISE_PROJET.md éteinte…
+- **567** — l'élastique partout : la capture lue (le v9 vivant, le maître vengé), le second mur nommé, le v10 bâti et livré [la ligne manquante à l'index — rajoutée à la 568]
+- **568** — la mémoire à moitié : le v10 mort au pas 9 (le socle tenait tout), l'autopsie numérique (le poste nommé), le v11 bâti, éprouvé quatre fois vert, livré et consigné
 
 ## L'HISTOIRE ANCIENNE (avant l'Entrée 298 — l'ère Task ID)
 
