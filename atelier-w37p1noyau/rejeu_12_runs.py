@@ -90,6 +90,13 @@ SCENARIO_M10 = [nt.EtapeScenario("T0", "le témoin : la pièce relue avant tout 
 # La colonne erronée ne VEÇUT qu'au runs_loupe.csv de données (le tableau
 # tab:runs du manuscrit n'affiche PAS la colonne pièce) — le module l'a
 # ATTRAPÉE : EMPREINTE-ASSERTÉE-FAUSSE, la table ≠ le journal, le journal gagne.
+# [D286, le 09/12/2026 — LA CORRECTION PRISE à la commande du maître « ok
+# correction de la table » : la table corrigée aux empreintes assertées, la
+# colonne pièce ANCRÉE au journal au script même. L'override ci-dessous
+# COÏNCIDE désormais avec la table corrigée — il demeure comme le témoin
+# historique du rattrapage (le rejeu D285 vécut contre la table fautive
+# d'antan) ; la preuve à neuf : verification_correction_d286.py (10/10 sans
+# override) et le constat-correction-d286.txt.]
 EMPREINTES_RÉTABLIES = {
     4: ("1f2da2833b47265e", "le témoin asserte 1f2da283 (dev.4) ; le worklog l'Entrée 207 : « 1f2da283…, carte génération 13 réécrite »"),
     7: ("13a869a3b31b41d6", "le témoin asserte 13a869a3 (dev.6) ; le worklog l'Entrée 215 : « le littéral périmé 13a869a3 (dev.6) »"),

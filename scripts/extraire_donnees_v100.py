@@ -3,6 +3,12 @@
 r"""extraire_donnees_v100.py — extraction des données réelles du journal vers les
 tableaux du manuscrit académique v0.10.0 (édition académique, D182).
 
+Révisé à D286 (09/12/2026, la commande du maître « ok correction de la table ») :
+la colonne piece_sha256 des runs 4 et 7 RÉTABLIE aux empreintes ASSERTÉES aux
+témoins (1f2da283 / 13a869a3 — l'écart attrapé par le rejeu D285) ; la colonne
+pièce désormais ANCRÉE au journal (chaque préfixe y vit, l'écart ne re-vit plus
+en silence).
+
 Chaque ligne produite porte SA SOURCE (entrée de journal, décision, tableau de
 bord) : le manuscrit n'affirme rien qui ne soit extrait ici. Le script est
 idempotent et VERIFIE les données qu'il exporte :
@@ -179,6 +185,13 @@ def table_oracles():
 
 def table_runs():
     # (run, kit, pièce sha256 préfixe, date, verdict, défaut nommé, retouche, entrée)
+    # D286 (09/12/2026) : les pièces des runs 4 et 7 RÉTABLIES aux empreintes
+    # ASSERTÉES aux témoins du terrain — 1f2da283 (dev.4, la carte génération 13,
+    # l'Entrée 207) et 13a869a3 (dev.6, la carte génération 14, l'Entrée 209/210)
+    # — la table portait 388d4680 (dev.7, la pièce des runs 8-9) par erreur
+    # d'antan ; l'écart fut ATTRAPÉ par le rejeu du noyau (D285,
+    # EMPREINTE-ASSERTÉE-FAUSSE) ; la correction prise PAR DÉCISION, à la
+    # commande du maître, jamais en silence.
     return [
         (1, "dev.1", "f07dd2cf", "2026-11-09",
          "loader refusal 0xc000007b",
@@ -192,7 +205,7 @@ def table_runs():
          "loader mapped the image (decisive step); T0 witness failed",
          "[CADRE-NE]: .data initializer wrong (sentinel at +8 - a SIZE read as an offset instead of +528)",
          "dev.4: initializer = exact mirror of harness CADRE_VIERGE; guard healed (control derives from plan, never from the piece it guards)", 206),
-        (4, "dev.4", "388d4680", "2026-11-09",
+        (4, "dev.4", "1f2da283", "2026-11-09",
          "T0 all green; T1 named -6; showcase died instantly",
          "Stack-argument class: msx64 args 5+ at home space instead of [rsp+0x20]+ (loupe-01/05/06) + SSE alignment (loupe-10/11)",
          "dev.5: slots fixed; msx64 ABI audit born at build (static, catches SSE class); falsification control V7 added", 207),
@@ -204,7 +217,7 @@ def table_runs():
          "two defects from one witness",
          "False save error + missing showcase thread; [HINSTANCE-PEB]: hInstance read from PEB instead of GetModuleHandleW(NULL)",
          "piece dev.6 (r12 = GetModuleHandleW(NULL)) + kit dev.7", 209),
-        (7, "dev.7", "388d4680", "2026-11-09",
+        (7, "dev.7", "13a869a3", "2026-11-09",
          "T0-T5 all green (save proven on terrain); then two defects",
          "[EAX-SANS-SIGNE] at kit (unsigned 32-bit reads of negative codes) + [D54-QUATRIEME] at piece (4 contiguous FirstThunk ranges without NULL separators)",
          "piece dev.7 (IAT relocated 0x3100, 4 ranges separated by NULL, 63 call sites repointed) + kit dev.8", 210),
@@ -300,6 +313,11 @@ def main():
         (recoup11, SHA_LOUPE_010[32:], "sha256 loupe 0.1.0, seconde moitié (pièce de recoup run 11)"),
         (tdb_loupe, SHA_LOUPE_011, "sha256 loupe 0.1.1 complet (tableau de bord carte)"),
         (D, r"^## D181 ", "décision D181 (balise loupe 0.1.1)"),
+        # -- D286 : LES EMPREINTES RÉTABLIES, ancrées au journal à la pièce même --
+        (J, r"sha256 1f2da2833b47265e…, la carte génération 13 réécrite",
+         "sha256 pièce dev.4 — run 4 (journal, l'Entrée 207 ; rétablie à D286)"),
+        (J, r"sha256 13a869a3b31b41d6…29cb5f9",
+         "sha256 pièce dev.6 — run 7 (journal, le build dev.6 à l'Entrée 209 ; rétablie à D286)"),
     ]
     ecarts = []
     for texte, motif, nom in ancres:
@@ -311,6 +329,12 @@ def main():
     orc = table_oracles()
     runs = table_runs()
     emp = table_empreintes()
+    # -- D286 : LA COLONNE PIÈCE ANCRÉE AU JOURNAL (chaque préfixe y vit) --
+    # l'écart des runs 4 et 7 vécut de l'absence d'ancre ; il ne re-vit plus.
+    for _r, _kit, _piece, *_reste in runs:
+        if not re.search(_piece, J):
+            ecarts.append(f"ancre introuvable : le préfixe de pièce du run {_r} "
+                          f"({_piece}) au journal — la colonne pièce est ancrée à D286")
     for e in emp:
         if not e["conforme"]:
             ecarts.append(f"empreinte non conforme : {e['artefact']}")
