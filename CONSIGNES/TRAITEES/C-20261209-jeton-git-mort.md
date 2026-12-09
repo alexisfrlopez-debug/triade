@@ -54,5 +54,10 @@ ne peut pousser tant que le jeton n'est pas renouvelé.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 09/12/2026 18:53, par S04 (le geste du maître reçu : « token git
+a jour ») — le geste fait : le jeton régénéré déposé à Reprise/Tokens/token_git.txt
+du coffre (40 car., l'API authentifiée l'éprouva 200) ; LE PUSH DIRECT soldé
+00de8a5..bd3245b (les deux commits S04 d'antan au sommet, le sommet distant recoupé
+bd3245b) ; le contournement plugin non nécessaire ; NOMMÉ : la copie du bac
+upload/token_git.txt porte ENCORE le jeton mort (401) — le remplacement du bac attend
+le maître, le coffre fait foi — déplacée à TRAITEES/.

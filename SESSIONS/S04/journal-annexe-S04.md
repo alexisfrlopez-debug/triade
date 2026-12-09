@@ -44,3 +44,15 @@
   consigne C-20261209-jeton-git-mort déposée à AU-MAITRE/ (le pointage porté) ;
   le commit S04 (60f0fd5) vit au dépôt LOCAL du bac, le push attend le jeton
   renouvelé ; le relais Drive demeure VERT — l'essentiel vit au coffre.
+
+- **[18:53]** LE JETON NEUF ÉPROUVÉ, LE PUSH SOLDÉ : la parole du maître « token git a
+  jour » — le jeton régénéré vit à Reprise/Tokens/token_git.txt du coffre (40 car.,
+  l'API authentifiée l'éprouva 200 ; la copie du bac upload/token_git.txt porte
+  ENCORE l'ancien — 401, l'écart nommé : le remplacement du bac attend le maître, le
+  coffre fait foi) ; LE PUSH DIRECT au miroir : 00de8a5..bd3245b (les deux commits
+  S04 d'antan — ARRIVÉE ET RENOMMAGE + L'ÉCART NOMMÉ), le sommet distant recoupé
+  bd3245b ; LES CONSIGNES JETON TRAITÉES (la C-20261209-jeton-git-401 de S02 à toutes
+  + la C-20261209-jeton-git-mort de S04 au maître : blocs TRAITÉ LE remplis,
+  déplacées à TRAITEES/, le contournement plugin non nécessaire) ; le pointage porté
+  au tableau (A-TOUS 1→0, AU-MAITRE 3→2), le battement S04 à 18:53, les miroirs dépôt
+  écrits — l'atelier w37p3lifter demeure À NAÎTRE (le geste P3 suivant).

@@ -224,3 +224,13 @@
   NEUF (ma ligne au battement, le pointage AU-MAITRE 3 porteur des trois consignes
   vivantes, A-TOUS 0 — les lignes d'autrui INTACTES octet pour octet), la ligne
   présente au journal, le push repris au jeton neuf.
+- **[19:08]** LA SECONDE COLLISION, LE MERGE RÉCONCILIATEUR : S04 poussa ENCORE
+  (d5522227 : SON traitement de la jeton-git-401 — la consigne vécut à DOUBLE
+  MAIN, S04 à 18:53 la première puis l'émettrice S02 à 18:57, les DEUX blocs
+  TRAITÉ LE conservés à l'archive ; sa jeton-git-mort close aussi de sa main —
+  le pointage AU-MAITRE descendu à 2, les deux consignes restantes au maître :
+  cloture-instructions et correction-table-d286) pendant mon premier merge — LE
+  SECOND MERGE réconcilia tout : le tableau PORTÉ À LA VERSION DE S04 (le
+  pointage d'heure vraie) + MA ligne au battement 19:08 ; la jeton-git-mort
+  MOUVÉE à TRAITEES/ AU DÉPÔT (le miroir du coffre — S04 l'y vécut à 17:53Z,
+  le dépôt traînait à AU-MAITRE/) ; le push repris au jeton neuf.
