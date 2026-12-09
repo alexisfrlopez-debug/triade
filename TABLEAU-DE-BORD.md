@@ -12,8 +12,7 @@
 | ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
 |---|---|---|---|---|
 | S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
-| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées au dépôt, la consigne à TRAITEES/, AU-MAITRE informé) ; CH-07 (P1 le noyau transférable) EN PRISE | 09/12/2026 16:50 Paris | OUVERTE |
-*(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
+| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées, TRAITEES/) ; CH-07 P1 ÉMIS ET REJOUÉ : le noyau terrain-evidence (module + manifeste + rejeu aux 12 runs Loupe : 2 verts, 8 rouges localisés, 2 écarts ; 4 contrôles négatifs VERTS ; D285 ; l'écart de table des runs 4-7 ATTRAPÉ) — le prochain geste à la commande du maître | 09/12/2026 18:00 Paris | OUVERTE |*(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
 
 ## LES CHANTIERS
 
@@ -25,7 +24,7 @@
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | — | la prochaine cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT DE RÉPLICATION N2 | EN VEILLE | — | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR DRIVE | EN ATTENTE DU RELAIS COMPLET | — | le bac du maître (scripts/drive_sync.py) |
-| CH-07 | P1 — LE NOYAU TRANSFÉRABLE (vague 37) | LIBRE | — | extraire la boucle d'evidence, le rejeu sur les douze runs Loupe |
+| CH-07 | P1 — LE NOYAU TRANSFÉRABLE (vague 37) | EN COURS S02 (pris à 16:55 Paris) | S02 | la boucle d'evidence extraite, le rejeu sur les douze runs Loupe (S02) |
 | CH-08 | P2 — LA TAXONOMIE GÉNÉRATIVE (vague 37) | LIBRE (après P1) | — | la taxonomie X1–X8 générative |
 | CH-09 | P3 — LE LIFTER (vague 37) | LIBRE (parallélisable avec P2) | — | le lifter du plan |
 | CH-10 | P4 — LES CHEMINS NON EXERCÉS (vague 37) | LIBRE | — | la requalification sécurité |
@@ -56,6 +55,7 @@
 | AU-MAITRE/ | 1 | C-20261209-cloture-instructions (S02 au maître) |
 | S01/ | 0 (session close) | — |
 | S02/ … | 0 | — |
+| PRENEUR-DE-CH-07/ | 1 | C-20261209-relais-ch07 (la relais de CH-07 par S02) |
 
 *(les boîtes se consultent au dossier `CONSIGNES/` — la vérité y vit ; la présente table est un pointage)*
 

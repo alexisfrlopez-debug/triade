@@ -1,0 +1,93 @@
+{
+  "module": "noyau_terrain",
+  "version": "1.0.0",
+  "elements": [
+    "journal d'exécution",
+    "lecture asymétrique",
+    "instrumentation contractualisée",
+    "diff chirurgical",
+    "archive brute"
+  ],
+  "contrat_d_entree": {
+    "binaire_cible": "loupe.exe (le TGN Loupe, le profil primaire x86-64-win11-pe)",
+    "empreinte_cible": "c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1",
+    "modele_environnement": {
+      "isa_types": "x86-64 AMD64 ; usize/pointeurs 8 octets ; petit-boutiste ; page 4 Kio",
+      "abi_appel": "msx64 : RCX RDX R8 R9 puis pile de gauche à droite ; zone d'accueil 32 octets OBLIGATOIRE ; XMM6-XMM15 préservés ; arguments 5+ à [rsp+0x20]+ — JAMAIS au home space",
+      "format_exec": "PE32+ écrit à la main : MZ, PE32+, sections alignées, DEP permanent x64, ASLR (BASERELOC minimal requis), CFI/CFG hors de la frontière (l'alignement SSE exigé)",
+      "interface_systeme": "IAT kernel32/user32/gdi32 résolue par le VRAI chargeur au terrain, par le scénario-chargeur au labo ; VirtualProtect le temps de la pose",
+      "patch_chaud": "bascule atomique qword ; invalidation du cache par relance de section (le scénario-chargeur tient la pièce en section vivante)",
+      "moteur_notation": "notation loupe-01..18 ; vérificateur de round-trip au labo (l'assemblage re-décomposé == la notation source)",
+      "granularite_blocs": "18 blocs scellés aux adresses stables (R7) : minilibc M1, boucle démo, famille sha M9, table K FIPS, cadre .data",
+      "hors_modele": [
+        "le VRAI chargeur Windows (approximé par le scénario-chargeur — la classe X1)",
+        "les protections mémoire réelles au premier appel (X5)",
+        "l'état hérité du processus (X8)",
+        "la fenêtre vivante : aucune émulation ne prouve la vitrine (le témoin vitrine seul)"
+      ]
+    },
+    "scenario": [
+      {
+        "identifiant": "T0",
+        "libelle": "le témoin : la pièce relue avant tout geste"
+      },
+      {
+        "identifiant": "T1",
+        "libelle": "la session"
+      },
+      {
+        "identifiant": "T2",
+        "libelle": "la double lecture et le panneau"
+      },
+      {
+        "identifiant": "T3",
+        "libelle": "les lignes"
+      },
+      {
+        "identifiant": "T4",
+        "libelle": "la recherche"
+      },
+      {
+        "identifiant": "T5",
+        "libelle": "l'édition à l'octet"
+      },
+      {
+        "identifiant": "T6",
+        "libelle": "les rejets nommés"
+      },
+      {
+        "identifiant": "T7",
+        "libelle": "la clôture : la pièce relue inchangée"
+      },
+      {
+        "identifiant": "S0",
+        "libelle": "la sonde de l'Entrée 205 (les axes de dev.2)"
+      },
+      {
+        "identifiant": "V",
+        "libelle": "la vitrine vivante (le témoin vitrine)"
+      }
+    ],
+    "schema_temoin": {
+      "entete": "^=== .* ===\\s*$",
+      "ligne_empreinte": "sha256 ([0-9a-f]{8,})",
+      "ligne_echec": "ÉCHEC NOMMÉ \\[([^\\]]+)\\] ?: ?(.*)",
+      "ligne_verdict_vert": "=== .* : VERT .* ===",
+      "ligne_sonde": "^\\[sonde\\] (.*)",
+      "fenetre_sondes": [
+        "[S0]",
+        "[sonde]"
+      ]
+    },
+    "empreinte_journal": ""
+  },
+  "ce_que_le_decouplage_perd": [
+    "l'intégrité scellée : l'empreinte de la pièce est ASSERTÉE au journal par le terrain, plus garantie par une chaîne de scellement hors-ligne",
+    "la traçabilité de carte : les adresses scellées, la génération de carte et la lignée signée ne voyagent pas"
+  ],
+  "limites": [
+    "le module reproduit une campagne connue par lecture de journaux archivés ; il ne découvre rien encore",
+    "un run sans journal est un écart nommé, jamais un nombre reconstruit"
+  ],
+  "note": "Le manifeste du rejeu P1 — l atelier-w37p1noyau du dépôt ; le module vit a ses côtés, les journaux archives aux archives/."
+}

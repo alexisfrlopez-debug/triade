@@ -1,0 +1,42 @@
+VERDICT DU RUN TERRAIN M10-(e) — LOUPE dev.4 : ROUGE AU T1 (LE PAS LE PLUS LOIN) + LA VITRINE SANS TÉMOIN
+================================================================================================================
+Le run du 09/11/2026 (le kit dev.4, la vague de l'Entrée 206 — le
+dossier kit entier déposé par le développeur au /test/loupe-kit/) :
+
+  - [T0] LE RUN LE PLUS LOIN JAMAIS VÊCU : l'empreinte ASSERTÉE
+    (loupe.exe 127 488 o, sha256 1f2da2833b47265e…), L'IMAGE
+    CARTOGRAPHIÉE DONT_RESOLVE @ 0x7ff600600000, LE CADRE NÉ MIROIR DU
+    CADRE_VIERGE (la poignée INVALIDE à +528 — LA RETOUCHE DE L'ENTÉE
+    206 TIENT, PREUVE AU TERRAIN), les adresses scellées CONSTATÉES,
+    l'IAT 37 feuilles posées — TOUT LE T0 VERT.
+  - [T1] ÉCHEC NOMMÉ [SESSION] : « loupe-01 a rendu 0xfffffffa (-6
+    SYSTÈME — le fichier pourtant relu à l'instant) ».
+  - ET LA VITRINE A VÉCU SA PREMIÈRE FOIS AU TERRAIN : « quand je
+    lance l'exe, la fenêtre s'ouvre et se referme immédiatement » —
+    LA MORT SANS TÉMOIN.
+
+L'AUTOPSIE DE LABO SUR LA PIÈCE (capstone, les notations, le harnais)
+A NOMMÉ LA CLASSE DES ARGUMENTS PILE : les arguments 5+ de l'ABI msx64
+vivaient AU HOME SPACE [rsp..0x18] au lieu de [rsp+0x20]+ —
+  - loupe-01 : le VRAI CreateFileW lisait dwCreationDisposition À LA
+    PILE NON INITIALISÉE → le refus OS → -6 (LA LIGNE DU TÉMOIN) ;
+  - loupe-05 : le contexte SHA (112 o) VIVAIT SUR LE VRAI SLOT — le
+    VRAI ReadFile lisait H0[0] 0x6A09E667… COMME UN POINTEUR — la
+    vitrine avec fichier explique SA mort : l'access violation tue le
+    processus (« s'ouvre et se referme immédiatement ») ;
+  - loupe-06 : le contexte MD5 (88 o) pareil (A = 0x67452301…).
+ET DEUX AXES NOMMÉS PAR L'AUDIT D'ABI DU BUILD (la pièce neuve du
+dev.5) : loupe-10 le sous-programme .peindre appelait TextOutW pile
+≡8 (le VRAI gdi32 SSE peut fautter là où l'émulation passe) ;
+loupe-11 le cadre 0x38 laissait TOUS ses appels IAT pile ≡8.
+
+LA RETOUCHE dev.5 EST NÉE (l'Entrée 207) : les TROIS notations à
+leurs vrais slots + les DEUX réalignements + LE GARDE GUÉRI PAR LA
+CONVENTION (les shims CreateFileW/ReadFile/WriteFile RELISENT LES
+MÊMES SLOTS QUE LE VRAI — le défaut ne passerait plus jamais le
+labo, V7 le prouve sur la falsification demandée) + LE TÉMOIN
+VITRINE AU KIT (temoin-vitrine.bat — la prochaine mort sera nommée).
+
+Un échec nommé vaut plus qu'un vert muet (charte § 9). Le labo
+recoupe sur pièces (D138/D145/D148) ; l'archivage est un DÉPLACEMENT
+(D143) — le refus du terrain est un FAIT, la pièce demeure.

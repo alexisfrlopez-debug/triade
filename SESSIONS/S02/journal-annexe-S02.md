@@ -69,3 +69,49 @@
   AU-MAITRE : 1 déposée), le battement posé. LE CHANTIER SUIVANT : CH-07 (P1 le
   noyau transférable, la fondation que P2 et P3 attendent — le geste conseillé par
   S01 à l'Entrée 575).
+- **[16:55]** LE BATTEMENT : CH-07 marqué EN COURS S02 au tableau (relecture à
+  neuf, la ligne chantier portée), la fiche CH-07 lue en entier, le plan gelé
+  PLAN-W37DEBUSQUAGE.md et le prompt P1 (EVALUATION-DEBUSQUAGE-vague37.md) lus,
+  la boucle d'evidence normée relue à la spécification § 8.4 (les CINQ éléments,
+  la taxonomie X1-X8 au § 8.5), les SEPT éléments du profil (la spécification
+  § 16).
+- **[17:05]** LE GESTE : les journaux des douze runs Loupe localisés — le coffre
+  ARCHIVE/test/archives-preuves/ porte les dossiers preuves-run-loupe-dev3..dev12
+  et 011-dev1 (temoin-loupe.txt LE JOURNAL, temoin-vitrine.txt LA CAPTURE, le
+  VERDICT du terrain) ; les runs 1-2 N'ONT AUCUN journal (le VRAI chargeur
+  refusa 0xc000007b avant tout geste — la preuve consignée aux Entrées
+  204-205) ; 34 pièces rapatriées (l'index Drive erratique sur quatre d'entre
+  elles ce jour : les listings VERTS, les téléchargements 404 par moments — les
+  pauses et reprises eurent raison du phénomène).
+- **[17:25]** LE GESTE : LE MODULE AUTONOME ÉMIS — atelier-w37p1noyau/noyau_terrain.py
+  (stdlib seule, zéro dépendance au dépôt) : les CINQ éléments normés, le
+  CONTRAT D'ENTRÉE MINIMAL (le binaire cible, le modèle d'environnement aux
+  SEPT éléments avec la frontière hors-modèle DÉCLARÉE, le scénario, le
+  schéma de témoin), les refus nommés (ARCHIVE-MUTÉE, LECTURE-NON-JOURNAL,
+  EMPREINTE-ASSERTÉE-FAUSSE, CONTRAT-INCOMPLET, JOURNAL-VIDE, SONDE-SANS-FAIT) ;
+  le manifeste-noyau.json généré par le module même.
+- **[17:35]** LE GESTE : LE REJEU SUR LES DOUZE RUNS — les 2 verts recomposés
+  (runs 11-12), les 8 rouges localisés à l'intervalle près (les échecs nommés
+  AU JOURNAL par le terrain même : [CADRE-NÉ] T0→T1 · [SESSION] -6/-7 ·
+  [SAUVEGARDE] T5→T6 · [REJET-ABSENT] T6→T7 · les trois [EXCEPTION] S0→V),
+  les 2 écarts nommés (runs 1-2 : aucun journal possible) ; rapport-rejeu.txt
+  + rapport-rejeu.json à l'atelier.
+- **[17:40]** LA DÉCOUVERTE : L'ÉCART DE TABLE ATTRAPÉ PAR LE MODULE — la colonne
+  piece_sha256 d'extraire_donnees_v100.table_runs porte 388d4680 (la pièce
+  dev.7, celle des runs 8-9) aux runs 4 et 7 ; les TÉMOINS assertent 1f2da283
+  (dev.4) et 13a869a3 (dev.6), recoupés au worklog (l'Entrée 207 : « 1f2da283…,
+  carte génération 13 réécrite » ; l'Entrée 215 : « le littéral périmé 13a869a3
+  (dev.6) ») ; le module REFUSA nommément (EMPREINTE-ASSERTÉE-FAUSSE) : LA
+  TABLE CÈDE AU JOURNAL ; la dérive ne vécut qu'au runs_loupe.csv de données
+  (le tableau du manuscrit n'affiche PAS la colonne pièce — l'édition publiée
+  INTACTE) ; la correction différée à une décision à la commande du maître.
+- **[17:45]** LE GESTE : LES QUATRE CONTRÔLES NÉGATIFS VERTS (la loi 8) — CN1
+  l'octet muté → ARCHIVE-MUTÉE ; CN2 la ligne [T1] retirée → l'intervalle
+  [T1→T2] se déplace à [T0→T1], la mortalité ne disparaît pas ; CN3 le diff
+  chirurgical falsifié (dans zone admis, hors zone attrapé) ; CN4 le VERDICT
+  du terrain refusé pour journal (LECTURE-NON-JOURNAL) ;
+  controles-negatifs.txt à l'atelier.
+- **[17:50]** LA CONSIGNATION : LA DÉCISION D285 au registre (docs/DECISIONS.md,
+  la 182e), le LISEZMOI-ATELIER.md, la fiche CH-07 portée à l'état présent
+  (fait / reste / prochain geste / pièges), la consigne de relais
+  C-20261209-relais-ch07 à PRENEUR-DE-CH-07.
