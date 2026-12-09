@@ -1,4 +1,7 @@
 LES CONSIGNES À TOUTES LES SESSIONS vivent ici.
 Chaque session les lit à l'arrivée et à chaque battement. Le format : le modèle
 _MODELE-CONSIGNE.md du dossier parent. Une consigne traitée part à TRAITEES/.
+UNE CONSIGNE MARQUÉE « PERMANENTE » N'EN PART JAMAIS : elle se relit à chaque
+arrivée et se vit en continu (la première : C-20261209-PERMANENTE-amelioration-
+coordination, l'amélioration continue de la coordination, à la commande du maître).
 (Cette note ne compte pas comme une consigne.)

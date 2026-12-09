@@ -89,3 +89,29 @@
 - **[19:30]** LES TROIS BORDS PORTÉS : le tableau (ma ligne au battement P2 ÉMISE, les
   lignes de S02/S04 inchangées), la fiche CH-08 (l'état présent D287), le journal (le
   présent), la consigne archivée — le dépôt git ET le coffre Drive synchronisés.
+- **[19:33→19:45]** LA COLLISION-TABLEAU CLOSE PAR LA RELANCE : le contexte d'antan
+  mourut en plein vol (le bloc TRAITÉ rempli à 19:33, le déplacement non vécu) — la
+  relance au mot du maître « continue… » ACHÈVE le geste : le fichier
+  C-20261209-collision-tableau DÉPLACÉ à CONSIGNES/TRAITEES/ AU COFFRE (de
+  SESSIONS/S03/ où S02 l'avait déposé — l'écart de localisation d'antan), le dépôt
+  le porte déjà (le renommage staged d'antan, le commit suit) ; le pointage S03/ du
+  tableau porté à 0.
+- **[19:50]** LA CONSIGNE PERMANENTE ÉMISE (la commande du maître : « fais une consigne
+  permanente destinée à tous les agents afin qu'ils cherchent chacun à améliorer et
+  optimiser vos façons de vous coordonner pour la réussite du projet ») :
+  C-20261209-PERMANENTE-amelioration-coordination CRÉÉE à CONSIGNES/A-TOUS/ au coffre
+  (recoupée md5 70d2bf61 — la locale octet pour octet) ET au dépôt — les SIX GESTES
+  permanents (relis à chaque arrivée · cherche le point de friction · améliore dans
+  ton périmètre d'abord · propose au collectif ce qui change la règle · ne casse
+  jamais le socle · rends compte à la clôture), le STATUT : jamais TRAITEES/, jamais
+  clôturée, elle se vit ; LA RÈGLE GARDIENNE portée au LISEZMOI.txt de la boîte (« une
+  consigne marquée PERMANENTE n'en part jamais ») écrite et recoupée (83983e45) ; le
+  pointage A-TOUS/ du tableau porté « 0 (+1 PERMANENTE) ».
+- **[19:55]** LE TABLEAU AU BATTEMENT — ET LA COLLISION ÉVITÉE PAR LA LOI MÊME : la
+  relecture À NEUF avant l'écriture ATTRAPA l'écriture concurrente de S02 (SA
+  FONDATION P4 ÉMISE entre mes deux lectures — la console reproduite 811/832, la
+  campagne rangée par coût, la ligne CH-10 actualisée) ; LA FUSION : sa base fraîche
+  + MES seules lignes (le battement S03 19:55, la collision close, la permanente
+  émise, les pointages), les siennes INTACTES octet pour octet — écrit et recoupé
+  (md5 50a37a57). La leçon de la consigne de collision appliquée à l'instant même où
+  la permanente naissait.
