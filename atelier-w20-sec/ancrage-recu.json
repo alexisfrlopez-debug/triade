@@ -1,13 +1,13 @@
 {
  "tsa": "http://timestamp.sectigo.com",
  "tsr": "temoin-epoch-v0.40.1.tsr",
- "tsr_sha256": "aba992ca492ec3d27535f9d2a214d0c95778247be1395a61e3f0babfd7a949de",
+ "tsr_sha256": "eaaf4429a8380779170b60c1a1f00207275f4fef91cd9caa1c3744636669ed6e",
  "tsq": "temoin-epoch-v0.40.1.tsq",
  "temoin": "temoin-epoch-v0.40.1.json",
- "temoin_sha256": "89fded6dc803845d061d09044f89047f63f01a26eda332dba83324c68e6bac5c",
+ "temoin_sha256": "94e95b24d42937d1fdbe410e1fc526dbd7d92492a28b8419e1ceb14dab3bcb64",
  "edition": "v0.40.1",
- "verifie_le": "2026-12-09T12:38:04Z",
+ "verifie_le": "2026-12-09T13:30:12Z",
  "verification": "openssl ts -verify : OK (CA ca-certificates.crt)",
- "imprint_sha256": "89fded6dc803845d061d09044f89047f63f01a26eda332dba83324c68e6bac5c",
+ "imprint_sha256": "94e95b24d42937d1fdbe410e1fc526dbd7d92492a28b8419e1ceb14dab3bcb64",
  "note_vague36": "freetsa.org INJOIGNABLE au geste (HTTP 500, deux tentatives) \u2014 le jeton pos\u00e9 aupr\u00e8s de Sectigo (RFC 3161), la CA du re\u00e7u v\u00e9rifi\u00e9e hors ligne (ca-certificates.crt) ; l'autorit\u00e9 CONSIGN\u00c9E, jamais cach\u00e9e (D267 : l'horodatage qualifi\u00e9 est la r\u00e8gle, l'autorit\u00e9 n'est pas prescrite)"
 }

@@ -1594,3 +1594,56 @@ def controles_w36(t, racine, cibles_texte=None):
                               f"métal) est ABSENTE de la ligne intégrale du registre — "
                               "REGISTRE-COUVERTURE (la tête doit se recomposer de la ligne)"))
     return refus
+
+
+# ===========================================================================
+# C43 CLAIM-SECURITY (la vague 37 « débusquage », le prompt P8 de la
+# discussion du 09/12/2026 : « fermer la classe d'erreur qui laisse une
+# revendication de sécurité dépasser sa preuve »). Les bannis hors citation ;
+# l'« audit complet » porte son périmètre ; tout compte de crashes porte sa
+# couverture — JAMAIS « temps constant prouvé », JAMAIS une revendication nue.
+# ===========================================================================
+
+def controles_w37(t, racine):
+    """C43 — CLAIM-SECURITY : les qualificatifs de sécurité bannis (hors
+    citation — l'histoire citée demeure), l'« audit complet » doit porter son
+    périmètre, tout « N crashes » doit porter sa mesure de couverture (un
+    crash d'émulation n'est pas une mort terrain — le régime est nommé)."""
+    refus = []
+    BANNIS = ["temps constant prouvé", "aucune vulnérabilité", "0 faille",
+              "sécurisé", "sécurisée", "inattaquable"]
+
+    def _en_citation(txt, pos):
+        fen = txt[max(0, pos - 120):pos + 120]
+        return (fen.count("«") + fen.count("»") + fen.count("``") + fen.count("''")
+                + fen.count("\u201c") + fen.count("\u201d") + fen.count('"')) >= 2
+
+    for nom, piece in t.items():
+        if nom not in ("manuscrit", "preuves", "presentation", "specification", "livre"):
+            continue
+        bas = piece.lower()
+        for banni in BANNIS:
+            pos = bas.find(banni)
+            while pos >= 0:
+                if not _en_citation(piece, pos):
+                    refus.append(("C43", nom,
+                                  f"le qualificatif de sécurité banni vit hors citation : "
+                                  f"{banni!r} — CLAIM-SECURITY (la vague débusquage P8)"))
+                    break
+                pos = bas.find(banni, pos + 1)
+        # l'« audit complet » PORTE SON PÉRIMÈTRE (le complément qui nomme l'objet)
+        for m in re.finditer(r"audit\s+complet", piece, re.I):
+            suite = piece[m.end():m.end() + 30]
+            if not re.match(r"\s+(de\s|du\s|des\s|à\s|sur\s|au\s)", suite, re.I):
+                refus.append(("C43", nom,
+                              "« audit complet » SANS périmètre (le complément qui nomme "
+                              "l'objet audité) — CLAIM-SECURITY"))
+        # tout « N crashes » porte sa mesure de couverture (et son régime)
+        for m in re.finditer(r"(\d+)\s+crash", piece, re.I):
+            fen = piece[max(0, m.start() - 220):m.end() + 220]
+            if not re.search(r"couverture|coverage|covered|scénario|essais|fuzz|harnais|émulation|oracle",
+                             fen, re.I):
+                refus.append(("C43", nom,
+                              f"le compte « {m.group(0)} » sans sa mesure de couverture — "
+                              "CLAIM-SECURITY (un crash d'émulation n'est pas une mort terrain)"))
+    return refus

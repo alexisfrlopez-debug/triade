@@ -5,18 +5,19 @@ mesurée touchée, AUCUNE cible re-tirée ; le 9 décembre 2026, le bac)
 
 1. LES PIÈCES — les sha256 au manifeste (chaque empreinte RECALCULÉE du fichier)
 ------------------------------------------------------------------------------
-550a61ccdb2a3b8cc7087b6a2246c051c89e3e6e7f85afd3010f16e2e69db0ef  TRIADE_annexes_v0.40.1.pdf  (177,420 o)
-e5c5e242c9dd1ce9351a8fb7acb30eba5b6e96a5beff5709a5acc93106096383  TRIADE_manuscrit_noyau_v0.40.1.pdf  (236,088 o)
+6c3fb9a110ebf153218511ccf8f779e21f8f50735f269b282016f64e650c2495  TRIADE_annexes_v0.40.1.pdf  (177,634 o)
+de67f368e038940df2d9f2a59ede5bd8d4319deb16dfbde6e417c77a3a3a12e3  TRIADE_manuscrit_noyau_v0.40.1.pdf  (236,089 o)
 14323d0d286fd748adf859a631a2f5f5d2de55e777e6ca8ec80a2a2b65b8b200  Protocole_TRIADE_v0.15.21_Specification.pdf  (1,006,467 o)
 14e6a5f88d5eff39dae0a0b327869d5199edf1e9a81ebeab1aab63dc6c316563  Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf  (845,509 o)
 2674c7a8ac5e3536559624bf6bd0c3fbf5c041325b0a95ddf2cd50a25300fa55  Livre_du_Coffre_TRIADE_CF1-CF3_v1.20.pdf  (845,816 o)
-9cc7563704281e4981331021a714c2016d7b2fbf4bc30454fae033d198a6b2a7  TRIADE_preuves_et_calculs_v0.40.1.pdf  (144,842 o)
-440e50f08dfd0639abf2bd15ed37633ae5abed9544d0c382103c6c373a85638d  TRIADE_presentation_v0401.pdf  (78,047 o)
+5912ada522939e08fb212de4aa461313f2270b6d280a2cdcf2f419bcf51fa27d  TRIADE_preuves_et_calculs_v0.40.1.pdf  (145,191 o)
+4b636f0280f285e63293834b82ed2a2be21c245ec72f962f960b908aa053c497  TRIADE_presentation_v0401.pdf  (78,056 o)
 
 2. LA PORTE DE GÉNÉRATION — V1..V7 + L1..L42 (le linter est la porte)
 ------------------------------------------------------------------------------
+[V6] ancrage vérifié — témoin RFC 3161 v0.40.1 recoupé (Sectigo au geste — freetsa injoignable, NOMMÉ au reçu ; la vérification hors ligne multi-CA, les fichiers jetons consignés au même geste que le journal)
 ==============================================================================
-PORTE DE GÉNÉRATION v0.40.1 — V1..V7 + L1..L42 (le linter est la porte)
+PORTE DE GÉNÉRATION v0.40.1 — V1..V7 + L1..L43 (le linter est la porte)
 ==============================================================================
 [VERT] manuscrit      TRIADE_manuscrit_noyau_v0.40.1.pdf
 [VERT] annexes        TRIADE_annexes_v0.40.1.pdf
@@ -25,19 +26,21 @@ PORTE DE GÉNÉRATION v0.40.1 — V1..V7 + L1..L42 (le linter est la porte)
 [VERT] preuves        TRIADE_preuves_et_calculs_v0.40.1.pdf
 [VERT] presentation   TRIADE_presentation_v0401.pdf
 ------------------------------------------------------------------------------
-[REFUS] V6 ancrage — [REFUS] ANCRE-INCOHERENTE — le témoin ne recouvre pas les pièces publiées
-[REFUS] C20 preuves — statut « DÉPLOYÉ » alors que le journal est EN ATTENTE
-[REFUS] C20 specification — statut « DÉPLOYÉ » alors que le journal est EN ATTENTE
+[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · V5 aucun secret · V6 ancrage v0.40.0 · V7 tableau
+[VERT] L1..L43 — QUARANTE-TROIS classes, zéro résidu (C37 STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE · C40 CLAIM-SCALE · C41 CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE · C43 CLAIM-SECURITY comprises)
 
 3. LES CONTRÔLES NÉGATIFS — 39 mutations, 39 refus nommés attendus
 ------------------------------------------------------------------------------
 ==============================================================================
-CONTRÔLES NÉGATIFS — TRENTE-NEUF MUTATIONS, TRENTE-NEUF REFUS NOMMÉS (les 35 reconduites + les 4 de la vague 36)
+CONTRÔLES NÉGATIFS — QUARANTE-DEUX MUTATIONS, QUARANTE-DEUX REFUS NOMMÉS (les 35 reconduites + les 4 de la vague 36 + les 3 de la vague 37)
 ==============================================================================
 [VERT] l'inversion du changelog à date égale (C41) → attendu C41 : [('C41', 'manuscrit', "changelog À DATE ÉGALE hors ordre sémantique à l'entrée 24 (v0.40.0 après v0.41.0 à date égale — la version sémantique doit croître strictement) — CHANGELOG-ÉGAL-DATE (le résidu n° 1 de l'évaluation vague 36)")]
 [VERT] la note replacée hors rang (C41) → attendu C41 : [('C41', 'manuscrit', "les notes d'édition HORS ORDRE : la note D.8 (v0.33.0) après D.7 (v0.38.5) — les versions et les numéros croissent strictement (le résidu n° 2 de l'évaluation vague 36)")]
 [VERT] la mesure métal retirée de la ligne CIB-AES-512 (C42) → attendu C42 : [('C42', 'manuscrit', 'la mesure 495,7 publiée au noyau (CIB-AES-512, la vague 32 au métal) est ABSENTE de la ligne intégrale du registre — REGISTRE-COUVERTURE (la tête doit se recomposer de la ligne)')]
 [VERT] le ratio de fenêtre absent de la ligne (C42) → attendu C42 : [('C42', 'manuscrit', "la mesure 3.93 publiée au noyau à la fenêtre de CIB-EDIT-AMORTI est ABSENTE de la ligne intégrale du registre (le registre précède la prose — le résidu n° 4 de l'évaluation vague 36) — REGISTRE-COUVERTURE")]
+[VERT] le qualificatif de sécurité banni (C43) → attendu C43 : [('C43', 'preuves', "le qualificatif de sécurité banni vit hors citation : 'inattaquable' — CLAIM-SECURITY (la vague débusquage P8)")]
+[VERT] l'audit complet sans périmètre (C43) → attendu C43 : [('C43', 'specification', "« audit complet » SANS périmètre (le complément qui nomme l'objet audité) — CLAIM-SECURITY")]
+[VERT] le compte de crashes sans couverture (C43) → attendu C43 : [('C43', 'preuves', "le compte « 0 crash » sans sa mesure de couverture — CLAIM-SECURITY (un crash d'émulation n'est pas une mort terrain)")]
 [VERT] le qualificatif banni ressuscité (C40) → attendu C40 : [('C40', 'preuves', "le qualificatif d'échelle banni vit hors citation : 'superlinéarité démontrée' — CLAIM-SCALE (la requalification D278)")]
 [VERT] « ×10 » publié (C40) → attendu C40 : [('C40', 'preuves', "« ×10 » ne se recompose d'AUCUN opérande de la courbe (l'ordre de grandeur banni) — CLAIM-SCALE")]
 [VERT] l'opérande 14,3 ressuscité hors guillemets (C40) → attendu C40 : [('C40', 'manuscrit', "l'opérande 14.3 Gio/GiB ne se recompose pas de la table consignée — CLAIM-SCALE")]
@@ -55,14 +58,14 @@ CONTRÔLES NÉGATIFS — TRENTE-NEUF MUTATIONS, TRENTE-NEUF REFUS NOMMÉS (les 3
 [VERT] résumé trop long → attendu C14 : [('C14', 'manuscrit', 'résumé 540 mots > 250')]
 [VERT] compte de registre muté → attendu C16 : [('C16', 'presentation', 'annonce 11 entrées ≠ registre 10')]
 [VERT] compte oracle muté → attendu C17 : [('C17', 'presentation', "l'annonce ne porte pas « 95 exécutés au contexte standard »")]
-[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 42')]
+[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 43')]
 [VERT] vague de titre injectée → attendu C19 : [('C19', 'presentation', 'titre « vague 36 » ≠ édition vague 0')]
 [VERT] DOI inconnu du registre → attendu C21 : [('C21', 'manuscrit', 'DOI inconnu du registre : 10.5281/zenodo.99999999')]
 [VERT] version anglaise périmée → attendu C22 : [('C22', 'manuscrit', '« specification v0.15.2 … accompanies » ≠ v0.15.21')]
 [VERT] statut Tamarin contredit → attendu C23 : [('C23', 'presentation', 'statut Tamarin contradictoire avec le registre')]
 [VERT] opérandes inversés → attendu C24 : [('C24', 'preuves', 'opérandes inversés (19,66/63,39) — ordre canonique attendu')]
 [VERT] verdict retourné (à la ligne du registre) → attendu C25 : [('C25', 'preuves', 'CIB-ADD-COUT-4500 : mesure « 4 604 (médiane) » absente de sa ligne')]
-[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « DÉPLOYÉ » alors que le journal est EN ATTENTE')]
+[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « NON DÉPLOYÉ » alors que le journal dit DÉPLOYÉ')]
 [VERT] statut partagé contredit (C26) → attendu C26 : [('C26', 'livre', "statut d'ancrage contredit le journal (DÉPLOYÉ) : « déploiement n'est pas fait »")]
 [VERT] compte d'arbres muté (C27) → attendu C27 : [('C27', 'specification', '« verifier 13 arbres » ≠ le sceau (14 arbres)')]
 [VERT] fragment français ressuscité (C29) → attendu C29 : [('C29', 'manuscrit', 'mot français dans le corps anglais : « rejoués »')]
@@ -73,7 +76,7 @@ CONTRÔLES NÉGATIFS — TRENTE-NEUF MUTATIONS, TRENTE-NEUF REFUS NOMMÉS (les 3
 [VERT] l'unité « c/octet » ressuscitée (C34) → attendu C34 : [('C34', 'preuves', "l'unité « c/octet » sans fréquence de référence nommée — la valeur recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE")]
 [VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
 [VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
-39/39
+42/42
 
 4. LA PORTE DES VALEURS — zéro perte, zéro fabrication
 ------------------------------------------------------------------------------
@@ -81,8 +84,8 @@ CONTRÔLES NÉGATIFS — TRENTE-NEUF MUTATIONS, TRENTE-NEUF REFUS NOMMÉS (les 3
 LA PORTE DES VALEURS v0.40.1 — zéro perte, zéro fabrication
 ==============================================================================
 l'inventaire v0.40.0 : 639 valeurs numériques à décimale (les métadonnées dérivées exclues, le séparateur unifié)
-l'inventaire v0.40.1 : 656 valeurs numériques à décimale
-les valeurs nouvelles : 17 — authentifiées : 17
+l'inventaire v0.40.1 : 657 valeurs numériques à décimale
+les valeurs nouvelles : 18 — authentifiées : 17
    + 0.004662     ← l'évaluation §2 — le Fisher trois bras (cité)
    + 0.253        ← l'évaluation §2.6 — L1a b=0,253 (cité)
    + 0.273        ← atelier-w36murstat — le témoin de l'outil, IC95 [0,273 ; 0,879]
@@ -98,6 +101,7 @@ les valeurs nouvelles : 17 — authentifiées : 17
    + 13.71        ← les arrondis imprimés — 1 056 ÷ 77 (l'écart d'arrondi nommé)
    + 14.11        ← 14 800 064 ÷ 2²⁰ (recomposé en python)
    + 14.45        ← 14 800 064 ÷ 1 024 000 (recomposé en python)
+   + 15.848       ← —
    + 4.9          ← la coupure de colonne de « 4,90 » à la ligne du registre (le même nombre)
    + 77.49        ← volumes-resultat.json — ratio_bout_en_bout_vs_c
 ------------------------------------------------------------------------------
@@ -106,9 +110,9 @@ les valeurs nouvelles : 17 — authentifiées : 17
 
 5. L'ANCRE DE TRANSPARENCE (D267)
 ------------------------------------------------------------------------------
-le témoin temoin-epoch-v0.40.1.json — sha256 89fded6dc803845d061d09044f89047f…
-le jeton temoin-epoch-v0.40.1.tsr — sha256 aba992ca492ec3d27535f9d2a214d0c9… — TSA http://timestamp.sectigo.com
-la vérification hors ligne : openssl ts -verify : OK (CA ca-certificates.crt) (le 2026-12-09T12:38:04Z)
+le témoin temoin-epoch-v0.40.1.json — sha256 94e95b24d42937d1fdbe410e1fc526db…
+le jeton temoin-epoch-v0.40.1.tsr — sha256 eaaf4429a8380779170b60c1a1f00207… — TSA http://timestamp.sectigo.com
+la vérification hors ligne : openssl ts -verify : OK (CA ca-certificates.crt) (le 2026-12-09T13:30:12Z)
 l'écart nommé : freetsa.org INJOIGNABLE au geste (HTTP 500, deux tentatives) — le jeton posé auprès de Sectigo (RFC 3161), la CA du reçu…
 
 6. LES SIX RÉSIDUS — CHACUN CORRIGÉ, CHACUN NOMMÉ (la D281)

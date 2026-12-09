@@ -2,7 +2,9 @@
 
 *(le fichier de reprise rapide : les chantiers OUVERTS uniquement — ce qui est fait, ce qui reste, le prochain geste, où vit la pièce ; né à l'Entrée 551 le 06/12/2026 à la commande du maître « un fichier indiquant les chantiers en cours uniquement, avec ce qui est fait et ce qui reste à faire pour faciliter les reprises rapides » ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque session de reprise, JAMAIS une source)*
 
-## L'ÉTAT EN UNE LIGNE (au 09/12/2026 au soir tard — l'Entrée 573)
+## L'ÉTAT EN UNE LIGNE (au 09/12/2026 au soir très tard — l'Entrée 574)
+
+**LA VAGUE 37 « DÉBUSQUAGE » OUVERTE : le pivot vers l'instrument de découverte de failles PRÉ-ENREGISTRÉ (les huit prompts P1–P8, le critère de falsification consigné d'avance : si P7 ne trouve aucune faille qu'un outil de référence manque, LE PIVOT EST UN ÉCHEC publié comme tel) ; P8 EXÉCUTÉ : LA CLASSE C43 CLAIM-SECURITY au linter à 43 classes (la porte VERTE L1..L43, les mutations 42/42, la porte des valeurs zéro perte/zéro fabrication) ; l'édition v0.40.1 remontée à la C43 (l'ancre re-posée, le rapport régénéré) ; le run RL v14 en cours au compute**
 
 **LA VAGUE 36 VÉCUE : L'ÉVALUATION v0.40.0 TRAITÉE — L'ÉDITION CORRECTIVE v0.40.1 PRÉPARÉE** [le prompt P1 : les SIX résidus corrigés — le changelog à date égale, la note v0.31.0, le statut §7.10 DÉRIVÉ, la ligne CIB-AES-512 au métal (4,92/4,90), la forensique recomposante (14,11 · 14,45 · 14,34), le quotient 13,6× aux non-arrondis (1 056,04 ÷ 77,49 = 13,63) ; le linter à 42 classes (C41 + C42) ; la porte VERTE V1..V7 + L1..L42, les mutations 39/39, la porte des valeurs ZÉRO PERTE/ZÉRO FABRICATION ; l'ancre posée à Sectigo (freetsa injoignable, nommé) ; LES PLANS P2–P6 pré-enregistrés (l'outil bootstrap éprouvé au témoin : IC95 [0,273 ; 0,879], la corroboration de l'évaluateur) ; LES KITS formal-walls + dudect vérifié au maître ; les décisions D281–D283 ; LE RUN RL v14 en cours au compute du maître]
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """LA PORTE DE GÉNÉRATION v0.40.1 (LA VAGUE 36 — l'édition corrective de
-l'évaluation ; le linter EST la porte).
+l'évaluation, ÉTENDUE à la vague 37 « débusquage » : la classe C43
+CLAIM-SECURITY au linter ; le linter EST la porte).
 
   V1  les SIX pièces existent et leurs empreintes égalent le manifeste ;
   V2  chaque pièce porte SA chaîne de version ;
@@ -142,12 +143,13 @@ def verifier(pieces=None, manifeste=None):
     refus.extend(L.controles_w35(textes, RACINE))
     refus.extend(L.controles_w40(textes, RACINE))
     refus.extend(L.controles_w36(textes, RACINE))
+    refus.extend(L.controles_w37(textes, RACINE))
     return refus
 
 
 def rapport(refus):
     print("=" * 78)
-    print("PORTE DE GÉNÉRATION v0.40.1 — V1..V7 + L1..L42 (le linter est la porte)")
+    print("PORTE DE GÉNÉRATION v0.40.1 — V1..V7 + L1..L43 (le linter est la porte)")
     print("=" * 78)
     for cle, (p, ver) in PIECES.items():
         print(f"[{'VERT' if pathlib.Path(p).exists() else 'ROUGE'}] {cle:<14} "
@@ -159,9 +161,9 @@ def rapport(refus):
         return 2
     print("[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · "
           "V5 aucun secret · V6 ancrage v0.40.0 · V7 tableau")
-    print("[VERT] L1..L42 — QUARANTE-DEUX classes, zéro résidu (C37 STATUT-DÉRIVÉ · "
+    print("[VERT] L1..L43 — QUARANTE-TROIS classes, zéro résidu (C37 STATUT-DÉRIVÉ · "
           "C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE · C40 CLAIM-SCALE · C41 "
-          "CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE comprises)")
+          "CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE · C43 CLAIM-SECURITY comprises)")
     return 0
 
 
@@ -185,6 +187,7 @@ def controle_negatif():
         r += list(L.controles_w35(t, RACINE))
         r += list(L.controles_w40(t, RACINE))
         r += list(L.controles_w36(t, RACINE, **kw))
+        r += list(L.controles_w37(t, RACINE))
         essais.append((nom, classe, any(c == classe for c, _, _ in r), r))
 
     def _sub(t, piece, motif, remp):
@@ -215,6 +218,18 @@ def controle_negatif():
         "manuscrit", _re.sub(r"gains 4\.93×/4\.09×/4\.05× recomposed",
                              "gains 3.93×/4.09×/4.05× recomposed",
                              t["manuscrit"], count=1)))
+
+    # --- LES DEUX MUTATIONS DE LA VAGUE 37 (le prompt P8, CLAIM-SECURITY) ----
+    # (les ancres aux chaînes RÉELLES des pièces : l'apostrophe typographique au
+    #  spec, le retour de ligne ; jamais le mot de couverture dans le mutant)
+    essai("le qualificatif de sécurité banni (C43)", "C43", lambda t: t.__setitem__(
+        "preuves", t["preuves"] + "\nLe coffre est inattaquable.\n"))
+    essai("l'audit complet sans périmètre (C43)", "C43", lambda t: t.__setitem__(
+        "specification", t["specification"].replace(
+            "l\u2019audit complet de la carte\nest",
+            "l\u2019audit complet\nest", 1)))
+    essai("le compte de crashes sans couverture (C43)", "C43", lambda t: t.__setitem__(
+        "preuves", t["preuves"] + "\nle couloir rend 0 crash.\n"))
 
     # --- les mutations des vagues précédentes, reconduites aux chaînes v0.40.1
     # (les ancres recalées aux chaînes RÉELLES des pièces v0.40.1 — pdftotext
@@ -267,7 +282,7 @@ def controle_negatif():
     essai("compte oracle muté", "C17", lambda t: _sub(
         t, "presentation", r"95\s+exécutés\s+au\s+contexte\s+standard",
         "94 exécutés au contexte standard"))
-    essai("compte de classes muté", "C18", lambda t: _sub(t, "preuves", r"\b42 classes\b", "17 classes"))
+    essai("compte de classes muté", "C18", lambda t: _sub(t, "preuves", r"\b43 classes\b", "17 classes"))
     essai("vague de titre injectée", "C19", lambda t: _sub(
         t, "presentation", r"1\. W36", "1. La vague 36"))
     essai("DOI inconnu du registre", "C21", lambda t: _sub(
@@ -314,8 +329,8 @@ def controle_negatif():
 
     verts = 0
     print("=" * 78)
-    print("CONTRÔLES NÉGATIFS — TRENTE-NEUF MUTATIONS, TRENTE-NEUF REFUS NOMMÉS "
-          "(les 35 reconduites + les 4 de la vague 36)")
+    print("CONTRÔLES NÉGATIFS — QUARANTE-DEUX MUTATIONS, QUARANTE-DEUX REFUS NOMMÉS "
+          "(les 35 reconduites + les 4 de la vague 36 + les 3 de la vague 37)")
     print("=" * 78)
     for nom, classe, ok, r in essais:
         verts += 1 if ok else 0

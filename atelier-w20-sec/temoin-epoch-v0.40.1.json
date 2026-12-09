@@ -1,13 +1,13 @@
 {
  "edition": "v0.40.1",
- "cree_le": "2026-12-09T12:38:02Z",
+ "cree_le": "2026-12-09T13:30:11Z",
  "pieces": {
   "specification": "14323d0d286fd748adf859a631a2f5f5d2de55e777e6ca8ec80a2a2b65b8b200",
   "livre": "14e6a5f88d5eff39dae0a0b327869d5199edf1e9a81ebeab1aab63dc6c316563",
-  "preuves": "9f2958a39da1b9924d16cadb0c6ab4686a69d6547a2f5530cc584b452decac8b",
-  "presentation": "91304adbea431c23315cd4f6a134145c940def21c95209d2b67c3d92e5eb6fde",
-  "manuscrit_noyau": "e5c5e242c9dd1ce9351a8fb7acb30eba5b6e96a5beff5709a5acc93106096383",
-  "manuscrit_annexes": "550a61ccdb2a3b8cc7087b6a2246c051c89e3e6e7f85afd3010f16e2e69db0ef"
+  "preuves": "5912ada522939e08fb212de4aa461313f2270b6d280a2cdcf2f419bcf51fa27d",
+  "presentation": "4b636f0280f285e63293834b82ed2a2be21c245ec72f962f960b908aa053c497",
+  "manuscrit_noyau": "de67f368e038940df2d9f2a59ede5bd8d4319deb16dfbde6e417c77a3a3a12e3",
+  "manuscrit_annexes": "6c3fb9a110ebf153218511ccf8f779e21f8f50735f269b282016f64e650c2495"
  },
- "etat_sha256": "6dd1d81bf65266cee17534409db4d4c4306154c30262fb7f7d387e800c90102f"
+ "etat_sha256": "d4a72b9ff0fe76a85b6e061f8ee6dadcbbcba5542d310d23e2d49c809c929d3f"
 }

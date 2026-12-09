@@ -189,7 +189,7 @@ def preuves():
          REPO / "atelier-w36l1a" / "PLAN-W36L1A.md"),
     ]
     h = [Paragraph("TRIADE — Preuves et calculs", H1),
-         Paragraph(f"Édition {EDITION} — LA VAGUE 36 : L'ÉDITION CORRECTIVE DE L'ÉVALUATION (le prompt P1 — les six résidus éditoriaux corrigés, le linter à 42 classes, les plans pré-enregistrés P2–P6, {DATE_ED})", H2),
+         Paragraph(f"Édition {EDITION} — LA VAGUE 36 : L'ÉDITION CORRECTIVE DE L'ÉVALUATION (le prompt P1 — les six résidus éditoriaux corrigés, le linter à 43 classes, les plans pré-enregistrés P2–P6, la C43 CLAIM-SECURITY de la vague 37, {DATE_ED})", H2),
          Paragraph("Ce document rassemble les pièces de l'écart correctif depuis v0.40.0 "
                    "<b>lues verbatim de leurs rapports</b> : aucun résultat n'y est retapé, "
                    "aucune valeur mesurée n'est touchée, aucune cible n'est re-tirée. Les "
@@ -231,7 +231,7 @@ def preuves():
             f"<b>{tete}</b> — la ligne intégrale : cible {c[3]} · description : {c[1]} · "
             f"mesure : {c[4]} · verdict : {c[5]} · décision : {c[6]} · note : {c[7]}.", BODY)))
     h.append(Paragraph(f"3. Ce que porte l'édition corrective {EDITION} (l'écart depuis v0.40.0 — "
-                       "les six résidus de l'évaluation vague 36, le linter 42 classes, les plans "
+                       "les six résidus de l'évaluation vague 36, le linter 43 classes (la C43 de la vague 37), les plans "
                        "pré-enregistrés ; les décisions D281–D283)", H2))
     h.append(Paragraph(
         f"{STATUT_MINTÉE}. La présente corrective porte <b>(1) LE CHANGELOG GELÉ RÉORDONNÉ</b> "
@@ -259,7 +259,10 @@ def preuves():
         "RECOMPOSÉ AUX OPÉRANDES NON ARRONDIS</b> [1 056,04 ÷ 77,49 = 13,63 — les opérandes non "
         "arrondis des registres ; les arrondis imprimés 1 056 ÷ 77 = 13,71 : l'écart d'arrondi "
         "NOMMÉ, porté aux annexes et à la présente ; le résidu n° 6] ; <b>(7) LES CLASSES C41 "
-        "CHANGELOG-ÉGAL-DATE ET C42 REGISTRE-COUVERTURE</b> au linter d'édition "
+        "CHANGELOG-ÉGAL-DATE, C42 REGISTRE-COUVERTURE ET C43 CLAIM-SECURITY (la vague 37 "
+        "« débusquage », le prompt P8 : les qualificatifs de sécurité bannis hors citation, "
+        "l'exigence de périmètre sur l'audit intégral, les comptes de crashes couverts)</b> "
+        "au linter d'édition "
         f"({classes_linter()} classes) [C41 lit les listes gelées À LA PIÈCE — la faille "
         "mécanique nommée : l'inversion d'antan passa la porte car la classe chronologique "
         "lisait la source d'un atelier périmé ; C42 exige que toute mesure publiée au noyau "
@@ -363,7 +366,7 @@ def presentation():
                         spaceAfter=7)
     h = [Spacer(1, 55 * mm),
          Paragraph(f"TRIADE — édition {EDITION}", T),
-         Paragraph("L'édition corrective W36 : LES SIX RÉSIDUS DE L'ÉVALUATION CORRIGÉS (le linter à 42 classes, les plans P2–P6 pré-enregistrés, aucun chiffre touché)", Sst),
+         Paragraph("L'édition corrective W36+W37 : LES SIX RÉSIDUS CORRIGÉS (le linter à 43 classes, la C43 CLAIM-SECURITY, les plans pré-enregistrés, aucun chiffre touché)", Sst),
          Spacer(1, 8 * mm),
          Paragraph(f"Alexis Lopez · {DATE_ED}", Sst), PageBreak()]
 
@@ -388,7 +391,7 @@ def presentation():
         f"<b>LE QUOTIENT DES RÉGIMES 13,6×</b> recomposé aux opérandes non arrondis : {S(R_COM)} ÷ {S(R_BEB)} = {S(Q_RÉGIMES)} (les arrondis 1 056 ÷ 77 = 13,71 — l'écart nommé).",
     ])
     h.append(PageBreak())
-    slide("3. W36 — le linter à 42 classes, les plans pré-enregistrés (P2–P6)", [
+    slide("3. W36+W37 — le linter à 43 classes, les plans pré-enregistrés (P2–P6)", [
         f"<b>C41 CHANGELOG-ÉGAL-DATE</b> et <b>C42 REGISTRE-COUVERTURE</b> au linter ({classes_linter()} classes) : la faille MÉCANIQUE nommée — l'inversion d'antan passa la porte car la classe chronologique lisait la SOURCE d'un atelier périmé ; C41 lit la PIÈCE même ; C42 exige que toute mesure du noyau vive à la ligne du registre.",
         "<b>P2 MUR-STAT (pré-enregistré)</b> : ≥3 runs par taille aux points 11,2 et 14,0 Gio, l'IC bootstrap 95 % sur l'exposant — l'outil ÉPROUVÉ AU TÉMOIN : IC95 [0,273 ; 0,879], la CORROBORATION de l'estimation indépendante de l'évaluateur ([0,27 ; 0,88]).",
         "<b>P3 ROOFLINE (pré-enregistré)</b> : le plancher structurel vaesenc zmm du Zen 5, la distance au plancher des pièces mesurées, la variante ctr8-zmm — CIB-AES-512-INTER ≤ 1,5× EVP INCHANGÉE, jamais re-tirée.",

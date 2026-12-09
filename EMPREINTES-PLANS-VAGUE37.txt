@@ -1,0 +1,5 @@
+EMPREINTES DES PLANS GELÉS — LA VAGUE 37 « DÉBUSQUAGE » (la discussion Qwen du 09/12/2026, les huit prompts P1–P8 — les hash consignés AVANT toute donnée neuve)
+(le critère de falsification de la vague consigné au plan même : si P7 ne trouve aucune faille qu'un outil de référence manque, le pivot est un ÉCHEC publié comme tel — le statut NON-ÉTABLI, jamais « prometteur »)
+
+1c3fe2e482d063bc375dbbad453db2b2e7b940e453ceeaf23674d0a9b0e2fdc6  atelier-w37debusquage/PLAN-W37DEBUSQUAGE.md
+624c3a0f71d1e745adb6eff4d1b0e99371e4ef8f340613dd00797e3480131e5c  EVALUATION-DEBUSQUAGE-vague37.md
