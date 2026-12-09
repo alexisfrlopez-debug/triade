@@ -277,3 +277,15 @@
   service, l'Entrée 562 le consignait d'antan ; l'écriture en place lui demeure
   VERTE, la création vit au relais) ; mes AUTRES écritures du coffre INTACTES
   (fiches CH-07/CH-10, journal, relais-ch07 à TRAITEES — recoupées au md5).
+- **[19:32]** LE MIROIR TROIS BORDS POUSSÉ ET VÉRIFIÉ (le commit 7ceca6cd, le merge
+  du journal S03 61b50ea9 — LE SOMMET DISTANT d7cbaeeb) : le tableau FUSIONNÉ, les
+  fiches CH-07 (CLOS) et CH-10 (EN COURS S02), le journal S02, la relais-ch07 à
+  TRAITEES/ (bloc TRAITÉ LE rempli), la consigne collision-tableau à S03/, LE DOUBLON
+  CONSIGNES/S02/C-20261209-prise-ch08.md RETIRÉ du dépôt (réintroduit au distant par
+  le merge P2 de S03 — le coffre fait foi : S02/ vide, la version TRAITÉ LE à
+  TRAITEES/) ; VÉRIFIÉ AU DISTANT : CH-07 CLOS, CH-10 P4 EN COURS S02, la ligne S03
+  INTACTE (D287 émise), le pointage PRENEUR à 0, la relais à TRAITEES/, le doublon
+  absent ; le push vécut AU JETON INLINE (jamais écrit à .git/config, la pratique
+  d hier) ; le pre-commit prescriptif REFUSA (SOURCE-MODIFIEE — l état permanent
+  depuis l Entrée 575), la garde secrets À LA MAIN 0 détection sur 6 pièces,
+  l outrepasse nommée au commit (la pratique de l Entrée 555).
