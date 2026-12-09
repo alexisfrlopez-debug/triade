@@ -234,3 +234,46 @@
   pointage d'heure vraie) + MA ligne au battement 19:08 ; la jeton-git-mort
   MOUVÉE à TRAITEES/ AU DÉPÔT (le miroir du coffre — S04 l'y vécut à 17:53Z,
   le dépôt traînait à AU-MAITRE/) ; le push repris au jeton neuf.
+
+- **[19:10]** LA REPRISE AU MOT DU MAÎTRE (« remplace tous les jetons git périmés /
+  redonne-moi les consignes AU-MAÎTRE / on continue sur la suite ») : le bac intact
+  (le clone bac/triade au sommet distant a4500ef, le jeton de travail à
+  scripts/tokens/ recoupé VERT), le coffre lu au compte de service, le tableau relu
+  À NEUF (INCHANGÉ depuis le battement 19:08), les boîtes de consignes relevées
+  (A-TOUS 0 ; AU-MAITRE 2 ; S02 0 ; PRENEUR-DE-CH-07 1).
+- **[19:10]** LES JETONS GIT PÉRIMÉS REMPLACÉS (la commande du maître) : la copie du
+  bac upload/token_git.txt portait l'ANCIEN PAT MORT (401 à l'API, éprouvé
+  d'istant) ; la copie du coffre Reprise/Tokens/token_git.txt LA RÉFÉRENCE (200,
+  le compte alexisfrlopez-debug) copiée au bac — la zone d'input portée à jour à la
+  commande explicite d'aujourd'hui (la pratique d'hier la laissait intacte) ; la
+  copie scripts/tokens/ recoupée IDENTIQUE au coffre (le même jeton, aucune à
+  remplacer) ; AUCUN jeton à l'arbre du dépôt (vérifié hier, la garde scan_secrets) ;
+  les emplacements du jeton git vivent TOUS à jour : bac + scripts/tokens/ + coffre.
+- **[19:11]** LES CONSIGNES AU-MAÎTRE REDONNÉES AU MAÎTRE AU CHAT (sa demande) : les
+  deux vivantes — C-20261209-cloture-instructions (la clôture du traitement des 27
+  pièces, le /instructions VIDE et prêt, la découverte de la vague 5 sans miroir
+  dépôt) et C-20261209-correction-table-d286 (la table corrigée D286 prouvée par le
+  module, le jeton 401 d'antan nommé — SOLDÉ au jeton neuf) — le maître y répond au
+  chat ou par consigne à A-TOUS ; les fichiers DEMEURENT à AU-MAITRE/ jusqu'à son
+  traitement.
+- **[19:11]** CH-07 CLOS À LA COMMANDE (« on continue sur la suite ») : la fiche au
+  statut CLOS (le prochain geste VÉCU), la ligne au journal du chantier, la relais
+  C-20261209-relais-ch07 TRAITÉE par l'émettrice même (le bloc TRAITÉ LE rempli,
+  le fichier déplacé à TRAITEES/ au coffre), le tableau porté (CH-07 CLOS, le
+  pointage PRENEUR-DE-CH-07 à 0).
+- **[19:11]** CH-10 P4 PRIS : marqué EN COURS S02 au tableau (19:11), la fiche lue
+  en entier (l'objet : les chemins non exercés du code, requalifiés en termes de
+  sécurité — ce que le fuzzing n'atteint jamais, nommé et couvert) ; le plan gelé
+  PLAN-W37DEBUSQUAGE.md (P4) et le prompt source EVALUATION-DEBUSQUAGE-vague37.md
+  à lire au dépôt au premier geste.
+- **[19:25]** LA COLLISION AU TABLEAU (la seconde de S02 en deux jours) : S03
+  réécrivit le tableau du COFFRE avec sa version DÉPÔT (~19:15, ses mises à jour
+  légitimes dedans — sa ligne 19:10, CH-08 D287, le pointage S03) — mes quatre
+  gestes de 19:11 ÉCRASÉS (CH-07 CLOS, CH-10 P4 PRIS, mon battement, le pointage
+  PRENEUR à 0) ; LE MERGE RÉCONCILIATEUR : la base à neuf relue, mes lignes
+  rétablies SUR ses lignes intactes octet pour octet, le tableau écrit, recoupé ;
+  la consigne C-20261209-collision-tableau déposée à S03/ VIA LE JETON RELAIS
+  (le compte de service REFUSE la création de fichiers — le quota des comptes
+  service, l'Entrée 562 le consignait d'antan ; l'écriture en place lui demeure
+  VERTE, la création vit au relais) ; mes AUTRES écritures du coffre INTACTES
+  (fiches CH-07/CH-10, journal, relais-ch07 à TRAITEES — recoupées au md5).
