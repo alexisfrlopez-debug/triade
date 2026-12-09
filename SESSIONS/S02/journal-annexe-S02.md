@@ -454,3 +454,41 @@
   recoupé IDENTIQUE (md5), la ligne S04 (21:42) INTACTE octet pour octet,
   mes lignes présentes ; TOUTE écriture en place se recoupe à la
   relecture immédiate — la fonction porte sa garde désormais.
+
+### La commande « pour les tests windows, fais des .exe GUI 0 clic » (le 09/12 au soir très tard — la 576)
+
+- 22:25 UTC — LA COMMANDE reçue au chat ; le battement au tableau aux DEUX bords
+  (git 3adf28fe + Drive recoupé md5) ; LE PÉRIMÈTRE LU AUX PIÈCES (les trois
+  tests en attente au poste : geste 1 vécu à la 553 à l'exe console, kit dudect
+  V193 vérifié à la 36, kit formal-walls v100) ; le plan gelé committé AVANT
+  la construction (9e99d541, sha256 bb7f6381…).
+- 21:2x-21:4x UTC — LE PATRON GUI écrit (TRIADE-0CLIC-GUI.c) : la fenêtre,
+  le journal en direct (UTF-8, ANSI strippées à l'état tenu au-delà des
+  lectures, python3 -u au lanceur), l'auto-démarrage, le constat des pièces
+  fail-closed, la question de fermeture ; la substitution contrôlée par
+  script ; LES TROIS EXE compilés PE32+ GUI (zig cc 0.17.1 — la voie du v200).
+- 21:3x-21:4x UTC — LE KIT DUDECT v110 : les pièces V193 recoupées 8/8 aux
+  empreintes consignées du pré-registre AVANT tout geste ; moteur_dudect.py
+  bâti ; le SMOKE vécut la compilation RÉELLE du mesureur scellé, un run
+  N=60 aux QUATRE cibles, le split 4×121 lignes ; deux fautes attrapées au
+  constat même (le manifeste ne liste jamais les sorties générées).
+- 21:4x-21:5x UTC — L'INTERVERROUILLAGE : l'agrégateur scellé lu sur l'arbre
+  du moteur — REFUS avec les 17 manques nommés (exit 2, la règle de fer
+  ÉPROUVÉE sur l'arbre du moteur même) ; son --selftest 5/5.
+- 21:4x-21:5x UTC — LE KIT MURS-FORMELS v110 : les cinq synthèses d'antan
+  portées (elles recomposent la COURBE au chiffre) ; moteur_formalwalls.py
+  bâti ; LE SMOKE : la chaîne bâtie pour de vrai, la paire 12 TIMEOUT nommé
+  au budget 30 s (l'outrepasse du seuil NOMMÉ : le bac 4,1 Gio), LE REJEU L3
+  RÉEL VERIFIED 1 122 PAS en 31,3 s (le témoin d'antan exact), l'analyseur
+  au témoin exit 0 (la série recomposée, le rejeu à graine identique
+  BIT-IDENTIQUE).
+- 22:0x UTC — LES TROIS ZIPS fermés ; LES CONSTATS AU ZIP DÉPLIÉ 17/17 ·
+  13/13 · 26/26 TOUT VERT ; la garde scan_secrets 0 détection sur 60 pièces.
+- 22:1x UTC — L'ATELIER POUSSÉ au dépôt (commit e7cc08bf, 106 pièces) —
+  DEUX fautes d'API attrapées au geste (le method=POST omis : le POST mué en
+  GET rendit 404 quatre fois — nommé ; le segment /git/ omis à la référence).
+- 22:2x-22:3x UTC — LA LIVRAISON : les trois zips au /livrables PAR LE JETON
+  RELAIS (1ZBD-yDV… · 124ceNx4… · 17v2DOu9…), recoupés byte-byte au
+  re-téléchargement ; les copies au download/ du bac (les liens au chat).
+- 22:3x UTC — LA CONSIGNATION : la consigne AU-MAÎTRE rédigée ; l'Entrée
+  576 ; les registres portés aux trois bords.
