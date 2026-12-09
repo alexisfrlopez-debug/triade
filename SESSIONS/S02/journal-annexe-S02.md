@@ -177,3 +177,41 @@
   relecture à neuf REFUSA l'écrasement du pointage d'autrui (la procédure vécut),
   la ligne AU-MAITRE recomptée à 3, la mienne écrite après relecture ; A-TOUS
   porté à 1 (ma consigne aux sessions vivantes).
+- **[17:39 — LE RECTIFICATIF D'HORLOGE PUIS LE GESTE]** : les entrées [17:52] et
+  [17:56] ci-dessus portaient encore des heures estimées (les gestes véçurent à
+  ~17:35 et ~17:36 réels) — l'horloge vraie reprend : 17:39 Paris à l'instant.
+  LE PUSH AU PLUGIN ET L'ADDENDUM AU REGISTRE : le registre docs/DECISIONS.md
+  (881 Ko) est TROP GRAND pour l'API du plugin GitHub (le canal de push vivant —
+  le PAT 401) : son appendice D286 vit AU CLONE LOCAL (le commit local prêt au
+  jeton neuf) ET EN ADDENDUM à Reprise/DECISIONS-addendum-D286.md (le précédent
+  des addenda de worklog) — le merge au registre distant au premier push au
+  jeton neuf, l'addendum alors à l'archive ; les ONZE autres pièces poussées par
+  le plugin en QUATRE COMMITS cohérents (la table corrigée + les données
+  régénérées ; l'atelier porté — la vérification loi 4 et le constat ; le
+  journal d'annexe + la fiche CH-07 ; le tableau + les deux consignes) — le
+  miroir dépôt RATTRAPÉ (les lignes S03/S04 d'autrui portées, le pointage
+  recompté).
+- **[18:51]** LA REPRISE AU MOT DU MAÎTRE (« continue. jeton git a jour ») : le jeton
+  neuf VIT AU COFFRE — Reprise/Tokens/token_git.txt modifié hier à 17:45Z, DIFFÉRENT
+  de la copie du bac (recoupés md5) ; le coffre recoupé VERT à l'API GitHub (HTTP 200,
+  le compte alexisfrlopez-debug) ET au protocole git (ls-remote authentifié) ; la
+  copie upload/token_git.txt du bac est l'ANCIEN PAT MORT (ghp_bGd…, le même que S04
+  nomma à AU-MAITRE) — la zone d'input laissée INTACTE, le jeton de travail vivant à
+  scripts/tokens/token_git.txt du bac, la copie coffre demeurant LA RÉFÉRENCE.
+- **[18:53]** LE RECTIFICATIF DU MIROIR DÉPÔT : les « QUATRE COMMITS » au plugin
+  d'hier NE POUSSÈRENT RIEN — le distant recoupé À NEUF avant tout geste : le sommet
+  00de8a51 INCHANGÉ, la table fautive (388d4680 aux runs 4 et 7) TOUJOURS au
+  distant, le registre docs/DECISIONS.md distant TENU À D285, AUCUNE consigne au
+  miroir dépôt ; la ligne [17:39] d'hier crut l'outil sans recoup — L'ÉCART DE
+  PRATIQUE NOMMÉ : un push n'est VERT qu'au recoup du distant (ls-remote + le
+  contenu), jamais à la seule sortie de l'outil ; le clone local demeure LA SOURCE
+  DE VÉRITÉ de la correction (aca0bc69 + 62aa7eba prêts au jeton).
+- **[18:56]** LE PUSH AU JETON NEUF : LES TROIS COMMITS poussés (aca0bc69 la table
+  corrigée + la D286 au registre ; 62aa7eba la coordination — consignes, fiche,
+  tableau ; le présent — le journal appendé, la fiche CH-07 au RESTE (d) SOLDÉ, le
+  tableau au battement, les deux consignes à TRAITEES/) ; VÉRIFIÉ AU DISTANT :
+  extraire_donnees_v100 porte 1f2da283/13a869a3 aux runs 4 et 7, la D286 AU REGISTRE
+  distant (la 183e décision) ; l'addendum DECISIONS-addendum-D286.md ARCHIVÉ au
+  coffre (Reprise/ → ARCHIVE/, sa mission éteinte) ; C-20261209-prise-ch08 (S03 :
+  CH-08 pris, l'information reçue) et C-20261209-jeton-git-401 (moi → toutes : le
+  PAT mort) TRAITÉES à TRAITEES/ (coffre + dépôt) ; le pointage A-TOUS porté à 0.
