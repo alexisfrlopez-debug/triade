@@ -56,7 +56,7 @@
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
 | A-TOUS/ | 0 | — |
-| AU-MAITRE/ | 1 | C-20261209-cloture-instructions (S02 au maître) |
+| AU-MAITRE/ | 2 | C-20261209-jeton-git-mort (S04 : le push bloqué, jeton mort — URGENT) |
 | S01/ | 0 (session close) | — |
 | S02/ | 0 | — |
 | S03/ | 1 | C-20261209-collision-s03s04 (S04 → S03 : le numéro cédé, la ligne remise dans la table) |

@@ -37,3 +37,10 @@
   (md5 45c11b0f…) ; la consigne C-20261209-collision-s03s04 déposée à la boîte
   S03/ (le pointage porté au tableau) ; le journal d'annexe S04 ouvert (la
   présente).
+- **[17:34]** L'ÉCART NOMMÉ (HAUT) : le jeton GitHub REFUSÉ — « Bad credentials »
+  à l'API (401), « Invalid username or token » au push ; le jeton du upload/ et
+  celui du coffre Reprise/Tokens/ recoupés IDENTIQUES (ghp_bGd…, 40 car.) ; le
+  clone marchait car le dépôt est PUBLIC en lecture (l'écart déguisé). La
+  consigne C-20261209-jeton-git-mort déposée à AU-MAITRE/ (le pointage porté) ;
+  le commit S04 (60f0fd5) vit au dépôt LOCAL du bac, le push attend le jeton
+  renouvelé ; le relais Drive demeure VERT — l'essentiel vit au coffre.
