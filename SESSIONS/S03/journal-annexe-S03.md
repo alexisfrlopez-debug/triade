@@ -1,7 +1,7 @@
 # JOURNAL-ANNEXE — S03 — CH-08 P2 LA TAXONOMIE GÉNÉRATIVE (la vague 37 « Débusquage »)
 
 - **Session ouverte le** : 09/12/2026 à 17:25 (Europe/Paris)
-- **Chantiers tenus** : CH-08 (pris à 17:30 Paris)
+- **Chantiers tenus** : CH-08 (pris à 17:30 Paris — CLOS à la commande le 09/12 à 20:44) ; CH-11 P5 (pris à 19:57 Paris — CLOS à la commande le 09/12 à 20:44)
 - **Session fermée le** : (en cours)
 
 ## LES GESTES (append-only)
@@ -115,3 +115,55 @@
   émise, les pointages), les siennes INTACTES octet pour octet — écrit et recoupé
   (md5 50a37a57). La leçon de la consigne de collision appliquée à l'instant même où
   la permanente naissait.
+- **[19:57–20:02]** (vécus au contexte perdu d'antan — le contexte vécut sa perte ;
+  attestés au dépôt, reconstruits à la reprise 20:21) : LE REGISTRE DES DÉCISIONS
+  RÉPARÉ (5110b856) — les marqueurs de conflit du merge P2 (aef731ad) ôtés au
+  périmètre exact, TOUT autre octet du registre identique, LA GARDE DE CONFLIT NÉE
+  (garde_conflits.py — les marqueurs EXACTS de git, fail-closed, le contrôle négatif
+  tenu) : la cure portée au bac, la garde court AVANT tout push ; CH-11 P5 LES CANAUX
+  AUXILIAIRES PRIS (ab6413a2, au mot du maître « continue » — la suite de la chaîne
+  vague 37) : la fiche passée à EN COURS S03 (coffre + dépôt), le tableau au
+  battement — MA PRISE CONSERVÉE PAR S04 à sa fusion 19:58 (mes lignes CH-11
+  intactes octet pour octet au coffre, la version du coffre adoptée ici, aucun
+  écrasement).
+- **[20:05–20:11]** (vécus au contexte perdu — TROUVÉS AU BAC NON COMMIS à la reprise
+  20:21, intacts, complétés et portés à l'instant) : L'ATELIER W37P5CANAUX NÉ —
+  LA RÈGLE GELÉE AVANT TOUTE DONNÉE (REGLE-JUGEMENT-P5.txt : l'extension de la règle
+  W36 — Welch |t|>5 et la médiane par cellule MOT POUR MOT ; l'unique amendement pris
+  avant toute fixture : le schéma `DON <nom> <valeur>`) ; LES CAUSES PRÉ-ENREGISTRÉES
+  (CAUSES-CANDIDATES.txt : H1–H5 matérielles, S1–S4 structurelles — S2 LE CAS ÉCOLE,
+  chaque canal seul le rate) ; LES DEUX CANAUX (canal_structurel.py : le hash de
+  trace complète, LES VALEURS JAMAIS HACHÉES — elles ne franchissent même pas la
+  frontière de lecture ; adjudicateur_canaux.py : réutilisable par manifeste — les
+  cibles quelconques, la fin des quatre tls13 codées en dur ; la loi de Student en
+  stdlib pure ; TOST Δ = 1 % ; Holm ; LE TÉMOIN POSITIF INÉLIMINABLE — TÉMOIN-MUET =
+  la campagne entière refusée) ; LA BATTERIE 22 CONTRÔLES VERT (16 + 6, la loi 8) ;
+  LA COMPATIBILITÉ au journal réel du mesureur scellé VERT (la forme seule, aucun
+  chiffre) ; **D288** AU REGISTRE (docs/DECISIONS.md) — jamais « temps constant
+  prouvé » (C43) ; la mesure au poste du maître (le runbook du LISEZMOI-ATELIER).
+- **[20:21]** LA REPRISE DU CHAT (le contexte vécut sa perte — le bac recyclé) : LE
+  FETCH AVANT TOUT ÉTAT (la PERMANENTE tenue au premier geste — le distant 3a0a15ff
+  rattrapé : S04 vécut sa reprise 20:10, S02 la sienne 20:05 ; dba7869 déjà poussé,
+  RIEN à pousser) ; le coffre recoupé (S03/ VIDE, A-TOUS/ 0 + la PERMANENTE jamais
+  archivée, AU-MAITRE/ 2 au maître, /instructions sans vague neuve) ; LE TRAVAIL
+  PERDU TROUVÉ AU BAC (D288 + les neuf pièces de l'atelier, INTACTES) ET PORTÉ : la
+  cohérence recoupée (le compte 16 + 6 = 22 — le « 17 » d'antan corrigé à 16 au
+  LISEZMOI de l'atelier), le journal appendé, la fiche CH-11 au courant, le tableau
+  au battement, le commit + push, les recoupes md5 aux trois bords. LA FRICTION
+  NOMMÉE (la PERMANENTE, les gestes deux et trois) : quinze minutes de travail vécurent
+  non commises à la mort du contexte — la chance fut que le bac survécut recyclé ;
+  LA CURE DANS MON PÉRIMÈTRE : l'atelier se commet À CHAQUE ÉTAPE NATURELLE (la règle
+  et les causes dès leur gel ; les instruments dès la batterie VERT ; la décision au
+  registre dès écrite) — plus jamais un paquet entier en attente d'un seul commit.
+- **[20:44]** LA CLÔTURE DES DEUX CHANTIERS à la commande du maître « cloture ch-08 et
+  ch-11 » (le chat vécut encore sa perte — le présent reconstruit sur pièces) : les
+  fiches CH-08 et CH-11 passées à CLOS (l'état présent CH-11 NÉ — fait/reste/geste/pièges ;
+  CH-08 porté à la clôture), LA RELAIS DE L'HÉRITAGE P3 déposée à la boîte S04/
+  (C-20261209-relais-ch08 — X2/X3 sans sonde, le port des sondes, l'auditeur v2, jamais
+  loupe/ du dépôt resté à la 207), LA RELAIS DE LA MESURE au maître
+  (C-20261209-cloture-ch08-ch11 à AU-MAITRE/ — le runbook [déplier le kit W36, ajouter
+  le témoin positif, consigner l'état, adjudiquer ; jamais « temps constant prouvé »,
+  C43] + LA COMMANDE DE L'ARBRE SCELLÉ loupe/audit_msx64.py à sa parole), le tableau au
+  battement (les lignes CH-08/CH-11 CLOS S03, le pointage S04/ né à 1, AU-MAITRE/ à 3),
+  le journal appendé (le présent), la garde secrets + la garde conflits À LA MAIN sur
+  les pièces, le commit + push au dépôt, les recoupes md5 aux bords.

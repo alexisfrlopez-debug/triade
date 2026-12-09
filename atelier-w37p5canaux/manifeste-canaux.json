@@ -1,0 +1,32 @@
+{
+  "piece": "L'ATELIER W37P5CANAUX — P5 LES CANAUX AUXILIAIRES (la vague 37 « Débusquage », le chantier CH-11, la session S03)",
+  "nee": "09/12/2026 (la session S03, au mot du maître « continue »)",
+  "regle_gelee": "REGLE-JUGEMENT-P5.txt — l'extension de la règle W36 du kit dudect (l4nnwqlld) : Welch |t|>5 et la médiane par cellule demeurent MOT POUR MOT ; s'y AJOUTENT le témoin positif inéliminable, TOST (Δ = 1,0 % du médian des cycles du run, α = 0,005), Holm (α = 0,01, la famille exclut le témoin), le canal structurel et la réutilisabilité par manifeste",
+  "pieces": {
+    "REGLE-JUGEMENT-P5.txt": "la règle gelée AVANT toute donnée (les huit sections : le vocabulaire C43, le canal matériel, le témoin positif inéliminable, Welch/médiane, TOST, Holm, le canal structurel, les refus et les limites)",
+    "CAUSES-CANDIDATES.txt": "les causes candidates PRÉ-ENREGISTRÉES (H1..H5 matérielles — les quatre de l'investigation N200 reconduites + la DVFS de l'Entrée 416 + l'IRQ ; S1..S4 structurelles — la branche, l'adresse indexée, la boucle à compter, l'appel conditionnel ; la règle de lecture : une cause ne s'établit que par sa signature vue)",
+    "canal_structurel.py": "LE CANAL STRUCTUREL — le hash de trace complète (chaque ligne contribue son type ; les structurelles POS/RET leur contenu entier ; les porteuses MES/DON leur nom, JAMAIS leur valeur) ; les verdicts ÉCART-INTRACLASSE / À DIVERGENCE STRUCTURELLE (la première ligne nommée) / SANS DIVERGENCE STRUCTURELLE (l'angle mort nommé : la fuite de données seules est invisible ici) ; stdlib pure, le module voyage",
+    "adjudicateur_canaux.py": "L'ADJUDICATEUR MATÉRIEL RÉUTILISABLE — le manifeste-campagne.json déclare les cibles QUELCONQUES et LE témoin positif ; le journal multi-cibles du mesureur scellé admis TEL QUEL (les lignes d'autrui filtrées) ; les quatre couches (Welch+médiane W36, TOST, Holm, le témoin) ; la complétude AVANT TOUT CALCUL ; la loi de Student en stdlib pure (bêta incomplète régularisée) ; TÉMOIN-MUET = la campagne entière refusée",
+    "verification_format.py": "LA COMPATIBILITÉ AU JOURNAL RÉEL — la pièce du dépôt (le run POSIX du bac, l'Entrée 261) lue par l'adjudicateur : la forme seule, AUCUN chiffre de mesure",
+    "rapport-batterie-adjudicateur.txt": "la falsification de l'adjudicateur (16 contrôles VERT : la loi de Student aux cinq valeurs de référence, Holm au vecteur calculé à la main, l'arbre complet multi-cibles, les couches, la famille qui exclut le témoin, le run manquant, l'agrégat partiel impossible, le témoin muet, le témoin absent, la divergence sous la marge, le témoin machine muet)",
+    "rapport-batterie-canal-structurel.txt": "la falsification du canal structurel (6 contrôles VERT : la branche sur le secret attrapée à la ligne nommée, la fuite de données seules SANS divergence avec l'angle mort nommé, le type hors schéma refusé, la ligne manquante localisée, la classe absente, l'écart intra-classe)",
+    "rapport-compatibilite-format.txt": "le constat : les QUATRE cibles réelles lues (200 fixes / 200 aléatoires, cycles entiers) depuis le journal du mesureur scellé"
+  },
+  "les_gels": {
+    "Ns": [60, 200, 400],
+    "n_min": 10,
+    "machines_min": 2,
+    "seuil_t": 5.0,
+    "marge_tost_relative": 0.01,
+    "alpha_tost": 0.005,
+    "alpha_holm": 0.01,
+    "schema_trace": ["POS", "RET", "MES", "DON"]
+  },
+  "ce_que_le_module_ne_fait_pas": [
+    "AUCUNE mesure réelle n'est prise ici : les batteries vivent sur fixtures synthétiques, la compatibilité sur la forme du journal réel — la mesure appartient au poste du maître (≥ 2 machines, le runbook W36 + le manifeste neuf)",
+    "AUCUN verdict de temps constant : les seules lignes permises sont « sans divergence au seuil sur ces échantillons, ces machines », « bornée à la marge Δ », « à divergence au seuil » — JAMAIS « temps constant prouvé » (la classe C43)",
+    "le canal structurel ne voit pas les données, le canal matériel ne voit pas la structure : AUCUNE combinaison des deux ne fait une preuve d'absence de canal auxiliaire",
+    "les canaux de cache, de puissance et de rayonnement demeurent hors périmètre"
+  ],
+  "la_porte_dentree": "le kit dudect W36 vérifié (TRIADE_kit_dudect — les huit empreintes recoupées, l'autotest fail-closed VERT, RAPPORT-VERIFICATION-KIT-DUDECT-W36.txt) : le mesureur scellé dudect_v150.c demeure LE geste terrain ; le présent atelier en étend la RÈGLE et l'AGRÉGATION, il ne remplace pas la mesure"
+}

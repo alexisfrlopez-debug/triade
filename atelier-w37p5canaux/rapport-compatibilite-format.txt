@@ -1,0 +1,7 @@
+=== LA COMPATIBILITÉ AU JOURNAL RÉEL DU MESUREUR SCELLÉ (la forme seule — aucun chiffre de mesure) ===
+pièce : ../scripts/kits_mesure_v150/kit_dudect/journal-dudect-1794418703.csv
+  tls13-02  : 200 fixes / 200 aléatoires, cycles entiers -> LU
+  tls13-13  : 200 fixes / 200 aléatoires, cycles entiers -> LU
+  tls13-16  : 200 fixes / 200 aléatoires, cycles entiers -> LU
+  tls13-17  : 200 fixes / 200 aléatoires, cycles entiers -> LU
+[compatibilité] VERT — l'adjudicateur lit le format multi-cibles du mesureur scellé TEL QUEL (les journaux mono-cible du W36 demeurent admis : les deux conventions cohabitent)
