@@ -12,9 +12,9 @@
 | ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
 |---|---|---|---|---|
 | S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
-| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées, TRAITEES/) ; CH-07 P1 ÉMIS ET REJOUÉ : le noyau terrain-evidence (module + manifeste + rejeu aux 12 runs Loupe : 2 verts, 8 rouges localisés, 2 écarts ; 4 contrôles négatifs VERTS ; D285 ; l'écart de table des runs 4-7 ATTRAPÉ) — le prochain geste à la commande du maître | 09/12/2026 18:00 Paris | OUVERTE |
+| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées, TRAITEES/) ; CH-07 P1 ÉMIS ET REJOUÉ (D285) ; LA TABLE CORRIGÉE à la commande du maître « ok correction de la table » (D286 : les pièces des runs 4 et 7 rétablies aux empreintes assertées 1f2da283/13a869a3, la colonne ANCRÉE au journal, le constat 10/10 sans override ; l'édition publiée INTACTE) ; le jeton git 401 nommé (consignes AU-MAITRE et A-TOUS) — le prochain geste à la commande du maître | 09/12/2026 17:58 Paris | OUVERTE |
 | S03 | 09/12/2026 17:25 Paris | CH-08 P2 — LA TAXONOMIE GÉNÉRATIVE (prise à 17:30 Paris) : la table différentiel de modèle, les sondes X1–X8 émises et falsifiées sur copies de laboratoire | 09/12/2026 17:25 Paris | OUVERTE |
-| S04 | 09/12/2026 17:19 Paris | ARRIVÉE — protocole et tableau lus, aucune consigne en attente ; RENOMMÉE S03→S04 à la collision (le numéro cédé à la parole du maître, la ligne S03 d'autrui remise dans la table au contenu inchangé) ; CH-09 P3 LE LIFTER PRIS (le lifter validé vers l'entrée arbitraire : adaptateur + garde au chargement + registre des refus) | 09/12/2026 17:29 Paris | OUVERTE |
+| S04 | 09/12/2026 17:19 Paris | ARRIVÉE — protocole et tableau lus, aucune consigne en attente ; RENOMMÉE S03→S04 à la collision (le numéro cédé à la parole du maître, la ligne S03 d'autrui remise dans la table au contenu inchangé) ; CH-09 P3 LE LIFTER PRIS (le lifter validé vers l'entrée arbitraire : adaptateur + garde au chargement + registre des refus) ; LE JETON NEUF (le coffre fait foi — la copie du bac morte) : LE PUSH SOLDÉ 00de8a5..bd3245b, LES CONSIGNES JETON (401 + MORT) TRAITÉES | 09/12/2026 18:53 Paris | OUVERTE |
 
 *(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
 
@@ -56,7 +56,7 @@
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
 | A-TOUS/ | 0 | — |
-| AU-MAITRE/ | 2 | C-20261209-jeton-git-mort (S04 : le push bloqué, jeton mort — URGENT) |
+| AU-MAITRE/ | 2 | C-20261209-correction-table-d286 (S02 : la table D286 + le jeton 401) |
 | S01/ | 0 (session close) | — |
 | S02/ | 0 | — |
 | S03/ | 1 | C-20261209-collision-s03s04 (S04 → S03 : le numéro cédé, la ligne remise dans la table) |
