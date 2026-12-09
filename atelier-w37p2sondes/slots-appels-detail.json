@@ -1,0 +1,124 @@
+{
+ "0x3118": [
+  "loupe-01-ouvrir@0x40d4"
+ ],
+ "0x3120": [
+  "loupe-01-ouvrir@0x40f3"
+ ],
+ "0x3140": [
+  "loupe-01-ouvrir@0x4117",
+  "loupe-01-ouvrir@0x4152",
+  "loupe-01-ouvrir@0x41e5",
+  "loupe-03-fermer@0x439d"
+ ],
+ "0x3148": [
+  "loupe-01-ouvrir@0x41b4",
+  "loupe-02-lire@0x4345",
+  "loupe-03-fermer@0x43a7",
+  "loupe-05-sha256@0x455b",
+  "loupe-06-md5@0x4909",
+  "loupe-10-peinture@0x4ffe",
+  "loupe-10-peinture@0x501b",
+  "loupe-11-defilement@0x539f",
+  "loupe-14-suivant@0x5b63",
+  "loupe-17-sauver@0x664f"
+ ],
+ "0x3128": [
+  "loupe-02-lire@0x42ad",
+  "loupe-05-sha256@0x44c1",
+  "loupe-06-md5@0x4660",
+  "loupe-14-suivant@0x5a10",
+  "loupe-17-sauver@0x6575"
+ ],
+ "0x3130": [
+  "loupe-02-lire@0x42e2",
+  "loupe-05-sha256@0x44fd",
+  "loupe-06-md5@0x4690",
+  "loupe-14-suivant@0x5a48"
+ ],
+ "0x3100": [
+  "loupe-09-ecran@0x5c0d"
+ ],
+ "0x3108": [
+  "loupe-09-ecran@0x5c16"
+ ],
+ "0x31d0": [
+  "loupe-09-ecran@0x5cbc"
+ ],
+ "0x3158": [
+  "loupe-09-ecran@0x5cea"
+ ],
+ "0x3160": [
+  "loupe-09-ecran@0x5d4f"
+ ],
+ "0x3168": [
+  "loupe-09-ecran@0x5d6c"
+ ],
+ "0x3110": [
+  "loupe-09-ecran@0x5d79",
+  "loupe-09-ecran@0x5da0"
+ ],
+ "0x31e0": [
+  "loupe-09-ecran@0x5d95"
+ ],
+ "0x3188": [
+  "loupe-09-ecran@0x6019"
+ ],
+ "0x3190": [
+  "loupe-10-peinture@0x4b31"
+ ],
+ "0x31f0": [
+  "loupe-10-peinture@0x4b5a"
+ ],
+ "0x31f8": [
+  "loupe-10-peinture@0x4b72"
+ ],
+ "0x3200": [
+  "loupe-10-peinture@0x4b82"
+ ],
+ "0x31a8": [
+  "loupe-10-peinture@0x4bb6"
+ ],
+ "0x3210": [
+  "loupe-10-peinture@0x4f69",
+  "loupe-10-peinture@0x4fd6"
+ ],
+ "0x3218": [
+  "loupe-10-peinture@0x4f74",
+  "loupe-10-peinture@0x4fe4"
+ ],
+ "0x3208": [
+  "loupe-10-peinture@0x4fcb",
+  "loupe-10-peinture@0x514b"
+ ],
+ "0x3198": [
+  "loupe-10-peinture@0x4ff4",
+  "loupe-10-peinture@0x5015"
+ ],
+ "0x31b0": [
+  "loupe-11-defilement@0x52a3"
+ ],
+ "0x31b8": [
+  "loupe-11-defilement@0x5357"
+ ],
+ "0x31a0": [
+  "loupe-11-defilement@0x5368",
+  "loupe-12-aller@0x5684",
+  "loupe-14-suivant@0x5b46",
+  "loupe-15-curseur@0x61e1",
+  "loupe-16-saisie@0x6485",
+  "loupe-17-sauver@0x6645"
+ ],
+ "0x3138": [
+  "loupe-17-sauver@0x65a0"
+ ],
+ "0x31d8": [
+  "loupe-18-quitter@0x6789"
+ ],
+ "0x31c0": [
+  "loupe-18-quitter@0x6799"
+ ],
+ "0x31c8": [
+  "loupe-18-quitter@0x67aa"
+ ]
+}

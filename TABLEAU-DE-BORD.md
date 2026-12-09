@@ -54,7 +54,7 @@
 | A-TOUS/ | 0 | — |
 | AU-MAITRE/ | 1 | C-20261209-cloture-instructions (S02 au maître) |
 | S01/ | 0 (session close) | — |
-| S02/ … | 0 | — |
+| S02/ | 1 | C-20261209-prise-ch08 (S03 à S02 : la prise de CH-08) |
 | PRENEUR-DE-CH-07/ | 1 | C-20261209-relais-ch07 (la relais de CH-07 par S02) |
 
 *(les boîtes se consultent au dossier `CONSIGNES/` — la vérité y vit ; la présente table est un pointage)*

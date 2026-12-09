@@ -1,0 +1,62 @@
+LE RAPPORT DE FALSIFICATION DES QUATRE SONDES (P2, CH-08, la vague 37)
+==============================================================================
+La loi 8 : chaque défaut historique réintroduit sur copie de laboratoire de la pièce — l'originel scellé INTACT.
+
+LA RÉFÉRENCE (chargeur scellé) : 0 défaut
+LA RÉFÉRENCE (protections scellé) : 0 défaut
+LA RÉFÉRENCE (volatils scellé) : 0 défaut
+LA RÉFÉRENCE (etat scellé) : 0 défaut
+
+FC1 — la table BASERELOC vidée — le VRAI chargeur refuse (run 1)
+    la copie : FC1-loupe.exe
+      C1 BASERELOC-ABSENTE : DYNAMICBASE posé sans table de rélocation — le VRAI chargeur refuse (0xc000007b, le run 1) là où le harnais parse et passe ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FC2 — l'OFT kernel32 étirée au pas QWORD (le run 9)
+    la copie : FC2-loupe.exe
+      C2 OFT-PAS-QWORD : la marche DWORD de la table de kernel32.dll (FT 0x3100) s'arrête à 1 feuilles — le code en appelle jusqu'à l'indice 9 (des zéros entrelacés : l'étirement QWORD du run 9, le chargeur ne résout que les premières — les slots restent NULL, call 0) ← ATTRAPÉ
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3108 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3110 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3118 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3120 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3128 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3130 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3138 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3140 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x3148 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35)
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FC3 — le séparateur NULL rempli (le run 7, [D54-QUATRIEME]) — la marche déborde d'une plage dans l'autre
+    la copie : FC3-loupe.exe
+      C2 OFT-PAS-QWORD : la marche DWORD de la table de kernel32.dll (FT 0x3100) s'arrête à 10 feuilles — le code en appelle jusqu'à l'indice 28 (des zéros entrelacés : l'étirement QWORD du run 9, le chargeur ne résout que les premières — les slots restent NULL, call 0)
+      C3 FT-CHEVAUCHÉES : kernel32.dll [0x3100..0x31e8) et user32.dll [0x3158..0x31e8) se chevauchent ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FC4 — l'appel de loupe-01 pointé au slot mort 0x2400 (le X1 de D35)
+    la copie : FC4-loupe.exe
+      C4 SLOT-HORS-RÉSOLUTION : le slot 0x2400 appelé par le code vit HORS des plages résolues (la marche OFT ne l'atteint pas) — il reste NULL au chargement : call 0 à la première invocation (la classe X1, D35) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FP1 — le bit EXEC posé sur .data (le X5 de D39)
+    la copie : FP1-loupe.exe
+      P1 W^X-VIOLÉ : la section .data porte EXEC et WRITE — le DEP permanent x64 faute au premier fetch d'une page inscriptible (la classe X5, D39) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FP4 — le lea du CADRE pointé à 0x21000, hors l'enveloppe .data (le run 2)
+    la copie : FP4-loupe.exe
+      P4 RÉFÉRENCE-HORS-ENVELOPPE : loupe-10-peinture à 0x4b19 vise 0x21000 — HORS de toute section déclarée (le trou de page / le BSS hors enveloppe du run 2 : la page inaccessible au terrain, invisible au labo) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FX4 — le syscall semé au bloc feuille, r11 relu — le X4 de D38
+    la copie : FX4-loupe.exe
+      [loupe-08-ligne] 0x49d4 : mov r13d, r11d — LECTURE-VOLATIL-DÉTRUIT-PAR-SPÉCIFICATION (r11 : la famille syscall l'écrit par l'ABI même — la valeur lue est celle que l'appelé y laissa : la classe X4, D38, le m2 d'antan) ← ATTRAPÉ
+      [loupe-08-ligne] 0x49f1 : mov rbx, rcx — LECTURE-VOLATIL-DÉTRUIT-PAR-SPÉCIFICATION (rcx : la famille syscall l'écrit par l'ABI même — la valeur lue est celle que l'appelé y laissa : la classe X4, D38, le m2 d'antan) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+FX8 — les deux initialiseurs de CADRE+552 ôtés — le X8 de D42 (le m2)
+    la copie : FX8-loupe.exe
+      E1 LECTURE-SANS-ÉCRIVAIN : CADRE+552 lu par loupe-10-peinture, loupe-12-aller, loupe-14-suivant, loupe-16-saisie — AUCUN bloc du domaine n'écrit ce décalage : l'état hérité du néant (l'initialiseur fut retiré de l'hôte — la classe X8, D42, le m2 d'antan) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+==============================================================================
+LE BILAN : 8/8 défauts historiques ATTRAPÉS par les quatre sondes ; les références scellées demeurent VERTES. LES QUATRE SONDES SONT FALSIFIÉES TENANTES.

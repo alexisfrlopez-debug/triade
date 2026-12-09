@@ -1,0 +1,77 @@
+# JOURNAL-ANNEXE — S03 — CH-08 P2 LA TAXONOMIE GÉNÉRATIVE (la vague 37 « Débusquage »)
+
+- **Session ouverte le** : 09/12/2026 à 17:25 (Europe/Paris)
+- **Chantiers tenus** : CH-08 (pris à 17:30 Paris)
+- **Session fermée le** : (en cours)
+
+## LES GESTES (append-only)
+
+- **[17:19]** L'ARRIVÉE : le protocole PROTOCOLE-SESSIONS-Z lu entier, le tableau lu
+  (S01 CLOSÉE, S02 vivante sur CH-07), AUCUNE consigne A-TOUS en attente, le bloc
+  d'état 575 de REPRISE_PROJET lu, la fiche CH-07 + le journal S02 lus (P1 ÉMIS ET
+  REJOUÉ, la décision D285), le plan gelé PLAN-W37DEBUSQUAGE.md lu, l'évaluation
+  vague 37 (les prompts P1–P8) lue.
+- **[17:25]** LE BATTEMENT : S03 inscrit au tableau du coffre (la ligne OUVERTE, la
+  relecture fraîche avant l'écriture, la recoupe après).
+- **[17:25]** LE GESTE : le bac restauré — le dépôt git cloné au jeton (la tête 00de8a51,
+  la P1 de S02), les hooks de la garde posés (git-hooks/pre-commit), le jeton relais
+  éprouvé (l'échange refresh → access VERT, l'écriture au tableau recoupée).
+- **[17:30]** LE BATTEMENT : CH-08 P2 LA TAXONOMIE GÉNÉRATIVE pris au tableau
+  (EN COURS S03) — le premier chantier libre à l'ordre du plan (P1 tient : le module
+  émis, le rejeu 2 verts / 8 rouges localisés / 2 écarts nommés, les quatre contrôles
+  négatifs VERTS).
+- **[17:35]** LE GESTE : le journal d'annexe S03 ouvert (le présent), la fiche CH-08
+  marquée EN COURS S03, la consigne de prise déposée à la boîte S02 (l'évitement de
+  collision — S02 pourrait vouloir CH-08 après sa clôture de CH-07).
+- **[17:40]** LE GESTE : LE PLAN DU CHANTIER LU SUR PIÈCES — la spécification
+  § 8.5 (la taxonomie X1-X8) et § 16 (les sept éléments du profil), le
+  rejeu P1 (rapport-rejeu.txt), l'atelier w37p1noyau, l'audit_msx64 du dépôt
+  et les notations scellées (les 18 blocs), loupe.exe désassemblé aux slots
+  du layout — la concordance notation↔pièce VÉRIFIÉE à la volée.
+- **[17:55]** LA DÉCOUVERTE : L'AUDITEUR DU DÉPÔT EST RESTÉ À LA 207 — les
+  deux errata guéris à l'Entrée 218 (le message du commit 66fa17ce les
+  consigne) NE FURENT JAMAIS COMMIS au fichier : ses 13 constats sur la
+  notation scellée sont les faux positifs (la retombée WinMain→WndProc à
+  travers le NOP de padding ; l'IAT d'antan @0x2400). La guérison vit à mon
+  atelier (v2) ; la correction à la source (l'arbre scellé loupe/) À LA
+  COMMANDE DU MAÎTRE.
+- **[18:10]** LE GESTE : LA SONDE D'ABI msx64 v2 ÉMISE (audit_msx64_v2.py) —
+  le modèle guéri : les appels internes suivis (le sous-programme entré à
+  rsp-8), les sauts suivis, rbp suivi, LES ENTRÉES MULTIPLES (le callback
+  lea-pris — la WndProc à 0x5dcb), ExitProcess sans retour ; la concordance
+  notation↔pièce rejouée (la preuve 218 devenue sonde : 18/18 TENUE) ;
+  l'IAT résolue au layout dev.8. SUR LA PIÈCE SCELLÉE : 596 appels, 0 DÉFAUT,
+  1 note de périmètre (la zone d'accueil 8 de .peindre/TextOutW — la feuille
+  ne déverse pas toujours, NOMMÉ).
+- **[18:25]** LE GESTE : LA BATTERIE ABI FALSIFIÉE (falsifications.py) — les
+  copies de laboratoire DOUBLES (le binaire patché aux rustines MÊME
+  LONGUEUR, la notation mutée aux mêmes lignes, la concordance TENUE) :
+  F1 le garde de .peindre ôté → ALIGNEMENT 0x514b ATTRAPÉ · F2 le cadre
+  loupe-11 0x38 → cinq ALIGNEMENT ATTRAPÉS · F3 l'argument 5 au home space
+  → ARGUMENT-PILE-NON-ÉCRIT ATTRAPÉ · F4 l'allocation zéro →
+  ZONE-D'ACCUEIL-ABSENTE ATTRAPÉ. 4/4 — LA VÉRIFICATION EXIGÉE PAR LE PLAN
+  TENUE. Le NOP canonique 0F 1F /0 découvert en route (keystone assemble
+  « nop dword » en PREFETCH — la pièce à la main).
+- **[18:45]** LE GESTE : LES QUATRE SONDES ÉMISES — sonde_chargeur.py (X1 :
+  C1 BASERELOC · C2 la marche DWORD vs les appelés · C3 les séparateurs ·
+  C4 les slots résolus — les descripteurs AUX OCTETS, pefile se tait sur un
+  séparateur rempli) ; sonde_protections.py (X5 : W^X, le fetch EXEC,
+  l'écriture WRITE, l'enveloppe) ; sonde_volatils.py (X4 : la règle dure
+  syscall-par-spécification + l'inventaire des 41 expositions — la pièce
+  scellée lit r11 à travers SetScrollInfo ET VIT : le périmètre nommé) ;
+  sonde_etat.py (X8 : le graphe des quatre zones, chaque lecture a son
+  écrivain — les lectures-modifications suivies après le faux positif
+  initial de mon graphe, guéri).
+- **[19:00]** LE GESTE : LA BATTERIE DES SONDES FALSIFIÉE
+  (falsifications_sondes.py) — FC1-FC4 · FP1/F4 · FX4 · FX8 : HUIT
+  réintroductions, HUIT attractions (FC3 sous la signature FT-CHEVAUCHÉES —
+  « la marche déborde d'une plage dans l'autre », la classe du run 7 mot
+  pour mot). LES QUATRE RÉFÉRENCES SCELLÉES VERTES. Le sceau-I 14 arbres
+  VERT après toute la batterie ; loupe.exe 5fc07b78… inchangé.
+- **[19:10]** LA CONSIGNATION : LA TABLE DIFFÉRENTIELLE (les sept éléments ×
+  modélisé × angle mort × sonde × classe — les écarts sans sonde NOMMÉS :
+  X2 la pièce au build · X3 l'instrument au P3 · X6 la composition P1+P4),
+  le LISEZMOI-ATELIER, le RAPPORT-SONDES, LA DÉCISION D286 au registre
+  (docs/DECISIONS.md, la 183e), la fiche CH-08 portée à l'état présent, le
+  présent journal appendu — le commit et le push suivent, le tableau au
+  battement.
