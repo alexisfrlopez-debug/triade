@@ -1,0 +1,15 @@
+exit=0
+
+[w36murstat] LA SÉRIE D'ANTAN (n=1 par taille — LE TÉMOIN DE L'OUTIL,
+               la réserve nommée : le bootstrap des paires est dégénéré,
+               l'IC large EST le diagnostic « faiblement déterminé »)
+   11.199999809265137 Gio → 645.686 s
+   14.0 Gio → 617.98 s
+   22.0 Gio → 1053.744 s
+   49.5 Gio → 1062.643 s
+   82.0 Gio → 1745.01 s
+
+[w36murstat] l'ajustement log-log : T ~ M^0.472 (R² = 0.873)
+[w36murstat] l'IC bootstrap 95 % sur b : [0.273 ; 0.879] (9,985 rééchantillonnages, la graine 20261209)
+[w36murstat] le rejeu à graine identique : BIT-IDENTIQUE ✓
+

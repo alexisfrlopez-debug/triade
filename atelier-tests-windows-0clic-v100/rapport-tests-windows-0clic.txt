@@ -1,0 +1,126 @@
+LE RAPPORT DE L'ATELIER — LES EXE GUI 0 CLIC DES TESTS WINDOWS (v100)
+======================================================================
+(le 09/12/2026 au soir, la session S02 à la commande du maître « pour les
+tests windows, fais des .exe GUI 0 clic » ; le plan gelé
+PLAN-TESTS-WINDOWS-0CLIC.md sha256 bb7f638170891e7b… AVANT toute
+construction — committé le premier)
+
+LE LIVRABLE : LES TROIS KITS AU COFFRE /livrables —
+  TRIADE_kit_geste1_machine_0clic_v110.zip   8e12ac49… (17 pièces au manifeste)
+  TRIADE_kit_dudect_0clic_v110.zip           49a70553… (13 pièces au manifeste)
+  TRIADE_kit_murs_formels_0clic_v110.zip     5d543f9b… (26 pièces au manifeste)
+
+LE PATRON GUI (sources-exe/TRIADE-0CLIC-GUI.c) : LA FENÊTRE, PAS LA CONSOLE
+— les exe v100/v200 étaient des PE console ; les v110 sont des PE32+ GUI
+(zig cc 0.17.1, -Wl,--subsystem,windows, -lgdi32 -luser32) : le journal du
+moteur défile EN DIRECT (l'EDIT read-only, l'UTF-8 décodé, les ANSI
+strippées à l'état tenu au-delà des lectures, python3 -u au lanceur — le
+moteur JAMAIS touché), la ligne d'état vivante + la ligne du temps,
+L'AUTO-DÉMARRAGE AU LANCEMENT (aucun bouton — la loi 0 clic), le verdict au
+terme, le dossier du kit ouvert de lui-même, le constat des pièces AVANT
+WSL (fail-closed nommé), la question de protection si on ferme pendant le
+run. La substitution contrôlée par script (instancier_patron.py) — les
+noms changent, la logique demeure. LA LIMITATION NOMMÉE RECONDUITE : pas de
+Windows au bac, les exe attendent leur premier geste au poste, LES .BAT
+DEMEURENT LES REPLIS.
+
+LE KIT GESTE1 v110 : le moteur_geste1.py BYTE-BYTE du v100 (vécu au poste
+du maître à l'Entrée 553 — sha256 1e788205… recoupé), le .bat repli et le
+.sh byte-byte, le CONSIGNE et les modèles byte-byte, l'exe GUI le seul
+changement, le LISEZMOI porté à la v110 (la fenêtre, la vue vs le scellé,
+la question de fermeture). AUCUN octet du moteur touché.
+
+LE KIT DUDECT v110 : LES SEPT GESTES DU RUNBOOK V193 PORTÉS EN MOTEUR
+(moteur_dudect.py, stdlib seule) — le constat fail-closed ; la machine
+nommée à son empreinte (m<6hex> du modèle CPU + l'hôte — DEUX machines
+distinctes, jamais fusionnées : une maille complète vue deux fois = l'écart
+nommé) ; la compilation DEPUIS LA SOURCE INTACTE (gcc -O2 -lm, le remède
+build-essential nommé si gcc manque) ; l'empreinte CPU ET la fréquence
+consignées AVANT tout run (le gouverneur/turbo INDISPONIBLES au WSL,
+NOMMÉS — le turbo au BIOS reste À LA MAIN du maître au témoin) ; n=10 runs
+× N{60,200,400}, chaque invocation LES QUATRE cibles (l'affinité au cœur 0
+PAR LE MESUREUR même), le journal multi-cibles SPLITTÉ PAR CIBLE aux
+lignes VERBATIM vers l'arborescence EXIGÉE ; le témoin + la synthèse + le
+scellé + le zip. L'AGRÉGATEUR INTACT byte-byte — invoqué au retour des
+DEUX machines seulement (si les deux mailles vivent déjà à la copie :
+invoqué tel quel au terme, sa sortie consignée verbatim). LE BACKEND
+NOMMÉ : POSIX au WSL (un vrai noyau Linux au-dessus du MÊME silicium) — la
+voie native Windows (_WIN32) demeure manuelle pour qui la veut, l'agrégateur
+indifférent au backend. LES PIÈCES V193 byte-byte : recoupées 8/8 aux
+empreintes consignées du pré-registre l4nnwqlld AVANT tout geste.
+
+LE KIT MURS-FORMELS v110 : LES CINQ GESTES DU RUNBOOK PORTÉS EN MOTEUR
+(moteur_formalwalls.py, stdlib seule) — la chaîne geste1 reconduite
+byte-byte (tamarin 1.12.0 épinglé + maude en cascade, zéro sudo) ; LES DIX
+PAIRES au budget 600 s ; LA COMPOSITION L1a aux CINQ TAILLES prescrites
+(ulimit -v aux quotients 2²⁰ consignés — les tailles AU-DELÀ de la RAM
+NOMMÉES : le mur atteint est le mur PHYSIQUE, le datum consigné AVEC son
+écart, jamais habillé) ; LE REJEU L3 (absence_de_destruction_par_corruption
+— « L3 » au runbook) ; le runs-json scellé + l'analyseur invoqué TEL QUEL
+(aux runs neufs, puis au TÉMOIN D'ANTAN — l'épreuve de l'outil). Le kit
+v100 ENTIER byte-byte + les additions consignées : CF3-v3d.spthy
+(byte-byte geste1), CF3-v3.spthy (byte-byte W33), table_operandes.py
+(byte-byte w35p1requal, posé au chemin attendu par l'analyseur), les CINQ
+synthèses d'antan (byte-byte w33 — le témoin de l'analyseur : elles
+RECOMPOSENT la COURBE au chiffre : 645,686 · 617,98 · 1 053,744 ·
+1 062,643 · 1 745,01 s).
+
+LES ÉPREUVES AU BAC (LE MÉCANISME SEUL — la loi : un autotest n'éprouve
+que le mécanisme, JAMAIS la machine) :
+  1. LES COMPILATIONS : les trois exe PE32+ GUI vérifiés par « file » ;
+     les trois moteurs py_compile VERT ;
+  2. LE SMOKE DUDECT : la compilation RÉELLE du mesureur scellé (gcc 14.2,
+     la source INTACTE 8c90ef82… recoupée AVANT, le binaire eddad9bd… au
+     bac), UN run N=60 — LES QUATRE cibles courues, les t AFFICHÉS au
+     journal (l'affichage, jamais le verdict), le split par cible aux
+     lignes VERBATIM : QUATRE journaux de 121 lignes (1 en-tête + 60 fixes
+     + 60 aléas) — LE FORMAT EXIGÉ ;
+  3. L'INTERVERROUILLAGE DUDECT : l'AGRÉGATEUR SCELLÉ lu sur l'arbre du
+     moteur — il LIT les runs (« 1 run(s) valide(s) » par cellule : le
+     format est exact) et REFUSE avec les 17 manques nommés (1 machine,
+     9 runs manquants, les N200/N400 absents) — exit 2, la règle de fer
+     ÉPROUVÉE SUR L'ARBRE DU MOTEUR même ; son --selftest VERT (5/5) ;
+  4. LE SMOKE MURS-FORMELS : la chaîne bâtie pour de vrai (tamarin 1.12.0
+     sha 201be06f… CONFORME + maude 3.4 par l'apt du poste), la paire 12
+     au budget 30 s → TIMEOUT nommé (l'outrepasse du seuil 11 Gio NOMMÉ :
+     le bac porte 4,1 Gio — jamais un verdict de machine), LE REJEU L3
+     RÉEL → VERIFIED, 1 122 PAS en 31,3 s — LE TÉMOIN D'ANTAN EXACT (le
+     précédent 518 : 1 122 pas, ~30 s) ; la composition OMISE au SMOKE
+     (nommée) ; L'ANALYSEUR AU TÉMOIN : exit 0 — la série d'antan
+     RECOMPOSÉE au chiffre (T ~ M^0.472, R² 0.873 — les valeurs publiées),
+     le rejeu à graine identique BIT-IDENTIQUE ;
+  5. LES CONSTATS AU ZIP DÉPLIÉ (la loi du v100 — l'épreuve au zip livré,
+     jamais à l'atelier seul) : geste1 17/17 · dudect 13/13 · murs-formels
+     26/26 — TOUT VERT byte-byte ; les trois exe au zip déplié : PE32+ GUI.
+
+LES DÉCOUVERTES DE L'ÉPREUVE (les fautes attrapées AVANT la livraison — la
+raison d'être du bac) : (1) le motif du t de Welch : une regex sur UNE ligne
+ne tient jamais (l'afficheur du mesureur parle sur DEUX lignes — le lecteur
+suit la cible courante) ; (2) le split par cible : QUATRE cibles ne peuvent
+pas écrire le MÊME fichier (le nom provisoire par cible, le renommage au
+dépôt final) ; (3) le compte de pas de L3 : lu de la ligne VÉRIFIED seule
+(la première venue dit « (1 steps) » d'un autre lemme) ; (4) le manifeste
+ne liste JAMAIS les sorties générées au geste (runs/, outils/, le binaire
+bâti) — le constat vécut le refus deux fois, l'écart nommé, la voie corrigée.
+
+LES LIMITATIONS NOMMÉES (jamais habillées) :
+  - LES EXE NE FURENT PAS EXÉCUTÉS AU BAC (pas de Windows au bac — le v200
+    reconduit) : la logique est celle des .bat, LES .BAT DEMEURENT LES
+    REPLIS ; les exe attendent leur premier geste au poste du maître ;
+  - LA FENÊTRE GUI ne peut être vécue au bac (aucun display — l'écart
+    nommé du pousseur de l'Entrée 430 reconduit : les moteurs portent tout
+    le poids du geste, la GUI suit) ;
+  - LE SMOKE DUDECT court au bac (backend POSIX, un vrai Linux) — JAMAIS
+    un verdict de machine : les t affichés au bac sont L'AFFICHAGE, la
+    mesure appartient au poste du maître ;
+  - L'HÔTE WINDOWS MUET au bac (l'interop absente) : au poste, la fenêtre
+    du geste1 nommera la RAM de l'hôte (le .bat la vit à la 553) ;
+  - LA COMPOSITION MURS-FORMELS ne courut pas au bac (OMISE au SMOKE) ;
+    au poste elle court aux cinq tailles prescrites, les tailles au-delà
+    de la RAM NOMMÉES au journal et à la synthèse.
+
+LE GESTE DU MAÎTRE (le LISEZMOI de chaque kit le porte pas à pas) :
+déziper → double-cliquer l'exe → attendre la fenêtre → déposer le zip des
+preuves au coffre (geste1 : /archive/test ; dudect et murs-formels : /test) ;
+le dudect : la MÊME chose sur la SECONDE machine, puis la signature du
+témoin à la main au retour.

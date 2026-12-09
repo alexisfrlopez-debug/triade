@@ -1,0 +1,26 @@
+[2026-12-09T21:43:30Z] LE MOTEUR 0 CLIC DES MURS FORMELS (v110) — MODE SMOKE (le mécanisme seul, JAMAIS un verdict de machine)
+[2026-12-09T21:43:30Z] [VERT] le kit recoupé — 26 pièces byte-byte au MANIFESTE.
+[2026-12-09T21:43:30Z] [emprise] la RAM visible au WSL : 4.1 Gio (4,259,396 Kio) · l'hôte Windows : MUETTE (l'interop WSL/Windows indisponible — nommé, jamais habillé)
+[2026-12-09T21:43:30Z] [SMOKE] LE SEUIL OUTREPASSÉ NOMMÉ : le bac porte 4.1 Gio < le seuil 11 Gio — le SMOKE éprouve LE MÉCANISME SEUL, JAMAIS un verdict de machine (la loi de la 552 reconduite ; au poste du maître le seuil REFUSE avant tout geste).
+[2026-12-09T21:43:30Z] [chaîne] la chaîne se bâtit en espace utilisateur (zéro sudo)…
+[2026-12-09T21:43:30Z] télécharge : https://github.com/tamarin-prover/tamarin-prover/releases/download/1.12.0/tamarin-prover-1.12.0-linux64-ubuntu.tar.gz
+[2026-12-09T21:43:31Z]   tamarin 1.12.0 : tarball officiel 13,048,539 o, sha256 201be06f… CONFORME.
+[2026-12-09T21:43:31Z]   tamarin au poste : tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Si
+[2026-12-09T21:43:35Z]   extrait : libbdd0c2_2.4+dfsg-2_amd64.deb (56,116 o, sha256 912cd395…) → /home/z/my-project/work/tests-windows-0clic/kit-mursformels-v110/outils/maude-root
+[2026-12-09T21:43:35Z]   extrait : libgmp10_2%3a6.3.0+dfsg-3_amd64.deb (560,220 o, sha256 d0d0265e…) → /home/z/my-project/work/tests-windows-0clic/kit-mursformels-v110/outils/maude-root
+[2026-12-09T21:43:35Z]   extrait : libsigsegv2_2.14-1+b2_amd64.deb (34,368 o, sha256 bac603b9…) → /home/z/my-project/work/tests-windows-0clic/kit-mursformels-v110/outils/maude-root
+[2026-12-09T21:43:35Z]   extrait : libtecla1t64_1.6.3-3.1_amd64.deb (106,084 o, sha256 6bbd1612…) → /home/z/my-project/work/tests-windows-0clic/kit-mursformels-v110/outils/maude-root
+[2026-12-09T21:43:35Z]   extrait : maude_3.4-1_amd64.deb (1,186,676 o, sha256 76b8001a…) → /home/z/my-project/work/tests-windows-0clic/kit-mursformels-v110/outils/maude-root
+[2026-12-09T21:43:35Z]   maude (apt du poste) : 3.4
+[2026-12-09T21:43:35Z]   maude au poste : 3.4
+[2026-12-09T21:43:35Z] [paires] LES PAIRE 12 SEULE (SMOKE, budget 30 s) — lemme l1e_paire_<ij>, budget 30 s chacune (la prescription)
+[2026-12-09T21:43:35Z] [RUN] paire-12 — budget 30s
+[2026-12-09T21:44:05Z]   paire-12 → INCOMPLETE (sans verdict) (30.043 s, exit TIMEOUT)
+[2026-12-09T21:44:05Z] [SMOKE] la composition OMISE au SMOKE (le plan : le mécanisme seul — la composition appartient au poste du maître, jamais un verdict du bac).
+[2026-12-09T21:44:05Z] [l3] LE REJEU L3 (absence_de_destruction_par_corruption — « L3 » au runbook ; le témoin d'antan : VERIFIED, 1 122 pas)
+[2026-12-09T21:44:05Z] [RUN] rejeu-L3 — budget 1800s
+[2026-12-09T21:44:36Z]   rejeu-L3 → VERIFIED, 1122 pas (31.277 s)
+[2026-12-09T21:44:36Z] [analyse] le runs-json scellé (0 taille(s) au mur).
+[2026-12-09T21:44:36Z] [analyse] l'analyseur au TÉMOIN D'ANTAN (la série consignée, sans runs neufs) — l'épreuve de l'outil même.
+[2026-12-09T21:44:36Z] [analyse] l'analyseur au témoin : exit 0 — consigné verbatim.
+[2026-12-09T21:44:36Z] LE SCELLÉ : les sorties brutes + le journal + les empreintes + la synthèse.

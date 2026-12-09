@@ -1,0 +1,18 @@
+LE TÉMOIN DE MACHINE — LA BATTERIE DUDECT (kit v110, le V193 reconduit)
+machine : m7f1722 (nommée à l'empreinte CPU + l'hôte — jamais fusionnée)
+empreinte CPU : Intel(R) Xeon(R) Processor
+fréquence : 3200.000 MHz (cpu MHz de /proc/cpuinfo)
+gouverneur : INDISPONIBLE au WSL (l'entrée /sys des cpufreq absente — l'écart nommé)
+turbo au BIOS : À LA MAIN DU MAÎTRE : l'état du turbo au BIOS ne se lit pas du WSL — écris-le ici au retour (le champ exigé)
+OS : Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41 · noyau 5.10.134-013.15.kangaroo.al8.x86_64
+compilateur : gcc (Debian 14.2.0-19) 14.2.0
+backend du binaire : POSIX au WSL (CLOCK_MONOTONIC · sched_setaffinity · /dev/urandom) — le backend _WIN32 natif (QueryPerformanceCounter · SetThreadAffinityMask · rand_s) demeure la voie manuelle de qui la veut : L'ÉCART NOMMÉ, jamais habillé ; l'agrégateur lit les cycles des journaux, indifférent au backend
+sha256 dudect_v150.c (AVANT compilation) : 8c90ef8232e478a41d38a9edbba21f14f037939d7e8900d643063f5df53f06f3
+sha256 dudect_v150 (le binaire bâti) : eddad9bdabd545d8af6cb29e214f6f8d74906ff68fa669480d22f69fca0fae35
+sha256 cibles/proxy-image.bin : 0782d7e20d0bd4a268e6ec7ed0dc1453a0f42d7e72b784c2acc9ed423a885dff
+sha256 cibles/manifeste-c.txt : 7293cd86359cebba81d590173a49c462f876cf5ce8b639d5c26c2577713ea5d8
+le geste : SMOKE (le mécanisme au bac — JAMAIS un verdict de machine)
+le run : 20261209T213824Z (UTC) · 4 t de Welch affichés au journal (l'affichage, jamais le verdict)
+la signature : À LA MAIN DU MAÎTRE ci-dessous, au retour (le rite des témoins)
+
+Faite le ____ / ____ / 2026 — signature :

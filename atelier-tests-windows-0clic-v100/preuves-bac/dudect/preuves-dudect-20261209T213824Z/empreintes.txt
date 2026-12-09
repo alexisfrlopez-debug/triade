@@ -1,0 +1,7 @@
+# LES EMPREINTES sha256 DU SCELLÉ (les pièces AU MOMENT DU scellé)
+# le run 20261209T213824Z — la machine m7f1722
+292837591d02adc62db5eedc1e59bee9cd4eb8c71655b664bdccd4e535c096fa       1661  temoin-machine-SMOKE.txt
+c845f9dec1554d224f8de36ab650b3942aa743bc3a73e58648e17014465b5c9a       4279  machine-SMOKE/tls13-02/N60/run01/journal-dudect-20261209T213824Z-60-01.csv
+469c85b39a6cabc3b488f645f0d9c724a4b63d870e79259478d1d2b25ee82661       4639  machine-SMOKE/tls13-13/N60/run01/journal-dudect-20261209T213824Z-60-01.csv
+30206ae12af2f7487bc56dbd36a9ad056e078cec3e78a58beead271a6a29fa15       4159  machine-SMOKE/tls13-16/N60/run01/journal-dudect-20261209T213824Z-60-01.csv
+64d21244e50de2c40ab60d1696fa0293f4ce659b101cc2ada5687ed7792b8af1       4279  machine-SMOKE/tls13-17/N60/run01/journal-dudect-20261209T213824Z-60-01.csv

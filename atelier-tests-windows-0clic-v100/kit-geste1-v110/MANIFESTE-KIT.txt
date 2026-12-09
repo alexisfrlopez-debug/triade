@@ -1,0 +1,23 @@
+LE MANIFESTE DU KIT — LE GESTE MACHINE 0 CLIC GUI (v110)
+# (le kit v100 reconduit : le moteur, le repli .bat, le .sh, le CONSIGNE et les
+#  modèles BYTE-BYTE — vécus au poste du maître à l'Entrée 553 ; l'exe passe à LA
+#  GUI (zig cc, PE32+ GUI — la fenêtre, pas la console) ; le recoup au --constater
+#  du moteur ; les sorties générées au geste [outils/, preuves-*] ne sont PAS des
+#  pièces)
+99ef915fd766ae5964091165cb12853286d1fe08f4ce36748c35891c5c6dcdc1  2168  CONSIGNE-MAITRE.txt
+2bf2a6de4b0758209dad07cc3c6758b720c80207a1087f51578d79767bdf528a  1496  GESTE1-0CLIC.bat
+0a81d52b5d9af42e7c962d826f3e6d7dc06932eeecbdfc28305db2c0f49cfe02  234496  GESTE1-0CLIC.exe
+090df0b4b42a442dda59d5defadb50817bb35a665bda9f3a37c6f0f7a64e3353  590  GESTE1-0CLIC.sh
+533165ecedfa151a6a4e27d967ee92164b05c38742f76d8b361f086260c08bfc  8045  LISEZMOI-GESTE1-0CLIC.txt
+f00b039d79070c31bf643eb84d97fbdfaf8da843e05726dc96086057e8edc742  19006  modele/CF3-v3d.spthy
+9be88921079b33952c2d2b7424bcb01113d7f65b5c1aabba02b5ccdf895f8569  19613  modele/paires/CF3-v3e-paire-12.spthy
+cc88f59f6876c2f70bfac101286d6d3f0edce3da35303ab7796d350f4b6c2861  19613  modele/paires/CF3-v3e-paire-13.spthy
+bf74c180d7062d1fddc6b3607a519f2f55873f6bc0883526287a9ce6008f33af  19613  modele/paires/CF3-v3e-paire-14.spthy
+002a8f62b406ebaf8cf7e88fb0a30471f0c965af4a0f97367151d622b2487d78  19613  modele/paires/CF3-v3e-paire-15.spthy
+e6118291c9cd6a887a5c2163f2de28cd4a79e8adfce030511c3174ac8bbf55f4  19613  modele/paires/CF3-v3e-paire-23.spthy
+4caec98d81df435195f0f48ed4c40b6a8a4c339beef5b880e5e3891375ec65bc  19613  modele/paires/CF3-v3e-paire-24.spthy
+ec4e93983b983e3f66b821394dfb9fb2565d02ae979c62399c513af08e7efaba  19613  modele/paires/CF3-v3e-paire-25.spthy
+87d8e5fb5cd64a7e2def9e1012d8fadb466dadafb9142ba27daadefe162c9d26  19613  modele/paires/CF3-v3e-paire-34.spthy
+af6bca7d47dd1de3ab08e9a189c0ebd1e4042e9946bd9dc0be2a6010467561c6  19613  modele/paires/CF3-v3e-paire-35.spthy
+94e7d6044ad7cf309ba83c664272629beab4dee4e9ca53c38eb1548a0d1d34f7  19613  modele/paires/CF3-v3e-paire-45.spthy
+1e788205f7d1dd05cd4a522d798ecc0b329573912a125cb5df71c2d305b7ae8e  32603  moteur_geste1.py
