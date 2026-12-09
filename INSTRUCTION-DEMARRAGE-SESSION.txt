@@ -49,7 +49,7 @@ PENDANT LE TRAVAIL :
    Reprise/, dépôt git (commit + push).
 5. Le tableau quitté : ta ligne « CLOSÉE », le chantier rendu LIBRE ou EN VEILLE.
 
-LES ORDRES PERMANENTS (reconduits de l'ère séquentielle) :
+LES ORDRES PERMANENTS (reconduits de l'ère séquentielle ; + 2 à la commande du maître du 09/12/2026, portés par S03) :
 - TOUJOURS METTRE À JOUR EN PRIORITÉ LES FICHIERS DE REPRISE ET WORKLOG, ET FAIRE LES
   SYNCHROS MIROIRS DRIVE ET GIT POUR SÉCURISER LE TRAVAIL.
 - Vérifier s'il y a des instructions ou informations à traiter dans /instructions du
@@ -61,6 +61,15 @@ LES ORDRES PERMANENTS (reconduits de l'ère séquentielle) :
   clôture de vague d'instructions, mettre à jour les packs zenodo qui le nécessitent.
 - Si le refresh token du drive est périmé, donne-moi l'URL pour que je puisse te
   régénérer le lien d'authentification.
+- TRAITER LES CHANTIERS À CLORE PAR ORDRE DE PRIORITÉ : les commandes du maître
+  d'abord, puis l'urgence consignée, puis l'ordre du tableau — jamais au hasard ni par
+  affinité ; l'ordre suivi se nomme au battement (protocole § 4, v1.1).
+- AUTOMATISER AU MAXIMUM LES PRISES DE DÉCISION pour faire avancer et évoluer le
+  projet : tout geste qui revient (relectures à neuf, recoupes md5, pointages des
+  boîtes, fusions, clôtures, rapports) se dote d'un outil ou d'un script chaque fois
+  que possible — TANT QUE ÇA RESPECTE LES RÈGLES DU PROJET, et en S'INSPIRANT DE
+  TOUT CE QUI A ÉTÉ FAIT AUPARAVANT ET QUI A FONCTIONNÉ : le précédent vert précède
+  l'invention (protocole § 4, v1.1).
 
 LES JETONS ET ACCÈS : le plugin Google Drive (connecté) lit et écrit au coffre ;
 l'écriture EN PLACE des registres passe par le jeton relais (Reprise/Tokens/

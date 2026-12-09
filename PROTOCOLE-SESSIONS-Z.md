@@ -88,6 +88,20 @@ l'unique propriétaire des commandes et le seul à ouvrir les chantiers qui exig
   compter sur le chat du maître pour transmettre.
 - **Le battement régulier** : rafraîchir sa ligne du tableau (statut, geste en cours) à
   chaque étape majeure — au minimum à l'arrivée, à la prise, au demi-travail, au départ.
+- **Les chantiers à clore par ordre de priorité** (la règle du maître, 09/12/2026) :
+  quand plusieurs chantiers attendent d'être clos ou traités, on les prend PAR ORDRE DE
+  PRIORITÉ — les commandes du maître d'abord, puis l'urgence consignée, puis l'ordre du
+  tableau — jamais au fil de la plume ni par affinité ; l'ordre suivi se nomme au
+  battement.
+- **L'automatisation des prises de décision** (la règle du maître, 09/12/2026) : on
+  automatise AU MAXIMUM les prises de décision pour faire avancer et évoluer le
+  projet — tout geste qui revient (relire à neuf, recouper au md5, pointer les
+  boîtes, fusionner, clôturer, tirer un rapport) se dote d'un outil ou d'un script
+  chaque fois que possible — TANT QUE ÇA RESPECTE LES RÈGLES DU PROJET (les trois
+  règles d'or, les verrous, la clôture, la loi des chantiers) et en S'INSPIRANT DE
+  TOUT CE QUI A ÉTÉ FAIT AUPARAVANT ET QUI A FONCTIONNÉ (le protocole, les
+  consignes, les Entrées, les ateliers et les scripts vivants) : le précédent vert
+  précède l'invention.
 - **Les synchros** : la règle D13 demeure — commit + synchro Drive + push GitHub après
   chaque modification (le bac tient `scripts/sync_backup.sh`). Les registres se portent
   aux TROIS bords (racine du coffre · `Reprise/` · dépôt git), chaque écrit recoupé au md5.
@@ -200,3 +214,15 @@ amendé par les Entrées au worklog comme tout le reste du projet — chaque ame
 cite ce qu'il remplace. Ce qu'il n'est pas : un moteur automatique (rien ne tourne sans
 session), un remplacement du worklog (le tableau est un instrument, pas une source), ni
 une permission de disperser les registres (les trois bords demeurent la loi).
+
+**L'AMENDEMENT v1.1** (le 09/12/2026, à la commande du maître au chat S03 : « Dans les
+règles permanentes aux agents, il faut ajouter qu'ils doivent traiter les chantiers à
+clore par ordre de priorité, et qu'ils automatisent au max les prises de décision pour
+faire avancer et évoluer le projet, tant que ça respecte les règles du projet et en
+s'inspirant de tout ce qui a été fait auparavant et qui a fonctionné » — porté par
+S03) : DEUX RÈGLES PERMANENTES ajoutées au § 4 (les chantiers à clore PAR ORDRE DE
+PRIORITÉ ; l'automatisation maximale des prises de décision DANS LE RESPECT des
+règles du projet et des précédents verts) et les deux mêmes ordres portés aux ORDRES
+PERMANENTS de `INSTRUCTION-DEMARRAGE-SESSION.txt`. Il n'en remplace aucune : il
+étend le § 4 et les Ordres Permanents ; la version courante du protocole est
+désormais la 1.1 — l'Entrée qui la cite vivra à la fusion du journal de S03.

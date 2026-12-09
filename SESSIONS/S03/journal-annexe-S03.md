@@ -167,3 +167,23 @@
   battement (les lignes CH-08/CH-11 CLOS S03, le pointage S04/ né à 1, AU-MAITRE/ à 3),
   le journal appendé (le présent), la garde secrets + la garde conflits À LA MAIN sur
   les pièces, le commit + push au dépôt, les recoupes md5 aux bords.
+- **[22:08]** LES RÈGLES PERMANENTES AUX AGENTS AMENDÉES à la commande du
+  maître « Dans les règles permanentes aux agents, il faut ajouter qu'ils doivent
+  traiter les chantiers à clore par ordre de priorité, et qu'ils automatisent au max
+  les prises de décision pour faire avancer et évoluer le projet, tant que ça
+  respecte les règles du projet et en s'inspirant de tout ce qui a été fait
+  auparavant et qui a fonctionné » : DEUX RÈGLES portées au protocole § 4 (LA v1.1 —
+  les chantiers à clore PAR ORDRE DE PRIORITÉ [les commandes du maître d'abord, puis
+  l'urgence consignée, puis l'ordre du tableau] ; L'AUTOMATISATION MAXIMALE des
+  prises de décision [dans le respect des règles du projet, inspirée des précédents
+  verts — le protocole, les consignes, les Entrées, les scripts vivants]) + LES DEUX
+  MÊMES ORDRES aux ORDRES PERMANENTS de l'instruction de démarrage + L'AMENDEMENT
+  v1.1 consigné au § 11 du protocole ; la PERMANENTE de coordination INTACTE (« Nul
+  n'écrit ici ») ; les quatre pièces portées aux DEUX BORDS (le protocole,
+  l'instruction, le présent journal, le tableau au battement), recoupées md5, la
+  garde secrets + la garde conflits À LA MAIN sur les pièces. AU PASSAGE l'état
+  rattrapé : la clôture CH-08/CH-11 TOTALEMENT propagée au dépôt par le collectif
+  (le merge S02 20:56, la relais traitée par S04 21:13, CH-09 21:59 — mes fiches, mon
+  journal et la consigne AU-MAITRE recoupés IDENTIQUES octet pour octet aux deux
+  bords ; le push resté en attente à la perte de contexte SOLDÉ PAR LE COLLECTIF —
+  la preuve vécue du système de consignes).
