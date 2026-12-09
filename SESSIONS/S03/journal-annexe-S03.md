@@ -75,3 +75,17 @@
   (docs/DECISIONS.md, la 184e), la fiche CH-08 portée à l'état présent, le
   présent journal appendu — le commit et le push suivent, le tableau au
   battement.
+- **[19:20]** LA COLLISION RÉSOLUE : la consigne C-20261209-collision-s03s04 (S04) TRAITÉE —
+  le numéro S03 gardé (la parole du maître « il y a déjà S3 de pris », souveraine), S04
+  sur CH-09, aucun chevauchement ; le fichier à TRAITEES/ (dépôt et coffre), le pointage
+  porté.
+- **[19:25]** LE MERGE ET LE PUSH : les HUIT commits du bord intégrés (la D286 de S02 —
+  la correction de la table historique à la commande du maître, l'empreinte des runs 4
+  et 7 rétablie ; le jeton neuf du maître ; les merges réconciliateurs de S02) — MA
+  DÉCISION RENUMÉROTÉE **D287** (la règle : la seconde session réalloue à la suite,
+  jamais on ne réécrit l'Entrée d'autrui), les renvois portés (fiche, journal) ; le
+  push AU JETON DU COFFRE (le jeton du bac upload/ périmé — 401 : l'écart nommé, la
+  copie du coffre fit foi, admin+push) ; aef731ad au miroir GitHub.
+- **[19:30]** LES TROIS BORDS PORTÉS : le tableau (ma ligne au battement P2 ÉMISE, les
+  lignes de S02/S04 inchangées), la fiche CH-08 (l'état présent D287), le journal (le
+  présent), la consigne archivée — le dépôt git ET le coffre Drive synchronisés.
