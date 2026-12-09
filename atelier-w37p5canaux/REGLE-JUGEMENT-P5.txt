@@ -1,0 +1,129 @@
+RÈGLE DE JUGEMENT GELÉE — P5 LES CANAUX AUXILIAIRES (CH-11, la vague 37 « Débusquage »)
+=====================================================================================
+GELÉE AVANT TOUTE DONNÉE (le pré-enregistrement : la règle précède les fixtures mêmes ;
+aucun paramètre ne bougera après coup, quel que soit le résultat). La présente étend
+la règle W36 du kit dudect (REGLE-JUGEMENT.txt, l4nnwqlld) — elle n'y RETIRE rien :
+la statistique de Welch, le seuil |t| > 5, la médiane par cellule, le fail-closed
+demeurent MOT POUR MOT ; elle y AJOUTE le témoin positif inéliminable, TOST, Holm,
+le canal structurel, et la RÉUTILISABILITÉ (le manifeste de campagne déclare les
+cibles — le mesureur W36 scellé demeure, la règle voyage).
+
+0. LE VOCABULAIRE (C43 — fermé dès la fondation)
+--------------------------------------------------------------------------------
+JAMAIS « temps constant prouvé ». Les seules lignes permises : « SANS divergence au
+seuil sur ces échantillons, ces machines » (la règle de médiane), « BORNÉE à la marge
+Δ sur les cellules où TOST tient » (l'équivalence, PLUS FORTE mais jamais une
+preuve), « À DIVERGENCE AU SEUIL » (le constat, consigné tel quel). Les canaux de
+cache et de puissance demeurent HORS PÉRIMÈTRE ; dudect est un outil de DÉTECTION,
+pas une preuve d'exploitabilité.
+
+1. LE CANAL MATÉRIEL (dudect — la campagne W36 reconduite, cibles quelconques)
+--------------------------------------------------------------------------------
+La campagne vit à un manifeste manifeste-campagne.json déclarant : les CIBLES (des
+noms QUELCONQUES — la réutilisabilité : plus de liste codée en dur), les MACHINES
+(≥ 2, gelé), les TROIS N {60, 200, 400} (gelés), n ≥ 10 runs par cellule
+machine × cible × N (gelé), et LE TÉMOIN POSITIF (voir § 2). Chaque machine porte
+son témoin machine (l'empreinte CPU ET la fréquence consignées — un témoin muet =
+un manque). Chaque run porte SON journal journal-dudect-*.csv complet : N lignes
+classe « fixe » et N lignes classe « aleatoire », les cycles entiers lus des octets
+bruts (l'agrégateurne fait confiance à AUCUNE valeur imprimée).
+
+2. LE TÉMOIN POSITIF INÉLIMINABLE (le garde neuf — la loi 8 à l'échelle de la
+    campagne : une campagne dont l'instrument serait sourd ne rend AUCUN verdict)
+--------------------------------------------------------------------------------
+Le manifeste déclare EXACTEMENT UN témoin positif : une cible délibérément NON
+constante en temps (le témoin du kit terrain, ou tout code à dépendance temporelle
+connue). LE TÉMOIN DOIT TIRER PARTOUT : TOUTES ses cellules (machine × N) doivent
+être À DIVERGENCE au seuil (|médiane t| > 5). Si UNE seule cellule du témoin ne
+tire pas : TÉMOIN-MUET — LA CAMPAGNE ENTIÈRE EST REFUSÉE, aucun verdict sur aucune
+cible (l'instrument serait sourd sur cette machine ou ce régime : tout « sans
+divergence » serait sans valeur). Si le manifeste ne déclare aucun témoin :
+TÉMOIN-ABSENT — REFUS à la validation. Le témoin ne compte PAS dans la famille
+Holm (§ 4) : il est un CONTRÔLE, pas une mesure.
+
+3. LA STATISTIQUE ET LA RÈGLE DE MÉDIANE (W36, inchangées)
+--------------------------------------------------------------------------------
+Par run : le t DE WELCH sur les cycles entre les deux classes,
+    t = (m_fixe − m_aléa) / sqrt(v_fixe/N + v_aléa/N),
+variances inégales admises, effectifs égaux à N par construction. Par cellule
+(machine × cible × N) : LA MÉDIANE des t des n runs (le critère d'antan : un pic
+minoritaire n'est pas un verdict). Verdict de cellule : |médiane(t)| > 5 → À
+DIVERGENCE AU SEUIL ; sinon SANS divergence au seuil sur cet échantillon. Décision
+par cible : au moins une cellule à divergence → la cible est À DIVERGENCE AU
+SEUIL ; toutes sans → « SANS divergence au seuil sur ces échantillons, ces
+machines » — JAMAIS plus.
+
+4. TOST — L'ÉQUIVALENCE BORNÉE (la couche neuve, pré-enregistrée)
+--------------------------------------------------------------------------------
+La règle de médiane ne dit QUE « rien vu au seuil » ; TOST borne ce que rien ne dit.
+La marge GELÉE : Δ = 1,0 % du MÉDIAN DES CYCLES DU RUN (la médiane des 2N cycles
+du journal — une marge RELATIVE, portable aux machines différentes). Par run :
+    t_plus  = (d̂ + Δ) / SE   contre H0 : d ≤ −Δ  (rejet si p_plus  < α)
+    t_moins = (d̂ − Δ) / SE   contre H0 : d ≥ +Δ  (rejet si p_moins < α)
+avec d̂ = m_fixe − m_aléa, SE = sqrt(v_fixe/N + v_aléa/N), et les p unilatéraux de
+Student à ν DEGREES LIBRES (Welch–Satterthwaite :
+ν = (v₁/N + v₂/N)² / [ (v₁/N)²/(N−1) + (v₂/N)²/(N−1) ]). α_TOST = 0,005 (GELÉ).
+Verdict de cellule : BORNÉE À LA MARGE Δ si la MÉDIANE des p_plus ET la MÉDIANE
+des p_moins des n runs sont TOUTES DEUX < α_TOST ; sinon NON BORNÉE (consignée
+telle quelle — une cellule peut être SANS divergence au seuil et NON BORNÉE : les
+deux lignes se publient CÔTE À CÔTE, jamais fusionnées).
+
+5. HOLM — LA GARDE DE MULTIPLICITÉ (la couche neuve, pré-enregistrée)
+--------------------------------------------------------------------------------
+La famille : les cellules des cibles NON témoins (machines × cibles × N, le témoin
+exclu — un contrôle n'est pas une mesure). Par cellule : p = la MÉDIANE des
+p bilatéraux Welch des n runs (le critère médian, reconduit). La correction de
+HOLM step-down : les p ordonnés p₍₁₎ ≤ … ≤ p₍ₘ₎, le seuil ajusté p₍ᵢ₎ contre
+α/(m − i + 1), α_HOLM = 0,01 (GELÉ). Une cellule est HOLM-SIGNIFICATIVE si son p
+ajusté < α_HOLM. LA DÉCISION PAR CIBLE DEMEURE LA RÈGLE DE MÉDIANE (§ 3) : Holm
+est une couche RENDUE, pas un second verdict — une divergence au seuil que Holm ne
+confirme pas se publie AVEC LES DEUX LIGNES (l'honnêteté des couches, jamais la
+fusion).
+
+6. LE CANAL STRUCTUREL (le hash de trace complète, valeurs jamais hachées)
+--------------------------------------------------------------------------------
+Le complément du canal matériel : ce que le TEMPS ne voit pas, la STRUCTURE le
+nomme — et réciproquement (les angles morts des deux canaux ne se recouvrent pas,
+ils ne s'additionnent pas en preuve). L'instrument (canal_structurel.py) consomme
+des TRACES : des journaux de faits au schéma GELÉ de QUATRE types de ligne —
+    POS <adresse>        une position d'exécution (STRUCTURELLE)
+    RET <nom> <motif>     un retour vérifié (STRUCTURELLE)
+    MES <nom> <empreinte> une empreinte mesurée (PORTEUSE DE VALEUR)
+    DON <nom> <valeur>    un événement de donnée (PORTEUSE DE VALEUR)
+(l'amendement de la falsification S2, pris AVANT toute donnée : la valeur du DON
+vit APRÈS le nom — jamais DANS le nom — et la falsification S2 l'éprouve : des
+valeurs différentes à schéma identique laissent le condensat IDENTIQUE).
+LE HASH DE TRACE COMPLÈTE : chaque ligne contribue SON TYPE, toujours ; les lignes
+structurelles contribuent leur CONTENU ENTIER ; les lignes porteuses de valeurs
+contribuent leur type et leur nom, JAMAIS leur contenu (LES VALEURS NE SONT JAMAIS
+HACHÉES — un condensé qui avalerait une valeur serait lui-même un canal de fuite).
+La campagne : deux classes de traces (fixe/ et aleatoire/), n ≥ 1 trace chacune.
+Les verdicts : ÉCART-INTRACLASSE (deux traces d'une même classe divergent — le
+harnais est non déterministe, la campagne est REFUSÉE : on n'adjudique pas une
+structure instable) ; À DIVERGENCE STRUCTURELLE (le condensé de la classe aléatoire
+diffère de la classe fixe — LA PREMIÈRE LIGNE DIVERGENTE EST NOMMÉE, la
+localisation chirurgicale) ; SANS DIVERGENCE STRUCTURELLE sur ces traces, ce
+scénario. L'ANGLE MORT NOMMÉ : une fuite DE DONNÉES SEULES (même structure, valeurs
+différentes) est INVISIBLE à ce canal — c'est la juridiction du canal matériel ;
+les deux verdicts se lisent ENSEMBLE, jamais l'un pour l'autre.
+
+7. LES REFUS NOMMÉS (fail-closed — la forme aussi)
+--------------------------------------------------------------------------------
+TÉMOIN-ABSENT (aucun témoin au manifeste) ; TÉMOIN-MUET (une cellule du témoin sans
+divergence — la campagne ENTIÈRE refusée) ; RUN-MANQUANT / JOURNAL-INCOMPLET /
+JOURNAL-ILLISIBLE (la règle de fer W36 : tout manque = le protocole REFUSÉ, aucun
+agrégat partiel) ; TÉMOIN-MACHINE-MUET (l'empreinte CPU ou la fréquence absente) ;
+MANIFESTE-INVALIDE (les N, n, machines ou cibles hors les gels) ; TRACE-VIDE,
+CLASSE-ABSENTE, TYPE-NON-DÉCLARÉ (une ligne hors les quatre types — le schéma est
+fermé), ÉCART-INTRACLASSE. La complétude se valide AVANT TOUT CALCUL (c'est écrit
+dans l'ORDRE du code, pas dans une intention).
+
+8. LES LIMITES (C43 — le périmètre publié avec le verdict)
+--------------------------------------------------------------------------------
+Une cellule SANS divergence et BORNÉE demeure « SANS DIVERGENCE AU SEUIL, BORNÉE À
+Δ, sur ces échantillons, ces machines » — jamais « constante ». Les canaux de
+cache, de puissance et de rayonnement demeurent hors périmètre. La marge Δ = 1 %
+est un CHOIX GELÉ, pas une vérité : une fuite inférieure à 1 % du médian des
+cycles est SOUS LA MARGE (consignée comme telle si TOST la borne). Le canal
+structurel ne voit pas les données ; le canal matériel ne voit pas la structure ;
+AUCUNE combinaison des deux ne fait une preuve d'absence de canal auxiliaire.

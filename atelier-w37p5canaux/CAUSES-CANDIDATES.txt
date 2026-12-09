@@ -1,0 +1,71 @@
+CAUSES CANDIDATES PRÉ-ENREGISTRÉES — P5 LES CANAUX AUXILIAIRES (CH-11, vague 37)
+================================================================================
+ÉCRITES AVANT TOUTE DONNÉE NOUVELLE (la règle du pré-enregistrement : les causes se
+nomment AVANT que la répétition ne parle ; AUCUNE n'est élue d'avance — la cause est
+un CANDIDAT tant qu'un test discriminant ne l'établit pas). Les cinq premières
+reprennent l'investigation N200 (l4nnwqlld) et le constat DVFS de l'Entrée 416 ;
+les quatre dernières sont les candidates du canal structurel, neuves à la présente.
+
+--- H1. LA FAUSSE CACHE DU COMPILATEUR (le candidat d'antan C1, reconduit) ----------
+Le mesureur compilé -O2 hoiste la lecture du secret fixe hors de la zone
+chronométrée, ou réutilise un résultat mis en cache entre les itérations de la
+classe fixe. SIGNATURE : le pic DISPARAÎT à -O0 ou sous barrière volatile
+(__asm__ volatile("" :: "r"(secret) : "memory")) ; il tient sans l'un ni l'autre.
+
+--- H2. L'ALIAS DE LIGNE (le candidat d'antan C2, reconduit) ------------------------
+Les deux tampons de secret du mesureur, adjacents sur la pile, tombent sur des
+lignes de cache qui s'aliasent entre les classes : l'écriture de la classe
+aléatoire évince la ligne lue par la classe fixe. SIGNATURE : le pic SUIT le
+décalage contrôlé des tampons (padding explicite entre les deux) — il naît et
+meurt avec l'alignement.
+
+--- H3. LE PARTAGE DE PORT (le candidat d'antan C3, reconduit) ----------------------
+Le travail hors-cible de la classe aléatoire (l'appel d'entropie DANS la boucle)
+laisse le cœur dans un état de ports d'exécution différent : la mesure de la
+classe qui SUIT un alea() hérite d'une contention résiduelle. SIGNATURE : le pic
+disparaît quand l'aléa SORT de la boucle (généré AVANT la zone chronométrée).
+
+--- H4. LA DVFS / MIGRATION (le candidat de l'Entrée 416, reconduit) ----------------
+Le gouverneur de fréquence monte ou descend DANS le run, ou l'ordonnanceur migre
+le processus d'un cœur à l'autre entre les classes : l'écart mesure la fréquence,
+pas le code. SIGNATURE : l'écart suit le gouverneur (performance vs powersave),
+s'éteint à l'affinité de cœur fixée + gouverneur performance, et ne se reproduit
+pas au même N sur machine à gouverneur verrouillé.
+
+--- H5. L'INTERRUPTION / IRQ (le candidat du bruit long) ----------------------------
+Une interruption déborde dans l'UNE des classes (réseau, minuteur, SMIs) : à N
+petit, un seul évènement déplace la moyenne. SIGNATURE : l'écart disparaît à la
+médiane AUSSI (un pic minoritaire n'est pas un verdict — le critère médian W36 le
+tue déjà par construction) ; il survit aux re-runs avec des graines différentes
+SEULEMENT s'il n'est pas une interruption (les interruptions ne se réveillent pas
+à la même itération).
+
+--- S1. LA BRANCHE SUR LE SECRET (la candidate structurelle première) --------------
+Le code branchifie sur un bit/octet du secret : la trace des positions diverge
+entre les classes à la PREMIÈRE branche dépendante. SIGNATURE (canal structurel) :
+À DIVERGENCE STRUCTURELLE avec la première ligne divergente nommée ; le canal
+matériel peut OU NON tirer (une branche à deux bras d'égale longueur est invisible
+au temps).
+
+--- S2. L'ADRESSE INDEXÉE AU SECRET (la candidate du canal caché classique) ---------
+Le code lit table[secret] : la STRUCTURE demeure (mêmes positions, mêmes retours)
+mais le temps varie par l'effet cache. SIGNATURE : SANS DIVERGENCE STRUCTURELLE +
+À DIVERGENCE au canal matériel (la table assez grande pour déborder le L1) — LE
+CAS ÉCOLE de la complémentarité des deux canaux : chaque canal seul le RATE.
+
+--- S3. LA BOUCLE À COMPTER SUR LE SECRET (la candidate itérative) ------------------
+Le nombre d'itérations dépend du secret (clz, strlen-like, l'échelle X25519
+d'antan) : la trace porte le compte (le nombre de lignes POS diffère). SIGNATURE :
+À DIVERGENCE STRUCTURELLE avec le compte de lignes nommé ; le canal matériel tire
+AUSSI (le temps suit le compte).
+
+--- S4. L'APPEL CONDITIONNEL (la candidate de l'orchestration) ----------------------
+Le code appelle une fonction feuille seulement pour certaines valeurs du secret :
+la trace gagne ou perd tout un bloc de lignes. SIGNATURE : À DIVERGENCE
+STRUCTURELLE, le bloc nommé (première ligne divergente au bord du bloc) ; le
+canal matériel suit si la feuille coûte.
+
+LA RÈGLE DE LECTURE : une divergence CONSTATÉE est consignée SANS cause élue ; la
+cause ne s'établit que par SON test discriminant exécuté (la signature vue) — et
+ce qui n'est ni H1..H5 ni S1..S4 se nomme CAUSE-INCONNUE (la frontière de
+recherche, jamais une honte : c'est elle que P7 cherchera chez les autres outils).
