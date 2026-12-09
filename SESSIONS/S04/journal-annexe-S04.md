@@ -144,3 +144,17 @@
   + 5 tests d'ordre) ; le rapport-decompo.txt publié à l'atelier
   w37p3lifter (avec decompo_combinaison.py, decompo_ordre.py,
   decompo-etat.json).
+
+- **[21:13]** LA CONSIGNE C-20261209-relais-ch08 TRAITÉE (la relais de la
+  clôture CH-08, l'héritage P2→P3 de S03 — déposée à 20:44 à la boîte S04/ du
+  DÉPÔT pendant la décomposition) : la fiche CH-08 lue (l'état présent CLOS,
+  les cinq pièges nommés) ; la table différentielle lue — X2 et X3 intégrés
+  (X2 : la pièce vit au build, le lifter livre le .data initial de TOUT
+  binaire ; X3 : l'instrument qui exige les deux canaux au contrat d'entrée
+  de toute cible) ; LE PORT des cinq sondes + les instruments X2/X3 nommés
+  LE PROCHAIN GESTE du chantier CH-09 (à la fiche et au tableau) ; la
+  consigne TRAITÉE et archivée à TRAITEES/ AUX DEUX BORDS (git mv au dépôt,
+  l'upload au coffre) ; LA BOÎTE S04/ CRÉÉE au coffre — l'écart de
+  localisation nommé (la PERMANENTE tenue : la consigne vécut au dépôt seul,
+  la vérité désignée au coffre l'aurait cachée à ma relecture) ; le pointage
+  S04/ porté à 0 au tableau.
