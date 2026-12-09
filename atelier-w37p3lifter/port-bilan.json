@@ -1,0 +1,241 @@
+{
+ "cibles": {
+  "tls13-01": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 11
+  },
+  "tls13-02": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 53
+  },
+  "tls13-03": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 30
+  },
+  "tls13-05": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 14,
+   "inventaire": 2,
+   "memops_non_resolus": 35
+  },
+  "tls13-06": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 18
+  },
+  "tls13-07": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 1,
+   "memops_non_resolus": 39
+  },
+  "tls13-13": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 25,
+   "inventaire": 0,
+   "memops_non_resolus": 356
+  },
+  "tls13-14": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 1,
+   "memops_non_resolus": 2
+  },
+  "tls13-15": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 13
+  },
+  "tls13-16": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 14
+  },
+  "tls13-18": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 9,
+   "inventaire": 2,
+   "memops_non_resolus": 116
+  },
+  "tls13-19": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 9,
+   "inventaire": 3,
+   "memops_non_resolus": 124
+  },
+  "loupe-06": {
+   "defauts": [],
+   "perimetres": 7,
+   "inventaire": 3,
+   "memops_non_resolus": 79
+  },
+  "tls13-04": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 2,
+   "memops_non_resolus": 20
+  },
+  "tls13-08": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 29
+  },
+  "tls13-17": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 20
+  },
+  "tls13-09": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 1,
+   "memops_non_resolus": 17
+  },
+  "tls13-20": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 1,
+   "memops_non_resolus": 41
+  },
+  "tls13-21": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 1,
+   "memops_non_resolus": 38
+  },
+  "tls13-22": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 5,
+   "inventaire": 0,
+   "memops_non_resolus": 36
+  },
+  "tls13-24": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 28,
+   "inventaire": 28,
+   "memops_non_resolus": 164
+  },
+  "tls13-25": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 4,
+   "inventaire": 4,
+   "memops_non_resolus": 25
+  },
+  "tls13-26": {
+   "defauts": [
+    "x3/CANAL-ABSENT",
+    "x3/CANAL-ABSENT"
+   ],
+   "perimetres": 6,
+   "inventaire": 5,
+   "memops_non_resolus": 22
+  },
+  "loupe-03": {
+   "defauts": [],
+   "perimetres": 5,
+   "inventaire": 3,
+   "memops_non_resolus": 7
+  },
+  "loupe-04": {
+   "defauts": [],
+   "perimetres": 3,
+   "inventaire": 1,
+   "memops_non_resolus": 4
+  },
+  "loupe-05": {
+   "defauts": [],
+   "perimetres": 7,
+   "inventaire": 5,
+   "memops_non_resolus": 22
+  },
+  "loupe-15": {
+   "defauts": [
+    "etat/E1"
+   ],
+   "perimetres": 3,
+   "inventaire": 2,
+   "memops_non_resolus": 19
+  }
+ },
+ "totaux": {
+  "defauts": 45,
+  "perimetres": 190,
+  "inventaire": 65,
+  "non_resolus": 1354
+ },
+ "batterie": "12/12"
+}
