@@ -111,24 +111,64 @@ lecture-débris) ; (3) le traceur d'antan mesurait RIEN (le hook INTR).
 Les détails : `rapport-scenario-etendu.txt` (le verdict champ par champ,
 les causes nommées).
 
+## LA CAMPAGNE RE-ÉMISE SUR LA BASE CORRIGÉE (le 09/12/2026 au soir, S02 —
+`campagne_reemise.py` → `campagne-reemise.csv`, `rapport-campagne-reemise.txt`,
+`tueurs-ordre-cout-reemise.txt`, `campagne-reemise.json`)
+
+**LA COMMANDE DU MAÎTRE** : « la campagne re-émise sur la base corrigée »
+(au chat S02, le 09/12 au soir — la réponse à la consigne ecarts-campagne-p4,
+geste 2 : « S02 la rejoue en une passe »). **LA SEULE MUTATION** contre la
+campagne d'antan (la mesure du scénario mort, INTACTE — append-only) : TEM
+la CHAÎNE « temoin-rejeu.bin » (la session ouvre) ; LES ARMES INTACTES :
+K1/K2/K3 (les mêmes messages, LE MÊME OBSERVABLE à cinq champs), K4 la
+batterie de la vague 7 TELLE QUELLE, K5 les deux scénarios de la vague 9
+TELS QUELS. Les 832 à la graine 20261111, l'identité byte-exacte recoupée
+ordre par ordre — TENUE (K1 268 · K2 321 reproduits : la graine fit foi).
+
+**LE VERDICT RE-ÉMIS** : **814/832 tués (97,8 %) — 18 vivants** (d'antan :
+776/832 à la cascade, 811/832 à la batterie — 21 vivants) ; K3 **206**
+(d'antan 187 — la boucle VIT enfin), K4 **19** (d'antan 35), K5 **0**.
+**LES DÉPLACEMENTS DE RANG** : 18 des 35 kills de la batterie d'antan
+AVALES au K3 par la session vivante (le STD expose ce que l'injection
+arrachait) ; 17 demeurent à la batterie ; 2 ARTEFACTS DU SCÉNARIO MORT
+migrèrent T@K3 → T@K4 (loupe-01@0x61, loupe-11@0x24 — « divergeaient »
+dans l'état sans session, la base vivante les voit converger au STD, la
+batterie F1 les reprend) ; **38 V→T, 0 T→V** — aucun revivant, la mesure
+est cohérente.
+
+**LE SORT DES 21 D'ANTAN** : 3 tués au K1→K5 re-émis (n° 3, 4, 21 — les
+exits/crash/écran/fenêtre) ; les n° 5/6 (le compte fantôme) et n° 7 (le
+mode résiduel) divergent sur des champs HORS de l'observable de campagne
+— tués au scénario étendu seul ; les n° 1, 13, 14, 16, 18, 19 demeurent
+(tués aux K6/K7 seulement) ; les NEUF VIVANTS NOMMÉS du verdict
+traversent la re-émise INTACTS. **LES 18 VIVANTS RE-ÉMIS SONT la table
+des 21 moins les n° 3, 4, 21** — aucun vivant hors table, aucun
+revivant. La campagne mesure au sien observable, le scénario étendu au
+sien — JAMAIS fusionnés ; la table de requalification d'antan demeure
+(append-only), la présente vit à côté.
+
 ## LE PROCHAIN GESTE (la couverture à venir)
 
-1. **LE SCÉNARIO ÉTENDU** au harnais : fermer→rouvrir→F3-sans-re-saisir
-   (les résidus n° 4-7), l'appel à l'état mort (n° 9), LA SAUVEGARDE
-   (n° 21 — le traceur prouve qu'elle ne vit pas au scénario), la saisie
-   au-delà de la dernière colonne (n° 19), le recadrage forcé (n° 18) —
-   chaque survivant A re-confronté : les tués additionnels mesureront
-   l'aveugle du scénario standard.
-2. **LES SHIMS DÉRANDOMISÉS** : l'échec injectable au SetFilePointerEx
-   (n° 16), le code 3 servi par CreateFileW (n° 1), le handle invalide
-   refusé (n° 13, 14) — la classe « shim constant » se ferme au harnais
-   même.
-3. **LA VOIE DU VRAI TERRAIN** (au maître) : les deux lectures hors
-   limites (n° 3 : à la fermeture ; n° 17 : à tout geste du curseur)
-   ne se vérifient QUE sur le vrai Windows — les pièces à portée de la
-   prochaine campagne de terrain.
+1. **LA VOIE DU VRAI TERRAIN** (au maître) : la pièce de l'écriture à
+   indice négatif (K6f — la corruption du tas au vrai Windows), la
+   lecture-débris du n° 17, la fuite de handle du n° 2 (l'audit de
+   ressources seul), le drapeau redraw du n° 12 — les pièces à portée
+   de la prochaine campagne de terrain.
+2. **LA CLÔTURE DU CHANTIER** à la commande du maître (la fusion du
+   worklog à la clôture de la session).
+3. **LES NEUF VIVANTS NOMMÉS** demeurent la matière du P4 au-delà de
+   la campagne : 2 la fuite, 8 le RBP, 9 le sentinel, 10 la voie
+   morte, 11/20 le clamp, 12 le redraw, 15 la longueur, 17 le débris
+   résident.
 
 ## OÙ VIT QUOI
+
+- **La campagne re-émise** : `campagne-reemise.csv` (les 832 aux rangs
+  re-émis, les causes) ; `rapport-campagne-reemise.txt` (le verdict
+  complet, les déplacements, le sort des 21) ;
+  `tueurs-ordre-cout-reemise.txt` (la console) ; `campagne-reemise.json`
+  (les décomptes, les temps) ; le mode `--rapport-seul` régénère le
+  rapport des CSV seuls.
 
 - La campagne rangée : `campagne-rangs.csv` (l'ordre, le rang, le
   verdict, les 832 lignes) ; les temps à `campagne-rangs.json`.

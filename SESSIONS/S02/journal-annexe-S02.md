@@ -384,3 +384,73 @@
   C-20261209-ecarts-campagne-p4 déposée à AU-MAITRE (le relais pour la
   création), la fiche CH-10 portée à l'état, le LISEZMOI de l'atelier à
   l'état, le tableau au battement, le tout au dépôt + coffre recoupé.
+
+- **[21:05]** LA REPRISE DU CHAT (le contexte vécut sa perte — le bac
+  survécut : depot et clone intacts) : LE FETCH AVANT TOUT ÉTAT (la
+  PERMANENTE tenue au premier geste — le distant 1acac9d1 rattrapé en
+  fast-forward : S04 vécut sa décomposition CH-09 [21:09] et son traitement
+  relais-ch08 [21:13]) ; LE COFFRE LU AU COMPTE DE SERVICE DU BAC (le
+  plugin Drive absent du tour — le jeton relais du bac éprouvé VERT à
+  l'échange, la lecture et l'écriture en place vertes) ; le tableau relu à
+  neuf (CH-10 EN COURS S02 — le chantier demeure le mien, la réponse du
+  maître attendue au pointage), les boîtes relevées (A-TOUS : la
+  PERMANENTE ; AU-MAITRE : 4 ; S02 : 0), le protocole et la fiche CH-10
+  relus, la PERMANENTE tenue dès l'arrivée.
+- **[21:10]** LA COMMANDE DU MAÎTRE AU CHAT : « la campagne re-émise sur
+  la base corrigée » — LA RÉPONSE À LA CONSIGNE ecarts-campagne-p4 (geste
+  2 : « S02 la rejoue en une passe »). La décision du point (b) du RESTE
+  de la fiche CH-10 : la campagne rangée RE-ÉMISE — la mesure du scénario
+  vivant demandée aux armes d'antan intactes.
+- **[21:20]** LES BASES ÉPROUVÉES AVANT LA PASSE (sanite_bases_corrigees.py
+  au bac) : la STD corrigée VIT (exit 0, le disque ÉCRIT 0x4D, la fenêtre
+  détruite — la session ouvre enfin) ; les deux scénarios K5 re-émis
+  SAINS (exit 0, sans crash — jamais une base crashée pour arme) ; la
+  batterie K4 posée (17 scénarios, 5,9 s — son harnais propre déclare en
+  chaîne, l'arme d'origine).
+- **[21:25→21:35]** LA PASSE RE-ÉMISE EN UNE PASSE (campagne_reemise.py à
+  l'atelier — le script NEUF, les pièces d'antan INTACTES) : les 832 à la
+  graine 20261111, l'ordre exact, LA SEULE MUTATION la déclaration
+  CHAÎNE, les armes K1→K5 TELLES QUELLES ; 205,9 s aux confrontations
+  (K1 0,56 · K2 1,48 · K3 135,8 · K4 68,0 · K5 0,0) ; LE VERDICT :
+  **814/832 tués (97,8 %) — 18 vivants** (d'antan 811/832 — 21 vivants) ;
+  K3 206 (d'antan 187 — la boucle VIT enfin), K4 19 (d'antan 35), K5 0 ;
+  l'identité byte-exacte des 832 recoupée ordre par ordre contre
+  campagne-rangs.csv — TENUE (K1 268 · K2 321 reproduits : la graine fit
+  foi).
+- **[21:40]** LES LECTURES DE LA RE-ÉMISE : 38 V→T, 0 T→V — AUCUN
+  REVIVANT, la mesure cohérente ; LES DÉPLACEMENTS DE RANG : 18 des 35
+  kills de la batterie d'antan AVALÉS au K3 par la session vivante (le
+  STD expose ce que l'injection arrachait d'antan — le rang de coût
+  ré-émis fait foi), 17 demeurent à la batterie, 2 ARTEFACTS DU SCÉNARIO
+  MORT migrèrent T@K3 → T@K4 (loupe-01@0x61, loupe-11@0x24 — ils
+  « divergeaient » dans l'état sans session, la base vivante les voit
+  converger au STD, la batterie F1 les reprend) ; LE SORT DES 21 : 3 tués
+  au K1→K5 re-émis (n° 3, 4, 21 — exits/crash/écran/fenêtre), les 18
+  autres vivants = LA TABLE MOINS CES TROIS (aucun vivant hors table) ;
+  les n° 5/6 (le compte fantôme) et n° 7 (le mode résiduel) divergent sur
+  des champs HORS de l'observable de campagne — tués au scénario étendu
+  seul ; les n° 1/13/14/16/18/19 aux K6/K7 seulement ; les NEUF VIVANTS
+  NOMMÉS traversent INTACTS.
+- **[21:45→21:58]** LES ÉCRITS AUX BORDS : le rapport-campagne-reemise.txt
+  (le verdict complet, les déplacements, le sort des 21, les limites), la
+  console tueurs-ordre-cout-reemise.txt, la table campagne-reemise.csv,
+  le json ; le LISEZMOI de l'atelier PORTÉ (la section re-émise, le
+  prochain geste au maître) ; la fiche CH-10 à l'état (FAIT la re-émise,
+  le journal du chantier appendé) ; la consigne
+  C-20261209-campagne-reemise à AU-MAITRE (le verdict, les pièces, où vit
+  quoi) ; le tableau au battement. LA FRICTION NOMMÉE À LA PERMANENTE :
+  la mesure (CSV) et sa lecture (rapport) vécurent SÉPARABLES — le mode
+  --rapport-seul régénère la lecture des CSV seuls, JAMAIS un re-jeu pour
+  une phrase ; la cure s'appliquera aux ateliers futurs à rapport
+  généré.
+
+- **[22:05]** LE BUG DE L'ÉCRITURE EN PLACE NOMMÉ ET CURÉ (la PERMANENTE
+  tenue — la friction vécue devient garde) : le premier port du tableau au
+  coffre vécut un PATCH SANS uploadType — le corps multipart BRUT vécut
+  écrit AUTOUR du contenu (7 + 2 lignes de garde au tableau) ; la recoupe
+  à la relecture immédiate l'attrapa à l'instant (la pratique d'antan fit
+  foi) ; LA CURE à drive.py du bac : uploadType=media au PATCH de contenu
+  — jamais un multipart sans son paramètre ; le tableau ré-écrit PROPRE,
+  recoupé IDENTIQUE (md5), la ligne S04 (21:42) INTACTE octet pour octet,
+  mes lignes présentes ; TOUTE écriture en place se recoupe à la
+  relecture immédiate — la fonction porte sa garde désormais.
