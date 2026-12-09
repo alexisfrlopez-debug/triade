@@ -12,9 +12,7 @@
 | ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
 |---|---|---|---|---|
 | S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
-| S02 | 09/12/2026 15:45 Paris | ARRIVÉE — protocole lu, consigne C-20261209-instructions-anciennes en traitement (puis CH-07 en vue) | 09/12/2026 15:50 Paris | OUVERTE |
-| S03 | — | — | — | — |
-
+| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées au dépôt, la consigne à TRAITEES/, AU-MAITRE informé) ; CH-07 (P1 le noyau transférable) EN PRISE | 09/12/2026 16:50 Paris | OUVERTE |
 *(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
 
 ## LES CHANTIERS
@@ -54,8 +52,8 @@
 
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
-| A-TOUS/ | 1 | C-20261209-instructions-anciennes (l'entretien du coffre) |
-| AU-MAITRE/ | 0 | — |
+| A-TOUS/ | 0 | — |
+| AU-MAITRE/ | 1 | C-20261209-cloture-instructions (S02 au maître) |
 | S01/ | 0 (session close) | — |
 | S02/ … | 0 | — |
 
