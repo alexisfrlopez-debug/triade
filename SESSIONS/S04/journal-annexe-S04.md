@@ -109,3 +109,38 @@
   la confrontation de la cible CONSOMME la poison (le même oracle
   re-confronté : PROPRE) — chaque évaluation de la décomposition rejoue donc
   sur oracle NEUF (la méthode de la bissection demeure).
+
+- **[21:09]** LA DÉCOMPOSITION DE LA COMBINAISON EMPOISONNEUSE FAITE (CH-09, la
+  commande du maître « ok continue ») — les trois phases : (A) LA BORNE HAUTE
+  par dichotomie : Y=5471 — [2933..5470] reproduit, [2933..5469] propre (le
+  contrôle d'entrée recoupé : la fenêtre d'antan [2933, 6051) reproduit sur ce
+  bac, 15 div.) ; (B) L'ÉLAGAGE ddmin par compléments : LA COMBINAISON
+  MINIMALE {2933 mov fs, word ptr [rbx] [8e23] ; 5470 mov cs, word ptr
+  [rcx - 0x5b2] [8e894efaffff]} — DEUX écritures de sélecteurs de segment,
+  la 1-minimalité PROUVÉE (la combinaison seule : 15 div. ; sans 2933 :
+  propre ; sans 5470 : propre) ; LE SENS de la combinaison (les cinq tests
+  d'ordre, decompo_ordre.py) : l'inversé [5470, 2933] PROPRE — L'ORDRE FS
+  PUIS CS DÉTERMINANT ; les doubles [2933, 2933] et [5470, 5470] PROPRES —
+  le même sélecteur deux fois ne suffit pas ; le ré-écrit [2933, 5470, 2933]
+  PROPRE — toute ré-écriture d'un sélecteur APRÈS le couple DISSIPE la
+  poison ; (C) L'INSPECTION aux quatre moments (neuf / 2933 seul /
+  combinaison / après confrontation) : les registres exposés — sélecteurs
+  ES/CS/SS/DS/FS/GS, bases FS/GS, GDTR/IDTR/LDTR/TR, CR0/CR3/CR4 — NE
+  BOUGENT PAS (tout à 0, les tables vides) : le porteur est L'ÉTAT INTERNE
+  DU MOTEUR (les caches de descripteurs de segment), invisible à l'inspection ;
+  la re-confrontation immédiate : 0 div. — la poison CONSOMMÉE (le recoup B
+  d'antan tenu) ; LE MÉCANISME AFFINÉ : ce n'est pas la valeur des sélecteurs
+  (0 posé sur 0) mais la SÉQUENCE des chargements — FS puis CS place l'UC
+  émulé dans l'état où l'exécution suivante de la cible emprunte un chemin de
+  contexte (15 lectures fantômes = un contexte entier : tout GPR + rflags) ;
+  la microscopie exacte du moteur DEMEURE OUVERTE — à la commande du maître ;
+  AUCUNE EXTENSION DU VOCABULAIRE (decisions_vocabulaire.jsonl n'existe pas —
+  la soundness de l'adaptateur intacte : le geste est microscopie de
+  l'oracle, pas du levage) ; LES PÈRES TUÉS PAR LE BAC TROIS FOIS (Ar au
+  milieu de la dichotomie, Br au milieu du ddmin, le dernier pile avant
+  l'écriture de l'état) — les reprises de l'état reconstruit du journal, la
+  méthode d'antan (bissect_resume), le gc.collect() ajouté à chaque évaluation ;
+  88 évaluations au total, TOUTES consignées (decompo-log.txt, 83 numérotées
+  + 5 tests d'ordre) ; le rapport-decompo.txt publié à l'atelier
+  w37p3lifter (avec decompo_combinaison.py, decompo_ordre.py,
+  decompo-etat.json).
