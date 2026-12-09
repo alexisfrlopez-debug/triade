@@ -4,14 +4,14 @@
 
 ## L'ÉTAT EN UNE LIGNE (au 09/12/2026 à la nuit — l'Entrée 575)
 
-**L'ÈRE MULTI-SESSIONS OUVERTE : les douze chantiers fichés (CH-01..CH-12), le tableau vivant, les consignes — le run RL v14 EN COURS au compute du maître ; la vague 37 pré-enregistrée (P1–P6 devenus chantiers CH-07..CH-12, P8 CLOS, P7 AU MAÎTRE) ; les sessions prennent un chantier LIBRE au tableau — CH-07 P1 d'abord, la fondation que P2 et P3 attendent**
+**L'ÈRE MULTI-SESSIONS OUVERTE : les douze chantiers fichés (CH-01..CH-12), le tableau vivant, les consignes — le run RL v14 EN COURS au compute du maître ; la vague 37 pré-enregistrée (P1–P6 devenus chantiers CH-07..CH-12, P8 CLOS, P7 AU MAÎTRE) ; LES TROIS EXE GUI 0 CLIC DES TESTS WINDOWS livrés au /livrables à la 576 (le geste 1 à moteur byte-byte, le dudect et les murs formels aux runbooks portés en moteurs) ; les sessions prennent un chantier LIBRE au tableau — CH-07 P1 d'abord, la fondation que P2 et P3 attendent**
 
 ## LE TABLEAU DES CHANTIERS (la synthèse — le détail aux fiches)
 
 | ID | Chantier | Statut | Prochain geste (qui) |
 |---|---|---|---|
 | CH-01 | LE RUN RL AU COMPUTE (v35 p8) | EN ATTENTE DU MAÎTRE | le geste unique puis LANCER LE v14 (MAÎTRE) |
-| CH-02 | LES SIX GESTES MATÉRIELS (v35 p5) | EN ATTENTE DU MAÎTRE | geste 2 : le RV64 fence.i au silicium (MAÎTRE) |
+| CH-02 | LES SIX GESTES MATÉRIELS (v35 p5) | EN ATTENTE DU MAÎTRE | geste 2 : le RV64 fence.i au silicium (MAÎTRE) ; les gestes 1 et 4 DEVENUS GUI 0 CLIC : les kits v110 au /livrables à la 576 (S02) |
 | CH-03 | LE MINTING v0.40.1 + DÉCLARATION N=2 | À LA COMMANDE DU MAÎTRE | la commande ouvre le geste |
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | EN VEILLE | à la révision future du kit |
