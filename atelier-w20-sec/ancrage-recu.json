@@ -1,12 +1,13 @@
 {
- "tsa": "https://freetsa.org/tsr",
- "tsr": "temoin-epoch-v0.40.0.tsr",
- "tsr_sha256": "d875135c854a84045d7745b79fe9b500ff79fee3c609c5c3ce625a47ca57f861",
- "tsq": "temoin-epoch-v0.40.0.tsq",
- "temoin": "temoin-epoch-v0.40.0.json",
- "temoin_sha256": "20f36376818751cecff99b44be52e9a3590504ebd1e04a16985a0d12399c20e8",
- "edition": "v0.40.0",
- "verifie_le": "2026-12-05T21:30:28Z",
- "verification": "openssl ts -verify : OK",
- "imprint_sha256": "20f36376818751cecff99b44be52e9a3590504ebd1e04a16985a0d12399c20e8"
+ "tsa": "http://timestamp.sectigo.com",
+ "tsr": "temoin-epoch-v0.40.1.tsr",
+ "tsr_sha256": "aba992ca492ec3d27535f9d2a214d0c95778247be1395a61e3f0babfd7a949de",
+ "tsq": "temoin-epoch-v0.40.1.tsq",
+ "temoin": "temoin-epoch-v0.40.1.json",
+ "temoin_sha256": "89fded6dc803845d061d09044f89047f63f01a26eda332dba83324c68e6bac5c",
+ "edition": "v0.40.1",
+ "verifie_le": "2026-12-09T12:38:04Z",
+ "verification": "openssl ts -verify : OK (CA ca-certificates.crt)",
+ "imprint_sha256": "89fded6dc803845d061d09044f89047f63f01a26eda332dba83324c68e6bac5c",
+ "note_vague36": "freetsa.org INJOIGNABLE au geste (HTTP 500, deux tentatives) \u2014 le jeton pos\u00e9 aupr\u00e8s de Sectigo (RFC 3161), la CA du re\u00e7u v\u00e9rifi\u00e9e hors ligne (ca-certificates.crt) ; l'autorit\u00e9 CONSIGN\u00c9E, jamais cach\u00e9e (D267 : l'horodatage qualifi\u00e9 est la r\u00e8gle, l'autorit\u00e9 n'est pas prescrite)"
 }

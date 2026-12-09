@@ -153,12 +153,27 @@ def verifier():
     t = json.loads(tf.read_text())
     if t["pieces"] != {k: sha(v) for k, v in PIECES.items()}:
         raise Refus("ANCRE-INCOHERENTE", "le témoin ne recouvre pas les pièces publiées")
-    ca = DOSSIER / "tsa-cacert.pem"
-    v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile",
-                        str(DOSSIER / recu["tsq"]), "-CAfile", str(ca), "-untrusted", str(ca)],
-                       capture_output=True, text=True)
-    if v.returncode != 0 or "Verification: OK" not in (v.stdout + v.stderr):
-        raise Refus("TEMOIN-SANS-ANCHE", "jeton invalide")
+    # la vague 36 (le correctif du 09/12/2026) : LA VÉRIFICATION MULTI-CA —
+    # freetsa.org (l'antan) fut INJOIGNABLE au geste (500), le jeton v0.40.1
+    # fut posé auprès de Sectigo (timestamp.sectigo.com, RFC 3161) ; la chaîne
+    # se vérifie au MAGASIN SYSTÈME — chaque candidat essayé, le premier qui
+    # vérifie tranche, aucun n'est un échec silencieux
+    candidats = [DOSSIER / "tsa-cacert.pem",
+                 pathlib.Path("/etc/ssl/certs/ca-certificates.crt")]
+    ok = False
+    dernier = ""
+    for ca in candidats:
+        if not ca.exists():
+            continue
+        v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile",
+                            str(DOSSIER / recu["tsq"]), "-CAfile", str(ca), "-untrusted", str(ca)],
+                           capture_output=True, text=True)
+        dernier = (v.stdout + v.stderr).strip()[:120]
+        if v.returncode == 0 and "Verification: OK" in (v.stdout + v.stderr):
+            ok = True
+            break
+    if not ok:
+        raise Refus("TEMOIN-SANS-ANCHE", f"jeton invalide : {dernier}")
     return recu
 
 

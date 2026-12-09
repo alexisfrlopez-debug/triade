@@ -2,7 +2,9 @@
 
 *(le fichier de reprise rapide : les chantiers OUVERTS uniquement — ce qui est fait, ce qui reste, le prochain geste, où vit la pièce ; né à l'Entrée 551 le 06/12/2026 à la commande du maître « un fichier indiquant les chantiers en cours uniquement, avec ce qui est fait et ce qui reste à faire pour faciliter les reprises rapides » ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque session de reprise, JAMAIS une source)*
 
-## L'ÉTAT EN UNE LIGNE (au 09/12/2026 au soir — l'Entrée 572)
+## L'ÉTAT EN UNE LIGNE (au 09/12/2026 au soir tard — l'Entrée 573)
+
+**LA VAGUE 36 VÉCUE : L'ÉVALUATION v0.40.0 TRAITÉE — L'ÉDITION CORRECTIVE v0.40.1 PRÉPARÉE** [le prompt P1 : les SIX résidus corrigés — le changelog à date égale, la note v0.31.0, le statut §7.10 DÉRIVÉ, la ligne CIB-AES-512 au métal (4,92/4,90), la forensique recomposante (14,11 · 14,45 · 14,34), le quotient 13,6× aux non-arrondis (1 056,04 ÷ 77,49 = 13,63) ; le linter à 42 classes (C41 + C42) ; la porte VERTE V1..V7 + L1..L42, les mutations 39/39, la porte des valeurs ZÉRO PERTE/ZÉRO FABRICATION ; l'ancre posée à Sectigo (freetsa injoignable, nommé) ; LES PLANS P2–P6 pré-enregistrés (l'outil bootstrap éprouvé au témoin : IC95 [0,273 ; 0,879], la corroboration de l'évaluateur) ; LES KITS formal-walls + dudect vérifié au maître ; les décisions D281–D283 ; LE RUN RL v14 en cours au compute du maître]
 
 **LE v13 REPRIS MOURUT AU PAS 9 DEUX FOIS — LE v14 DU SEUIL D'ADMISSION + LA QUARANTAINE LIVRÉ (LE GESTE UNIQUE PUIS LANCER)** [l'essai 1 : le palier 512 DEMI à 256 ; l'essai 2 : la mort à 14,11 Gio alloués dans LA RECALCULE DU CHECKPOINT — le MLP [seq, 18944] de la séquence entière, 328 Mio refusés à 41,8 Mio libres, LE REPLI BNB nommé (chaque linéaire 4 bits déquantise son poids entier — le noyau fusionné jamais pris au poste) ; LE PIC ÉCHELLE À LA SÉQUENCE, aucun palier ne le divise ; la droite des trois points (8 pas ≤ 4 800 tok : 11,87-12,69 Gio ; les deux morts à 9 034 tok : ≥ 14,2 Gio) : à 5 346 tok ~12,7-13,2 Gio, LA MARGE ; LE REMÈDE : LE SEUIL (6 000 tok — 31 admises, 13 monstres ≥ 7 708 tok EXCLUS NOMMÉS) + LA QUARANTAINE AU DÉCÈS (l'essai 2/2 : la paire exclue, le pas repris à la suivante — LE MÊME PAS, prouvé bit pour bit) + le point version 7 ; l'épreuve SEPT FOIS VERTE ; la pièce 163 101 o, f7dc36c2… au /livrables ; le run REPART DE ZÉRO au pas 1/240]
 
@@ -38,7 +40,7 @@
 ## CHANTIER 3 — LE MINTING DE L'ÉDITION SUIVANTE (la déclaration N=2 + le κ aux registres)
 
 - **CE QUI EST FAIT** : la déclaration N=2 au registre des preuves [PREUVES-STATUTS.json à la ligne replication_kappa — « N=2 DÉCLARÉ », l'Entrée 549] ; le κ recomposé TEL QUEL ; l'édition courante v0.40.0 mintée [DOI 10.5281/zenodo.24875436, le concept 10.5281/zenodo.24367343].
-- **CE QUI RESTE** : le minting de l'édition suivante portant LA DÉCLARATION N=2 ET LE κ AUX REGISTRES — AU MAÎTRE (sa commande ouvre le geste ; la chaîne du pousseur 1-clic vit au dépôt).
+- **CE QUI RESTE** : LE MINTING DE LA v0.40.1 (l'édition corrective de la vague 36 — les six pièces PRÉPARÉES au pack-v401, la porte VERTE, le DOI naîtra du geste) puis l'édition suivante portant LA DÉCLARATION N=2 ET LE κ — AU MAÎTRE (sa commande ouvre le geste ; la chaîne du pousseur 1-clic vit au dépôt).
 - **LE PROCHAIN GESTE** : la commande du maître ; puis la porte de génération, le DOI réservé avant compilation, la vérification anonyme.
 - **OÙ VIT LA PIÈCE** : DEPOTS.jsonl (le registre des dépôts) ; scripts/vague35/porte_generation_v0400.py (la porte de l'ère v0.40.0 — le patron de la suivante).
 

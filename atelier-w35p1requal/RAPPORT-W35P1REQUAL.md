@@ -25,10 +25,14 @@ publiés à ces opérandes, corriger ce qui ne se recompose pas, nommer l'écart
 2. L'ÉCART D'OPÉRANDE NOMMÉ : le « 14,3 Gio » publié à la v0.39.0 ne se
    recompose d'AUCUNE sortie brute. Le plafond brut du run 15,5 Go est
    ulimit -v = 14 680 064 Kio ; le quotient exact (2^20) est 14,0 Gio — comme
-   les quatre autres plafonds s'y recomposent au millième (11,2000 · 22,0000
    · 49,5000 · 82,0000). Le worklog d'antan porta « 14 800 064 Kio = 14,3
-   Gio » — deux glisses à la fois (les chiffres ET le quotient) ; la
-   division au diviseur glissé 1 024 000 eût donné 14,34. La correction est
+   Gio » — deux glisses à la fois, CHACUNE NOMMÉE ET RECOMPOSÉE (correctif
+   vague 36, résidu n° 5 de l'évaluation) : LE NUMÉRATEUR transcrit
+   fautivement (14 680 064 → 14 800 064 : sous AUCUN diviseur exact il ne
+   rend le plafond — 14 800 064 ÷ 2²⁰ = 14,11 ; 14 800 064 ÷ 1 024 000 =
+   14,45, JAMAIS « 14,3 Gio ») ; LE QUOTIENT « 14,3 » ne recompose QUE du
+   VRAI numérateur au diviseur glissé : 14 680 064 ÷
+   1 024 000 = 14,34. La correction est
    portée à l'édition v0.40.0, la pièce (D278) consignée ; AUCUNE valeur
    mesurée n'est touchée (l'octet mesuré est le plafond Kio même, 14 680 064,
    inchangé — la partition D.11 : la valeur est immuable, la dérivation est

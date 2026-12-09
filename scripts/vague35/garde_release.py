@@ -74,13 +74,20 @@ def jeton_verifie(edition, sec=None):
     sec = pathlib.Path(sec) if sec else SEC
     tsr = sec / f"temoin-epoch-{edition}.tsr"
     tsq = sec / f"temoin-epoch-{edition}.tsq"
-    ca = sec / "tsa-cacert.pem"
-    v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile", str(tsq),
-                        "-CAfile", str(ca), "-untrusted", str(ca)],
-                       capture_output=True, text=True)
-    if v.returncode != 0 or "Verification: OK" not in (v.stdout + v.stderr):
-        return (v.stdout + v.stderr).strip()[:120]
-    return None
+    # la vague 36 (le 09/12/2026) : LA VÉRIFICATION MULTI-CA — freetsa.org
+    # injoignable au geste (500), le jeton v0.40.1 posé auprès de Sectigo ; la
+    # chaîne se vérifie AU MAGASIN SYSTÈME — chaque candidat essayé (aucun
+    # échec silencieux), le premier qui vérifie tranche
+    import pathlib as _pl
+    for ca in (sec / "tsa-cacert.pem", _pl.Path("/etc/ssl/certs/ca-certificates.crt")):
+        if not ca.exists():
+            continue
+        v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile", str(tsq),
+                            "-CAfile", str(ca), "-untrusted", str(ca)],
+                           capture_output=True, text=True)
+        if v.returncode == 0 and "Verification: OK" in (v.stdout + v.stderr):
+            return None
+    return (v.stdout + v.stderr).strip()[:120]
 
 
 def ancre_coherente(edition):

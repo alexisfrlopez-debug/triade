@@ -40,12 +40,23 @@ def statut(strict=True):
             import subprocess
             tsr = R / "atelier-w20-sec" / entree.get("tsr", "")
             tsq = R / "atelier-w20-sec" / entree.get("tsq", "")
-            ca = R / "atelier-w20-sec" / "tsa-cacert.pem"
             if not (tsr.exists() and tsq.exists()):
                 return {"statut": "EN ATTENTE", "motif": "jeton absent"}
-            v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile", str(tsq),
-                                "-CAfile", str(ca), "-untrusted", str(ca)], capture_output=True, text=True)
-            if v.returncode != 0:
+            # la vague 36 (le 09/12/2026) : LA MULTI-CA — le jeton v0.40.1 fut
+            # posé auprès de Sectigo (freetsa injoignable au geste, 500), sa
+            # chaîne se vérifie au magasin système ; chaque candidat essayé
+            ok = False
+            for ca in (R / "atelier-w20-sec" / "tsa-cacert.pem",
+                       pathlib.Path("/etc/ssl/certs/ca-certificates.crt")):
+                if not ca.exists():
+                    continue
+                v = subprocess.run(["openssl", "ts", "-verify", "-in", str(tsr), "-queryfile", str(tsq),
+                                   "-CAfile", str(ca), "-untrusted", str(ca)],
+                                  capture_output=True, text=True)
+                if v.returncode == 0 and "Verification: OK" in (v.stdout + v.stderr):
+                    ok = True
+                    break
+            if not ok:
                 return {"statut": "EN ATTENTE", "motif": "jeton invalide"}
         return {"statut": "DÉPLOYÉ", "tsa": entree.get("tsa"),
                 "jeton_sha256": entree.get("tsr_sha256"),

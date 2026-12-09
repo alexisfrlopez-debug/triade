@@ -321,7 +321,7 @@
    "colab-51": 49.5,
    "colab-83.5": 82.0
   },
-  "lecture": "le plafond brut 14 680 064 Kio = 14,0 Gio exactement (quotient 2^20, comme les quatre autres plafonds : 11,2000 · 22,0000 · 49,5000 · 82,0000) ; le « 14,3 Gio » publié à la v0.39.0 (le worklog d'antan porta « 14 800 064 Kio = 14,3 Gio ») ne se recompose d'AUCUNE sortie brute — la glisse nommée (le diviseur 1 024 000 eût donné 14,34), la correction portée à l'édition v0.40.0, aucune valeur mesurée touchée (l'octet mesuré est le plafond Kio même, 14 680 064, inchangé)"
+  "lecture": "le plafond brut 14 680 064 Kio = 14,0 Gio exactement (quotient 2^20, comme les quatre autres plafonds : 11,2000 · 22,0000 · 49,5000 · 82,0000) ; le « 14,3 Gio » publié à la v0.39.0 (le worklog d'antan porta « 14 800 064 Kio = 14,3 Gio ») ne se recompose d'AUCUNE sortie brute — les DEUX glisses nommées et recomposées (le numérateur transcrit fautivement 14 680 064 → 14 800 064 : 14 800 064 ÷ 2²⁰ = 14,11 et 14 800 064 ÷ 1 024 000 = 14,45, jamais « 14,3 Gio » ; le quotient « 14,3 » ne recompose que du vrai numérateur au diviseur glissé : 14 680 064 ÷ 1 024 000 = 14,34), la correction portée à l'édition v0.40.0, aucune valeur mesurée touchée (l'octet mesuré est le plafond Kio même, 14 680 064, inchangé)"
  },
  "recoups_registre": [
   {

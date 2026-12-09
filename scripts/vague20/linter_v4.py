@@ -250,7 +250,14 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
         # changelog précisément par ce fallback) ; la source suit l'édition : les
         # annexes de l'atelier w34edito d'abord (le changelog gelé y vit), la source
         # d'antan en dernier recours
-        for _src in (RACINE / "atelier-w34edito" / "sources" / "annexes.tex",
+        # la correction de la vague 36 (l'édition corrective v0.40.1) : la
+        # chaîne suit l'atelier de l'édition COURANTE — la faille nommée par
+        # l'évaluation (§3.3 : l'inversion v0.40.0/v0.39.0 passa la porte
+        # parce que C8 lisait la source PÉRIMÉE de w34edito ; C41 lit la
+        # PIÈCE même, la chaîne ci-dessous demeure pour les ancres LaTeX)
+        for _src in (RACINE / "atelier-w36residus" / "sources" / "annexes.tex",
+                     RACINE / "atelier-w35p1requal" / "sources" / "annexes.tex",
+                     RACINE / "atelier-w34edito" / "sources" / "annexes.tex",
                      RACINE / "edition-v0230" / "main.tex"):
             if _src.exists():
                 entrees = re.findall(
@@ -456,9 +463,13 @@ def verifie(t, manifeste=None, recompte=None, pack=None):
             refus.append(("C17", "presentation",
                           f"l'annonce ne porte pas « {attendus['executes']} exécutés au contexte standard »"))
     # C18 — LINTER-COUNT : le compte annoncé se recompose du SOURCE du linter
+    # (la correction de la vague 36 : l'annonce vit au NARRATIF — les rapports
+    # verbatim lus à la pièce portent leurs comptes DATÉS d'époque, jamais des
+    # annonces vivantes ; la correction du 09/12/2026, le résidu nommé au geste)
     src = pathlib.Path(__file__).read_text(encoding="utf-8")
     total_classes = len(set(re.findall(r'\("C(\d{1,2})"', src)))
-    morceaux = re.findall(r"(\d{1,2}) classes", normalise(t["preuves"]))
+    _narr_c18 = t["preuves"].split("rapports de l'écart")[0]
+    morceaux = re.findall(r"(\d{1,2}) classes", normalise(_narr_c18))
     if not morceaux:
         refus.append(("C18", "preuves", "le compte de classes n'est pas annoncé"))
     for n in set(morceaux):
@@ -1304,7 +1315,10 @@ def controles_w35(t, racine):
     #     preuves et à la présentation porte SA FAISABILITÉ (9/18) et SON
     #     AMORTI (1 896) à sa fenêtre — les trois lectures côte à côte.
     for piece, nom in ((preuves, "preuves"), (presentation, "presentation")):
-        for m in re.finditer(r"79,5 tokens natifs médians", piece):
+        # la correction de la vague 36 : le motif tolère le RETOUR DE LIGNE
+        # (pdftotext coupe « 79,5\ntokens natifs médians » — la classe
+        # d'antan passait la pièce sans fenêtre à vérifier, la faille nommée)
+        for m in re.finditer(r"79,5\s+tokens\s+natifs\s+médians", piece):
             fenetre = piece[max(0, m.start() - 500):m.end() + 500]
             if "9/18" not in fenetre:
                 refus.append(("C39", nom,
@@ -1456,4 +1470,127 @@ def controles_w40(t, racine):
             refus.append(("C40", "manuscrit",
                           f"le point {p['gio']} Gio → {p['s']} s absent du manuscrit "
                           f"— la courbe à CINQ tailles doit être complète"))
+    return refus
+
+
+# ===========================================================================
+# C41 CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE (la vague 36 — le prompt
+# P1 de l'évaluation : « la classe d'erreurs que le linter est censé fermer »
+# outillée ; la faille MÉCANIQUE nommée : l'inversion v0.40.0/v0.39.0 passa
+# la porte car la classe d'antan lisait la SOURCE d'un atelier périmé —
+# C41 lit la PIÈCE même, pdftotext du changelog et des notes)
+# ===========================================================================
+
+_MOIS_EN = {m: i for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+
+
+def _cle_version(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def controles_w36(t, racine, cibles_texte=None):
+    """C41 : les LISTES GELÉES ordonnées — le changelog À LA PIÈCE (dates
+    croissantes ; à date égale, la version sémantique strictement croissante)
+    et les notes d'édition (versions et numéros D.n strictement croissants).
+    C42 : le REGISTRE COUVRE toute mesure publiée au NOYAU pour une cible
+    nommée (fenêtre ±400 d'une mention CIB-*) — chaque ratio vit à la ligne
+    intégrale OU recompose du quotient de deux opérandes de la ligne ; les
+    PAIRES D'ANCRAGE des campagnes dont la cellule de table pdftotext éloigne
+    le label (la vague 32 métal) vérifiées AU NOYAU ET À LA LIGNE."""
+    refus = []
+    manuscrit = t.get("manuscrit", "")
+    # le NOYAU SEUL : la charge() fusionne l'union noyau ∪ annexes — la pièce
+    # compagne commence à son titre (le marqueur déterministe)
+    noyau = manuscrit.split("TRIADE: historical annexes to the academic edition")[0] \
+        if "TRIADE: historical annexes to the academic edition" in manuscrit else manuscrit
+
+    # --- C41 : le changelog gelé, lu à la PIÈCE (pdftotext conserve les puces)
+    entrees = re.findall(
+        r"[•-]\s*v(\d+\.\d+(?:\.\d+)?) \((\d{1,2}) (\w{3,}) (\d{4})\)", manuscrit)
+    if not entrees:
+        refus.append(("C41", "manuscrit",
+                      "le changelog gelé ILLISIBLE à la pièce (aucune entrée "
+                      "« vN.N.N (d Moi AAAA) ») — CHANGELOG-ÉGAL-DATE"))
+    cles = [(_MOIS_EN.get(m, 0), int(d), int(y), _cle_version(v))
+            for v, d, m, y in entrees]
+    for i in range(1, len(cles)):
+        if cles[i][:3] < cles[i - 1][:3]:
+            refus.append(("C41", "manuscrit",
+                          f"changelog hors ordre CHRONOLOGIQUE à l'entrée {i + 1} "
+                          f"(v{entrees[i][0]} après v{entrees[i - 1][0]}) — CHANGELOG-ÉGAL-DATE"))
+        elif cles[i][:3] == cles[i - 1][:3] and cles[i][3] <= cles[i - 1][3]:
+            refus.append(("C41", "manuscrit",
+                          f"changelog À DATE ÉGALE hors ordre sémantique à l'entrée "
+                          f"{i + 1} (v{entrees[i][0]} après v{entrees[i - 1][0]} à date "
+                          f"égale — la version sémantique doit croître strictement) — "
+                          "CHANGELOG-ÉGAL-DATE (le résidu n° 1 de l'évaluation vague 36)"))
+
+    # --- C41 : les notes d'édition (versions ET numéros D.n croissants)
+    notes = re.findall(r"D\.(\d+)\s*\n?\s*Post-edition note \(v(\d+\.\d+(?:\.\d+)?)\)",
+                       manuscrit)
+    for i in range(1, len(notes)):
+        n0, v0 = int(notes[i - 1][0]), _cle_version(notes[i - 1][1])
+        n1, v1 = int(notes[i][0]), _cle_version(notes[i][1])
+        if n1 <= n0 or v1 <= v0:
+            refus.append(("C41", "manuscrit",
+                          f"les notes d'édition HORS ORDRE : la note D.{notes[i][0]} "
+                          f"(v{notes[i][1]}) après D.{notes[i - 1][0]} (v{notes[i - 1][1]}) — "
+                          "les versions et les numéros croissent strictement "
+                          "(le résidu n° 2 de l'évaluation vague 36)"))
+
+    # --- C42 : le registre couvre toute mesure publiée au noyau --------------
+    cibles = {}
+    lc = pathlib.Path(racine) / "CIBLES.md"
+    _src_cibles = cibles_texte if cibles_texte is not None else (
+        lc.read_text(encoding="utf-8") if lc.is_file() else "")
+    for l in _src_cibles.splitlines():
+        if l.startswith("| CIB-"):
+            cibles[l.split("|")[1].strip()] = l
+
+    def _couvert_ligne(ratio, ligne):
+        rv = ratio.replace(".", ",")
+        if ratio in ligne or rv in ligne:
+            return True
+        try:
+            v = float(ratio)
+        except ValueError:
+            return False
+        nombres = [float(x.replace(",", ".")) for x in re.findall(r"\d+[.,]\d+", ligne)]
+        # la règle du quotient (la C32 étendue au registre) : un GAIN publié
+        # recompose du quotient de deux opérandes de la ligne — 4,93 = 501,8/101,7
+        return any(abs(v - a / b) < 0.005 * v
+                   for a in nombres for b in nombres if b)
+
+    for m in re.finditer(r"CIB-[A-Z0-9-]+", noyau):
+        cid = m.group(0)
+        if cid not in cibles:
+            continue
+        fen = noyau[max(0, m.start() - 400):m.end() + 400]
+        ratios = set(re.findall(r"(\d+[.,]\d+)\s*[×x]", fen))
+        manquants = [r for r in sorted(ratios) if not _couvert_ligne(r, cibles[cid])]
+        if manquants:
+            refus.append(("C42", "manuscrit",
+                          f"la mesure {', '.join(manquants)} publiée au noyau à la fenêtre de "
+                          f"{cid} est ABSENTE de la ligne intégrale du registre "
+                          "(le registre précède la prose — le résidu n° 4 de "
+                          "l'évaluation vague 36) — REGISTRE-COUVERTURE"))
+
+    # --- C42 : les PAIRES D'ANCRAGE (le label de table éloigné de sa cellule
+    #     au pdftotext — la vague 32 métal : la cellule §3.7 ne porte pas
+    #     l'identifiant ; les mesures sont exigées À LA LIGNE si publiées)
+    PAIRES_ANCRAGE = {
+        "CIB-AES-512": ["4,92", "4,90", "495,7", "490,8", "100,7", "100,2"],
+    }
+    for cid, mesures in PAIRES_ANCRAGE.items():
+        if cid not in cibles:
+            continue
+        for ms in mesures:
+            msv = ms.replace(",", ".")
+            publie = ms in noyau or msv in noyau
+            if publie and not _couvert_ligne(msv, cibles[cid]):
+                refus.append(("C42", "manuscrit",
+                              f"la mesure {ms} publiée au noyau ({cid}, la vague 32 au "
+                              f"métal) est ABSENTE de la ligne intégrale du registre — "
+                              "REGISTRE-COUVERTURE (la tête doit se recomposer de la ligne)"))
     return refus
