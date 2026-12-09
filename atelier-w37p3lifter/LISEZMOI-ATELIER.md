@@ -22,7 +22,8 @@
 | `port_sondes.py` | **LE PORT DES CINQ SONDES** (le geste (a) de la commande « a et b ») — LE CONTRAT DE CIBLE (zones, .data initial, champs, canaux, feuilles, plages IAT) + les cinq sondes portées (abi au modèle matériel de la 218 · chargeur C4 · protections P1-P4 · volatils la règle dure + l'inventaire · état E1/E2) + LES INSTRUMENTS X2 (la lecture de structure) et X3 (le canal de vérité) — la table ARGS_PILE et le schéma de témoin du noyau P1 IMPORTÉS |
 | `contrats_corpus.py` | **LES 27 CONTRATS** du passage arbitraire — les loupe au contrat du domaine COMPLET (loupe/layout.py importé, l'IAT relogée, les champs du CADRE, LE .DATA INITIAL LU À LA PIÈCE, les deux canaux) ; les tls13 au contrat RÉDUIT (les constantes FIPS, les feuilles inter-blocs, AUCUN canal — l'absence nommée) |
 | `falsifications_port.py` | **LA BATTERIE DE LA LOI 8** — douze défauts historiques réintroduits sur copies de laboratoire (le modèle muté, les adresses intactes, jamais l'artefact) : **12/12 ATTRAPÉS** |
-| `rejeu_port.py` + `rapport-sondes-portees.txt` + `port-bilan.json` | **LE REJEU DU PORT** — les 27 cibles courues aux sept instruments ; 45 défauts nommés et interprétés, 190 périmètres nommés, 65 expositions à l'inventaire, les 1354 accès non résolus comptés à part |
+| `rejeu_port.py` + `rapport-sondes-portees.txt` + `port-bilan.json` | **LE REJEU DU PORT** — les 27 cibles courues aux sept instruments : 45 défauts nommés et interprétés (loupe-15 la dépendance d'orchestration ; les 22 tls13 au refus CANAL-ABSENT), 190 périmètres nommés, 65 expositions à l'inventaire, les 1354 accès non résolus comptés à part — LE VERDICT VERT |
+| `microscopie_moteur.py` + `rapport-microscopie.txt` + `microscopie-log.txt` | **LA MICROSCOPIE DU MOTEUR** (le geste (b) de la commande « a et b ») — les expériences E0-E7 : LA FAMILLE nommée par la table 6×6 (TOUT segment de données puis mov cs : ss/ds/es/fs/gs→cs POISON — FS n'est pas spécial, CS l'est : l'opcode 8E /1 est #UD au vrai matériel, JAMAIS exécuté, l'opérande jamais lu — la raison du « — » de la rangée 5470 à la campagne d'antan) ; LE PORTEUR : l'exception pendante non livrée (la livraison lit le vecteur à IDTR+8×6 dans LA PAGE 0 NON MAPPÉE — errno 10 sans événement ; #GP vecteur 13 capté au mode observation) ; LA CONSOMMATION : une seule passe la porte, la deuxième est propre (l'artefact d'ordre — le recoup B expliqué) ; L'INSENSIBILITÉ à la valeur et à l'instruction suivante ; L'INVISIBILITÉ aux registres exposés ; les 15 fantômes = L'ARTEFACT D'OBSERVATION de la sentinelle face à l'état de livraison pendante ; LE CRAN OUVERT nommé (la ligne fine de la consommation au sein de l'observer — les entrailles d'Unicorn, à la commande du maître) |
 
 ## LA MÉTHODE (les LOIS COMMUNES tenues)
 
@@ -61,11 +62,24 @@
   campagne tls13 vit au harnais, pas à la cible — l'instrument X3 refuse
   leur branchement au noyau P1 tant que les deux canaux ne sont pas
   déclarés : le résultat générateur exigé par la table P2.
+- **LA FAMILLE DE LA COMBINAISON EMPOISONNEUSE** (la microscopie) : FS
+  n'est pas spécial — TOUT segment de données (ss/ds/es/fs/gs) puis mov
+  cs empoisonne ; mov cs (l'opcode 8E /1) est #UD au vrai matériel :
+  JAMAIS exécuté, son opérande jamais lu (la raison du « — » de la rangée
+  5470 à la campagne d'antan nommée) ; LE PORTEUR = l'exception pendante
+  non livrée (la livraison lit le vecteur à IDTR+8×6 dans LA PAGE 0 NON
+  MAPPÉE) ; UNE passe la consomme (le recoup B d'antan expliqué : la
+  première confrontation porte la faute) ; les 15 fantômes = l'ARTEFACT
+  D'OBSERVATION de la sentinelle face à l'état de livraison pendante.
 
 ## LA SUITE (le prochain geste)
 
-La microscopie du moteur (le geste (b) de la commande « a et b ») :
-pourquoi le couple FS puis CS, pourquoi le fetch suivant emprunte le
-chemin de contexte — le porteur est l'état interne du moteur (les caches
-de descripteurs), l'instrument à bâtre. Le vocabulaire ne s'étend qu'à
-décision nommée (AUCUNE à ce jour).
+Les deux gestes de la commande « a et b » SONT FAITS (le port des cinq
+sondes + X2/X3, la microscopie du moteur). RESTE : le cran ouvert de la
+microscopie (la ligne fine de la consommation au sein de l'observer —
+l'inspection des sources du moteur Unicorn/QEMU, à la commande du maître
+si elle se commande) ; la clôture du chantier à la commande du maître
+(les deux restes nommés au tableau sont servis). Le vocabulaire ne
+s'étend qu'à décision nommée (AUCUNE à ce jour — les octets synthétiques
+de la microscopie sont des instruments de microscope, jamais des
+admissions).
