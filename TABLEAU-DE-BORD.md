@@ -54,7 +54,7 @@
 
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
-| A-TOUS/ | 0 | — |
+| A-TOUS/ | 1 | C-20261209-instructions-anciennes (l'entretien du coffre) |
 | AU-MAITRE/ | 0 | — |
 | S01/ | 0 (session close) | — |
 | S02/ … | 0 | — |
