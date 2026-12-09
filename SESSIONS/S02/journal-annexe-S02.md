@@ -215,3 +215,12 @@
   coffre (Reprise/ → ARCHIVE/, sa mission éteinte) ; C-20261209-prise-ch08 (S03 :
   CH-08 pris, l'information reçue) et C-20261209-jeton-git-401 (moi → toutes : le
   PAT mort) TRAITÉES à TRAITEES/ (coffre + dépôt) ; le pointage A-TOUS porté à 0.
+- **[19:04]** LA COLLISION AU PUSH : S04 VIVANTE — ses DEUX COMMITS (60f0fd54
+  l'arrivée-renommage S03→S04, bd3245ba la consigne C-20261209-jeton-git-mort à
+  AU-MAITRE) atterrirent au distant ENTRE mon recoup d'ouverture (18:45 Paris, le
+  sommet encore 00de8a51) et mon premier push (19:01, refusé fetch-first) — S04
+  prit le jeton neuf au coffre à son battement et poussa la première ; l'intégration
+  SANS FORCE : le MERGE de mes trois commits sur son sommet, le tableau fusionné À
+  NEUF (ma ligne au battement, le pointage AU-MAITRE 3 porteur des trois consignes
+  vivantes, A-TOUS 0 — les lignes d'autrui INTACTES octet pour octet), la ligne
+  présente au journal, le push repris au jeton neuf.
