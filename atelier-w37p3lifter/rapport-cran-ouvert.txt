@@ -1,0 +1,222 @@
+LE RAPPORT DU CRAN OUVERT — CH-09 P3 (la commande du maître « cran ouvert puis
+clôture », le geste 1) — la ligne fine de la consommation au sein de l'observer — 09/12/2026
+
+L'APPAREIL : l'Oracle du lifter INTACT (aucun octet de soundness_lifter.py touché) ;
+l'instrumentation au BINDING seule — le traceur emu_start (enveloppe de classe de
+unicorn.Uc.emu_start, posée puis rendue en finally), le crochet CODE à l'adresse ET À
+LA TAILLE (la taille est le squelette du bloc traduit exécuté), les labels de passe à
+valeurs (l'enveloppe d'instance de Oracle.executer), les instantanés d'état exposé
+(GPR/XMM/rflags/RIP/sélecteurs/bases/GDTR/IDTR/LDTR/TR/CR0-4), la sonde des vecteurs
+au mode observation (le crochet INTR — la conduite change, le mode le dit). Les
+cinq passes : cran_ouvert.py (l'instrument), cran_ouvert2.py (la vue fine),
+cran_micro.py (M1-M4), cran_sondes.py (S1-S4, la matrice d'invalidation),
+cran_gdtr.py (la sonde des vecteurs) ; les traces cran-trace*.jsonl ; le journal
+intégral au cran-ouvert-log.txt. Les entrailles lues au sdist pip unicorn 2.1.4
+(téléchargé au bac, AUCUN octet du moteur modifié — l'inspection seule).
+
+══════════════════════════════════════════════════════════ LA RÉPONSE AU CRAN
+
+LA QUESTION (le rapport-microscopie.txt, le cran nommé) : pourquoi les passes
+sentinelle précises FAUTENT dans la première observation (E7 : 15 fantômes puis 0)
+alors que la suite un_pas montre UNE SEULE faute (E2b : 10 → aucune ×7) — la
+mécanique de la re-position de l'état entre les passes de l'observer, dans les
+entrailles d'Unicorn.
+
+LA RÉPONSE EST UN TRIPLE MÉCANISME — trois états cachés, aucun n'est un registre
+exposé, aucun ne vit dans cpu->exception_index (qui est EFFACÉ à chaque
+uc_emu_start — cpus.c:211 — la « fuite d'état » d'antan n'était PAS l'exception
+pendante) :
+
+I. LE SPECTRE — le bloc traduit de l'opcode refusé, VIVANT AU CACHE TB.
+   L'opcode 8E /1 (mov cs) est refusé AU DÉCODAGE, À LA MODRM (translate.c:6000-
+   6008 : « if (reg >= 6 || reg == R_CS) goto illegal_op » — AVANT la lecture de
+   l'opérande, AVANT le rapiécage de la taille) : le bloc traduit ne couvre que
+   [CODE, CODE+2) — DEUX octets, pas six — et son crochet CODE porte LA TAILLE
+   BRUTE 0xF1F1F1F1 (le magique de gen_uc_tracecode, translate.c:4830, jamais
+   remplacé car le bloc « illegal_op » retourne AVANT le rapiécage, translate.c:
+   9170-9190). C'EST L'EMPREINTE DU SPECTRE : TBBRUT. Le spectre survit à SA
+   propre passe parce que l'invalidation de fin de passe ne tue que le bloc
+   couvrant L'OCTET (until−1) (cpus.c:224 → uc_exit_invalidate_iter →
+   uc_invalidate_tb(exit−1, 1) → tb_invalidate_phys_range — le test
+   d'intersection à translate-all.c:1913) : la passe mov cs a until = CODE+6 →
+   l'octet CODE+5 est HORS du spectre [CODE, CODE+2) → IL SURVIT. Et uc_mem_write
+   (l'écriture des octets neufs à CODE) N'INVALIDE RIEN (aucun appel
+   d'invalidation dans uc_mem_write, uc.c) : la passe suivante TROUVE LE SPECTRE
+   À LA CLÉ (pc, cs_base, drapeaux — inchangés) ET L'EXÉCUTE À LA PLACE DE
+   L'INSTRUCTION NEUVE. LA MATRICE D'INVALIDATION (S3, la loi mesurée) : le
+   spectre meurt quand une passe dont l'octet (until−1) ∈ [CODE, CODE+2) se
+   TERMINE — K=1 (octet CODE+0) : MORT ; K=2 (octet CODE+1, LA CIBLE elle-même
+   à 2 octets) : MORT ; K=3, 4, 6 (octets CODE+2..CODE+5) : SURVIVANT. LA
+   CONSOMMATION d'E2b EST GÉOMÉTRIQUE : la première passe de la cible exécute le
+   spectre (errno 10 — LA « faute au suivant » d'antan était LE SPECTRE, pas un
+   état pendante) et SON PROPRE until (CODE+2 → octet CODE+1) TUE LE SPECTRE À
+   SA FIN — la deuxième passe traduit la vraie instruction, et tout est propre
+   pour toujours. LE RECOUPE S4 : [cs, cible, cible] → 10 (TBBRUT) → aucune
+   (+2, la vraie). LE LEVIER (C3) : un emu_start à count=0 (le crochet de compte
+   retiré tire uc->tb_flush, uc.c:1194) TUE LA POISON — ELLE VIVAIT AU CACHE TB ;
+   L'ADRESSE NEUVE (C4) : la cible à CODE+0x400 ne la voit pas — ELLE EST LIÉE À
+   L'ADRESSE.
+
+II. LE COMPTEUR DE DOUBLE FAUTE — env->old_exception, l'état qui s'accumule.
+   LA SONDE DES VECTEURS (cran_gdtr.py, le mode observation) : mov fs ×5 →
+   vecteurs [13], [8], [], [], [] — le #GP d'abord, puis LE #DF (vecteur 8),
+   puis PLUS RIEN. LE MÉCANISME (excp_helper.c:44-80, check_exception, appelé
+   par raise_interrupt2 AVANT la pose de cs->exception_index) :
+   env->old_exception est LE COMPTEUR DE FAUTE CONTRIBUTIVE — un premier #GP le
+   pose à 13 ; un second #GP pendant que old ∈ [10..13] devient #DF (8) et pose
+   old à 8 ; ET TOUTE EXCEPTION LEVÉE QUAND old == 8 EST UNE TRIPLE FAUTE :
+   qemu_system_reset_request (→ cpu_stop — un arrêt propre, AUCUN reset réel en
+   unicorn) ET LE NUMÉRO DEVIENT EXCP_HLT — un arrêt PROPRE, SANS ERREUR, SANS
+   CROCHET INTR (cpu_handle_exception : EXCP_HLT ≥ EXCP_INTERRUPT prend le
+   chemin de sortie, le crochet INTR est au chemin des exceptions CPU en
+   dessous). L'ARRÊT PROPRE : errno ∅, LA PASSE « RÉUSSIT ». **old_exception
+   vit dans CPUX86State (env) — PAS dans CPUState — ET AUCUN uc_emu_start NE
+   L'EFFACE** (cpus.c:209-211 n'efface que halted/exit_request/exception_index
+   du CPUState). C'EST LA VRAIE FUITÉ D'ÉTAT : le couple des deux #GP du mov fs
+   (les essais P de son observer : 21, 21 — le premier pose old=13, le second
+   devient #DF et pose old=8) ARME LE COURT-CIRCUIT — et dès lors TOUT #GP et
+   TOUT #UD levé sur cet oracle SE DISSOUT EN ARRÊT PROPRE. LA LOI MESURÉE
+   (M1 : mov fs ×5 sur un oracle neuf : 21, 21, aucune, aucune, aucune —
+   l'opérande LU à CHAQUE passe, le #GP levé à chaque passe, mais dissous dès
+   la troisième ; M1c : sur des oracles NEUFS chaque essai de drapeaux faute
+   21 — ce n'est PAS le drapeau, c'est L'ORDRE, c'est le COMPTEUR). Le #UD
+   (vecteur 6) N'ARME PAS le compteur (6 ∉ [0] ∪ [10..13] : second_contributory
+   FAUX — old_exception n'est PAS mis à jour par le #UD) : c'est POURQUOI le
+   couple exige mov fs (ou tout segment de données) EN PREMIÈRE POSITION (E3 :
+   ses #GP arment le compteur) et mov cs EN SECONDE (son opcode refusé est le
+   spectre) — FS N'EST PAS SPÉCIAL, LE #GP EST LE POSEUR ET LE #UD EST LE
+   SPECTRE.
+
+III. LA SENTINELLE PIÉGÉE PAR LA VACUITÉ — la base gelée contre les passes
+   réelles. Dans la première observation de la cible, LA PREMIÈRE PASSE (la
+   base P drapeaux 0x202) EXÉCUTE LE SPECTRE : le crochet CODE tire (TBBRUT),
+   le #UD se lève — MAIS LE COMPTEUR EST ARMÉ (old=8, posé par les deux #GP de
+   l'observer de mov fs) — LE #UD SE DISSOUT EN EXCP_HLT : errno AUCUNE, RIEN
+   N'EXÉCUTÉ, L'ÉTAT EST GELÉ (avant == après, RIP immobile à CODE). LA PASSE
+   « RÉUSSIT » À VIDE — et SON until (CODE+2 → octet CODE+1) TUE LE SPECTRE À
+   SA FIN. Les 69 passes suivantes de l'observer exécutent la VRAIE instruction
+   (squelette +2, propre). MAIS LA BASE CANONIQUE (P, 0x202) EST LA PASSE À
+   VIDE : les sentinelles la confrontent au réel — _depend (le critère de
+   lecture : TOUTE sortie qui diffère entre la référence et la sentinelle vaut
+   lecture) VOIT que la vraie instruction ÉCRIT rdx et rflags quand la base
+   gelée n'a rien écrit : POUR CHAQUE sentinelle r ≠ rdx, rdx diffère →
+   DÉPENDANCE → LECTURE DÉCLARÉE ; la sentinelle rdx (exclue de la comparaison
+   registre par registre) est déclarée par le test d'évidence octet par octet
+   (réécrite depuis eax : ni la valeur mutée ni la gelée) ; rflags déclarée par
+   les sentinelles de bit. LES LECTURES OBSERVÉES = LES 16 GPR + rflags ; LES
+   FANTÔMES = 17 − {rax, rdx les lectures déclarées de add edx,eax} = 15 — LE
+   COMPTE ET LA LISTE EXACTS (r10, r11, r12, r13, r14, r15, r8, r9, rbp, rbx,
+   rcx, rdi, rsi, rsp, rflags). LES FANTÔMES NE SONT PAS DES FAUTES : IL N'Y A
+   QUE TROIS PASSES FAUTIVES SUR 290 (EB) — CE SONT DES DÉPENDANCES CONTRE LA
+   BASE GELÉE. La deuxième observation (E7 : 0) : le spectre est mort, la base
+   est réelle, la sentinelle mesure le vrai — zéro fantôme.
+
+LA LIGNE FINE — LA RÉPONSE EN UNE PHRASE : la suite un_pas montre UNE SEULE
+faute parce que le spectre faute UNE fois (le compteur non armé par le seul
+couple un_pas — le #UD n'arme pas, et il faut les DEUX #GP d'un observer
+complet pour armer) puis meurt à la géométrie de l'until ; la première
+observation montre 15 fantômes parce que les ~48 passes de l'observer du mov fs
+ONT ARMÉ le compteur de double faute (old=8) — le spectre y passe À VIDE (la
+base gelée), la vacuité est confrontée aux sentinelles réelles par _depend, et
+la sentinelle différentielle DÉCLARE QUINZE LECTURES. La « re-position de
+l'état entre les passes » du cran nommé : _poser re-pose TOUT ce qui est
+exposé, mais NI le cache TB (uc_mem_write n'invalide rien) NI old_exception
+(env, jamais effacé) — les DEUX porteurs sont INVISIBLES PAR CONSTRUCTION à
+l'inspection (E6 d'antan tenu : aucun registre exposé ne bouge — la sonde GDTR
+le confirme : gdtr/idtr/cr0 constants à chaque frontière).
+
+══════════════════════════════════════════════════════════ LES RECOUPES
+
+E2b (10 → aucune ×7) : le spectre faute une fois (le compteur à 13, le #UD ne
+   l'arme pas), meurt à l'octet CODE+1 de la passe consommatrice ✓.
+E2c (la mutée d'abord 10 puis la base aucune) : la mutée EXÉCUTE le spectre
+   (10) et le tue à son until ; la base est propre ✓.
+E2d ([2933] seul : aucune ; [5470] seul : 10) : le mov fs N'ARME PAS assez seul
+   (un seul #GP — old=13) et son TB [CODE, CODE+2) meurt à SON PROPRE until ;
+   le mov cs seul laisse LE SPECTRE qui faute la passe suivante ✓.
+E2e (les vecteurs au mode observation) : mov fs → [13] avalé par le crochet,
+   errno aucune ; mov cs → errno 10 SANS vecteur (le chemin stop_interrupt de
+   l'opcode refusé est AVANT le crochet INTR, cpu-exec.c:344) ✓ — et la passe 2
+   du mov fs au mode observation capture LE VECTEUR 8 : LA PREUVE DIRECTE du
+   compteur de double faute.
+E3 (la table 6×6) : s1 = tout segment de données (ses #GP arment le compteur)
+   + s2 = mov cs (son opcode refusé est le spectre) → POISON ; s1 = mov cs
+   (le #UD n'arme pas) → la base et tous les essais de la cible FAUTENT (le
+   spectre, errno 10) → essais_ok=0 → observer None → 0 fantôme ; s2 = un
+   segment de données (son TB est légal, il s'exécute et meurt) → 0 fantôme ✓
+   LA TABLE ENTIÈRE EXPLIQUÉE PAR LE TRIPLE MÉCANISME.
+E4 (l'insensibilité à la valeur) : le compteur ne lit pas la valeur du
+   sélecteur — c'est LE FAIT du chargement refusé, pas sa valeur ✓.
+E5 (le fetch suivant, toutes cibles) : le spectre est indépendant de la cible
+   (il vit à l'adresse CODE, pas dans l'instruction) ✓.
+E6 (l'invisibilité) : le spectre vit au cache TB, le compteur dans env —
+   aucun des deux n'est un registre exposé ✓.
+E7 (15 puis 0) : la vacuité de la base contre les sentinelles réelles, puis la
+   mort du spectre ✓.
+LE PIÈGE DE LA PREMIÈRE PASSE D'ANTAN (« _poser ne restaure PAS les
+sélecteurs — mov fs nécessaire ») : les sélecteurs NE BOUGENT JAMAIS (la sonde
+   à chaque frontière) — le mov fs est nécessaire parce que ses #GP ARMENT LE
+   COMPTEUR, pas parce qu'il fuiterait un sélecteur — LA CAUSE RÉELLE NOMMÉE.
+
+════════════════════════════════════════════════ LES CORRECTIONS PORTÉES
+
+1. LA TABLE D'ERRNO DU RAPPORT-MICROSCOPIE ÉTAIT FAUSSE : « errno=21
+   (FETCH_UNALIGNED) » est UC_ERR_EXCEPTION (le #GP refusé — table vraie du
+   module : 6=READ_UNMAPPED, 8=FETCH_UNMAPPED, 10=INSN_INVALID, 21=EXCEPTION) ;
+   « errno=10 (READ_UNMAPPED) » est UC_ERR_INSN_INVALID (l'opcode 8E /1
+   refusé). La lecture d'antan « l'exception livrée lit son vecteur à
+   IDTR+8×6=0x30 dans la page 0 non mappée » est UNE LÉGENDE : il n'y a AUCUNE
+   livraison sur le chemin sans crochet (cpu-exec.c:416-423 : invalid_error :=
+   EXCEPTION, halted := 1, arrêt — do_interrupt n'est JAMAIS appelé) ; la
+   « faute errno 10 » de la cible est LE SPECTRE EXÉCUTÉ, et la seule lecture
+   du vecteur qui vive est CELLE DU COMPTEUR DE DOUBLE FAUTE (le vecteur 8
+   capturé au mode observation — la livraison du #DF, elle, existe bien quand
+   le crochet INTR avale). Le MÉCANISME d'antan (la famille, l'ordre, la
+   dissipation, la consommation, l'insensibilité, l'invisibilité) DEMEURE —
+   seules les étiquettes et le porteur étaient à corriger.
+2. LE PORTEUR : l'« exception pendante non livrée » d'antan — cpu->
+   exception_index est effacé à CHAQUE uc_emu_start (cpus.c:211) : le porteur
+   est LE CACHE TB (le spectre [CODE, CODE+2)) ET env->old_exception (le
+   compteur) — tous deux invisibles, tous deux hors de _poser.
+
+══════════════════════════════════════════════════ LES PIÈCES DU GESTE
+
+cran_ouvert.py (l'instrument + EA/EB/EC/ED/EE) ; cran_ouvert2.py (la vue fine :
+   phases, labels à valeurs, événements, la sonde FUITÉ, la carte au protocole
+   du juge, la confrontation isolée) ; cran_micro.py (M1-M4 : les séries
+   consécutives, le détail aux événements) ; cran_sondes.py (S1-S4 : les
+   registres système, les segments par passe, LA MATRICE D'INVALIDATION, le
+   recoupe) ; cran_gdtr.py (la sonde GDTR + LES VECTEURS) ; LE PRÉSENT
+   (rapport-cran-ouvert.txt, LE MAÎTRE DU GESTE) ; rapport-cran-ouvert2.txt,
+   rapport-cran-micro.txt, rapport-cran-sondes.txt, rapport-cran-gdtr.txt (les
+   rapports de passe) ; cran-trace.jsonl, cran-trace2.jsonl, cran-trace3.jsonl,
+   cran-trace4.jsonl (les traces emu_start intégrales) ;
+   cran-ouvert-log.txt (le journal intégral — la passe 1 d'EA/EB/EC/ED/EE y
+   vit avec ses tables).
+
+LA CARTE DES ORGANES (unicorn 2.1.4, le sdist recoupé au bac) :
+   translate.c:6000-6008 — l'opcode 8E /1 refusé À LA MODRM (le TB de DEUX
+   octets, l'opérande jamais lu) ; translate.c:4830 + 9170-9190 — le crochet
+   CODE au magique 0xF1F1F1F1 jamais rapiécé sur le chemin illegal_op ;
+   cpu-exec.c:336-431 — LES TROIS CHEMINS (stop_interrupt/INSN_INVALID pour
+   EXCP06_ILLOP SEUL — target/i386/unicorn.c:2014 ; la sortie ≥ EXCP_INTERRUPT
+   (l'EXCP_HLT de la triple faute y passe — SANS crochet) ; les exceptions CPU
+   au crochet INTR, sans livraison) ; cpus.c:206-231 — les remises à zéro de
+   CPUState à CHAQUE emu_start (halted, exit_request, exception_index — MAIS
+   JAMAIS env->old_exception) ; excp_helper.c:44-80 — check_exception, LE
+   COMPTEUR DE DOUBLE FAUTE (13 → 8 → la triple faute dissoute en EXCP_HLT) ;
+   uc.c:1076-1253 — uc_emu_start (le PC par uc_reg_write, le crochet de compte,
+   le tb_flush à count=0) ; uc.c — uc_mem_write N'INVALIDE PAS les TB ;
+   translate-all.c:1900-1937 — le test d'intersection de l'invalidation (la
+   loi de la géométrie until−1).
+
+LA SUITE NATURELLE (si le maître la commande) : la cure au niveau de l'oracle
+   serait DEUX gestes — un tb_flush (ou l'invalidation des octets écrits par
+   uc_mem_write) à CHAQUE _poser, et la remise à zéro d'old_exception entre
+   les passes (il n'est pas exposé par l'API : le geste vit au niveau du
+   moteur, pas du bac) — MAIS l'oracle est L'APPAREIL DE MESURE, pas la cible :
+   la soundness déclarée de l'adaptateur n'est PAS atteinte (le vocabulaire
+   INTACT, le rejeu VERT d'antan demeuré) ; la découverte NOMME la limite de
+   l'instrument (les mesures par sentinelle différentielle sur un oracle à
+   état caché porteur) — c'est une connaissance, pas un défaut de preuve.
+[le geste clos en cinq passes ~28 s — le journal intégral au cran-ouvert-log.txt]

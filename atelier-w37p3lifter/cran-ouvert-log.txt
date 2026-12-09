@@ -1,0 +1,178 @@
+EA — L'ÉTALONNAGE (la table d'errno du module, les noms VRAIS)
+    0=OK · 1=NOMEM · 2=ARCH · 3=HANDLE · 4=MODE · 5=VERSION · 6=READ_UNMAPPED · 7=WRITE_UNMAPPED · 8=FETCH_UNMAPPED · 9=HOOK · 10=INSN_INVALID · 11=MAP · 12=WRITE_PROT · 13=READ_PROT · 14=FETCH_PROT · 15=ARG · 16=READ_UNALIGNED · 17=WRITE_UNALIGNED · 18=FETCH_UNALIGNED · 19=HOOK_EXIST · 20=RESOURCE · 21=EXCEPTION
+    2933 mov fs,[rbx] SEULE : errno=21(EXCEPTION) événements=[('R', '0x421aad', 2)]
+    5470 mov cs,[rcx-0x5b2] SEULE : errno=10(INSN_INVALID) événements=[]
+    6051 add edx,eax SEULE : errno=aucune événements=[]
+EB — LE RECOUPE TRACÉ (observer 2933, observer 5470, observer cible ×2 — chaque passe vue)
+    observer(2933) → essais_ok=8
+    observer(5470) → essais_ok=10
+    1re observation : 15 fantômes ; 2e : 0
+    290 passes emu_start tracées au total
+    les fautives : 3
+      [observer: base P rflags] errno=21(EXCEPTION) squelette=@0x400000+2 count=1
+      [observer: base P rflags] errno=21(EXCEPTION) squelette=@0x400000+2 count=1
+      [observer: sentinelle S rbx] errno=6(READ_UNMAPPED) squelette=@0x400000+2 count=1
+EC — LES DISCRIMINANTS
+    C1 [fs, cs, cible×4]       : 10(INSN_INVALID) → aucune → aucune → aucune
+    C2 [cs, cible×4]           : 10(INSN_INVALID) → aucune → aucune → aucune
+    C3 [fs, cs, CHASSE, cible×4] : aucune → aucune → aucune → aucune
+    C4 [fs, cs, cible@NEUVE×4]  : aucune → aucune → aucune → aucune
+    C6 [fs, cs, cible×4] ‖INVAL : 10(INSN_INVALID) → aucune → aucune → aucune
+    C1 détail [un_pas @0x400000] errno=10(INSN_INVALID) squelette=@0x400000+4059165169
+    C1 détail [un_pas @0x400000] errno=aucune squelette=@0x400000+2
+    C1 détail [un_pas @0x400000] errno=aucune squelette=@0x400000+2
+ED — LA CHASSE À L'INVISIBLE (les diffs d'état exposé)
+    4 genres de mouvement
+EE — LA CARTE À DEUX NIVEAUX (la passe contre l'observer)
+             cs      ss      ds      es      fs      gs
+    cs  F      0F      0F      0F      0.      0.      0
+    ss  F      0.     15.     15.     15.      0.      0
+    ds  F      0.     15.     15.     15.      0.      0
+    es  F      0.     15.     15.     15.      0.      0
+    fs  F      0.     15.     15.     15.      0.      0
+    gs  F      0.     15.     15.     15.      0.      0
+  (F = la passe suivante fautive ; le nombre = les fantômes de l'observer ; . = passe propre)
+    ∅∅ (nu) : passe=aucune observer=0 fantômes
+    fs seul : passe=aucune observer=0 fantômes
+    cs seul : passe=10(INSN_INVALID) observer=0 fantômes
+LE CRAN OUVERT clos — 5.7 s — le rapport au rapport-cran-ouvert.txt
+EB — LE RECOUPE FIN (la méthode du juge, la passe et l'événement)
+    FUITÉ[neuf] cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    observer(2933) → essais_ok=8
+    FUITÉ[après obs2933] cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    observer(5470) → essais_ok=10
+    FUITÉ[après obs5470] cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    FUITÉ[après cible×1] cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    1re observation : 15 fantômes ; 2e : 0
+    [obs2933] 48 passes : 3 fautives, les propres : {'@0x400000+2': 45}
+      FAUTIVE [obs2933 — base P rflags=0x202] 21(EXCEPTION) sq=@0x400000+2
+      FAUTIVE [obs2933 — base P rflags=0x247] 21(EXCEPTION) sq=@0x400000+2
+      FAUTIVE [obs2933 — sent S rbx=0xa5a5a5a5a5a5b3c4] 6(READ_UNMAPPED) sq=@0x400000+2
+    [obs5470] 88 passes : 0 fautives, les propres : {'@0x400000+TBBRUT': 88}
+    [cible1] 70 passes : 0 fautives, les propres : {'@0x400000+TBBRUT': 1, '@0x400000+2': 69}
+    [cible2] 84 passes : 0 fautives, les propres : {'@0x400000+2': 84}
+EC — LE DÉTAIL AUX ÉVÉNEMENTS ([fs, cs, cible×4] à la un_pas)
+    mov fs : errno=21(EXCEPTION) evens=R:0x421aad/2 faults=[]
+    mov cs : errno=10(INSN_INVALID) evens=∅ faults=[]
+    cible#0 : errno=10(INSN_INVALID) evens=∅ faults=[]
+    cible#1 : errno=aucune evens=∅ faults=[]
+    cible#2 : errno=aucune evens=∅ faults=[]
+    cible#3 : errno=aucune evens=∅ faults=[]
+EE — LA CARTE AU PROTOCOLE DU JUGE (observer s1, observer s2, observer cible)
+            cs    ss    ds    es    fs    gs
+    cs        0     0     0     0     0     0
+    ss       15     0     0     0     0     0
+    ds       15     0     0     0     0     0
+    es       15     0     0     0     0     0
+    fs       15     0     0     0     0     0
+    gs       15     0     0     0     0     0
+    ∅∅ (nu) : 0 fantômes
+    fs seul (2933) : 0 fantômes
+    cs seul (5470) : 0 fantômes
+EG — LA CONFRONTATION ISOLÉE ([fs, cs] un_pas, PUIS l'observer de la cible) — les empreintes une à une
+    les fantômes : 0
+      1× base P 10(INSN_INVALID) sq=@0x400000+TBBRUT
+      4× base P aucune sq=@0x400000+2
+     14× base S aucune sq=@0x400000+2
+     28× sent S aucune sq=@0x400000+2
+LE CRAN OUVERT PASSE 2 clos — 5.3 s
+M1 mov fs ×5 (P, 0x202, réécrit) :
+    #1 : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #2 : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #3 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #4 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #5 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+M1b mov fs ×5 (P, flags d'essai variés) :
+    #1 : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #2 : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #3 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #4 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    #5 : errno=aucune sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+    M1c fs flags=0x202 (oracle neuf) : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+    M1c fs flags=0x247 (oracle neuf) : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+    M1c fs flags=0xa82 (oracle neuf) : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+    M1c fs flags=0x602 (oracle neuf) : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+    M1c fs flags=0x212 (oracle neuf) : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+M2 mov cs ×5 (P, 0x202, réécrit) :
+    #1 : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[] faults=[]
+    #2 : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[] faults=[]
+    #3 : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[] faults=[]
+    #4 : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[] faults=[]
+    #5 : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[] faults=[]
+M2b mov cs ×5 (SANS réécriture) :
+    #1 : errno=aucune sq=@0x400000+2 evens=[('R', '0x411234', 1), ('W', '0x411234', 1)] faults=[]
+    #2 : errno=aucune sq=@0x400000+2 evens=[('R', '0x411234', 1), ('W', '0x411234', 1)] faults=[]
+    #3 : errno=aucune sq=@0x400000+2 evens=[('R', '0x411234', 1), ('W', '0x411234', 1)] faults=[]
+    #4 : errno=aucune sq=@0x400000+2 evens=[('R', '0x411234', 1), ('W', '0x411234', 1)] faults=[]
+    #5 : errno=aucune sq=@0x400000+2 evens=[('R', '0x411234', 1), ('W', '0x411234', 1)] faults=[]
+M3 [fs, cs, cs, cs] puis cible×3 (un seul oracle) :
+    #1 : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)] faults=[]
+M3 [fs, cs, cs, cs] puis [cible×3] :
+    fs : errno=21(EXCEPTION) sq=@0x400000+2 evens=[('R', '0x421aad', 2)]
+    cs : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cs : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cs : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cible : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cible : errno=aucune sq=@0x400000+2 evens=[]
+    cible : errno=aucune sq=@0x400000+2 evens=[]
+M4 [cs, réécrit-cs, cible, cible] :
+    cs : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cs encore : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cible : errno=10(INSN_INVALID) sq=@0x400000+TBBRUT evens=[]
+    cible : errno=aucune sq=@0x400000+2 evens=[]
+LES MICRO-TESTS clos — le rapport au rapport-cran-micro.txt
+S1 — L'ORACLE NEUF, LES REGISTRES SYSTÈME :
+    gdtr = (0, 0, 0, 0)
+    idtr = (0, 0, 0, 0)
+    ldtr = (0, 0, 0, 0)
+    tr = (0, 0, 0, 0)
+    cr0 = 0x11
+    cr2 = 0x0
+    cr3 = 0x0
+    cr4 = 0x50200
+    efer = illisible
+    les segments neufs : {'cs': (0, None), 'ss': (0, None), 'ds': (0, None), 'es': (0, None), 'fs': (0, 0), 'gs': (0, 0)}
+S2 — MOV FS ×5, LES SEGMENTS À CHAQUE PASSE :
+    #1 : errno=21(EXCEPTION) sq=@0x400000+2 fs: 0x0→0x0
+    #2 : errno=21(EXCEPTION) sq=@0x400000+2 fs: 0x0→0x0
+    #3 : errno=aucune sq=@0x400000+2 fs: 0x0→0x0
+    #4 : errno=aucune sq=@0x400000+2 fs: 0x0→0x0
+    #5 : errno=aucune sq=@0x400000+2 fs: 0x0→0x0
+S3 — LA MATRICE D'INVALIDATION ([cs fautif] + K-octets propres + cible) :
+    K=1 : cs=10(INSN_INVALID) ; propre=10(INSN_INVALID) ; cible=aucune (@0x400000+2) → le TB spectral est MORT
+    K=2 : cs=10(INSN_INVALID) ; propre=10(INSN_INVALID) ; cible=aucune (@0x400000+2) → le TB spectral est MORT
+    K=3 : cs=10(INSN_INVALID) ; propre=10(INSN_INVALID) ; cible=10(INSN_INVALID) (@0x400000+TBBRUT) → le TB spectral A SURVÉCU
+    K=4 : cs=10(INSN_INVALID) ; propre=10(INSN_INVALID) ; cible=10(INSN_INVALID) (@0x400000+TBBRUT) → le TB spectral A SURVÉCU
+    K=6 : cs=10(INSN_INVALID) ; propre=10(INSN_INVALID) ; cible=10(INSN_INVALID) (@0x400000+TBBRUT) → le TB spectral A SURVÉCU
+S4 — LE RECOUPE [cs, cible×2] :
+    cs=10(INSN_INVALID) ; cible1=10(INSN_INVALID) (@0x400000+2) ; cible2=aucune (@0x400000+2)
+LES SONDES clos — le rapport au rapport-cran-sondes.txt
+SANS INTR — mov fs ×5, l'état système entre les passes :
+    #1 : errno=21(EXCEPTION) hooks=[2] evens=[('R', '0x421aad')]
+          avant : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+          après : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+    #2 : errno=21(EXCEPTION) hooks=[2] evens=[('R', '0x421aad')]
+          avant : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+          après : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+    #3 : errno=aucune hooks=[2] evens=[('R', '0x421aad')]
+          avant : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+          après : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+    #4 : errno=aucune hooks=[2] evens=[('R', '0x421aad')]
+          avant : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+          après : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+    #5 : errno=aucune hooks=[2] evens=[('R', '0x421aad')]
+          avant : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+          après : gdtr(l=0x0, b=0x0) idtr(l=0x0, b=0x0) cr0=0x11
+AVEC INTR (mode observation) — mov fs ×5 :
+    #1 : errno=aucune vecteurs=[13] evens=[('R', '0x421aad')]
+    #2 : errno=aucune vecteurs=[8] evens=[('R', '0x421aad')]
+    #3 : errno=aucune vecteurs=[] evens=[('R', '0x421aad')]
+    #4 : errno=aucune vecteurs=[] evens=[('R', '0x421aad')]
+    #5 : errno=aucune vecteurs=[] evens=[('R', '0x421aad')]
+AVEC INTR — mov cs ×5 :
+    #1 : errno=10(INSN_INVALID) vecteurs=[] hooks=[4059165169]
+    #2 : errno=10(INSN_INVALID) vecteurs=[] hooks=[4059165169]
+    #3 : errno=10(INSN_INVALID) vecteurs=[] hooks=[4059165169]
+    #4 : errno=10(INSN_INVALID) vecteurs=[] hooks=[4059165169]
+    #5 : errno=10(INSN_INVALID) vecteurs=[] hooks=[4059165169]
+LA SONDE GDTR close — rapport-cran-gdtr.txt

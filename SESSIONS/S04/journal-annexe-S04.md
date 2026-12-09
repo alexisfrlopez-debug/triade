@@ -230,3 +230,74 @@
   cpu->exception_index, la livraison, le sync), À LA COMMANDE DU MAÎTRE.
   La fiche portée à l'état présent, le LISEZMOI de l'atelier né, les
   miroirs aux trois bords, le commit poussé.
+
+- **[22:33 09/12/2026]** LA COMMANDE « CRAN OUVERT PUIS CLÔTURE » REÇUE — LES DEUX GESTES
+  ENGAGÉS DANS L'ORDRE : la reprise du soir (le FETCH AVANT TOUT ÉTAT : le distant
+  e22e72d rattrapé — S02 vécut sa prise de la commande exe GUI 0-clic des tests
+  windows, SON chantier ; le coffre recoupé : /instructions VIDE, S04/ à 0 [le
+  journal seul], AU-MAITRE/ 5 au maître, AUCUN verrou en cours — le monde
+  inchangé depuis le battement 22:11 ; le relais VERT) ; le maître commande les
+  DEUX restes nommés de la fiche CH-09, dans l'ordre : (1) LE CRAN OUVERT de la
+  microscopie — la ligne fine de la consommation au sein de l'observer (pourquoi
+  les passes sentinelle précises fautent à la première observation alors que la
+  suite un_pas ne montre qu'une seule faute — la mécanique exacte vit dans les
+  entrailles d'Unicorn : cpu->exception_index, la livraison, le sync des
+  registres) ; (2) LA CLÔTURE de la session au protocole § 5 (la consigne de
+  relais, la fiche, la fusion du worklog sous verrou — l'Entrée 576 en
+  principe, les registres aux trois bords, le tableau quitté). L'atelier se
+  commet À CHAQUE ÉTAPE NATURELLE (la cure de la PERMANENTE tenue).
+
+- **[22:33 09/12/2026]** LA COMMANDE « CRAN OUVERT PUIS CLÔTURE » REÇUE — LES DEUX
+  GESTES ENGAGÉS DANS L'ORDRE : la reprise (le FETCH AVANT TOUT ÉTAT : le
+  distant e22e72d rattrapé — S02 vécut sa prise de la commande exe GUI 0-clic
+  des tests windows, SON chantier ; le coffre recoupé : /instructions VIDE,
+  S04/ à 0, AUCUN verrou ; le relais VERT) ; le maître commande les DEUX
+  restes de la fiche CH-09 : (1) LE CRAN OUVERT (la ligne fine de la
+  consommation au sein de l'observer — les entrailles d'Unicorn) puis (2)
+  LA CLÔTURE au protocole § 5. [NB : ce battement 22:33 vécut écrasé par
+  l'écriture concurrente de S02 au coffre — la collision d'antan ; re-apporté
+  au merge 23:12, leurs lignes intactes.]
+
+- **[23:13 09/12/2026]** LE CRAN OUVERT TU (le geste 1) — les entrailles lues (le
+  sdist pip unicorn 2.1.4 téléchargé au bac, l'inspection seule, AUCUN octet
+  du moteur modifié) et l'expérience à cinq passes (cran_ouvert.py,
+  cran_ouvert2.py, cran_micro.py, cran_sondes.py, cran_gdtr.py — le
+  rapport-cran-ouvert.txt, les traces cran-trace*.jsonl, le journal
+  cran-ouvert-log.txt) : **LE TRIPLE MÉCANISME** — I. LE SPECTRE : l'opcode
+  8E /1 refusé À LA MODRM (translate.c:6000-6008), le bloc traduit ne
+  couvre que [CODE, CODE+2), son crochet CODE porte LA TAILLE BRUTE
+  0xF1F1F1F1 jamais rapiécée (translate.c:9170-9190 — l'empreinte TBBRUT),
+  il survit à sa passe (l'invalidation de fin ne tue que l'octet until−1 —
+  LA MATRICE S3 : K=1,2 mort, K≥3 survivant) et uc_mem_write n'invalide
+  RIEN : la passe suivante EXÉCUTE LE SPECTRE à la place de l'instruction
+  neuve — la « faute au suivant » d'antan était LE SPECTRE, pas une
+  exception pendante ; II. LE COMPTEUR DE DOUBLE FAUTE : env->old_exception
+  (excp_helper.c:44-80, check_exception) — JAMAIS effacé entre les
+  emu_start (cpus.c:206-211 ne remet à zéro que le CPUState) — deux #GP
+  l'arment (13 → #DF 8 → TOUTE exception levée devient triple faute
+  DISSOUS EN EXCP_HLT : arrêt propre, errno aucune, LA PASSE À VIDE — la
+  sonde des vecteurs [13],[8],[] la preuve directe) ; III. LA SENTINELLE
+  PIÉGÉE PAR LA VACUITÉ : la première passe de la première observation
+  exécute le spectre À VIDE (le compteur armé par les ~48 passes de
+  l'observer du mov fs) — LA BASE GELÉE (avant==après) contre les
+  sentinelles réelles : _depend déclare TOUT ce que la vraie instruction
+  écrit — LES 16 GPR + rflags MOINS rax/rdx = **LES 15 FANTÔMES EXACTS**
+  (le compte et la liste). La table 6×6 ENTIÈRE expliquée (s1 = tout
+  segment de données arme par ses #GP, s2 = mov cs est le spectre ; le #UD
+  n'arme pas : 6 ∉ [10..13]) ; LA CONSOMMATION = LA GÉOMÉTRIE (l'until de
+  la passe consommatrice tue le spectre à l'octet CODE+1 ; le levier
+  tb_flush [C3] et l'adresse neuve [C4] recoupent : la poison vit au CACHE
+  TB). LES CORRECTIONS portées au rapport-microscopie : la table d'errno
+  était FAUSSE (10=INSN_INVALID pas READ_UNMAPPED, 21=EXCEPTION pas
+  FETCH_UNALIGNED — la table vraie imprimée du module), la « livraison qui
+  lit le vecteur à IDTR+8×6 » une LÉGENDE (aucune livraison sans crochet
+  INTR — cpu-exec.c:416-423), la fuite d'antan « les sélecteurs non
+  restaurés » LA MAUVAISE CAUSE (les sélecteurs ne bougent jamais — le mov
+  fs est nécessaire parce que ses #GP ARMENT le compteur). LA LIGNE FINE —
+  LA RÉPONSE : un_pas faute UNE fois (le compteur non armé, le spectre
+  meurt à la géométrie), l'observer arme le compteur et le spectre y passe
+  À VIDE — LA VACUITÉ EST CE QUE LA SENTINELLE INTERPRÈTE EN LECTURES. La
+  soundness de l'adaptateur INTACTE (le vocabulaire jamais étendu, le
+  rejeu VERT d'antan demeuré) — la découverte NOMME LA LIMITE DE
+  L'INSTRUMENT, pas un défaut de preuve. La fiche CH-09 au cran + CLOS
+  S04 ; le LISEZMOI de l'atelier porté ; le commit suit.
