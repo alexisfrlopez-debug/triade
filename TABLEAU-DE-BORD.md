@@ -12,7 +12,7 @@
 | ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
 |---|---|---|---|---|
 | S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
-| S02 | — | — | — | — |
+| S02 | 09/12/2026 15:45 Paris | ARRIVÉE — protocole lu, consigne C-20261209-instructions-anciennes en traitement (puis CH-07 en vue) | 09/12/2026 15:50 Paris | OUVERTE |
 | S03 | — | — | — | — |
 
 *(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
