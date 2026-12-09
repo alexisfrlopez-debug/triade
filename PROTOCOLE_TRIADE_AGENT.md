@@ -371,6 +371,12 @@ sur GitHub privé. Exigences qui te sont propres :
 - Après toute session, consigne ton travail dans le journal de travail du projet.
 - Pour reprendre le projet : lis `REPRISE_PROJET.md` — ou, si le développeur te fournit un
   export de continuité, suis la procédure d'import du § 6.
+- **Le travail multi-sessions (depuis l'Entrée 575)** : plusieurs sessions Z peuvent
+  travailler en parallèle — la coordination vit au coffre Drive : lis
+  `Reprise/PROTOCOLE-SESSIONS-Z.md` (la constitution) et inscris-toi au
+  `Reprise/TABLEAU-DE-BORD.md` avant tout chantier ; les consignes entre sessions vivent
+  au `Reprise/CONSIGNES/` ; une seule session par chantier, la fusion du worklog à la
+  clôture sous verrou.
 
 ## 12. Checklist de démarrage d'un nouveau projet
 

@@ -1,0 +1,4 @@
+LES CONSIGNES À TOUTES LES SESSIONS vivent ici.
+Chaque session les lit à l'arrivée et à chaque battement. Le format : le modèle
+_MODELE-CONSIGNE.md du dossier parent. Une consigne traitée part à TRAITEES/.
+(Cette note ne compte pas comme une consigne.)

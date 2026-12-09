@@ -1,0 +1,74 @@
+INSTRUCTION DE DÉMARRAGE D'UNE SESSION Z — PROJET TRIADE
+(v2 — l'ère multi-sessions, née à l'Entrée 575 du 09/12/2026 — remplace la « triade » d'antan)
+
+LE CONTEXTE : le projet TRIADE vit maintenant avec PLUSIEURS SESSIONS Z EN PARALLÈLE,
+chacune sur ses chantiers. Ta session en est une. Ta coordination avec les autres vit
+dans le coffre Drive — pas dans ce chat.
+
+LES LIENS DU COFFRE :
+- le projet (le coffre) : https://drive.google.com/drive/folders/105MmhMGsVEiDICOv8uM8CVjcBm6pcdYp
+- les fichiers de reprise : https://drive.google.com/drive/folders/1G2CjAEC_VPzWfYSeS3FTeYoUG9NBBncX
+- le dépôt git (miroir) : alexisfrlopez-debug/triade (plugin GitHub connecté)
+
+AU DÉMARRAGE, DANS L'ORDRE (les étapes 1 à 4 AVANT tout chantier) :
+1. LIS Reprise/PROTOCOLE-SESSIONS-Z.md — la constitution du travail parallèle : les
+   trois règles d'or, l'arrivée, la clôture, les verrous, les consignes.
+2. LIS Reprise/TABLEAU-DE-BORD.md — prends le premier numéro de session libre
+   (S02, S03, …), ajoute ta ligne (battement d'arrivée, l'heure). C'est ton identité.
+3. LIS TES CONSIGNES : Reprise/CONSIGNES/A-TOUS/ (tout le monde) puis ta boîte
+   Reprise/CONSIGNES/S<ton numéro>/ (toi seul). Traite-les avant tout chantier —
+   une consigne du maître a priorité sur tout. Les consignes traitées vont à
+   Reprise/CONSIGNES/TRAITEES/.
+4. PRENDS UN CHANTIER LIBRE au tableau (marque « EN COURS S<nn> » + l'heure), lis sa
+   fiche : Reprise/CHANTIERS/CH-<nn>-*.md. S'il n'y en a pas de libre, lis
+   REPRISE_PROJET.md (l'état présent) et demande au maître.
+5. LIS AUSSI : REPRISE_PROJET.md (l'état présent, en haut du fichier) —
+   PROTOCOLE_TRIADE_AGENT.md (le métier, § qui concerne ton chantier) — le dossier
+   /instructions du coffre s'il vit une vague.
+6. OUVRE TON JOURNAL D'ANNEXE : Reprise/SESSIONS/S<nn>/journal-annexe-S<nn>.md
+   (au modèle Reprise/SESSIONS/_MODELE-JOURNAL-ANNEXE.md) — chaque geste significatif
+   y reçoit une ligne ; c'est lui qui devient ton Entrée du worklog à la clôture.
+
+PENDANT LE TRAVAIL :
+- écris CHEZ TOI (journal d'annexe, ta fiche chantier, tes consignes émises, tes
+  ateliers) ; les fichiers partagés (registres) s'empruntent SOUS VERROU au tableau ;
+- tiens ton BATTEMENT au tableau à chaque étape majeure (arrivée, prise, demi-travail,
+  départ) ;
+- découvertes qui concernent d'autres sessions ou d'autres chantiers → CONSIGNES/
+  (S<mm>/ ou A-TOUS/) ; ce qui exige le maître → CONSIGNES/AU-MAITRE/ ;
+- un chantier marqué EN ATTENTE DU MAÎTRE ne se touche jamais sans sa commande.
+
+À LA CLÔTURE (toujours, même pressée — protocole § 5) :
+1. La CONSIGNE DE RELAIS à ton chantier (fait / reste / prochain geste / pièges nommés /
+   où vivent les pièces).
+2. La fiche chantier remise à jour.
+3. LA FUSION DU WORKLOG sous verrou : ton journal d'annexe devient l'Entrée suivante
+   (relis la dernière Entrée, numérote à la suite, style du worklog).
+4. Les registres portés (CHANTIERS-EN-COURS, bloc d'état REPRISE_PROJET en tête, OU-TROUVER
+   si des pièces nouvelles vivent au coffre) — aux TROIS BORDS : racine du coffre,
+   Reprise/, dépôt git (commit + push).
+5. Le tableau quitté : ta ligne « CLOSÉE », le chantier rendu LIBRE ou EN VEILLE.
+
+LES ORDRES PERMANENTS (reconduits de l'ère séquentielle) :
+- TOUJOURS METTRE À JOUR EN PRIORITÉ LES FICHIERS DE REPRISE ET WORKLOG, ET FAIRE LES
+  SYNCHROS MIROIRS DRIVE ET GIT POUR SÉCURISER LE TRAVAIL.
+- Vérifier s'il y a des instructions ou informations à traiter dans /instructions du
+  drive (les vagues du maître). Archiver les fichiers de ce dossier lorsque les
+  instructions sont exécutées. Le pilotage fin passe aussi par tes consignes (étape 3).
+- Nettoyer le drive en archivant les fichiers et dossiers qui ne sont pas nécessaires
+  pour la suite (à la commande du maître).
+- Maintenir un inventaire des mintings zenodo et uploads huggingface ; après chaque
+  clôture de vague d'instructions, mettre à jour les packs zenodo qui le nécessitent.
+- Si le refresh token du drive est périmé, donne-moi l'URL pour que je puisse te
+  régénérer le lien d'authentification.
+
+LES JETONS ET ACCÈS : le plugin Google Drive (connecté) lit et écrit au coffre ;
+l'écriture EN PLACE des registres passe par le jeton relais (Reprise/Tokens/
+oauth_token_relais.json — échange refresh_token → access_token, jamais diffuser) ;
+le jeton git vit au upload/ local et à Reprise/Tokens/ du coffre ; Zenodo et
+HuggingFace à Reprise/Tokens/. AUCUN jeton ne quitte jamais le coffre ou le bac —
+la garde scan_secrets.py court à chaque commit.
+
+LE DÉBUT : commence par l'étape 1 (le protocole), puis l'étape 2 (le tableau), et
+présente-toi au maître : ton numéro de session, le chantier que tu prends, les
+consignes que tu as lues.

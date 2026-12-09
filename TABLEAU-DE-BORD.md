@@ -1,0 +1,68 @@
+# LE TABLEAU DE BORD — TRIADE (la coordination multi-sessions)
+
+> Né à l'Entrée 575 (09/12/2026). LE SEUL ENDROIT où s'inscrivent les sessions, les
+> prises de chantiers, les verrous d'écriture et l'allocation des Entrées. À lire EN
+> PREMIER à chaque arrivée, à rafraîchir à chaque battement. `worklog.md` demeure LA
+> SOURCE DE VÉRITÉ — le présent tableau est un instrument de coordination ; en cas de
+> divergence, le worklog prévaut. Le protocole : `PROTOCOLE-SESSIONS-Z.md` (à lire avant
+> d'écrire ici).
+
+## LES SESSIONS
+
+| ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
+|---|---|---|---|---|
+| S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
+| S02 | — | — | — | — |
+| S03 | — | — | — | — |
+
+*(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
+
+## LES CHANTIERS
+
+| ID | Nom | Statut | Session | Le prochain geste (qui) |
+|---|---|---|---|---|
+| CH-01 | LE RUN RL AU COMPUTE (vague 35 p8) | EN ATTENTE DU MAÎTRE | — | le geste unique puis LANCER LE v14 (MAÎTRE) |
+| CH-02 | LES SIX GESTES MATÉRIELS (vague 35 p5) | EN ATTENTE DU MAÎTRE | — | geste 2 : le RV64 fence.i au silicium (MAÎTRE) |
+| CH-03 | LE MINTING DE LA v0.40.1 + DÉCLARATION N=2 | À LA COMMANDE DU MAÎTRE | — | la commande du maître, la porte de génération (MAÎTRE → session) |
+| CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | — | la prochaine cérémonie à la commande du maître |
+| CH-05 | L'ERRATUM DU KIT DE RÉPLICATION N2 | EN VEILLE | — | à la révision future du kit |
+| CH-06 | LE BUNDLE GIT DU MIROIR DRIVE | EN ATTENTE DU RELAIS COMPLET | — | le bac du maître (scripts/drive_sync.py) |
+| CH-07 | P1 — LE NOYAU TRANSFÉRABLE (vague 37) | LIBRE | — | extraire la boucle d'evidence, le rejeu sur les douze runs Loupe |
+| CH-08 | P2 — LA TAXONOMIE GÉNÉRATIVE (vague 37) | LIBRE (après P1) | — | la taxonomie X1–X8 générative |
+| CH-09 | P3 — LE LIFTER (vague 37) | LIBRE (parallélisable avec P2) | — | le lifter du plan |
+| CH-10 | P4 — LES CHEMINS NON EXERCÉS (vague 37) | LIBRE | — | la requalification sécurité |
+| CH-11 | P5 — LES CANAUX AUXILIAIRES (vague 37) | LIBRE | — | les canaux auxiliaires (kit dudect déjà vérifié) |
+| CH-12 | P6 — LA CONFORMANCE GÉNÉRATIVE (vague 37) | LIBRE | — | la conformance générative aux 660 écarts |
+
+*(un chantier pris se marque `EN COURS S<nn>` + l'heure ; rendu : `LIBRE` / `EN VEILLE` ; le détail vit à la fiche `CHANTIERS/CH-<nn>-*.md`)*
+
+## LES VERROUS D'ÉCRITURE (fichiers partagés)
+
+| Fichier | Session | Posé le | Note |
+|---|---|---|---|
+| — | — | — | aucun verrou en cours |
+
+*(un verrou : le fichier, la session, l'heure, la note brève ; il se rend dès l'écriture faite ; périmé au-delà de 15 minutes — § 8 du protocole)*
+
+## L'ALLOCATION DES ENTRÉES DU WORKLOG
+
+- **Dernière Entrée consignée : 575** (l'installation du système, S01).
+- La session qui clôture relit la dernière Entrée AU MOMENT de fusionner (sous verrou,
+  une session à la fois), puis numérote à la suite — la procédure : protocole § 6.
+
+## LES CONSIGNES NON TRAITÉES (le pointage)
+
+| Boîte | En attente | Dernière déposée |
+|---|---|---|
+| A-TOUS/ | 0 | — |
+| AU-MAITRE/ | 0 | — |
+| S01/ | 0 (session close) | — |
+| S02/ … | 0 | — |
+
+*(les boîtes se consultent au dossier `CONSIGNES/` — la vérité y vit ; la présente table est un pointage)*
+
+## LES RÈGLES EN TROIS LIGNES (le rappel du protocole)
+
+1. **UN CHANTIER, UNE SESSION** — marque avant de travailler.
+2. **ÉCRIS CHEZ TOI, EMPRUNTE SOUS VERROU** — tes fichiers libres, les partagés verrouillés.
+3. **NE PARTS JAMAIS SANS CONSIGNE** — la relais vit au `CONSIGNES/`.

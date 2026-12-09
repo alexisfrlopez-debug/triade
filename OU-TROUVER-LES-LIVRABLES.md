@@ -1182,3 +1182,17 @@ reproductibles, les cinq scripts, le plan gelé, le rapport, la porte et ses
 cinq contrôles négatifs 5/5) ; NON MINTÉES — l'assemblage du pack v0.38.0 et
 le minting au geste du maître (le prompt B) ; la porte des valeurs : 479
 valeurs, 0 perdue, 0 fabriquée.
+
+**W37ORG (09/12/2026, l'Entrée 575)** : l'ère multi-sessions installée — au Reprise/ du
+coffre : PROTOCOLE-SESSIONS-Z.md (la constitution du travail parallèle : les trois
+règles d'or, l'arrivée, la clôture, la fusion du worklog sous verrou, les consignes,
+les modes dégradés) ; TABLEAU-DE-BORD.md (le tableau vivant : sessions, chantiers,
+verrous, allocation des Entrées) ; CONSIGNES/ (LISEZMOI-CONSIGNES.md + _MODELE-CONSIGNE.md
++ les boîtes A-TOUS · S01 · AU-MAITRE · TRAITEES avec l'exemple C-20261209-exemple-relais.md) ;
+CHANTIERS/ (CH-01..CH-12 — les six d'antan remontés de la vue de synthèse à l'état 574
++ les prompts P1–P6 de la vague 37 enregistrés chantiers prenants) ; SESSIONS/
+(_MODELE-JOURNAL-ANNEXE.md + S01/journal-annexe-S01.md) ; INSTRUCTION-DEMARRAGE-SESSION.txt
+(le texte de lancement des sessions, v2, livré aussi au bac du maître). Les mêmes pièces
+à la racine du dépôt git ; les registres portés (worklog Entrée 575 · REPRISE le bloc
+575 + le § 2 bis · CHANTIERS-EN-COURS régénéré en vue de synthèse · PROTOCOLE_TRIADE_AGENT
+§ 11 le renvoi) ; chaque écrit recoupé au md5 aux trois bords.
