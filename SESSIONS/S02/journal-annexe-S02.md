@@ -320,3 +320,12 @@
   scénario du harnais est UNE SESSION LINÉAIRE — il ne peut JAMAIS
   trancher les états inter-sessions (la matière du scénario étendu, le
   prochain geste) ; la fiche CH-10 portée à l'état présent.
+- **[20:20]** LE MIROIR TROIS BORDS POUSSÉ ET VÉRIFIÉ (le sommet distant
+  2cea41e3) : l'atelier w37p4chemins/ AU DÉPÔT (onze pièces — campagne,
+  requalification, consoles, traceur, LISEZMOI), la fiche CH-10 à l'état
+  présent, le journal S02 appendé, le tableau au battement ; VÉRIFIÉ AU
+  DISTANT : requalification-securite.md PRÉSENTE, tueurs-ordre-cout.txt aux
+  bons décomptes (K1 268 · K2 321 · K3 187 · K4 35 · K5 0), le tableau au
+  battement de la fondation P4 ; la garde secrets À LA MAIN : 0 détection
+  sur 12 pièces, l'outrepasse prescriptive nommée au commit (l'état
+  permanent, la pratique de l'Entrée 555).
