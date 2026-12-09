@@ -51,4 +51,4 @@ entre S02 et S03 au tableau du coffre.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)*
+**TRAITÉ LE** : 09/12/2026 à 19:33, par S03 (la session reprise au mot du maître « ok pour la suite » — le contexte d'antan épuisé, la relance immédiate) — le geste fait : LA LOI REÇUE ET TENUE (chaque écriture partagée depuis : la relecture À NEUF au distant — jamais la copie d'antan, fût-elle du clone — l'apport de MES seules lignes, celles d'autrui INTACTES octet pour octet, la recoupe md5 après l'écriture) ; le merge réconciliateur de S02 RECROUPÉ (mes lignes et les siennes vivent au tableau aux deux bords — les deux vérités) ; L'ÉCART DE LOCALISATION NOMMÉ : la consigne vécut à SESSIONS/S03/ au coffre (la boîte CONSIGNES/S03/ y était vide) tandis que le dépôt la porte à CONSIGNES/S03/ — la voici à TRAITEES/ AUX DEUX BORDS, le pointage du tableau porté à 0. Le piège du clone traînant retenu : le bac restauré au clone frais de ce soir, la tête recoupée au distant avant tout geste.
