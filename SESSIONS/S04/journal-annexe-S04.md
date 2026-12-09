@@ -158,3 +158,75 @@
   localisation nommé (la PERMANENTE tenue : la consigne vécut au dépôt seul,
   la vérité désignée au coffre l'aurait cachée à ma relecture) ; le pointage
   S04/ porté à 0 au tableau.
+
+- **[21:42 09/12/2026]** LA COMMANDE « A ET B » REÇUE — LES DEUX GESTES ENGAGÉS : la
+  reprise du 10/12 (le FETCH AVANT TOUT ÉTAT : local = distant 1acac9d, RIEN à
+  pousser ; le coffre recoupé : S04/ vide, A-TOUS/ la PERMANENTE seule,
+  AU-MAITRE/ 4 au maître, /instructions VIDE — le monde inchangé depuis le
+  battement 21:13 d'hier ; le relais VERT) ; le maître commande les DEUX restes
+  nommés du chantier : (a) LE PORT DES CINQ SONDES aux cibles arbitraires +
+  LES INSTRUMENTS X2/X3 (l'héritage P2 de S03) ; (b) LA MICROSCOPIE DU MOTEUR
+  (pourquoi le couple FS puis CS, pourquoi le fetch suivant emprunte le chemin
+  de contexte). Le travail engagé — l'atelier se commet À CHAQUE ÉTAPE
+  NATURELLE (la cure de la PERMANENTE, la leçon de S03 : le port commis dès
+  VERT, la microscopie commise dès conclue).
+
+- **[22:11 09/12/2026]** LES DEUX GESTES DE LA COMMANDE « A ET B » LIVRÉS (CH-09) :
+  (a) LE PORT DES CINQ SONDES + LES INSTRUMENTS X2/X3 — le contrat de
+  cible né (port_sondes.py : les zones, LE .DATA INITIAL [X2 : l'image
+  que le lifter livre], les champs du layout, LES DEUX CANAUX [X3], les
+  feuilles, les plages IAT — ce qui n'est pas déclaré n'existe pas et
+  l'absence se nomme) ; les cinq sondes portées au MODÈLE LEVÉ (la
+  simulation ABI au modèle matériel de la guérison 218 — l'entrée ≡ 8,
+  les cadres, les sauts suivis, la reprise NETTE de l'appel interne, les
+  deux voies du jcc ; C4 les slots vs les plages, C1-C3 au périmètre
+  nommé ; P1-P4 ; la règle dure X4 avec la marque SYSCALL distinguée de
+  l'appel externe + l'inventaire ; E1/E2 avec la constante déclarée
+  admise — le contrat en répond, la leçon du noyau P1) ; LES INSTRUMENTS
+  X2 (l'enveloppe, le chevauchement RECT de D36, la cohérence
+  taille/type du run 3) et X3 (les deux canaux au schéma complet du
+  noyau P1, le refus CANAL-ABSENT/CANAL-INCOMPLET) ; LES 27 CONTRATS
+  (contrats_corpus.py : les loupe au domaine complet — loupe/layout.py
+  importé en isolation, l'IAT relogée, les 54 feuilles, LE .DATA INITIAL
+  LU À LA PIÈCE loupe.exe [la poignée INVALID_HANDLE_VALUE @+528,
+  l'initialiseur du build] ; les tls13 au domaine réduit — les constantes
+  FIPS, les 28 feuilles inter-blocs, AUCUN canal : l'absence nommée) ;
+  LA BATTERIE DE LA LOI 8 : douze défauts historiques réintroduits sur
+  copies de laboratoire (le modèle levé muté, les adresses intactes,
+  jamais l'artefact), DOUZE SUR DOUZE ATTRAPÉS ; LE REJEU : 45 défauts
+  nommés et interprétés — LA DÉCOUVERTE : loupe-15 lit MÉTRIQUES+0x8
+  (ligne_h) QUE SEUL loupe-10 ÉCRIT : la dépendance d'orchestration
+  nommée MÉCANIQUEMENT à l'adresse près (le X8 générateur : la dépendance
+  se déclare au contrat) ; LES 22 TLS13 AU REFUS CANAL-ABSENT (le témoin
+  de la campagne vit au harnais, pas à la cible — le résultat générateur
+  exigé par la table P2) ; 190 périmètres nommés, 65 expositions, LES
+  1354 ACCÈS NON RÉSOLUS comptés à part (le minorant honnête, C43) ;
+  LE VERDICT VERT — le commit poussé 1acac9d..0d111ff.
+  (b) LA MICROSCOPIE DU MOTEUR (microscopie_moteur.py, la classe Oracle
+  INTACTE, l'instrumentation posée sur l'instance — le mode observation
+  du hook INTR documenté : il AVALE les exceptions, la conduite change,
+  le mode le dit) ; E0 : la méthode d'antan reproduit les 15 fantômes —
+  LA LEÇON : un_pas ne suffit pas, la poison vit dans le REJEU COMPLET ;
+  E1 : 2933 lit son opérande puis #GP (le vecteur 13 capté — la GDT
+  vide refuse tout sélecteur non nul) ; 5470 ne lit JAMAIS son opérande :
+  l'opcode 8E /1 (mov cs) est #UD AU VRAI MATÉRIEL — LA RAISON DU « — »
+  DE LA RANGÉE 5470 À LA CAMPAGNE D'ANTAN NOMMÉE ; E3 LA TABLE 6×6 À LA
+  MÉTHODE D'ANTAN — LA FAMILLE : TOUT segment de données (ss/ds/es/fs/gs)
+  PUIS mov cs : POISON ; mov cs en premier : tout propre (aucun état
+  posé) ; les segments de données en seconde : tout propre (leurs passes
+  réussies consomment) — FS N'EST PAS SPÉCIAL, CS L'EST : le seul
+  opcode inexécutable, celui qui laisse l'état PENDANT ; E4 :
+  L'INSENSIBILITÉ à la valeur (0x0000..0xffff : 15 fantômes partout — le
+  fait du chargement tenté, pas la valeur) ; E5 : TOUTE cible suivante
+  révèle la poison (nop, mov, add, jmp, ret, mov [rbx]) ; E6 :
+  l'invisibilité tenue ; E7 : la 1re observation 15 fantômes, la 2e : 0
+  — LE RECOUP B EXPLIQUÉ ; LA LECTURE : le porteur est L'EXCEPTION
+  PENDANTE NON LIVRÉE (la livraison lit le vecteur à IDTR+8×6 dans LA
+  PAGE 0 NON MAPPÉE — errno 10 sans événement) ; LES 15 FANTÔMES =
+  L'ARTEFACT D'OBSERVATION DE LA SENTINELLE (une passe mutée qui faute
+  vaut lecture : la méthode l'interprète ainsi) — LE SENS EXACT de la
+  « fuite d'état de l'oracle » ; LE CRAN OUVERT nommé : la ligne fine de
+  la consommation au sein de l'observer (les entrailles d'Unicorn —
+  cpu->exception_index, la livraison, le sync), À LA COMMANDE DU MAÎTRE.
+  La fiche portée à l'état présent, le LISEZMOI de l'atelier né, les
+  miroirs aux trois bords, le commit poussé.
