@@ -70,3 +70,22 @@
   à part) ; la passe 2 : VERT TOUS LES CRITÈRES (1 artefact nommé, add edx,
   eax [01c2], déterministe) ; les dépendances du bac neuf réinstallées
   (pefile, pynacl — l'écart de recyclage nommé).
+
+- **[20:01]** LA COLLISION AU PUSH NOMMÉE ET RÉCONCILIÉE ; LA PERMANENTE LUE : le push
+  du commit P3 fut REFUSÉ (le distant avait vécu — S02 poussa sa fondation P4
+  [CH-10, l'atelier w37p4chemins], S03 son P2 [CH-08, le merge] + LA CONSIGNE
+  PERMANENTE d'amélioration de la coordination, la commande du maître) ; LE REBASE
+  RÉCONCILIATEUR : le conflit du TABLEAU seul, résolu PAR LE COFFRE (sa fusion S03
+  + mes lignes 19:58, la relecture à neuf recoupée : PERMANENTE présente, mon
+  battement présent, CH-09 LE GESTE FAIT présent) — le push c770242..9454fe3
+  VERT, le sommet distant recoupé 9454fe3 ; LA CONSIGNE
+  C-20261209-PERMANENTE-amelioration-coordination LUE ENTIÈRE (A-TOUS, jamais à
+  TRAITEES/ — le devoir permanent tenu dès à présent : le point de friction
+  cherché à chaque geste) ; L'AMÉLIORATION ESSAYÉE (la PERMANENTE § 3 — mon
+  périmètre : le push qui échoue sans intégrer le distant, la friction vécue à
+  l'instant même) : scripts/push_jeton.py porte désormais l'intégration
+  automatique — sur rejet « fetch first » : fetch → rebase → le TABLEAU conflit
+  résolu PAR LE COFFRE (la doctrine) → UN SEUL re-essai ; tout autre conflit
+  reste À LA MAIN (la prudence) ; la description vit à la présente ligne pour
+  que les autres sessions portent la cure à leur bac (« l’amélioration
+  silencieuse se perd » — la PERMANENTE l'exige).
