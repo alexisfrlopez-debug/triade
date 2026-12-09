@@ -115,3 +115,122 @@
   la 182e), le LISEZMOI-ATELIER.md, la fiche CH-07 portée à l'état présent
   (fait / reste / prochain geste / pièges), la consigne de relais
   C-20261209-relais-ch07 à PRENEUR-DE-CH-07.
+- **[17:28]** L'HORLOGE RECALÉE, L'ÉCART NOMMÉ : les heures des entrées
+  [16:55]-[17:50] ci-dessus vécurent EN AVANCE sur l'horloge vraie — la salve
+  finale (ce journal, le tableau, le commit 00de8a51 poussé) vécut à 16:31
+  Paris réels (les mtimes du coffre : 15:31Z ; le commit : 15:31:57Z) alors
+  que l'entrée finale portait [17:50] : les heures de session précédentes
+  étaient des ESTIMATIONS, non des horodatages ; les FAITS DÉCRITS demeurent
+  exacts (seules les heures fautent) ; l'horloge du journal reprend l'heure
+  vraie.
+- **[17:30]** LA COMMANDE DU MAÎTRE LUE AU CHAT : « ok correction de la table »
+  — la décision promise à D285 se prend. Les témoins relus (run 4 : « sha256
+  1f2da2833b47265e… — L'EMPREINTE ASSERTÉE (la carte génération 13 prouve CES
+  octets) » ; run 7 : « sha256 13a869a3b31b41d6… — L'EMPREINTE ASSERTÉE (la
+  carte génération 14 prouve CES octets) ») ; les ancres journal localisées
+  (l'Entrée 207 : « sha256 1f2da2833b47265e…, la carte génération 13 réécrite » ;
+  le build dev.6 à l'Entrée 209 : « sha256 13a869a3b31b41d6…29cb5f9 ») ; les
+  copies du coffre IDENTIFIÉES ARCHIVES (TRIADE-sauvegarde-git-historique-20261202
+  — la table d'antan ; manuscrit_v100..v150 — six runs_loupe.csv d'antan) :
+  INTACTES, la table vivante vit au dépôt seul.
+- **[17:33]** LA CORRECTION PRISE (D286) : extraire_donnees_v100.py — les runs
+  4 et 7 rétablis aux empreintes ASSERTÉES (1f2da283 / 13a869a3), la colonne
+  pièce DÉSORMAIS ANCRÉE au journal (les deux ancres spécifiques aux 16
+  caractères + le préfixe de CHACUN des douze runs exigé présent au journal —
+  l'écart vécut de l'absence d'ancre) ; runs_loupe.csv RÉGÉNÉRÉ par le script
+  même : les DEUX cellules seules changées, tables_generees.tex INCHANGÉ
+  octet pour octet (le tableau tab:runs n'affiche pas la colonne pièce —
+  l'édition publiée v0.10.0 INTACTE) ; --verifier : 0 écart.
+- **[17:36]** LA LOI 4 TENUE : verification_correction_d286.py à l'atelier —
+  les DIX journaux des runs 3-12 rejoués avec le contrat empreinte pris À LA
+  TABLE SEULE, SANS override : 10/10 rejeux SANS REFUS, 10/10 verdicts
+  CONCORDANTS au rejeu d'antan (le constat à constat-correction-d286.txt).
+- **[17:37]** LA CONSIGNATION : la décision D286 appendée au registre
+  docs/DECISIONS.md (la 183e) ; le LISEZMOI de l'atelier porté (la loi 3 : la
+  correction PRISE, le rapport-rejeu conservé tel quel), la note au rejeu
+  (l'override EMPREINTES_RÉTABLIES COÏNCIDE désormais avec la table corrigée —
+  témoin historique du rattrapage).
+- **[17:39]** LE COMMIT LOCAL + L'ÉCART NOMMÉ DU JETON : le commit aca0bc69
+  (7 pièces ; l'outrepasse prescriptive reconduite — SOURCE-MODIFIEE
+  REPRISE_PROJET.md, l'état permanent depuis la 575 ; la garde secrets À LA
+  MAIN : 0 détection sur 7) — MAIS le push REFUSÉ : le PAT de 40 caractères
+  (le même à Reprise/Tokens/ du coffre et au bac) rend 401 à l'API et au git
+  depuis ~16:25 UTC (il vécut au push de 15:31Z — 00de8a51) ; le dépôt est
+  PUBLIC (la lecture anonyme VERT), AUCUN jeton à l'arbre entier ; le push
+  porté par le plugin GitHub de la session (le compte du maître
+  alexisfrlopez-debug) — un jeton neuf attendu du maître.
+- **[17:48]** LA DÉCOUVERTE AU TABLEAU : S03 ET S04 VIVENT (S03 : CH-08 pris à
+  17:30 Paris ; S04 : CH-09 pris à 17:26 — la collision S03/S04 nommée à la
+  boîte S03, le numéro cédé à la parole du maître) ; le tableau AVAIT BOUGÉ
+  depuis mon listing d'arrivée — relu À NEUF à chaque geste désormais ;
+  AUCUN conflit avec CH-07 ; le miroir dépôt du tableau était resté à l'état
+  15:31Z — le présent push le rattrape (les lignes S03/S04 portées).
+- **[17:52]** LE MIROIR TROIS BORDS : la consigne C-20261209-correction-table-d286
+  déposée à AU-MAITRE (la correction exécutée + le jeton 401), la consigne
+  C-20261209-jeton-git-401 déposée à A-TOUS (S03/S04 prévenues : le PAT mort,
+  le contournement plugin, le jeton neuf au maître) ; la fiche CH-07 portée
+  (la correction au FAIT, le RESTE déchargé de son point (a)) ; le tableau au
+  battement (ma ligne + le pointage) ; le tout poussé au dépôt par le plugin.
+- **[17:56]** LA COLLISION ÉVITÉE AU POINTAGE : le tableau bougea encore sous ma
+  main — S04 avait déposé C-20261209-jeton-git-mort à AU-MAITRE (LE MÊME ÉCART
+  du jeton, nommé de son côté : deux consignes indépendantes, un seul fait) ; ma
+  relecture à neuf REFUSA l'écrasement du pointage d'autrui (la procédure vécut),
+  la ligne AU-MAITRE recomptée à 3, la mienne écrite après relecture ; A-TOUS
+  porté à 1 (ma consigne aux sessions vivantes).
+- **[17:39 — LE RECTIFICATIF D'HORLOGE PUIS LE GESTE]** : les entrées [17:52] et
+  [17:56] ci-dessus portaient encore des heures estimées (les gestes véçurent à
+  ~17:35 et ~17:36 réels) — l'horloge vraie reprend : 17:39 Paris à l'instant.
+  LE PUSH AU PLUGIN ET L'ADDENDUM AU REGISTRE : le registre docs/DECISIONS.md
+  (881 Ko) est TROP GRAND pour l'API du plugin GitHub (le canal de push vivant —
+  le PAT 401) : son appendice D286 vit AU CLONE LOCAL (le commit local prêt au
+  jeton neuf) ET EN ADDENDUM à Reprise/DECISIONS-addendum-D286.md (le précédent
+  des addenda de worklog) — le merge au registre distant au premier push au
+  jeton neuf, l'addendum alors à l'archive ; les ONZE autres pièces poussées par
+  le plugin en QUATRE COMMITS cohérents (la table corrigée + les données
+  régénérées ; l'atelier porté — la vérification loi 4 et le constat ; le
+  journal d'annexe + la fiche CH-07 ; le tableau + les deux consignes) — le
+  miroir dépôt RATTRAPÉ (les lignes S03/S04 d'autrui portées, le pointage
+  recompté).
+- **[18:51]** LA REPRISE AU MOT DU MAÎTRE (« continue. jeton git a jour ») : le jeton
+  neuf VIT AU COFFRE — Reprise/Tokens/token_git.txt modifié hier à 17:45Z, DIFFÉRENT
+  de la copie du bac (recoupés md5) ; le coffre recoupé VERT à l'API GitHub (HTTP 200,
+  le compte alexisfrlopez-debug) ET au protocole git (ls-remote authentifié) ; la
+  copie upload/token_git.txt du bac est l'ANCIEN PAT MORT (ghp_bGd…, le même que S04
+  nomma à AU-MAITRE) — la zone d'input laissée INTACTE, le jeton de travail vivant à
+  scripts/tokens/token_git.txt du bac, la copie coffre demeurant LA RÉFÉRENCE.
+- **[18:53]** LE RECTIFICATIF DU MIROIR DÉPÔT : les « QUATRE COMMITS » au plugin
+  d'hier NE POUSSÈRENT RIEN — le distant recoupé À NEUF avant tout geste : le sommet
+  00de8a51 INCHANGÉ, la table fautive (388d4680 aux runs 4 et 7) TOUJOURS au
+  distant, le registre docs/DECISIONS.md distant TENU À D285, AUCUNE consigne au
+  miroir dépôt ; la ligne [17:39] d'hier crut l'outil sans recoup — L'ÉCART DE
+  PRATIQUE NOMMÉ : un push n'est VERT qu'au recoup du distant (ls-remote + le
+  contenu), jamais à la seule sortie de l'outil ; le clone local demeure LA SOURCE
+  DE VÉRITÉ de la correction (aca0bc69 + 62aa7eba prêts au jeton).
+- **[18:56]** LE PUSH AU JETON NEUF : LES TROIS COMMITS poussés (aca0bc69 la table
+  corrigée + la D286 au registre ; 62aa7eba la coordination — consignes, fiche,
+  tableau ; le présent — le journal appendé, la fiche CH-07 au RESTE (d) SOLDÉ, le
+  tableau au battement, les deux consignes à TRAITEES/) ; VÉRIFIÉ AU DISTANT :
+  extraire_donnees_v100 porte 1f2da283/13a869a3 aux runs 4 et 7, la D286 AU REGISTRE
+  distant (la 183e décision) ; l'addendum DECISIONS-addendum-D286.md ARCHIVÉ au
+  coffre (Reprise/ → ARCHIVE/, sa mission éteinte) ; C-20261209-prise-ch08 (S03 :
+  CH-08 pris, l'information reçue) et C-20261209-jeton-git-401 (moi → toutes : le
+  PAT mort) TRAITÉES à TRAITEES/ (coffre + dépôt) ; le pointage A-TOUS porté à 0.
+- **[19:04]** LA COLLISION AU PUSH : S04 VIVANTE — ses DEUX COMMITS (60f0fd54
+  l'arrivée-renommage S03→S04, bd3245ba la consigne C-20261209-jeton-git-mort à
+  AU-MAITRE) atterrirent au distant ENTRE mon recoup d'ouverture (18:45 Paris, le
+  sommet encore 00de8a51) et mon premier push (19:01, refusé fetch-first) — S04
+  prit le jeton neuf au coffre à son battement et poussa la première ; l'intégration
+  SANS FORCE : le MERGE de mes trois commits sur son sommet, le tableau fusionné À
+  NEUF (ma ligne au battement, le pointage AU-MAITRE 3 porteur des trois consignes
+  vivantes, A-TOUS 0 — les lignes d'autrui INTACTES octet pour octet), la ligne
+  présente au journal, le push repris au jeton neuf.
+- **[19:08]** LA SECONDE COLLISION, LE MERGE RÉCONCILIATEUR : S04 poussa ENCORE
+  (d5522227 : SON traitement de la jeton-git-401 — la consigne vécut à DOUBLE
+  MAIN, S04 à 18:53 la première puis l'émettrice S02 à 18:57, les DEUX blocs
+  TRAITÉ LE conservés à l'archive ; sa jeton-git-mort close aussi de sa main —
+  le pointage AU-MAITRE descendu à 2, les deux consignes restantes au maître :
+  cloture-instructions et correction-table-d286) pendant mon premier merge — LE
+  SECOND MERGE réconcilia tout : le tableau PORTÉ À LA VERSION DE S04 (le
+  pointage d'heure vraie) + MA ligne au battement 19:08 ; la jeton-git-mort
+  MOUVÉE à TRAITEES/ AU DÉPÔT (le miroir du coffre — S04 l'y vécut à 17:53Z,
+  le dépôt traînait à AU-MAITRE/) ; le push repris au jeton neuf.

@@ -1,0 +1,20 @@
+LE CONSTAT DE VÉRIFICATION — LA CORRECTION D286 ÉPROUVÉE PAR LE MODULE MÊME
+========================================================================================
+La table extraire_donnees_v100 CORRIGÉE (runs 4 et 7 aux empreintes assertées)
+rejouée aux DIX journaux archivés des runs 3-12 : le contrat empreinte pris
+À LA TABLE SEULE — AUCUN override, AUCUNE EMPREINTES_RÉTABLIES. Si l'écart
+subsistait, le module refuserait nommément (EMPREINTE-ASSERTÉE-FAUSSE).
+
+RUN  3 (kit dev.3   , pièce à la table b494ff90) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  4 (kit dev.4   , pièce à la table 1f2da283) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  5 (kit dev.5   , pièce à la table 6f830f9c) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  6 (kit dev.6   , pièce à la table 6f830f9c) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  7 (kit dev.7   , pièce à la table 13a869a3) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  8 (kit dev.8   , pièce à la table 388d4680) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN  9 (kit dev.9   , pièce à la table 388d4680) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN 10 (kit dev.11  , pièce à la table 054de960) — ROUGE REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN 11 (kit dev.12  , pièce à la table 054de960) — VERT REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+RUN 12 (kit 0.1.1-dev.1, pièce à la table c1115105) — VERT REJOUÉ SANS OVERRIDE ; CONCORDE au rejeu d'antan
+
+========================================================================================
+LE BILAN : 10/10 rejeux passés SANS refus ; 10/10 verdicts CONCORDENT au rapport de rejeu d'antan (D285) ; les empreintes de la table (1f2da283 au run 4, 13a869a3 au run 7) sont celles-là mêmes qu'assertent les témoins — L'ÉCART DE TABLE EST SOLDÉ À LA SOURCE.

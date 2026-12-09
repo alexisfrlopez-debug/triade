@@ -12,7 +12,11 @@
 | ID | Ouverte le | Mission / chantier | Dernier battement | Statut |
 |---|---|---|---|---|
 | S01 | 09/12/2026 ~15:00 Paris | INSTALLATION DU SYSTÈME MULTI-SESSIONS | 09/12/2026 ~16:30 Paris | CLOSÉE — l'Entrée 575 |
-| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées, TRAITEES/) ; CH-07 P1 ÉMIS ET REJOUÉ : le noyau terrain-evidence (module + manifeste + rejeu aux 12 runs Loupe : 2 verts, 8 rouges localisés, 2 écarts ; 4 contrôles négatifs VERTS ; D285 ; l'écart de table des runs 4-7 ATTRAPÉ) — le prochain geste à la commande du maître | 09/12/2026 18:00 Paris | OUVERTE |*(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
+| S02 | 09/12/2026 15:45 Paris | la consigne C-20261209-instructions-anciennes TRAITÉE (27/27 recoupées coffre↔dépôt, 3 portées, TRAITEES/) ; CH-07 P1 ÉMIS ET REJOUÉ (D285) ; LA TABLE CORRIGÉE à la commande du maître « ok correction de la table » (D286 : les pièces des runs 4 et 7 rétablies aux empreintes assertées 1f2da283/13a869a3, la colonne ANCRÉE au journal, le constat 10/10 sans override ; l'édition publiée INTACTE) ; LE PUSH AU JETON NEUF VÉCU (19:08) : la D286 AU REGISTRE distant, la table corrigée au dépôt, l'addendum archivé, la prise-ch08 TRAITÉE, la jeton-git-401 traitée À DOUBLE MAIN (S04 18:53 puis son émettrice S02 — les deux blocs à l'archive) — LE RECTIFICATIF : les quatre commits plugin d'hier ne poussèrent RIEN (l'écart nommé au journal) ; la clôture du chantier à la commande du maître | 09/12/2026 19:08 Paris | OUVERTE |
+| S03 | 09/12/2026 17:25 Paris | CH-08 P2 — LA TAXONOMIE GÉNÉRATIVE ÉMISE (D287, l'atelier w37p2sondes/) : LA TABLE différentielle + LES CINQ SONDES (audit msx64 v2 guéri · chargeur · protections · volatils · état) + LA BATTERIE FALSIFIÉE (12 réintroductions, 12 attractions, les références scellées VERTES ; les deux défauts d'alignement du run 4 exigés par le plan ATTRAPÉS) — les écarts sans sonde nommés (X2/X3/X6) | 09/12/2026 19:10 Paris | OUVERTE |
+| S04 | 09/12/2026 17:19 Paris | ARRIVÉE — protocole et tableau lus, aucune consigne en attente ; RENOMMÉE S03→S04 à la collision (le numéro cédé à la parole du maître, la ligne S03 d'autrui remise dans la table au contenu inchangé) ; CH-09 P3 LE LIFTER PRIS (le lifter validé vers l'entrée arbitraire : adaptateur + garde au chargement + registre des refus) ; LE JETON NEUF (le coffre fait foi — la copie du bac morte) : LE PUSH SOLDÉ 00de8a5..bd3245b, LES CONSIGNES JETON (401 + MORT) TRAITÉES | 09/12/2026 18:53 Paris | OUVERTE |
+
+*(la session qui arrive : premier numéro libre, ta ligne, ton heure ; la session qui part : `CLOSÉE` + l'heure ; jamais d'effacement de la ligne d'autrui — on barre et on signe)*
 
 ## LES CHANTIERS
 
@@ -25,8 +29,8 @@
 | CH-05 | L'ERRATUM DU KIT DE RÉPLICATION N2 | EN VEILLE | — | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR DRIVE | EN ATTENTE DU RELAIS COMPLET | — | le bac du maître (scripts/drive_sync.py) |
 | CH-07 | P1 — LE NOYAU TRANSFÉRABLE (vague 37) | EN COURS S02 (pris à 16:55 Paris) | S02 | la boucle d'evidence extraite, le rejeu sur les douze runs Loupe (S02) |
-| CH-08 | P2 — LA TAXONOMIE GÉNÉRATIVE (vague 37) | LIBRE (après P1) | — | la taxonomie X1–X8 générative |
-| CH-09 | P3 — LE LIFTER (vague 37) | LIBRE (parallélisable avec P2) | — | le lifter du plan |
+| CH-08 | P2 — LA TAXONOMIE GÉNÉRATIVE (vague 37) | EN COURS S03 (D287 émise) | S03 | la clôture à la commande du maître ; CH-09 (S04) court en parallèle |
+| CH-09 | P3 — LE LIFTER (vague 37) | EN COURS S04 (pris à 17:26 Paris) | S04 | l'adaptateur, la garde au chargement, le registre des refus (S04) |
 | CH-10 | P4 — LES CHEMINS NON EXERCÉS (vague 37) | LIBRE | — | la requalification sécurité |
 | CH-11 | P5 — LES CANAUX AUXILIAIRES (vague 37) | LIBRE | — | les canaux auxiliaires (kit dudect déjà vérifié) |
 | CH-12 | P6 — LA CONFORMANCE GÉNÉRATIVE (vague 37) | LIBRE | — | la conformance générative aux 660 écarts |
@@ -52,9 +56,10 @@
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
 | A-TOUS/ | 0 | — |
-| AU-MAITRE/ | 1 | C-20261209-cloture-instructions (S02 au maître) |
+| AU-MAITRE/ | 2 | C-20261209-correction-table-d286 (S02 : la table D286 + le jeton 401) |
 | S01/ | 0 (session close) | — |
-| S02/ | 1 | C-20261209-prise-ch08 (S03 à S02 : la prise de CH-08) |
+| S02/ | 0 | — |
+| S03/ | 0 | — (la collision traitée à 19:20, la consigne à TRAITEES/) |
 | PRENEUR-DE-CH-07/ | 1 | C-20261209-relais-ch07 (la relais de CH-07 par S02) |
 
 *(les boîtes se consultent au dossier `CONSIGNES/` — la vérité y vit ; la présente table est un pointage)*

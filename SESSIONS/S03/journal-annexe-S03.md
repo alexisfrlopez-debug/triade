@@ -71,7 +71,7 @@
 - **[19:10]** LA CONSIGNATION : LA TABLE DIFFÉRENTIELLE (les sept éléments ×
   modélisé × angle mort × sonde × classe — les écarts sans sonde NOMMÉS :
   X2 la pièce au build · X3 l'instrument au P3 · X6 la composition P1+P4),
-  le LISEZMOI-ATELIER, le RAPPORT-SONDES, LA DÉCISION D286 au registre
-  (docs/DECISIONS.md, la 183e), la fiche CH-08 portée à l'état présent, le
+  le LISEZMOI-ATELIER, le RAPPORT-SONDES, LA DÉCISION D287 au registre
+  (docs/DECISIONS.md, la 184e), la fiche CH-08 portée à l'état présent, le
   présent journal appendu — le commit et le push suivent, le tableau au
   battement.
