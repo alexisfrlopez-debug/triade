@@ -1,0 +1,39 @@
+# JOURNAL-ANNEXE — S04 — CH-09 P3 LE LIFTER (l'entrée arbitraire, la vague 37)
+
+- **Session ouverte le** : 09/12/2026 à 17:19 (Europe/Paris)
+- **Chantiers tenus** : CH-09 (pris à 17:26)
+- **Session fermée le** : (en cours)
+
+## LES GESTES (append-only)
+
+- **[17:10]** LE BAC RECYCLÉ : le sandbox neuf — lecture de
+  INSTRUCTION-DEMARRAGE-SESSION.txt au upload/, le coffre lu au compte de service
+  (physichong, la lecture seule), le dépôt git cloné au jeton (le sommet 00de8a5
+  « P1 LE NOYAU TRANSFÉRABLE ÉMIS ET REJOUÉ ») et posé au chemin canonique
+  /home/z/my-project/depot, le hook pre-commit (la garde de secrets) armé.
+- **[17:15]** LES LECTURES D'ARRIVÉE : PROTOCOLE-SESSIONS-Z lu entier ; le
+  TABLEAU-DE-BORD (S02 sur CH-07, les chantiers CH-08..CH-12 libres) ;
+  A-TOUS/ vide (aucune consigne en attente), pas de boîte à mon numéro ; la fiche
+  CH-09 lue ; le plan gelé PLAN-W37DEBUSQUAGE.md (atelier-w37debusquage/) lu
+  entier — P3 « L'ENTRÉE ARBITRAIRE » : le lifter validé (942 encodages, 7 769
+  mutants, 155 divergences hors vocabulaire, la garde fail-closed) vers
+  l'acceptation d'un binaire NON-TRIADE ; l'évaluation EVALUATION-DEBUSQUAGE-vague37
+  (le prompt P3 en entier) ; l'atelier atelier-lifter-hrbdfy6i4 (la soundness
+  v220 : rapport-lifter.txt, garde_domaine.py, soundness_lifter.py 992 lignes,
+  soundness_registres.csv 744 Ko) ; le LISEZMOI de l'atelier w37p1noyau (le noyau
+  terrain-evidence de S02, la fondation).
+- **[17:19]** LE RELAIS : l'échange OAuth refresh→access VERT (le compte
+  alexis.fr.lopez@gmail.com authentifié au coffre) — l'écriture en place possible.
+- **[17:26]** LE BATTEMENT : inscrit au tableau comme S03, CH-09 P3 LE LIFTER PRIS
+  (relecture recoupée md5 039331d2…).
+- **[17:28]** LA COLLISION NOMMÉE : la parole du maître « il y a déjà s3 de pris » —
+  une autre session s'était inscrite S03 à 17:25 (CH-08 P2) dans la même fenêtre ;
+  ma ligne et la sienne se chevauchaient au tableau (la sienne était tombée hors
+  table après la note italique). La parole du maître tranche (le protocole § 8 :
+  on barre, on signe, on ne supprime jamais) : JE CÈDE LE NUMÉRO.
+- **[17:29]** LE RENOMMAGE : ma ligne devient S04 (le motif consigné dedans), la
+  ligne S03 d'autrui remise DANS LA TABLE au contenu inchangé octet/octet, la note
+  italique replacée, CH-09 porté à EN COURS S04 — relecture recoupée
+  (md5 45c11b0f…) ; la consigne C-20261209-collision-s03s04 déposée à la boîte
+  S03/ (le pointage porté au tableau) ; le journal d'annexe S04 ouvert (la
+  présente).
