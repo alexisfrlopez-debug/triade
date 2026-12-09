@@ -348,3 +348,39 @@
   S02 : 0) ; la PERMANENTE D'AMÉLIORATION CONTINUE lue en entier et tenue dès le
   présent geste ; CH-10 P4 (a) LE SCÉNARIO ÉTENDU poursuivi — le chantier reste
   le mien au tableau (EN COURS S02).
+- **[20:15]** LA DÉCOUVERTE DE ROUTE (au geste (a) du plan) : LE STANDARD
+  VÉCUT MORT AU HARNAIS — le tracé du scénario (le BON hook, UC_HOOK_CODE=4)
+  compta les blocs servis : la cascade 02/05/06/07 JAMAIS, la saisie un
+  seul caractère, la sauvegarde et le curseur JAMAIS servis (mangés par les
+  messages d'état) ; LA CAUSE : rejeu_survivants_v140.py déclare le témoin
+  en OCTETS (b"temoin-rejeu.bin") quand OSEdition.declarer(chemin: str)
+  range la clé en CHAÎNE — CreateFileW rendit -2 à chaque run : LA SESSION
+  N'OUVRIT JAMAIS, DEPUIS v0.14.0 ; la preuve aux données de la campagne
+  même : 7 kills loupe SEULES au K3 (des dizaines par bloc tls13/sys), ZÉRO
+  mutant de cascade tué au K3, le rejeu « byte-byte identique » d'hier
+  reproduisant LE BUG ; EN SUS le traceur verifie_hex8_loupe17.py porta
+  hook_add(1, …) — le type INTR, pas UC_HOOK_CODE : son « 0 passage à
+  hex8 » ne mesurait RIEN (la voie EST servie — 16 passages comptés à la
+  base corrigée).
+- **[20:35]** LE SCÉNARIO ÉTENDU CONÇU À L'ÉCOUTE DU TERRAIN (les leçons
+  du harnais prises une à une) : LE PROTOCOLE MODIFIÉ (le premier WM_CLOSE
+  refusé — le double Alt+F4), L'ACQUITTEMENT (le premier caractère après
+  un message mangé), LE RECHERCHE (Ctrl+F, les chiffres, ENTRÉE, « r »),
+  LA POSE-VUE (l'enveloppement de ligne à la cellule 383 — End+↓×23), LE
+  RATISSAGE ABI (les volatiles clobber au retour : l'accident du shim qui
+  laissait le bon hwnd servait le mutant n° 13 silencieux) ; K6f :
+  L'ÉCRITURE À INDICE NÉGATIF — loupe-16 écrit à
+  fenêtre[curseur−vue] SANS CONTRÔLE DE VISIBILITÉ : la base saine crashe
+  au harnais (.text2 en lecture seule) — AU VRAI TERRAIN la corruption du
+  tas adjacent (LA DÉCOUVERTE, AU MAÎTRE).
+- **[20:55]** LE VERDICT + LES MIROIRS : 12 des 21 survivants d'antan
+  RE-TUÉS (n° 1 par le code 3 ; n° 3/4/5/6/7/21 par la base corrigée même ;
+  n° 13/14 par les handles refusés ; n° 16 par l'échec du positionnement ;
+  n° 18 par le recadrage ; n° 19 par la pose du champ de vue), 9 vivants
+  nommés (2 la fuite, 8 le RBP, 9 le sentinel — la taille réinitialisée à
+  l'état mort tue la divergence mécanique, 10 la voie morte, 11/20 le
+  clamp, 12 le redraw, 15 la longueur, 17 le débris résident — le
+  rectificatif de la table d'hier : PAS le plantage) ; la consigne
+  C-20261209-ecarts-campagne-p4 déposée à AU-MAITRE (le relais pour la
+  création), la fiche CH-10 portée à l'état, le LISEZMOI de l'atelier à
+  l'état, le tableau au battement, le tout au dépôt + coffre recoupé.

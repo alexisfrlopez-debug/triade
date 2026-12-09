@@ -57,6 +57,60 @@ devinée) ; la console historique reproduite d'abord (811/832).
   code, de la convention ABI et des contrats des blocs ; chaque réponse
   cite son site, son contrat ou sa vérification.
 
+## LE SCÉNARIO ÉTENDU SUR LA BASE CORRIGÉE (le 09/12 au soir, S02 — `scenario_etendu.py` + `rapport-scenario-etendu.txt`)
+
+**L'ÉCART NOMMÉ D'ABORD** : LA CAMPAGNE D'ANTAN VÉCUT SUR UNE SESSION
+JAMAIS OUVERTE — `rejeu_survivants_v140.py` déclare le témoin en OCTETS
+(`b"temoin-rejeu.bin"`) quand `OSEdition.declarer` range la clé en CHAÎNE :
+CreateFileW rendit -2 à chaque run, la cascade 02/05/06/07 ne courut jamais,
+la saisie n'écrivit jamais, la sauvegarde ne vécut pas, le hex8 fut
+inexercé. La preuve aux données : 7 kills loupe SEULES au K3 (des dizaines
+par bloc tls13/sys), ZÉRO mutant de cascade tué au K3. Le rejeu « byte-byte
+identique » reproduisait LE BUG. En sus, `verifie_hex8_loupe17.py` porta
+`hook_add(1, …)` — le type INTR, pas UC_HOOK_CODE : son « 0 passage » ne
+mesurait rien.
+
+**LA CURE** : la déclaration CHAÎNE au présent atelier (le rejeu scellé
+INTACT) ; dix scénarios — S0-corrige (le standard, la session vivante :
+la cascade court, '4''d' écrit 0x4D, la sauvegarde ÉCRIT LE DISQUE, le
+hex8 court — 2 appels, 16 passages), K6a la RECHERCHE servie (Ctrl+F,
+« 04 », ENTRÉE, F3 — loupe-13 ×2, loupe-14 ×3), K6b FERMER→ROUVRIR→la
+sauvegarde FANTÔME du résidu (le protocole du double Alt+F4 — le premier
+close est REFUSÉ quand le fichier est modifié), K6c LES APPELS DIRECTS à
+l'état mort (loupe-07, WM_CHAR, WM_PAINT), K6d la saisie qui ENVELOPPE la
+ligne à la dernière cellule du suivi (End + ↓×23 = la cellule 383), K6e le
+recadrage forcé (↓×40), K6f l'ÉCRITURE À INDICE NÉGATIF (la scrollbar glisse
+la vue au-delà du curseur, puis la saisie — le contrôle manquant), K7 les
+TROIS shims dérandomisés (le code 3 de CreateFileW, l'échec du
+SetFilePointerEx VENU DE loupe-14 — par le site d'appel lu à [rsp], jamais
+une globale —, le handle/hwnd refusé + LE RATISSAGE ABI : les volatiles
+clobber au retour, l'accident du shim d'antan qui laissa le bon hwnd servit
+le mutant n° 13 silencieux).
+
+**LE VERDICT — 12 des 21 survivants d'antan RE-TUÉS, 9 demeurent** : la
+seule base corrigée S0-corrige re-tue 6 (n° 3 le crash de la lecture hors
+limites qui ne « vécut » jamais, n° 4-6 les comptes fantômes, n° 7 le mode
+résiduel, n° 21 le hex8 ENFIN exercé — le jge dévié crashe) ; les K6 tuent
+8 (dont n° 18 par le recadrage, n° 19 par la pose du champ de vue) ; les
+K7 tuent 10 (n° 1 par le code 3, n° 13/14 par les handles refusés, n° 16
+par l'échec du positionnement). LES 9 VIVANTS NOMMÉS : 2 (la fuite — l'audit
+de ressources), 8 (RBP volatile — le contrat ABI), 9 (le sentinel adjacent —
+la taille rÉinitialisée à l'état mort tue la divergence, la note au
+maître), 10 (la voie morte par construction), 11/20 (l'absorption par le
+clamp, prouvée par sweep), 12 (le drapeau redraw — l'écran périmé au vrai
+terrain seul), 15 (la longueur fait foi), 17 (la lecture-débris — CORRIGÉE :
+0x1C210 est DANS le .data résident, la divergence de garde, PAS le
+plantage).
+
+**LES DÉCOUVERTES DE ROUTE** : (1) L'ÉCRITURE À INDICE NÉGATIF — loupe-16
+écrit à fenêtre[curseur − vue] SANS CONTRÔLE DE VISIBILITÉ : au harnais la
+base K6f crashe (l'écriture dans .text2 en lecture seule) ; AU VRAI TERRAIN
+c'est la corruption du tas adjacent — AU MAÎTRE, la pièce de terrain ;
+(2) le n° 3 tué (la vraie lecture hors sections), le n° 17 corrigé (la
+lecture-débris) ; (3) le traceur d'antan mesurait RIEN (le hook INTR).
+Les détails : `rapport-scenario-etendu.txt` (le verdict champ par champ,
+les causes nommées).
+
 ## LE PROCHAIN GESTE (la couverture à venir)
 
 1. **LE SCÉNARIO ÉTENDU** au harnais : fermer→rouvrir→F3-sans-re-saisir
