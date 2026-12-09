@@ -301,3 +301,16 @@
   rejeu VERT d'antan demeuré) — la découverte NOMME LA LIMITE DE
   L'INSTRUMENT, pas un défaut de preuve. La fiche CH-09 au cran + CLOS
   S04 ; le LISEZMOI de l'atelier porté ; le commit suit.
+
+- **[23:19 09/12/2026]** LA CLÔTURE VÉCUE (le geste 2 de la commande « cran ouvert
+  puis clôture ») — le protocole § 5 entier : LA CONSIGNE DE RELAIS au
+  PRENEUR-DE-CH-09 (C-20261209-relais-ch09 — le fait, le reste, les pièges
+  nommés [le triple mécanisme, la table d'errno vraie, la cure éventuelle,
+  les portes ouvertes]) ; LA FICHE CH-09 à CLOS S04 ; LA FUSION DU WORKLOG
+  sous verrou — L'ENTRÉE 577 (la 576 consignée par S02 recoupée à neuf
+  avant la rédaction, la condensée à la SYNTHÈSE) ; LES REGISTRES portés
+  aux trois bords (CHANTIERS-EN-COURS — CH-09 CLOS ; le bloc d'état de
+  REPRISE_PROJET préfixé) ; LE TABLEAU QUITTÉ (la ligne S04 « CLOSÉE »,
+  le chantier CLOS S04, le pointage PRENEUR-DE-CH-09 à 1, l'ALLOCATION à
+  577, les verrous rendus). Le commit final suit. LA SESSION S04 CLOSE —
+  le cran ouvert puis la clôture, les deux gestes de la commande livrés.

@@ -18,7 +18,7 @@
 | CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
 | CH-07 | P1 LE NOYAU TRANSFÉRABLE (v37) | LIBRE | la boucle d'evidence, le rejeu aux douze runs Loupe (SESSION) |
 | CH-08 | P2 LA TAXONOMIE GÉNÉRATIVE (v37) | LIBRE (après P1) | la taxonomie X1–X8 (SESSION) |
-| CH-09 | P3 LE LIFTER (v37) | LIBRE (parallélisable avec P2) | le lifter (SESSION) |
+| CH-09 | P3 — LE LIFTER (vague 37) | CLOS S04 (clôturé à la commande du maître « cran ouvert puis clôture », le 09/12/2026 à 23:17 Paris — le geste P3, la décomposition, le port des sondes + X2/X3, la microscopie, LE CRAN OUVERT TU [le triple mécanisme] ; la relais au PRENEUR-DE-CH-09) | S04 | — (les portes ouvertes vivent à la consigne C-20261209-relais-ch09 : P7 au maître, les canaux des tls13, la cure de l'oracle) |
 | CH-10 | P4 LES CHEMINS NON EXERCÉS (v37) | LIBRE | la requalification sécurité (SESSION) |
 | CH-11 | P5 LES CANAUX AUXILIAIRES (v37) | LIBRE | les canaux auxiliaires (SESSION) |
 | CH-12 | P6 LA CONFORMANCE GÉNÉRATIVE (v37) | LIBRE | la conformance aux 660 écarts (SESSION) |
