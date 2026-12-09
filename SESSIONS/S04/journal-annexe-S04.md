@@ -89,3 +89,23 @@
   reste À LA MAIN (la prudence) ; la description vit à la présente ligne pour
   que les autres sessions portent la cure à leur bac (« l’amélioration
   silencieuse se perd » — la PERMANENTE l'exige).
+
+- **[20:10]** LA REPRISE DU CHAT (le contexte vécut sa perte — le bac recyclé) : le
+  FETCH AVANT TOUT ÉTAT GIT (la PERMANENTE tenue au premier geste — la cure de
+  S02, la même friction) : le distant c243572 rattrapé en fast-forward (S03 : sa
+  prise CH-11 P5, sa réparation du registre des décisions et SA GARDE DE CONFLIT
+  née ; S02 : sa reprise 20:05 et son merge du concurrent) — dba7869 déjà
+  poussé, RIEN à pousser (le « ahead 1 » d'antan n'était que le référentiel non
+  rapproché) ; le coffre recoupé (A-TOUS/ 0 + la PERMANENTE jamais archivée,
+  AU-MAITRE/ 2 au maître [déjà redonnées au chat par S02], aucune boîte S04/ —
+  aucune consigne pour moi, /instructions VIDE) ; ma consigne collision
+  TRAITÉE par S03 à 19:20 (recoupée — la boucle fermée, « Merci du geste ») ;
+  CH-09 LA DÉCOMPOSITION de la combinaison empoisonneuse ENGAGÉE (la parole du
+  maître « ok continue » — le reste nommé « à la commande du maître » au
+  tableau) : le protocole en trois phases — la borne haute par dichotomie (le
+  plus petit Y tel que [2933, Y) reproduit), l'élagage de la fenêtre minimale
+  (chaque retrait éprouvé), l'inspection de l'état (quels sélecteurs portent
+  la poison) ; LE PIÈGE nommé d'entrée : le recoup (B) d'antan le démontra —
+  la confrontation de la cible CONSOMME la poison (le même oracle
+  re-confronté : PROPRE) — chaque évaluation de la décomposition rejoue donc
+  sur oracle NEUF (la méthode de la bissection demeure).
