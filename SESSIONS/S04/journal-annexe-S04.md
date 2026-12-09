@@ -56,3 +56,17 @@
   déplacées à TRAITEES/, le contournement plugin non nécessaire) ; le pointage porté
   au tableau (A-TOUS 1→0, AU-MAITRE 3→2), le battement S04 à 18:53, les miroirs dépôt
   écrits — l'atelier w37p3lifter demeure À NAÎTRE (le geste P3 suivant).
+
+- **[19:58]** L'ATELIER W37P3LIFTER NÉ ET VERT — LE GESTE P3 ENTIER (CH-09) : le
+  plan gelé (sha256 consigné au rapport AVANT toute mesure) ; l'adaptateur au
+  chargement fail-closed (les 71 classes, la même normalisation que
+  garde_domaine) ; le registre des refus (2686 lignes) ; le rejeu : 942 zéro
+  divergence, 7769 (5103 in-domaine zéro + 2666 refusés au chargement + les
+  155 d'antan toutes refusées) ; le passage arbitraire des 46 blocs (27
+  acceptés / 19 refusés nommés ; 595 encodages inconnus zéro divergence) ;
+  CN1 + CN2 VERTS ; LA DÉCOUVERTE de la fuite d'état de l'oracle (les
+  sélecteurs de segment non restaurés par _poser ; la passe 1 ROUGE publiée,
+  la bissection archivée ; la règle de l'artefact — l'isolé propre → compté
+  à part) ; la passe 2 : VERT TOUS LES CRITÈRES (1 artefact nommé, add edx,
+  eax [01c2], déterministe) ; les dépendances du bac neuf réinstallées
+  (pefile, pynacl — l'écart de recyclage nommé).

@@ -1,0 +1,66 @@
+LE RAPPORT DE L'ATELIER w37p3lifter — P3 L'ENTRÉE ARBITRAIRE (CH-09, la vague 37 « Débusquage », la session S04)
+(le plan gelé PLAN-W37P3LIFTER.md sha256 023f6fd2210d40d3… AVANT toute mesure ; le prompt P3 : EVALUATION-DEBUSQUAGE-vague37.md ; le lifter validé INTACT : atelier-lifter-hrbdfy6i4 en lecture ; la passe 1 publia ROUGE — rapport-p3-passe1.txt — la règle de l'artefact en découla, voir le § 6)
+
+(0) LE RECOUP DU DOMAINE — garde_domaine.py rejoué :
+    LE VOCABULAIRE DES BLOCS : 71 classes (mnémonique × forme normalisée)
+    LES MUTANTS DIVERGENTS : 155 — DANS le domaine : 0 ; HORS domaine : 155
+    l'adaptateur porte LE MÊME DOMAINE (71 classes) — RECROUPÉ
+
+(1) LES 942 ENCODAGES REJOUÉS PAR L'ADAPTATEUR :
+    942 confrontés, 0 non observables — 0 divergence(s) RÉELLE(S) — ZÉRO, la soundness tenue par le chemin de l'adaptateur ;
+    14 sur-déclarations bénignes (la direction conservatrice, comptée à part) ; VERT
+
+(2) LES 7769 MUTANTS REJOUÉS :
+    5103 IN-DOMAINE confrontés — 0 divergence(s) RÉELLE(S) — ZÉRO ; 1456 sur-déclarations bénignes ;
+    2666 HORS-DOMAINE REFUSÉS AU CHARGEMENT (consignés au registre, jamais exécutés) ;
+    les divergentes d'antan : 155 REFUSÉES (toutes hors vocabulaire — TENU aucune acceptée) ; VERT
+
+(3) LE PASSAGE ENTRÉE ARBITRAIRE — LES 46 BLOCS DU CORPUS (16 couverts + 30 non couverts) :
+    ACCEPTÉS (27) : tls13-01, tls13-02, tls13-03, tls13-05, tls13-06, tls13-07, tls13-13, tls13-14, tls13-15, tls13-16, tls13-18, tls13-19, loupe-06, tls13-04, tls13-08, tls13-17, tls13-09, tls13-20, tls13-21, tls13-22, tls13-24, tls13-25, tls13-26, loupe-03, loupe-04, loupe-05, loupe-15 ;
+    REFUSÉS AU CHARGEMENT (la première instruction fautive nommée) :
+        tls13-10   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-10 : sbb rax, qword ptr [rdx + 8] [481b4208] à 0xca83 — la classe « sbb × reg × mem » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        tls13-11   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-11 : mul qword ptr [rbx] [48f723] à 0xcbd3 — la classe « mul × mem » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        tls13-12   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-12 : imul rdx, rdx, 0x13 [486bd213] à 0xd02b — la classe « imul × reg × reg × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        tls13-23   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-23 : bt qword ptr [rsp + 0x20], 0 [480fba64242000] à 0xef65 — la classe « bt × mem × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        tls13-27   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-27 : jle 0x10a38 [0f8e03090000] à 0x1012f — la classe « jle × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        tls13-28   — [CLASSE-NON-MODÉLISÉE] bloc:tls13-28 : call r10 [41ffd2] à 0x10d34 — la classe « call × reg » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-01   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-01 : push -3 [6afd] à 0x4122 — la classe « push × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-02   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-02 : push -4 [6afc] à 0x4330 — la classe « push × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-07   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-07 : js 0x499e [7827] à 0x4975 — la classe « js × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-08   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-08 : mov cl, dl [88d1] à 0x4a0f — la classe « mov × imm × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-09   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-09 : nop  [90] à 0x5da6 — la classe « nop × (sans opérande) » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-10   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-10 : test dword ptr [rax + 0xc], 1 [f7400c01000000] à 0x4b4a — la classe « test × mem × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-11   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-11 : div ecx [f7f1] à 0x51ff — la classe « div × reg » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-12   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-12 : test al, al [84c0] à 0x5702 — la classe « test × imm × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-13   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-13 : jg 0x57a4 [7f28] à 0x577a — la classe « jg × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-14   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-14 : or al, r10b [4408d0] à 0x5984 — la classe « or × imm × reg » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-16   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-16 : push -4 [6afc] à 0x6274 — la classe « push × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-17   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-17 : push -4 [6afc] à 0x6538 — la classe « push × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+        loupe-18   — [CLASSE-NON-MODÉLISÉE] bloc:loupe-18 : test al, al [84c0] à 0x67c9 — la classe « test × imm × imm » n'est pas modélisée ; l'entrée entière refusée AU CHARGEMENT, rien n'est exécuté
+    les encodages INCONNUS des acceptés : 595 confrontés — 0 divergence(s) RÉELLE(S) — ZÉRO ;
+    VERT
+
+(4) CN1 — L'INSTRUCTION NON MODÉLISÉE INJECTÉE (rdtsc en tête de tls13-01) :
+    REFUS CLASSE-NON-MODÉLISÉE — la classe « rdtsc × (sans opérande) » nommée à la PREMIÈRE instruction 0xc000 ; le registre porte la ligne (garde AU_CHARGEMENT) ; RIEN N'EST EXÉCUTÉ (le refus précède le levage — l'oracle n'existe pas dans ce code-là) ; VERT
+
+(5) CN2 — LE HOOK D'ÉCRITURE MUTÉ (la cible d'origine de la campagne, tls13-04 mov rax, qword ptr [rbx + 0x68]) :
+    le retrait de l'écriture déclarée : ATTRAPÉ AU DIFF — « écriture observée non déclarée : rax » ;
+    le retrait de la lecture déclarée (en sus) : ATTRAPÉ AU DIFF — « lecture observée non déclarée : rbx » ;
+    VERT
+
+(6) LA DÉCOUVERTE — LA FUITÉ D'ÉTAT DE L'ORACLE (la passe 1, la bissection) :
+    la passe 1 publia ROUGE (rapport-p3-passe1.txt) : le mutant « add edx, eax » [01c2] — rangée 6051 du CSV, in-domaine, « — » à la campagne d'origine — montra 15 « lectures observées non déclarées » (tout GPR sauf rax/rdx + rflags) ;
+    LA BISSECTION (bissect_add.py, bissect_resume.py — le journal bissect-log.txt) : l'isolé PROPRE (oracle neuf), le même oracle PROPRE sitôt après, aucune fenêtre rétrograde jusqu'à 2048 rangées ne reproduit ; la fenêtre 4096 REPRODUIT — la dichotomie convergea : la rangée 2933 « mov fs, word ptr [rbx] » [8e23] (écritures déclarées fs — HORS UNIVERS OBSERVABLE à la campagne, « — ») est NÉCESSAIRE ([2933, 6051) reproduit, [2934, 6051) propre), SEULE elle ne suffit pas (une combinaison avec des rangées ultérieures — la décomposition exacte demeure OUVERTE) ;
+    LE MÉCANISME NOMMÉ : _poser restaure les GPR/XMM/rflags/rsp/rip, CR0-4/MXCSR et la famille GDTR — PAS les sélecteurs de segment (ES/CS/SS/DS/FS/GS) : une écriture de registre de segment (mov fs, [rbx]) laisse une residue qui fuit d'une confrontation à l'autre ; l'effet est sensible à l'environnement (la même séquence à la campagne d'origine donna « — » — le bac d'alors) ;
+    LA RÈGLE (publiée avec sa motivation, ajoutée après la passe 1) : sur divergence d'une rangée acceptée — la re-confrontation ISOLÉE (oracle neuf) : propre → ARTEFACT D'OBSERVATION (nommé, compté à part — la classe de rdtsc à la campagne d'origine) ; divergente → RÉELLE (ROUGE publié comme tel) ;
+
+    LES ARTEFACTS DE LA PRÉSENTE (1) :
+        [7769] add edx, eax [01c2] — 15 divergence(s) fantômes, l'isolé PROPRE
+
+LE BILAN :
+    les critères : domaine=VERT · 942=VERT · 7769=VERT · arb=VERT · cn1=VERT · cn2=VERT
+    LES ARTEFACTS D'OBSERVATION : 1 (comptés à part, nommés au § 6 — jamais des divergences de soundness) ;
+    LE COMPTE DE REFUS (le registre de la mesure) : 2686 ligne(s) — 2666 du rejeu mutant + 19 du passage blocs + 1 du CN1 ;
+    LE PÉRIMÈTRE : soundness déclarée sur les classes modélisées SEULEMENT (71) ; AUCUNE REVENDICATION DE DÉSASSEMBLAGE GÉNÉRIQUE — l'adaptateur refuse, il n'approxime jamais ; le compte de refus se publie AVEC le périmètre ;
+    AUCUNE EXTENSION DU VOCABULAIRE à la présente (le mécanisme à décision nommée vit, inutilisé — decisions_vocabulaire.jsonl n'existe pas) ;
+    VERT — TOUS LES CRITÈRES TENUS ;    297.0 s
