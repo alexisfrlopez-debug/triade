@@ -289,3 +289,34 @@
   d hier) ; le pre-commit prescriptif REFUSA (SOURCE-MODIFIEE — l état permanent
   depuis l Entrée 575), la garde secrets À LA MAIN 0 détection sur 6 pièces,
   l outrepasse nommée au commit (la pratique de l Entrée 555).
+- **[19:50-20:15]** CH-10 P4 — LA FONDATION ÉMISE (l'atelier
+  atelier-w37p4chemins/ au dépôt) : LA CONSOLE REPRODUITE (le rejeu 776/832 à
+  la graine 20261111 — l'ordre exact, IDENTIQUE à la v0.14.0 ; la batterie
+  étendue 811/832 — les MÊMES 21 survivants qu'antan ; la re-exécution
+  BYTE-BYTE IDENTIQUE aux pièces d'origine, git n'en vit aucun diff — la
+  reproductibilité prouvée par le dépôt même) ; LA CAMPAGNE RANGÉE PAR COÛT
+  (campagne_rangs.py rejoua les 832 EN INSTRUMENTANT LE RANG : K1 268 tués à
+  0,53 s · K2 321 à 1,44 s · K3 187 à 8,83 s · K4 35 (d'antan, la batterie de
+  fautes) · K5 0 (les trois ABSORBÉS PAR LE CLAMP) — la cascade EST l'ordre
+  de coût) ; LA REQUALIFICATION SÉCURITÉ DES 21 (requalification-securite.md :
+  les entrées non fiables nommées — E1 le fichier consulté, E2 la saisie, E3
+  l'état du système au vrai Windows ; LA TABLE : 14 sites ATTEIGNABLES au
+  vrai terrain (dont DEUX lectures hors limites — loupe-03@0x1b à la
+  fermeture, loupe-15@0x1b à TOUT geste du curseur : les plantages probables
+  que le bac tolère — et UNE FUITE DE HANDLE par fermeture), 2 à effet BORNÉ
+  PAR LE CLAMP (les équivalents-par-sweep), 5 ARTEFACTS de laboratoire (RBP
+  volatil au contrat ABI, le site hors table fermée, le champ au-delà du
+  motif, la poignée/clamp, la cible convergente) ; QUATRE classes d'angle
+  mort nommées : les voies que le shim rend mortes · les lectures hors
+  limites tolérées par le bac · les états inter-sessions que le scénario
+  ne vit pas · les voies rares de la saisie) ; LA VÉRIFICATION MÉCANIQUE
+  (verifie_hex8_loupe17.py : la voie hex8 de loupe-17 vit 0 passage au
+  scénario — le survivant loupe-17@0x207 vit de l'INEXERCÉ, pas de la
+  convergence ; au vrai terrain la SAUVEGARDE sert la voie : le témoin de
+  barre faux) ; LES DÉCOUVERTES DE ROUTE : la fondation loupe-04 memset
+  960 octets à la fermeture MAIS les réceptacles 0xe400/0xe480/0xf4a0
+  vivent HORS du balayage (la matière des résidus inter-sessions — la
+  recherche fantôme du motif défunt à la réouverture servie par F3) ; le
+  scénario du harnais est UNE SESSION LINÉAIRE — il ne peut JAMAIS
+  trancher les états inter-sessions (la matière du scénario étendu, le
+  prochain geste) ; la fiche CH-10 portée à l'état présent.
