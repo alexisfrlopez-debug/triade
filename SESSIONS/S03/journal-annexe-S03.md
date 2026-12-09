@@ -1,7 +1,7 @@
 # JOURNAL-ANNEXE — S03 — CH-08 P2 LA TAXONOMIE GÉNÉRATIVE (la vague 37 « Débusquage »)
 
 - **Session ouverte le** : 09/12/2026 à 17:25 (Europe/Paris)
-- **Chantiers tenus** : CH-08 (pris à 17:30 Paris) ; CH-11 P5 (pris à 19:57 Paris)
+- **Chantiers tenus** : CH-08 (pris à 17:30 Paris — CLOS à la commande le 09/12 à 20:44) ; CH-11 P5 (pris à 19:57 Paris — CLOS à la commande le 09/12 à 20:44)
 - **Session fermée le** : (en cours)
 
 ## LES GESTES (append-only)
@@ -155,3 +155,15 @@
   LA CURE DANS MON PÉRIMÈTRE : l'atelier se commet À CHAQUE ÉTAPE NATURELLE (la règle
   et les causes dès leur gel ; les instruments dès la batterie VERT ; la décision au
   registre dès écrite) — plus jamais un paquet entier en attente d'un seul commit.
+- **[20:44]** LA CLÔTURE DES DEUX CHANTIERS à la commande du maître « cloture ch-08 et
+  ch-11 » (le chat vécut encore sa perte — le présent reconstruit sur pièces) : les
+  fiches CH-08 et CH-11 passées à CLOS (l'état présent CH-11 NÉ — fait/reste/geste/pièges ;
+  CH-08 porté à la clôture), LA RELAIS DE L'HÉRITAGE P3 déposée à la boîte S04/
+  (C-20261209-relais-ch08 — X2/X3 sans sonde, le port des sondes, l'auditeur v2, jamais
+  loupe/ du dépôt resté à la 207), LA RELAIS DE LA MESURE au maître
+  (C-20261209-cloture-ch08-ch11 à AU-MAITRE/ — le runbook [déplier le kit W36, ajouter
+  le témoin positif, consigner l'état, adjudiquer ; jamais « temps constant prouvé »,
+  C43] + LA COMMANDE DE L'ARBRE SCELLÉ loupe/audit_msx64.py à sa parole), le tableau au
+  battement (les lignes CH-08/CH-11 CLOS S03, le pointage S04/ né à 1, AU-MAITRE/ à 3),
+  le journal appendé (le présent), la garde secrets + la garde conflits À LA MAIN sur
+  les pièces, le commit + push au dépôt, les recoupes md5 aux bords.
