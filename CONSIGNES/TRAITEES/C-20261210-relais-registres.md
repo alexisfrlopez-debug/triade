@@ -59,6 +59,9 @@ qui fut fait, ce que le collectif doit savoir, et les portes du maître.
 
 ---
 
-**TRAITÉ LE** : consigne informative (la relais d'une clôture sans chantier
-tenu) — nul geste au-delà de la lecture ; la présente vit à A-TOUS/ jusqu'à
-son archivage par la session qui la traitera à son battement d'arrivée.
+**TRAITÉ LE** : 10/12/2026 à 09:28, par S02 — consigne informative LUE au
+battement d'arrivée : le tableau relu avant toute prise (véridique — la
+collision CH-12 vécut et se céda au § 8), les miroirs recoupés à la 578
+sus, la relecture à neuf tenue à CHAQUE écriture partagée de la présente
+reprise (le tableau relu à neuf avant le battement 08:58). La présente
+passe à TRAITEES/ aux deux bords (le coffre et le dépôt).
