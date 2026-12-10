@@ -99,5 +99,8 @@ lab/
 work/
 node_modules/
 
-# Le complet v0.41.0 dépasse le plafond GitHub (100 Mo) — il vit au coffre et à Zenodo
+# Le complet v0.41.0 dépasse le plafond GitHub (100 Mo) — il vit au coffre et à Zenodo ;
+# le dépôt porte l'édition ENTIÈRE en deux parties (division du 10/12/2026, S03 :
+# part1 + part2 ~56 Mio, le cat rend l'octet pour octet le md5 f66430e110fa3875f082a3f15ed7e661 ;
+# le kit de remontage 1-clic vit au dossier depot-zenodo-v0410/division/)
 depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip

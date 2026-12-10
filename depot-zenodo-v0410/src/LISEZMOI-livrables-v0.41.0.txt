@@ -93,3 +93,25 @@ LA CHAÎNE (la loi tenue à chaque geste)
   habillée ; la frontière demeure LE RÉSULTAT, au périmètre éprouvé.
 - LA DISCIPLINE TENUE : pré-enregistrer, mesurer, recomposer, ne jamais
   habiller.
+
+LA DIVISION DU COMPLET EN DEUX PARTIES (le 10/12/2026)
+------------------------------------------------------
+(la commande du maître : « divise l'archive du complet en 2 » ; geste de
+S03 sur l'écart GitHub nommé à la consigne du minting — le complet
+112,47 Mio excédait le plafond des 100 Mo par fichier, LE PREMIER de
+l'histoire du dépôt ; il ne vivait qu'au coffre et à Zenodo)
+
+Le dépôt git porte désormais l'édition ENTIÈRE en deux parties (dans
+depot-zenodo-v0410/) : part1 (58 967 121 o) + part2 (58 967 120 o),
+chacune ~56 Mio sous le plafond. L'original ENTIER est INCHANGÉ — au
+coffre /livrables et à Zenodo (DOI 10.5281/zenodo.25045491) ; les parties
+sont un miroir de transport, JAMAIS une nouvelle édition. La coupe est
+binaire pure (zéro octet ajouté/retiré) : cat part1 part2 > complet rend
+l'octet pour octet le md5 f66430e110fa3875f082a3f15ed7e661.
+
+Le remontage 1-clic vit au dossier depot-zenodo-v0410/division/ :
+REASSEMBLER-1CLIC.sh (Unix), REASSEMBLER-1CLIC.bat (Windows),
+reconstruire_complet_v0410.py (contrôle complet taille+md5+sha256),
+MANIFESTE-DIVISION-v0.41.0.json (la table de vérité). L'automate
+scripts/diviser_complet_miroir.py rejouera le pipeline entier pour
+toute édition future qui excéderait le plafond.

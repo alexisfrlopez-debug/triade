@@ -1,0 +1,61 @@
+LISEZMOI — LA DIVISION DU COMPLET v0.41.0 EN DEUX PARTIES (le 10/12/2026)
+========================================================================
+(la commande du maître : « divise l'archive du complet en 2 puis choisis
+la suite prioritaire et automatise son traitement au maximum » ; geste de
+S03, l'écart GitHub nommé à la consigne du minting C-20261210-minting-v0410)
+
+POURQUOI
+--------
+Le complet de l'édition N=2 (TRIADE_complet_v0.41.0.zip, 117 934 241 o =
+112,47 Mio) dépasse le plafond GitHub des 100 Mo par fichier — LE PREMIER
+de l'histoire du dépôt. Le miroir git ne le portait donc pas : il ne vivait
+qu'au coffre Drive (/livrables) et à Zenodo (DOI 10.5281/zenodo.25045491).
+La division en deux moitiés de ~56 Mio chacune referme l'écart : les deux
+parties passent le plafond et le dépôt git porte à nouveau l'édition
+ENTIÈRE. L'original ENTIER demeure inchangé — au coffre et à Zenodo, il
+n'est JAMAIS remplacé par les parties ; celles-ci sont un miroir de
+transport, pas une nouvelle édition.
+
+LES PIÈCES (dans depot-zenodo-v0410/, miroir des /livrables du coffre)
+---------------------------------------------------------------------
+TRIADE_complet_v0.41.0.zip.part1 — 58 967 121 o — octets 0 à 58 967 120
+    md5 d897bd8f9ea5fc55f99f372a6eefbb26
+    sha256 3b9a1b1ab5ced5fd4b0553531f3fe96a7704a45a47b377654032c4ee63526f1f
+TRIADE_complet_v0.41.0.zip.part2 — 58 967 120 o — octets 58 967 121 à 117 934 240
+    md5 dcc80c76907553815399ffb86e2debdd
+    sha256 19292f0eabc207db96a659812c59266ae743a7d2b69553c244acdabbcce3162e
+
+L'ORIGINAL (la référence, à recouper avant tout usage)
+    117 934 241 o — md5 f66430e110fa3875f082a3f15ed7e661
+    sha256 2d4e0daa2303688a7808c9d49a043fc7eeeac30079e09e0b7cc3c34674d168b3
+
+REMONTER L'ORIGINAL (une ligne)
+-------------------------------
+Unix/Mac :  cat TRIADE_complet_v0.41.0.zip.part1 TRIADE_complet_v0.41.0.zip.part2 > TRIADE_complet_v0.41.0.zip
+Windows :   copy /b TRIADE_complet_v0.41.0.zip.part1+TRIADE_complet_v0.41.0.zip.part2 TRIADE_complet_v0.41.0.zip
+
+LE KIT 1-CLIC (ce dossier division/)
+------------------------------------
+- REASSEMBLER-1CLIC.sh   : le remontage + contrôle md5, une commande (Unix)
+- REASSEMBLER-1CLIC.bat  : le remontage + contrôle md5, un double-clic (Windows)
+- reconstruire_complet_v0410.py : le remontage + contrôle complet
+    (taille + md5 + sha256 de chaque partie ET du résultat ; exit 0 VERT,
+    1 ROUGE, 2 pièce manquante)
+- MANIFESTE-DIVISION-v0.41.0.json : la table de vérité machine-lisible
+    (source, parties, empreintes, plages d'octets, commandes)
+
+L'ÉPREUVE (vécue au bac S03 le 10/12/2026)
+------------------------------------------
+Le cat des deux parties a rendu l'octet pour octet le md5 de l'original
+(f66430e110fa3875f082a3f15ed7e661) — VERT. La division est une coupe
+binaire pure : AUCUN octet ajouté, retiré ni modifié ; la concaténation
+est l'identité. La recoupe croisée indépendante est demandée aux sessions
+S02 (côté dépôt git) et S04 (côté coffre/Zenodo) — leurs consignes du
+10/12/2026 en portent le protocole.
+
+L'AUTOMATE (pour les éditions futures)
+---------------------------------------
+scripts/diviser_complet_miroir.py au dépôt : le pipeline entier
+(téléchargement coffre → vérification → division → kit → push git →
+upload coffre, résumable), paramétré par numéro d'édition. À chaque
+minting futur qui excéderait le plafond, le même geste se rejouera.
