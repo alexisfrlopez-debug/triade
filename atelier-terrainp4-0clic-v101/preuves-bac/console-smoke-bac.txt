@@ -1,0 +1,8 @@
+[VERT] sha256(vide) : e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+[VERT] sha256(abc) : ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+[VERT] sha256(448 bits) : 248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1
+sha256(temoin formule) : 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff
+[VERT] crc32("123456789") = cbf43926
+[VERT] bac-test-preuves.zip assemblé (3 pièces, mode stockage)
+[VERT] bac-test-temoin-genere.bin écrit (2 000 octets)
+[VERDICT] VERT — le cœur éprouvé
