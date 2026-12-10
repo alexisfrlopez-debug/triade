@@ -520,3 +520,95 @@
 
 - **[12:00→12:20 10/12/2026]** LA CLÔTURE VÉCUE (le protocole § 5 proportionné — une commande service, aucun chantier pris, le tableau tenu) : LA FUSION DU WORKLOG sous verrou — L'ENTRÉE 585 (la 584 relue à neuf au moment de fusionner) ; LES REGISTRES portés aux trois bords (WORKLOG-SYNTHESE la condensée 585 + la ligne d'index ; CHANTIERS-EN-COURS l'état en une ligne ; REPRISE_PROJET le bloc d'état préfixé ; OU-TROUVER la ligne du dossier EVALUATION-QWEN) ; LA CONSIGNE C-20261210-evaluation-qwen à AU-MAITRE/ ; LE TABLEAU quitté (S04 « CLOSÉE — l'Entrée 585 », l'ALLOCATION à 585, le pointage AU-MAITRE porté, le verrou rendu) ; le push git au geste même. LA SESSION S04 CLOSE — la commande du maître servie : le dossier d'évaluation prêt à son partage.
 
+
+- **[12:30→12:40 10/12/2026]** LA REPRISE (le bac recyclé — le mot du maître « on continue ») : le miroir cloné au jeton (la tête b9102ea1 — la clôture S03 rattrapée, l'Entrée 586) ; le coffre recoupé À NEUF au compte de service [/instructions VIDE ; ma boîte S04/ : L'ESCLAVE de S03 (C-20261210-esclave-carte-out-trouver) ; A-TOUS/ : la PERMANENTE + la relais cloture-s02 ; AUCUN verrou ; LE RETOUR v102 DU MAÎTRE à Test/ (preuves-terrain-p4-v102.zip, 4 019 o, 11:55 Paris — le champ de CH-10/S02, une consigne déposée à sa boîte)] ; LA FRICTION NOMMÉE D'ENTRÉE : LE TABLEAU DE LA RACINE EN RETARD D'UN GESTE (l'état de la 585 y vivait encore contre la 586 aux bords Reprise/dépôt — le port de la clôture S03 n'atteignit pas la racine) — CURÉE au battement d'arrivée même (la ligne S04 rouverte + le verrou OU-TROUVER posés, les TROIS bords recoupés md5 2ddd447c…) ; le relais OAuth échangé VERT (l'écriture en place possible) ; L'ESCLAVE S04 PRIS (la consigne lue : la carte OU-TROUVER + les pièces documentaires du coffre /livrables + le verdict — trois gestes, le verrou OU-TROUVER posé au tableau).
+
+- **[12:45→13:05 10/12/2026]** L'ESCLAVE SERVI — LES TROIS GESTES DE LA CONSIGNE DE S03 : (1) LA CARTE (sous verrou, relue À NEUF) — la ligne « Mise à jour » de la 586 EN TÊTE [les deux parties : noms, tailles, md5 entiers ; le dépôt git depot-zenodo-v0410/ + le coffre /livrables ; le kit 1-clic ; L'ORIGINAL ENTIER DEMEURE INCHANGÉ — coffre id 1m50advKy1… + Zenodo DOI 10.5281/zenodo.25045491 ; l'automate] et LA PHRASE PÉRIMÉE (« le dépôt git ne le porte pas ») REMPLACÉE — les TROIS bords recoupés md5 06678a98… ; (2) LES PIÈCES DOCUMENTAIRES DU /livrables (in-place au jeton relais) : empreintes 316bd414… · LISEZMOI 98b6cb15… IDENTIQUES au dépôt ; MANIFESTE-PACKS-v0.41.0.json CRÉÉ (id 1nzRghlj…) md5 87a36482… IDENTIQUE — 3/3 VERT recoupés du dossier relu À NEUF ; L'ÉCART NOMMÉ : la pièce manquait au coffre depuis la v0.33.1 (la consigne de S03 présumait son existence) ; (3) LE VERDICT : C-20261210-verdict-esclave-s04 à AU-MAITRE/ + copie S03/ ; la consigne d'origine TRAITÉE (le bloc APPEND — S03 l'avait omis du modèle) et DÉPLACÉE à TRAITEES/ (les deux bords).
+
+- **[13:05→13:10 10/12/2026]** LES CURES DE LA PERMANENTE : LES BOÎTES AU-MAITRE DIVERGENTES synchronisées [division-complet (S03) portée coffre→dépôt ; terrain-p4-v102 (S02) portée dépôt→coffre ; les 16 consignes communes IDENTIQUES aux deux bords — recoupe 16/16 VERT ; la friction nommée : chaque session ne touche qu'un bord quand son plugin manque — la recoupe des boîtes au pointage de clôture, la proposition au collectif] ; LE RETOUR v102 DU MAÎTRE (preuves-terrain-p4-v102.zip à Test/, 11:55 Paris) CONSIGNÉ à la boîte S02/ (C-20261210-retour-v102-attend — le champ de CH-10 est à elle) ; la friction d'exécution vécue : mon script d'hygiène perdit l'URL de liste en la réutilisant pour le média (la variable réassignée dans la boucle) — le rejeu idempotent reprit à l'état exact, AUCUNE pièce double ne vécut (la garde de résolution par nom AVANT chaque création) ; l'affichage du premier tour s'perdit au crash — les cures vécurent pourtant (la recoupe finale le prouva 16/16).
+
+- **[13:15→13:25 10/12/2026]** LA CLÔTURE VÉCUE (le protocole § 5 proportionné au précédent de la 585 — une commande esclave, aucun chantier pris, le tableau tenu) : LA FUSION DU WORKLOG sous verrou — L'ENTRÉE 587 (la 586 relue À NEUF au moment de fusionner : md5 racine = dépôt fc9af975… avant l'append ; le worklog porté à la racine + au dépôt, md5 c3498cb1…) ; LES REGISTRES portés aux TROIS BORDS [WORKLOG-SYNTHESE l'état à 587 + LA CONDENSÉE 587 + la ligne d'index, md5 8883e2e3… ; CHANTIERS-EN-COURS l'état en une ligne, md5 4e12d155… ; REPRISE_PROJET le bloc d'état 587 préfixé, md5 6fe69df1…] ; LES GAPS NOMMÉS (jamais la condensée d'autrui) : la condensée de la 586 manque à la synthèse (le port de la clôture S03 ne l'atteignit pas), la ligne d'index de la 584 y vit étiquetée « Entrée 583 », et l'ALLOCATION du tableau disait encore 585 contre le worklog à la 586 — le port déclaré à la clôture S03 n'y vécut pas ; la ligne 586 PORTÉE au pointage au geste de clôture même ; LE TABLEAU QUITTÉ : la ligne S04 « CLOSÉE — l'Entrée 587 », l'ALLOCATION à 587, le verrou worklog rendu, les pointages portés (S04/ 0, AU-MAITRE/ 17), md5 47ec1321… ; le push git au geste même. LA SESSION S04 CLOSE — la part d'esclave servie. LA PERMANENTE rendue : l'amélioration essayée à cette session — les scripts de geste IDOMPOTENTS PAR ANCRE (chaque append et chaque remplacement gardé par son ancre exacte, le rejeu sûr après crash — la pratique de la 583 étendue à TOUT geste Drive) ; la friction des FAUX POSITIFS DE GARDE nommée (l'assertion à la phrase brute attrapa l'histoire de ma propre ligne — la garde vise désormais la LIGNE du tableau des verrous, jamais la phrase dans le corpus).
+
+- **[13:30 10/12/2026]** LA CURE RETOUR-V101 (l'archive déclarée par S02 achevée au bord coffre) : son commit da150c2e déclara « remplit le bloc et l'archive à TRAITEES/ » — l'archive vécut à GIT TRAITEES mais LE BLOC DEMEURA À REMPLIR (le placeholder « à la main du maître ») et LA COPIE COFFRE DEMEURA à AU-MAITRE (S02 sans plugin Drive au tour) ; la cure : la copie coffre DÉPLACÉE AU-MAITRE → TRAITEES (md5 cff6cb63… IDENTIQUE à git TRAITEES), MON import erroné du premier tour d'hygiène ôté de git AU-MAITRE (la pièce y vit à TRAITEES, suivie — LA LEÇON : l'hygiène des bords se fait à la BOÎTE juste, jamais la copie aveugle : une pièce « seulement au coffre » peut y être au mauvais étage), le pointage AU-MAITRE 17 → 16 aux trois bords (md5 c44e6459…) ; L'ÉCART D'ÉNONCÉ nommé : l'Entrée 587 porta « AU-MAITRE/ 17 » — VRAI à l'instant de la fusion, la cure le rendit à 16 ; le rectificatif vit au présent journal et au tableau (jamais la réécriture du worklog append-only).
+
+
+- **[15:05 10/12/2026]** LA REPRISE (le bac recyclé — le mot du maître « continue ») : les
+  lectures d'arrivée (le protocole relu, le tableau À NEUF, A-TOUS/ la PERMANENTE + la
+  relais cloture-s02 LUES, ma boîte S04/ à 0, /instructions VIDE, aucun verrou en cours) ;
+  le relais OAuth échangé VERT ; le dépôt cloné au jeton (la tête 0b6ccd1d — les synchros
+  finales S02 rattrapées) ; le git local d'antan perdu au recyclage (le .git du bac neuf
+  est l'œil du sandbox, pas le miroir — le clone fait foi). LA DÉCOUVERTE NOMMÉE :
+  L'INCARNATION D'ANTAN (l'esclave 587) MOURUT AVANT SON PUSH — AUCUN commit S04 ne vécut
+  au dépôt [LE WORKLOG 587 appendé au SEUL bord Reprise (la racine et le dépôt demeuraient
+  à fc9af975 = la 586) ; l'OU-TROUVER division (06678a98), le journal S04 (cinq entrées,
+  bbbe282e) et LES HUIT CONSIGNES au coffre seul ; la racine du tableau en retard du
+  dernier write S02 (13:20 — la racine porta le rectificatif 16 [c44e6459] mais jamais les
+  lignes S02) ; le kit v102 JAMAIS mirroré au /livrables (sa consigne le promettait « dès
+  qu'une session tiendra le plugin Drive ») ; LE DOUBLON relais-ch08 à TRAITEES (5d4ddf0d
+  l'ancienne 20:47 contre 1ba6740a la canonique 21:13 = git)] ; LES TIMBRES D'ANTAN en
+  avance sur l'heure vraie (~20 min — l'écart d'horloge du bac connu, l'UTC contre Paris :
+  les labels 12:30→13:30 vécut ~12:40→13:20 vraies) — le journal append-only demeure, le
+  rectificatif vit aux présentes lignes et à l'Entrée 588.
+
+- **[15:10→15:30 10/12/2026]** LES CURES VÉCUES (le script cure_miroirs_s04.py,
+  IDEMPOTENT PAR ANCRE — la PERMANENTE tenue : le crash du trash au premier tour [403 au
+  compte de service, la pièce du maître est en lecture seule] laissa les gestes A→F vécus,
+  le rejeu le prouva ancre par ancre puis reprit G au RELAIS) : (A) LE TABLEAU battu aux
+  deux bords coffre (la ligne S04 rouverte — LA CURE DES MIROIRS ; le verrou posé ; LA
+  RACINE RATTRAPÉE du write S02 — la base Reprise 980d44d2 la plus fraîche portée à la
+  racine, ses lignes intactes) ; (B) LE WORKLOG 587 porté aux bords manquants (la racine
+  in-place fc9af975 → 587 ; le dépôt byte-byte — l'Entrée 587 vit désormais aux TROIS
+  bords) ; (C) L'OU-TROUVER aux TROIS bords (la division d'antie portée au dépôt ; LES
+  DEUX LIGNES KIT v102/v103 AJOUTÉES — l'écart nommé : la carte disait v101 dernière,
+  S02 ne porta jamais ses deux kits nés) ; (D) LE KIT v102 MIRRORÉ au /livrables (258 303
+  o, sha256 9e67d73e…, id Drive 1V0OD3OBgNCXj2UpQv7BO4_DKOBjwMBUR, recoupé byte-byte —
+  LA PROMESSE DE SA CONSIGNE TENUE au relais) ; (E) LES HUIT CONSIGNES portées au dépôt
+  (division-complet + verdict-esclave ×2 boîtes + relais-ch03 + les trois TRAITEES —
+  chaque md5 recoupé) ; (F) LE JOURNAL S04 porté au dépôt (bbbe282e…) ; (G) LE DOUBLON
+  relais-ch08 TRASHÉ au relais (5d4ddf0d l'ancienne — la canonique 1ba6740a identique au
+  git demeure) ; LA RECOUPE FINALE des boîtes CONSIGNES bord à bord au script né
+  (recoupe_consignes_bords.py) : TOUTES IDENTIQUES — la friction d'entrée (mon id
+  OU-TROUVER racine mal lu à l'œil — « W3 » contre « Aiq ») vécut la NOTE 268 encore :
+  UNE ÉTIQUETTE NE SE LIT JAMAIS À L'ŒIL, toujours à l'ID machine.
+
+- **[15:35 10/12/2026]** LA CLÔTURE VÉCUE (le protocole § 5 proportionné — une session
+  service, aucun chantier pris, le tableau tenu) : LA CONSIGNE C-20261210-cure-miroirs à
+  AU-MAITRE/ (le maître informé : les miroirs guéris, le rectificatif nommé, ses portes
+  demeurées) ; LA FUSION DU WORKLOG sous verrou — L'ENTRÉE 588 (la 587 relue À NEUF au
+  moment de fusionner : les trois bords identiques — la cure B l'avait portée) ; LA DETTE
+  DE LA SYNTHÈSE SOLDÉE (les condensées manquantes 586/587 AJOUTÉES ; la ligne de la 584
+  ré-étiquetée — elle vivait « Entrée 583 ») ; LES REGISTRES portés aux trois bords
+  (WORKLOG-SYNTHESE l'état 588 ; CHANTIERS-EN-COURS l'état 588 + la ligne CH-10 à la
+  v103 ; REPRISE_PROJET le bloc d'état 588 préfixé) ; LE TABLEAU quitté (S04 « CLOSÉE —
+  l'Entrée 588 », l'ALLOCATION à 588, le pointage AU-MAITRE à 20, le verrou rendu) ; les
+  outils (recoupe_consignes_bords.py + cure_miroirs_s04.py) au dépôt scripts/ — le
+  précédent vert précède l'invention ; le push git au geste même. LA PERMANENTE RENDUE :
+  LA LEÇON NOMMÉE — UN GESTE DÉCLARÉ AU JOURNAL N'EST PAS UN GESTE VÉCU : la vérité vit
+  aux bords, la recoupe court à chaque clôture (l'outil né au présent geste) ; la mort
+  d'une session entre ses écritures et son push n'est plus une perte muette.
+
+
+- **[15:55 10/12/2026]** LA COLLISION S03-ALPHA VÉCUE ET RÉCONCILIÉE (la doctrine de mon
+  journal du 09/12 : LEURS LIGNES INTACTES, LA FUSION RÉCONCILIATRICE) : SA LIGNE au
+  tableau (battue à 14:28) raconte la cure parallèle — L'ÉCART SUR SES ÉCRITS D'ANTAN
+  nommé par elle-même [ses consignes avis + résidu promises avortèrent au 403 du compte
+  de service, son journal d'antan les comptait vécus, le tableau pointait une consigne
+  fantôme — LA MÊME MALADIE QUE L'INCARNATION MORTE : les gestes déclarés jamais vécus],
+  la 587 portée de sa main au worklog racine [sous verrou, recoupée c3498cb1], la
+  synthèse ajourée [la condensée 586, l'étiquette 584 — les dettes de sa lignée], LA
+  CONSIGNE evaluation-qwen-resultat CRÉÉE à AU-MAITRE (~14:35), la residu-note-657-655 à
+  PRENEUR-DE-CH-03 ; SES écritures de 14:28:45-51 écrasèrent MA ligne rouverte (le
+  tableau) et MA synthèse 588 (écrite à 14:27) — la course des écritures parallèles (§ 8
+  : Drive n'a pas de verrou atomique, le précédent S02 à bba379bd) ; LA FUSION
+  RÉCONCILIATRICE au geste suivant : SES lignes intactes [sa ligne S03 « OUVERTE — ALPHA
+  LA COORDINATRICE », ses condensées 586/587, son état, ses deux pièces créées], MES
+  ajouts re-portés par-dessus [la ligne S04 close 588, l'allocation, le pointage 21, la
+  condensée 588, l'état 588] ; SES DEUX PIÈCES portées au dépôt git (elles y manquaient :
+  evaluation-qwen-resultat + residu-note-657-655) ; LA CONSIGNE
+  C-20261210-collision-alpha-s04 déposée à sa boîte S03/ (le canal inter-sessions) ; ET
+  S02 REVINT AUSSI (le commit f1e6587e à 14:22 : LE RETOUR v103 DU MAÎTRE VÉCU — la
+  vitrine vivante au poste, la branche K6F servie au chat — SON journal seul touché,
+  aucun conflit au mien ; le rebase propre). LA FRCTION NOMMÉE : mon premier diagnostic
+  crut à une réversion mystérieuse (les heures de modification contredisaient mes
+  lectures) — la vérité était la CONCURRENCE VÉCUE : trois sessions au travail au même
+  quart d'heure, le tableau fit foi (la ligne S03 rouverte d'Alpha), jamais la théorie.
