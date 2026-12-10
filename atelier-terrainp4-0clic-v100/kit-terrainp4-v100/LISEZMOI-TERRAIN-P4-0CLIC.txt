@@ -1,0 +1,63 @@
+LE KIT TERRAIN P4 0 CLIC (v100) — la pièce de terrain de l'écriture à indice négatif
+====================================================================================
+
+QUOI C'EST
+  La pièce de terrain consignée au maître (C-20261209-ecarts-campagne-p4,
+  geste 3) : loupe-16 écrit l'octet saisi à fenêtre[curseur − vue] SANS
+  contrôle de visibilité — la vue glissée AU-DELÀ du curseur rend l'indice
+  NÉGATIF. Au harnais l'écriture tomba dans .text2 (lecture seule — le
+  crash vécut) ; au VRAI WINDOWS elle tombe AVANT le tampon : la
+  corruption du tas adjacent. Le kit pilote LA SÉQUENCE K6F DU HARNAIS
+  au vrai Windows, message à message, 0 clic — le patron des tests
+  windows du maître (« pour les tests windows, fais des .exe GUI 0 clic »).
+
+LE GESTE (une minute)
+  1. dézippe le kit où tu veux (Téléchargements, par exemple) ;
+  2. DOUBLE-CLIQUE TERRAIN-P4-0CLIC.exe — la fenêtre s'ouvre, le pilote
+     part SEUL : le constat (les sha256 des pièces, la version du poste),
+     le lancement de loupe.exe sur temoin-rejeu.bin (la ligne de commande
+     du harnais), la géométrie calée au client 640×440 (le TAILLE_MSG), la
+     SÉQUENCE (End → 24 pages au-delà du curseur → la saisie « 4d »),
+     l'observation (2 s), la double clôture (le protocole MODIFIÉ), le
+     verdict du pilote ;
+  3. au terme le dossier du kit s'ouvre LUI-MÊME :
+     preuves-terrain-p4.zip y vit (le journal intégral + le constat) ;
+  4. DÉPOSE le zip AU /test DU COFFRE Drive — LE VERDICT DE TERRAIN
+     T'APPARTIENT : le pilote consigne, il ne juge pas.
+
+LE VERDICT DU PILOTE (trois états NOMMÉS, jamais habillés)
+  PLANTÉ       — un code de plantage fut lu (0xC0000005, 0xC0000374
+                 [LE TAS CORROMPU], et sœurs — nommées au journal) ;
+  FERMÉ PROPRE — exit 0 lu à la clôture, AUCUN plantage lu ;
+  SURVIVANT    — la fenêtre vit après la double clôture.
+  La corruption silencieuse NE SE VOIT PAS dehors : un verdict sans
+  plantage N'EST PAS un verdict d'innocence — l'écriture à indice négatif
+  vit dans les entrailles du tas (le harnais l'a lue aux octets mêmes :
+  0x63b1 sub 0x218(%rbx),%rax puis mov (%rdx,%rax,1)) ; le terrain la
+  montre ou la tait — la pièce se consigne TELLE QUELLE.
+
+LE REPLI (si l'exe refuse : le .bat, tes mains)
+  Double-clique TERRAIN-P4-0CLIC.bat — loupe.exe s'ouvre sur le témoin :
+    1. End (le curseur à la colonne 15) ;
+    2. clique 24 FOIS dans l'ascenseur sous le pouce (chaque clic = une
+       page — la vue glisse AU-DELÀ du curseur) ;
+    3. tape 4d (l'octet 0x4D — l'écriture à indice négatif) ;
+    4. OBSERVE (le plantage ? la corruption ?) puis ferme — le premier
+       Alt+F4 peut être REFUSÉ (écritures non sauvegardées : le protocole
+       MODIFIÉ — Alt+F4 encore).
+
+LES PIÈCES DU KIT (le MANIFESTE-KIT.txt porte les sha256)
+  TERRAIN-P4-0CLIC.exe   le pilote GUI 0 clic (PE32+ GUI, zig cc 0.17.1)
+  loupe.exe              le moteur, byte-byte du dépôt (127 488 octets —
+                         JAMAIS touché : c'est LUI le sujet de la pièce)
+  temoin-rejeu.bin       le témoin, la formule scellée (2 000 octets)
+  TERRAIN-P4-0CLIC.bat   le repli manuel
+  MANIFESTE-KIT.txt      les pièces + les empreintes
+
+LA LIMITATION NOMMÉE (le v100 des tests windows reconduit)
+  L'exe ne courut pas au bac (pas de Windows au labo) : la logique est
+  celle de la séquence du harnais (les MÊMES messages, la MÊME géométrie),
+  et LE CŒUR (sha256 + crc32 + l'assembleur zip du retour) vécut VRAIMENT
+  au bac — les mêmes sources compilées à la cible Linux, éprouvées aux
+  vecteurs canoniques et à l'extraction. Le repli .bat demeure ; tout
+  écart éventuel se nomme au journal du pilote, jamais muet.
