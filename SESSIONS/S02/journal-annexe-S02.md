@@ -810,3 +810,24 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   PRÉSENT JOURNAL PORTÉS ; le miroir coffre /livrables au relais au geste
   même. LA SUITE : LE CODE DE SORTIE AU POSTE DU MAÎTRE — la voie lue, la
   clôture de CH-10 à sa commande.
+
+- **[~14:10→14:45]** LES SYNCHROS ET LE TABLEAU BATTU : LE KIT v103 AU
+  /livrables DU COFFRE au relais [CRÉÉ 15S2b366… — TRIADE_kit_terrain_p4_voie_
+  v103.zip, 136 418 o, sha256 eed9bb37… — le dépôt fait foi du zip, le coffre
+  le miroir] ; LA FICHE CH-10 ET LE PRÉSENT JOURNAL synchronisés aux DEUX
+  bords (coffre + dépôt) ; LE TABLEAU BATTU [ma ligne S02 : les trois œuvres
+  du jour — le retour v102 consigné, la consigne esclave traitée, l'évaluation
+  Qwen traitée, LA v103 NÉE ; la ligne CH-10 à la v103 ; MON VERROU PÉRIMÉ
+  BARRÉ (la course des écritures parallèles le fit reparaître après mon
+  rendu — l'ÉCART nommé : Google Drive n'a pas de verrou atomique, § 8 du
+  protocole — la relecture avant/après tint, le barré signé) ; les pointages
+  à la vérité des boîtes] ; LA CORROBORATION PARALLÈLE NOMMÉE [S03-Alpha
+  traita L'ÉVALUATION QWEN de son côté au même jour — sa consigne
+  C-20261210-evaluation-qwen-resultat à AU-MAITRE/ dit « les allégués
+  12/12 VERT » : DEUX RECOUPES INDÉPENDANTES du même partage — jamais la
+  parole d'un évaluateur seule ; mes pièces propres demeurent (la capture
+  intégrale archivée, la table de vérité des onze allégués, la
+  recomposition 8/8 au script, la synthèse lexicographique) — le maître
+  tranche de la lecture qu'il en veut] ; l'OU-TROUVER attend son tour (les
+  pièces nouvelles y sont nommées aux REGISTRES et aux consignes ; la carte
+  se porte à la clôture ou au prochain tour).
