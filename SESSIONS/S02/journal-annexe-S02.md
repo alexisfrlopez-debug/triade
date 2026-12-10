@@ -646,3 +646,56 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   porta le journal au coffre, pas au dépôt) — RÉSORBÉ au présent geste :
   les DEUX bords portent désormais le journal complet (les entrées du
   matin + la présente reprise).
+
+## LA REPRISE DE L'APRÈS-MIDI (10/12 — le retour de terrain v101 du maître)
+
+- **[~10:30]** LA REPRISE AU CHAT : le retour de terrain du maître — le
+  journal du pilote v101 en ses lignes mêmes : le constat VERT (loupe.exe
+  c1115105…, temoin-rejeu.bin 125282f6… INTACTS, le poste Windows
+  10.0.19045), LE PID 7564 CONSIGNÉ (la ligne de vie porta), [ROUGE] LE
+  MOTEUR MOURUT AVANT SA FENÊTRE (code 0, fermé propre) → la séquence ne
+  courut pas ; l'abort nommé, le .bat repli demeure, le retour : le zip
+  AU /test. LE VERDICT LU : LA PIÈCE EST SANS VERDICT SUR L'OBSERVABLE
+  K6F — ni plantage ni corruption observés, l'observable ne fut pas
+  servi (la C43 : un écart est un écart, jamais habillé) ; L'ÉCART
+  NOUVEAU : LE DÉMARRAGE MÊME DU MOTEUR.
+- **[~10:35→11:00]** LE DIAGNOSTIC TENU AU BAC (trois scripts neufs —
+  diag_loupe_terrain_p4.py, diag2_loupe_sorties.py, diag3_loupe_boucle.py
+  — la pièce LUE, jamais touchée, c1115105… demeuré) : L'IMAGE SAINE
+  (l'entrée 0x5c00 == loupe-09 WinMain ; SizeOfHeaders 0x200 ≥ 0x1e8, la
+  leçon D50 tenue ; l'IAT TOUT VERT — les 37 feuilles des quatre plages
+  [kernel32 10 · user32 18 · gdi32 6 · la double entrée démo 3], chaque
+  call site du binaire recoupé contre le nom lié, la boucle win-03
+  comprise : GetMessageW/TranslateMessage/DispatchMessageW aux slots
+  0x3228/0x3230/0x3238) ; DEUX SORTIES SEULEMENT au binaire (0x5d79
+  [xor ecx,ecx — code 0 APRÈS la boucle] et 0x5da0 [mov ecx,1 — après
+  MessageBoxW, la vitrine impossible E1/E2]) — code 0 == LA BOUCLE
+  RENDIT LA MAIN, et AUCUNE MessageBox n'apparut au poste (la guette eût
+  vu toute fenêtre visible du pid) ; LA CHAÎNE Destroy→PostQuitMessage
+  n'a qu'un auteur (loupe-18 @0x6740) qu'aucun message de démarrage
+  n'atteint ; LE FAIT MAJEUR : LE POINT D'ENTRÉE RÉEL DU MOTEUR NE
+  COURUT JAMAIS NULLE PART (les temoins du bac le disent eux-mêmes —
+  « le scénario est LE CHARGEUR, aucun point d'entrée exécuté » ; la
+  vitrine vivante au poste fut l'ère dev.8 054de960… sous Windows 11
+  10.0.26300 ; dev.257 n'eut JAMAIS de vitrine — le retour de ce jour
+  est sa première vie réelle, et elle meurt : le thème du chantier —
+  les chemins non exercés — SE PREND LUI-MÊME POUR CIBLE).
+- **[~11:00→11:07]** LES CONSIGNATIONS : LE JOURNAL DU POSTE transcrit
+  (terrain-poste-v101/journal-terrain-p4-poste-v101.txt à l'atelier) ;
+  LE DIAGNOSTIC à l'atelier (DIAGNOSTIC-TERRAIN-P4-V101.txt — le cadre
+  de la mort nommé, la cause EXACTE non nommable de ici : pas de Windows
+  au bac, la limitation reconduite) ; LA CONSIGNE
+  C-20261210-terrain-p4-retour-v101 à AU-MAITRE/ (les deux bords — LE
+  GESTE QUI DISCRIMINE : le repli hors pilote ; la fenêtre vit → la
+  faute au contexte du pilote, v102 la cure du pilote ; elle meurt
+  aussi → la v102 naît KIT D'INSTRUMENT) ; LE DOSSIER /test CRÉÉ à la
+  racine du coffre au jeton relais (la maison du retour — la recherche
+  par nom au Drive entier ne trouva le zip NULLE PART encore : il est
+  attendu) ; LA FICHE CH-10 PORTÉE (le RESTE (a) à la pièce SANS
+  VERDICT, la ligne au journal du chantier, la prochaine Entrée : 584
+  — les 581/582/583 vécurent aux sessions parallèles pendant mon
+  diagnostic [la 581 : la clôture de S04 ; la 582 : l'évaluation
+  v0.40.1 de S03 ; la 583 : la clôture CH-13 de S04]) ; LE TABLEAU battu
+  (ma ligne appendée) ; LE REGISTRE CHANTIERS-EN-COURS porté ; la garde secrets À
+  LA MAIN sur les pièces du geste. LA SUITE : la discrimination au
+  maître, le zip AU /test, la clôture de CH-10 à sa commande.
