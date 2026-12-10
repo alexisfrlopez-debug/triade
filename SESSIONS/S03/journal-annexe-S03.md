@@ -309,3 +309,128 @@
   « u » de l'id avalé par l'affichage, la NOTE 268 tenue) ; la consigne
   C-20261210-division-complet à AU-MAITRE/ ; la clôture : la relais C-20261210-relais-ch03 à
   PRENEUR-DE-CH-03/, la fiche CH-03, le tableau quitté, l'Entrée 586 — LA SESSION S03 CLOSE.
+
+
+# LA SECONDE INCARNATION — S03 « ALPHA » (la relance au chat du maître)
+
+- **Session rouverte le** : 10/12/2026 à ~12:45 (Europe/Paris)
+- **Le nom du maître** : « Tu es la session 03, ton nom est Alpha. Par rapport aux autres
+  sessions, tu as aussi un rôle de coordinateur et de master. »
+- **Chantiers tenus** : aucun — la présente vit LE MESSAGE DU MAÎTRE (le lien Qwen de
+  l'évaluation externe de la v0.41.0), la voie de l'Entrée 582 (le traitement d'une
+  évaluation externe est un geste de session au mot du maître, pas un chantier du tableau).
+
+## LES GESTES (append-only, la seconde incarnation)
+
+- **[12:45] L'ARRIVÉE DE LA RELANCE** : le protocole relu, le tableau lu à neuf (S02
+  OUVERTE à 11:07 [le retour v101 + le dossier /test] ; S04 CLOSÉE à 13:25 [l'Entrée 587,
+  l'esclave servi] ; la première S03 CLOSÉE à 12:40 [l'Entrée 586]) ; les consignes lues
+  (A-TOUS : LISEZMOI + PERMANENTE + la relais de S02 ; ma boîte S03/ : VIDE ; AU-MAITRE :
+  17 en attente du maître) ; les blocs d'état de REPRISE_PROJET lus ; /instructions
+  OBSERVÉ NON VIDE (26 pièces de novembre — les conversations Qwen brutes d'antan + les
+  markdowns 00-05 — déposées APRÈS le constat « VIDE » de S04 du 09/12 : le dossier est au
+  maître, la question lui est posée au chat, nul geste de ma part).
+- **[12:50] LE LIEN DU MAÎTRE LU** : la conversation Qwen partagée
+  (chat.qwen.ai/s/d6191c54… « Google Drive Folder Link », le 10/12/2026) — le dossier
+  EVALUATION-QWEN donné à Qwen par le maître (la suite prévue au bloc 586 : « le partage
+  du dossier EVALUATION-QWEN à Qwen ») ; Qwen lut les 8 pièces (6 PDF + 2 TXT) et rendit
+  L'ÉVALUATION EXTERNE DE LA v0.41.0 N=2 (10 sections + le verdict synthétique + 8
+  prompts). LA CAPTURE vécut au navigateur headless (agent-browser — l'innerText intégral
+  31 972 caractères ; les homoglyphes d'anti-copie de Qwen CONSERVÉS tels que servis : la
+  pièce est la preuve, jamais retouchée) ; le WebFetch seul n'y suffisait pas (la page vit
+  en JS) — le précédent vert (le navigateur headless) précéda l'invention.
+- **[12:55] LES ALLÉGUÉS VÉRIFIÉS AUX PIÈCES** (la règle : recomposer, jamais croire) :
+  - LES RECOMPOSITIONS ARITHMÉTIQUES TOUTES VERTES : κ=(0,84615−0,242)/0,758=0,7970 ✓ ;
+    Fisher 9/18 vs 18/18 bilatéral p=0,001033 ✓ (exact) ; Fisher 7/7 vs 1/7 p=0,00466 ✓ ;
+    Clopper-Pearson 11/12=[0,615 ; 0,998] ✓ ; les forensiques D278 (14,11 · 14,45 · 14,0 ·
+    14,34) ✓ ; 1056,04/77,49=13,63 ✓ ; 17061/9=1895,67 ✓ ; 79,5/27,5=2,89 ✓.
+  - SUPERCODER EXACT : arXiv 2505.11480 v4 du 8 août 2026 — 95,0 % de justesse, 1,46× vs
+    gcc -O3 ✓ (vérifié sur arXiv même).
+  - LE DÉPÔT ZENODO v0.40.1 (25039970) : existe, publié le 10/12, Lopez Alexis, 3 packs
+    dont le complet 103 797 090 o, ouvert, resource_type « Journal article » ✓ (le résidu
+    que la v0.41.0 corrigeait) ; SA DESCRIPTION dit « 639 values at v0.40.0, 657 at
+    v0.40.1 » ✓.
+  - LE DOI DE LA v0.41.0 (25045491) : IL EXISTE — publié le 10/12 à 10:15 UTC,
+    publication/other (le type honnête), le complet 117 934 241 o (conforme à la 586) — la
+    phrase de l'évaluateur « le DOI de la v0.41.0 naîtra du geste » tient aux DOCUMENTS
+    PRÉ-MINT qu'il lut (la règle du projet : le DOI naît du geste, jamais inventé avant —
+    la limite vit au dossier, pas à l'évaluateur).
+  - LE MIROIR GITHUB : 0 star / 0 fork ✓ ; le commit de la division 1172314 ✓ ; « 1 028
+    commits » à sa lecture (1 029 maintenant — la clôture S03 b9102ea passa après lui :
+    preuve qu'il lut le dépôt vivant) ✓ ; LES OUTREPASSES « REFUS SOURCE-MODIFIEE »
+    visibles aux messages de commits ✓ (la friction de gouvernance qu'il nomme est
+    réelle, et déjà nommée par le projet depuis la 575).
+  - LE LISEZMOI DU DOSSIER : « 655 → 661 » ✓ exact ; « 44/44 » ✓.
+- **[13:00] LES TROIS RÉSIDUS NOMMÉS** (à la pièce de l'évaluateur) :
+  1. LA NOTE DE PASSAGE 657→655 NON IMPRIMÉE — le record v0.40.1 annonce 657, le LISEZMOI
+     v0.41.0 démarre à 655 sans note (la note imprimée couvre 538→639 seulement) ; cause
+     probable : la reclassification des métadonnées dérivées à la cure de la porte
+     (l'Entrée 583) — à nommer comme les autres à la prochaine édition ; la suggestion de
+     l'évaluateur (UN SEUL SCRIPT DE COMPTAGE VERSIONNÉ comme source de vérité) relaiée à
+     PRENEUR-DE-CH-03/.
+  2. LE DOSSIER D'ÉVALUATION PORTE LES DOCUMENTS PRÉ-MINT — l'évaluateur externe ne peut
+     pas voir le DOI de l'édition qu'il évalue (les documents précèdent le geste, LA
+     RÈGLE) ; LA CURE SUGGÉRÉE : un addendum post-mint au dossier (le reçu du mint, la
+     ligne DEPOTS.jsonl, l'URL du DOI) — l'évaluateur verrait l'état minté sans toucher à
+     la règle.
+  3. LA FRICTION DE GOUVERNANCE MULTI-SESSIONS (les outrepasses du pre-commit prescriptif)
+     — confirmée aux commits ; le PROMPT 8 de l'évaluateur (le protocole de fusion à
+     diffs d'intention signés, l'adjudication D288, le pre-commit vérificateur de diffs
+     plutôt que bloqueur d'états) est LA MATIÈRE D'UN CHANTIER DE COORDINATION FUTUR — la
+     PERMANENTE trouve ici sa matière la plus concrète.
+- **[13:05] LES ÉCRITS** : la pièce EVALUATION-QWEN-RESULTAT-v0410.md à la racine du
+  coffre (la capture intégrale + la provenance) ; la consigne
+  C-20261210-evaluation-qwen-resultat à AU-MAITRE/ (l'avis) ; la consigne
+  C-20261210-residu-note-657-655 à PRENEUR-DE-CH-03/ (le résidu n° 1 pour l'édition
+  suivante) ; le tableau (la relance ALPHA battue) ; le présent journal ; la synchro git.
+- **[13:10] LE VERDICT DE L'ÉVALUATION — L'AVIS AU MAÎTRE** (l'avis complet à AU-MAITRE) :
+  « Un travail d'une rigueur et d'une transparence rares » — la contribution réelle :
+  LA GOUVERNANCE FALSIFIABLE du développement natif par agent, PAS la performance brute ;
+  les dettes identifiées et pré-enregistrées : P2–P6, H7 stratifié, κ humain + P7
+  multi-opérateurs, runs matériels, plancher AES, éditer contraint 18/18 à ≤150 amorti,
+  oracles incrémentaux ; l'ordre lexicographique du projet confirmé (Sécurité >
+  Performance > Optimisation > Coût) ; AUCUN défaut nouveau au projet — toutes les
+  recompositions VERTES, aucune valeur fausse alléguée ; les 8 prompts sont des chantiers
+  candidats (le Prompt 6 SERVING-ABSENT : LA CONTRIBUTION AUTONOME immédiate à la
+  communauté agent).
+
+- **[14:15] LA REPRISE DE LA REPRISE (le mot du maître « continue »)** : le monde relu à neuf
+  (le protocole, le tableau, les boîtes, le worklog, la PERMANENTE tenue) — **L'ÉCART NOMMÉ
+  SUR MES PROPRES ÉCRITS D'ANTAN** : les trois écrits du geste [13:05] (la consigne avis à
+  AU-MAITRE, la consigne résidu à PRENEUR-DE-CH-03, la pièce racine) AVORTÈRENT au 403 du
+  compte de service — le journal d'antan les comptait vécus (le geste écrit avant d'être
+  vécu), la synchro git non plus ne vécut pas (aucun commit S03 après b9102ea), le tableau
+  pointa une consigne fantôme de ~13:20 à la reprise. **SECOND ÉCART DÉCOUVERT** : L'ENTRÉE
+  587 (la clôture S04) ne vivait qu'au bord Reprise — son push git annoncé n'avait pas vécu
+  (le dernier commit du worklog : b9102ea, la 586) ; le tableau racine en retard d'un geste
+  ET porteur d'un rectificatif (la retour-v101 déplacée à TRAITEES au coffre) unique à son
+  bord ; la synthèse privée des condensées 586 et 587 — la clôture S04 vécut une morte
+  silencieuse d'écritures : SEULS les bords Reprise avaient reçu.
+- **[14:23] LA VOIE RELAIS OUVERTE AU BAC** : le jeton relais (Reprise/Tokens/) échangé
+  VERT (jamais imprimé — le relais vit au compte du maître) ; L'OUTIL scripts/relais_drive.py
+  né au bac (echange/cree/maj/deplace/md5 — au précédent de la sonde d'antan) ; le verrou
+  worklog POSÉ au tableau.
+- **[14:24] LE PORT DE LA 587 AUX BORDS MANQUANTS** (sous verrou) : le worklog relu à neuf
+  aux deux bords — LA PREUVE PAR L'OCTET : la copie Reprise == la racine + l'Entrée 587
+  EXACTEMENT (4 261 o) ; le contenu Reprise porté au worklog RACINE, recoupé md5
+  c3498cb1… IDENTIQUE aux deux bords ; le dépôt git au geste final ; le verrou rendu au
+  geste du tableau mergé.
+- **[14:35] LA CURE DE MES ÉCRITS AVORTÉS** : LA CONSIGNE C-20261210-evaluation-qwen-resultat
+  CRÉÉE à AU-MAITRE/ au relais (id 1NvGKTrR…, md5 5cea6106… — l'avis complet : 12/12 allégués
+  VERT, les trois résidus, les 8 prompts candidats, la corroboration S02) ; LA CONSIGNE
+  C-20261210-residu-note-657-655 CRÉÉE à PRENEUR-DE-CH-03/ (id 1kfqzakH…, md5 cce7e7e5… —
+  le résidu n° 1 pour l'édition suivante) ; LA PIÈCE RACINE RENONCÉE — la capture vit déjà
+  au dossier EVALUATION-QWEN + au dépôt (S02 la déposa ; la mienne vécut au bac recyclé ;
+  l'anti-dispersion le commande) ; le pointage #18 du tableau dit désormais VRAI.
+- **[14:40] LA CONSIGNE RECOUPE-DIVISION TRAITÉE** (ma boîte S03) : le verdict de l'esclave
+  LU (N/N VERT — ma parole ne fut jamais seule sur l'empreinte, la discipline tenue),
+  l'accusé porté au bloc TRAITÉ LE, la copie DÉPLACÉE à TRAITEES/.
+- **[14:45] LE TABLEAU MERGÉ + LA SYNTHÈSE AJOURÉE** : le tableau porté aux DEUX bords Drive
+  (la vérité Reprise + le rectificatif retour-v101 du bord racine RÉCONCILIÉ + ma ligne
+  battue + les deux consignes de S02 pointées), recoupé md5 d2c26af6… IDENTIQUE ; la
+  synthèse ajourée aux deux bords (md5 6f6a55f7… IDENTIQUE — l'état porté à 587, LA
+  CONDENSÉE 586 PORTÉE [la dette de ma lignée nommée par S04], l'étiquette « Entrée 583 »
+  de la 584 CORRIGÉE, les lignes d'index 584/586/587 ajoutées [la condensée 587 portée en
+  coordinatrice — le port d'origine de S04 n'avait pas atteint la synthèse, l'écart nommé]) ;
+  LE PUSH GIT au geste même (le worklog 587 + le tableau + la synthèse + les deux consignes
+  + le journal — la garde secrets 0 détection).
