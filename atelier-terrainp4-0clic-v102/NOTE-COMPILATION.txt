@@ -1,0 +1,71 @@
+LA COMPILATION EXACTE DU KIT D'INSTRUMENT TERRAIN P4 (v102)
+==========================================================
+
+LE BAC (le 10/12/2026, la suite de S02) : zig 0.17.1 (le paquet pip
+« ziglang », la voie du v100/v101), la cible Windows, LE SUBSYSTEM GUI
+(jamais console) — la recette reconduite :
+
+  pip install ziglang
+  python3 -m ziglang cc -target x86_64-windows-gnu -O2 \
+      -Wl,--subsystem,windows -lgdi32 -luser32 \
+      -o TERRAIN-P4-INSTRUMENT.exe TERRAIN-P4-INSTRUMENT.c terrain_core.c
+
+  python3 -m ziglang cc -target x86_64-windows-gnu -O2 \
+      -Wl,--subsystem,windows -lgdi32 -luser32 \
+      -o VITRINE-REF.exe VITRINE-REF.c
+
+  cc -O2 -Wall -Wextra -o bac_test_core bac_test_core.c terrain_core.c
+  ./bac_test_core                       # LE CŒUR RÉÉPROUVÉ AU BAC (Linux)
+
+  python3 garde_createprocess.py TERRAIN-P4-INSTRUMENT.c VITRINE-REF.c
+                                        # LA GARDE : VERT (2 fichiers)
+
+  python3 assemble_kit_v102.py          # LE KIT ASSEMBLÉ (bat CRLF,
+                                        # manifeste, zip, recoups byte-byte)
+
+LE PRODUIT (recoupé au bac par « file » — PE32+ GUI, la fenêtre, PAS la
+console) :
+
+  TERRAIN-P4-INSTRUMENT.exe  PE32+ executable for MS Windows 6.00 (GUI),
+                             x86-64, 7 sections, 256 512 octets — sha256
+                             53b27c004ed4e90a91beab04c0f11b94649e2aec4e0e
+                             a2e39029e324d96e55b2
+
+  VITRINE-REF.exe            PE32+ executable for MS Windows 6.00 (GUI),
+                             x86-64, 7 sections, 222 208 octets — sha256
+                             0ba9bee2a942b106c9178ba23ddbe1b95f85ea7f0d38
+                             680054229be7a893dc7c
+
+LA CURE v101 RECONDUITE ENTIÈRE (la cause du v100 close) : la ligne de
+commande de CreateProcessW vit dans des TAMONS INSCRIPTIBLES (wcscpy —
+la garde garde_createprocess.py est VERTE sur les deux sources), le pid
+de chaque lancement consigné au journal, le verdict écrit dans tous les
+chemins.
+
+CE QUI EST NEUF AU v102 : LE CONTRÔLE (VITRINE-REF.exe — les paramètres
+mêmes de loupe-09, lus à la notation : fond NULL, menu (LPCWSTR)5, style
+0x00EF0000, 640×480, la même boucle GetMessageW>0) ; LA GUETTE À 10 MS
+(EnumWindows + WaitForSingleObject(10) la passe — les faits datés en
+millisecondes : la fenêtre vécut de +X ms à +Y ms, la mort à +T ms, le
+code NOMMÉ) ; LES TROIS ESSAIS (la ligne du harnais, la vitrine vide, le
+chemin absolu quoté) ; LA SÉQUENCE K6F QUI COURT dès que la fenêtre vit
+au terme de l'essai 1 (la pièce serait servie au même geste).
+
+LE CŒUR PORTABLE (terrain_core.c — AUCUNE dépendance Windows, INCHANGÉ)
+rééprouvé au bac à la cible Linux (bac_test_core.c) :
+
+  [VERT] sha256(vide)     e3b0c442…7852b855      (le vecteur canonique)
+  [VERT] sha256(abc)      ba7816bf…f20015ad      (le vecteur canonique)
+  [VERT] sha256(448 bits) 248d6a61…19db06c1      (le vecteur canonique)
+  [VERT] le témoin de la formule scellée : 125282f6…68ed0ff (2 000 octets,
+         recoupé IDENTIQUE à la génération du dépôt)
+  [VERT] crc32("123456789") = cbf43926            (la valeur de contrôle IEEE)
+  [VERT] l'assembleur zip : 3 pièces assemblées, testzip SANS erreur
+
+LA LIMITATION NOMMÉE (reconduite) : pas de Windows au bac — l'instrument
+ne court pas ici. La statique v102 resserre pourtant le site : la seule
+sortie muette code 0 est APRÈS la boucle win-03 (le WinMain n'a que deux
+sorties), la boucle est saine, personne ne poste WM_QUIT au démarrage —
+DEUX VOIES NOMMÉES restent (WM_QUIT déjà dans la file, ou GetMessageW
+rendant −1), ET LE MÊME CODE vécut au Windows 11 d'antan : c'est LE
+POSTE qui nommera, par le contrôle et les trois essais.

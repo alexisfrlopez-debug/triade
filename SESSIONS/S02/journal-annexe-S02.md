@@ -710,3 +710,30 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   séparé, aucun zip) — la consignation d'après-midi vécut EXACTE ;
   l'arrivée portée à la fiche (le RESTE (a)), le présent journal, au
   coffre et au dépôt.
+
+- **[~11:30]** LA DISCRIMINATION REVINT DU CHAT : « la fenêtre Loupe ne
+  s'ouvre pas » — la branche 2 du diagnostic v101 (la fenêtre mourut AUSSI
+  HORS PILOTE : le .bat, le double-clic). C'est LE DÉMARRAGE DU MOTEUR au
+  vrai Windows 10.0.19045 qui meurt — le pilotage est EXONÉRÉ.
+- **[~11:30→12:00]** LE SOURCE RESSERRÉ (la pièce LUE, jamais touchée —
+  sha256 c1115105… demeuré) : loupe-09 n'a QUE DEUX sorties (la vitrine
+  impossible → MessageBox + code 1, qui n'apparut pas ; ExitProcess(0)
+  APRÈS le retour de win-03 — LA SEULE sortie muette code 0) ; win-03
+  SAIN (MSG sur sa propre pile, hwnd NULL, « jle » couvrant 0 et −1) ;
+  PERSONNE ne poste WM_QUIT au démarrage ; le code de c1115105
+  OCTET-IDENTIQUE à dev.8 (054de960) qui VÉCUT au Windows 11 d'antan →
+  LE POSTE la variable restante ; l'écart latéral nommé : le parseur de
+  loupe-09 au GUILLEMET OUVRANT (le chemin quoté du .bat).
+- **[~11:40→11:50]** LA v102 KIT D'INSTRUMENT NÉE : le plan gelé
+  (PLAN-TERRAIN-P4-V102.md) ; LE CONTRÔLE VITRINE-REF.exe (les paramètres
+  mêmes de loupe-09, lus à la notation loupe-09-ecran.asm) ; LA GUETTE À
+  10 MS ; LES TROIS ESSAIS ; LA SÉQUENCE K6F dès que la fenêtre vit ;
+  zig cc 0.17.1 (pip ziglang) aux deux exe PE32+ GUI (256 512 o sha256
+  53b27c00… / 222 208 o sha256 0ba9bee2…), la garde VERT sur les deux
+  sources, le cœur rééprouvé au bac (le témoin 125282f6… IDENTIQUE), le
+  kit assemblé au script (chaque empreinte du manifeste LUE de la pièce),
+  le zip 258 303 o sha256 9e67d73e… testzip SANS erreur, loupe.exe et le
+  témoin BYTE-BYTE ; LE KIT AU DÉPÔT (le lien direct à la consigne — le
+  miroir Drive /livrables ATTEND SON TOUR : le plugin Drive absent du tour
+  de la session) ; la consigne C-20261210-terrain-p4-v102 à AU-MAITRE/ ;
+  la fiche CH-10 portée, le tableau battu, le présent journal.
