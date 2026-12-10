@@ -1,0 +1,26 @@
+{
+ "titre": "TRIADE Participation Pack v1.4.0: the five kits, evaluation, contribution and replication",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "licence": "busl-1.1 (reconduite du parent v1.3.0)",
+ "type": "publication-other (« other », l'alignement au parent)",
+ "version": "v1.4.0",
+ "publication_date": "2026-12-06",
+ "fichiers": [
+  {
+   "nom": "TRIADE_participer_v1.4.0.zip",
+   "octets": 86419363,
+   "sha256": "c32c85c54cba0da3c4b594092dca69cb203941670574efae23a99e3b8741ffaa",
+   "md5": "7d0b719ef7b62d601c8413d3b05eff90"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24497299",
+ "record_v130": "10.5281/zenodo.24701284",
+ "doi": "10.5281/zenodo.24871564 (PUBLIÉ — la lecture anonyme 200, doi.org 200)",
+ "note_depot": "Le minting VÉCU PAR LA VOIE API au bac (l'Entrée 539, le 06/12/2026) — LA RELEASE PASSÉE PAR LA GARDE : le refus nommé [la dérive du registre vivant] → l'acte délibéré [la régénération de l'entrée REPRISE] → LA GARDE VERTE → publish 202. L'autotest : testzip OK, les 5 kits recoupés byte-byte, 202+114 empreintes, le κ VERT. Les huit commandes vécues au rapport-v140.txt. Les trois autres packs verifiés courants sans mise à jour."
+}

@@ -1,0 +1,433 @@
+{
+ "campagne": "OPT-21",
+ "plan": "PLAN-OPT21.md (sha256 9a5fbf3c…)",
+ "grille": "18 tâches d'édition, graine 20261117, ordre canonique",
+ "gate": "GATE : SERVING-ABSENT — le bras grammaire vit AU CLIENT SEUL (llguidance), les jambes Colab au kit ; CACHED-TOKENS-ABSENT — le bras cache vit au kit Colab (llama.cpp)",
+ "horodatage_debut": "2026-12-01T01:07:51Z",
+ "bras": {
+  "standard": {
+   "verts": 11,
+   "n": 18,
+   "mediane_completion": 96.0,
+   "mediane_prompt": 910.5,
+   "amorti_par_verte": 1510.8,
+   "ic95_amorti": [
+    899.3,
+    2825.4
+   ],
+   "resultats": [
+    {
+     "bloc": "loupe-07-cumul",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 118,
+     "prompt_tokens": 1044,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-11-defilement",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 38,
+     "prompt_tokens": 354,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-02-lire",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 116,
+     "prompt_tokens": 1238,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-12-aller",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 359,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-03-fermer",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 119,
+     "prompt_tokens": 1251,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-10-peinture",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 38,
+     "prompt_tokens": 351,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-09-ecran",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 366,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-17-sauver",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 360,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-16-saisie",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 126,
+     "prompt_tokens": 1287,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-13-recherche",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 75,
+     "prompt_tokens": 769,
+     "tours": 2,
+     "appels": 2,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-14-suivant",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 77,
+     "prompt_tokens": 777,
+     "tours": 2,
+     "appels": 2,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-18-quitter",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 116,
+     "prompt_tokens": 1239,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-06-md5",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 120,
+     "prompt_tokens": 1249,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-15-curseur",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 124,
+     "prompt_tokens": 1227,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-04-cadre",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 359,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-08-ligne",
+     "bras": "standard",
+     "vert": false,
+     "completion_tokens": 115,
+     "prompt_tokens": 1244,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus",
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-01-ouvrir",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 121,
+     "prompt_tokens": 1281,
+     "tours": 3,
+     "appels": 3,
+     "modele": "glm-4-plus"
+    },
+    {
+     "bloc": "loupe-05-sha256",
+     "bras": "standard",
+     "vert": true,
+     "completion_tokens": 40,
+     "prompt_tokens": 365,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus"
+    }
+   ]
+  },
+  "grammaire": {
+   "verts": 7,
+   "n": 18,
+   "mediane_completion": 39.0,
+   "mediane_prompt": 358.5,
+   "amorti_par_verte": 1019.9,
+   "ic95_amorti": [
+    645.3,
+    2388.0
+   ],
+   "resultats": [
+    {
+     "bloc": "loupe-07-cumul",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 42,
+     "prompt_tokens": 303,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": true
+    },
+    {
+     "bloc": "loupe-11-defilement",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 39,
+     "prompt_tokens": 354,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-02-lire",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 39,
+     "prompt_tokens": 357,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-12-aller",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 39,
+     "prompt_tokens": 359,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-03-fermer",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 356,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    },
+    {
+     "bloc": "loupe-10-peinture",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 38,
+     "prompt_tokens": 351,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    },
+    {
+     "bloc": "loupe-09-ecran",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 366,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    },
+    {
+     "bloc": "loupe-17-sauver",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 41,
+     "prompt_tokens": 360,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-16-saisie",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 41,
+     "prompt_tokens": 364,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-13-recherche",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 38,
+     "prompt_tokens": 355,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-14-suivant",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 39,
+     "prompt_tokens": 358,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-18-quitter",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 58,
+     "prompt_tokens": 358,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-06-md5",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 41,
+     "prompt_tokens": 359,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-15-curseur",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 42,
+     "prompt_tokens": 364,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-04-cadre",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 359,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    },
+    {
+     "bloc": "loupe-08-ligne",
+     "bras": "grammaire",
+     "vert": false,
+     "completion_tokens": 38,
+     "prompt_tokens": 355,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false,
+     "refus_final": "SCHÉMA-VIOLÉ"
+    },
+    {
+     "bloc": "loupe-01-ouvrir",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 39,
+     "prompt_tokens": 365,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    },
+    {
+     "bloc": "loupe-05-sha256",
+     "bras": "grammaire",
+     "vert": true,
+     "completion_tokens": 40,
+     "prompt_tokens": 365,
+     "tours": 1,
+     "appels": 1,
+     "modele": "glm-4-plus",
+     "reparation_locale": false
+    }
+   ]
+  }
+ },
+ "fisher_faisabilite": 0.317539,
+ "horodatage_fin": "2026-12-01T01:34:46Z"
+}

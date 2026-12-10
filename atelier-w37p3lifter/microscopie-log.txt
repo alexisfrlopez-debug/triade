@@ -1,0 +1,189 @@
+LA MICROSCOPIE DU MOTEUR — ouverte à 09/12/2026 22:03:13
+E0 — LA LIGNE DE BASE (le recoupe : le microscope voit la poison)
+    la cible après [2933, 5470] : lectures=['r10', 'r11', 'r12', 'r13', 'r14', 'r15', 'r8', 'r9', 'rax', 'rbp', 'rbx', 'rcx', 'rdi', 'rdx', 'rflags', 'rsi', 'rsp'] — 15 fantôme(s)
+E1 — L'ANATOMIE (chaque rangée seule, oracles neufs séparés)
+    2933 mov fs,[rbx] : errno=21 n_ins=1 evens=1 fetch_rates=[] fs=0x0 fs_base=0x0 cs=0x0 ; l'opérande lu à 0x421aad = e4ae
+    5470 mov cs,[rcx-0x5b2] : errno=10 n_ins=1 evens=0 fetch_rates=[] fs=0x0 fs_base=0x0 cs=0x0
+    6051 add edx,eax : errno=None n_ins=1 evens=0 fetch_rates=[] fs=0x0 fs_base=0x0 cs=0x0
+E2 — LA SÉQUENCE INSTRUMENTÉE (le même oracle, tout capté)
+    2933 mov fs : errno=21 n_ins=1 evens=[('R', '0x421aad', 2)] fetch_rates=[] invalides=[]
+    5470 mov cs : errno=10 n_ins=1 evens=[] fetch_rates=[] invalides=[]
+    6051 la cible : errno=10 n_ins=1 evens=[] fetch_rates=[] invalides=[]
+    la cible mutée (rbx inversé) : errno=None n_ins=1 fetch_rates=[]
+    la cible mutée (rsi inversé) : errno=None n_ins=1 fetch_rates=[]
+E3 — LA TABLE DES COUPLES (la famille du mécanisme)
+    cs->cs:0  cs->ss:0  cs->ds:0  cs->es:0  cs->fs:5  cs->gs:5
+    ss->cs:0  ss->ss:5  ss->ds:5  ss->es:5  ss->fs:5  ss->gs:5
+    ds->cs:0  ds->ss:5  ds->ds:5  ds->es:5  ds->fs:5  ds->gs:5
+    es->cs:0  es->ss:5  es->ds:5  es->es:5  es->fs:5  es->gs:5
+    fs->cs:0  fs->ss:5  fs->ds:5  fs->es:5  fs->fs:5  fs->gs:5
+    gs->cs:0  gs->ss:5  gs->ds:5  gs->es:5  gs->fs:5  gs->gs:5
+E4 — LES VALEURS (la poison dépend-elle du sélecteur chargé ?)
+LA MICROSCOPIE DU MOTEUR (la passe 2, définitive) — 09/12/2026 22:07:01
+E0 — LE RECOUPE (l'observer d'antan : le microscope voit la poison)
+    2 lectures dont 0 fantômes : 
+E1 — L'ANATOMIE (chaque rangée seule, oracles neufs)
+    2933 mov fs,[rbx] : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fs=0x0 fs_base=0x0
+    5470 mov cs,[rcx-0x5b2] : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fs=0x0 fs_base=0x0
+    6051 add edx,eax : errno=aucune n_ins=1 evens=[] fs=0x0 fs_base=0x0
+E2 — LA SÉQUENCE INSTRUMENTÉE (le même oracle, tout capté)
+    2933 mov fs : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fetch=[]
+    5470 mov cs : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    6051 la cible : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    la cible mutée (rbx) : errno=aucune
+    la cible mutée (rsi) : errno=aucune
+E2b — LA SUITE DES ERREURS (la cible huit fois après le couple)
+    10(READ_UNMAPPED) → aucune → aucune → aucune → aucune → aucune → aucune → aucune
+E2c — L'ORDRE INVERSÉ (la mutée d'abord, la base ensuite)
+    mutée-d'abord : 10(READ_UNMAPPED) puis la base : aucune (le témoin : base-d'abord 10(READ_UNMAPPED))
+E2d — SANS LE COUPLE ([2933, cible] et [5470, cible])
+    la cible après [2933] seul : errno=aucune
+    la cible après [5470] seul : errno=10(READ_UNMAPPED)
+    la cible après [] (nu) : errno=aucune
+E2e — LES VECTEURS (le mode observation : le hook INTR avale — la conduite CHANGE, le mode le dit)
+    2933 mov fs : errno=aucune vecteurs=[13] n_ins=1 evens=1
+    5470 mov cs : errno=10(READ_UNMAPPED) vecteurs=[] n_ins=1 evens=0
+    6051 la cible : errno=aucune vecteurs=[] n_ins=1 evens=0
+    la séquence : 2933 puis 5470(vecteurs=[]) puis la cible(vecteurs=[], errno=10(READ_UNMAPPED))
+E3 — LA TABLE DES COUPLES (la mesure d'antan : les fantômes)
+    cs->cs:0  cs->ss:0  cs->ds:0  cs->es:0  cs->fs:0  cs->gs:0
+    ss->cs:0  ss->ss:15  ss->ds:15  ss->es:15  ss->fs:0  ss->gs:0
+    ds->cs:0  ds->ss:15  ds->ds:15  ds->es:15  ds->fs:0  ds->gs:0
+    es->cs:0  es->ss:15  es->ds:15  es->es:15  es->fs:0  es->gs:0
+    fs->cs:0  fs->ss:15  fs->ds:15  fs->es:15  fs->fs:0  fs->gs:0
+    gs->cs:0  gs->ss:15  gs->ds:15  gs->es:15  gs->fs:0  gs->gs:0
+E4 — LES VALEURS (la poison selon le sélecteur chargé)
+    [rbx]@0x421aad = e4ae — fs reçoit 0xe4ae
+    fs := 0x0000 → 0 fantômes
+    fs := 0x0008 → 0 fantômes
+    fs := 0x002b → 0 fantômes
+    fs := 0x0033 → 0 fantômes
+    fs := 0xffff → 0 fantômes
+    fs := 0xaee4 → 0 fantômes
+E5 — LE FETCH SUIVANT (la cible remplacée — la mesure d'antan)
+    nop [90] : 0 lectures observées
+    mov ebx, eax [89c3] : 1 lectures observées
+    add edx, eax [01c2] : 2 lectures observées
+    jmp rel8 [eb00] : 0 lectures observées
+    ret [c3] : 1 lectures observées
+    mov eax, [rbx] [8b03] : 1 lectures observées
+E6 — LES BASES AUX QUATRE MOMENTS
+    neuf : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après fs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après cs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après la cible : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+E7 — LA CONSOMMATION (la cible une 2e fois — le recoup B)
+    1re observation : 0 fantômes ; 2e : 0
+LA MICROSCOPIE close — 4.1 s
+LA MICROSCOPIE DU MOTEUR (la passe 2, définitive) — 09/12/2026 22:08:06
+E0 — LE RECOUPE (LA MÉTHODE D'ANTAN : confront des rangées puis l'observer de la cible)
+    17 lectures dont 15 fantômes : r10, r11, r12, r13, r14, r15, r8, r9, rbp, rbx, rcx, rdi, rflags, rsi, rsp
+E1 — L'ANATOMIE (chaque rangée seule, oracles neufs)
+    2933 mov fs,[rbx] : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fs=0x0 fs_base=0x0
+    5470 mov cs,[rcx-0x5b2] : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fs=0x0 fs_base=0x0
+    6051 add edx,eax : errno=aucune n_ins=1 evens=[] fs=0x0 fs_base=0x0
+E2 — LA SÉQUENCE INSTRUMENTÉE (le même oracle, tout capté)
+    2933 mov fs : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fetch=[]
+    5470 mov cs : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    6051 la cible : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    la cible mutée (rbx) : errno=aucune
+    la cible mutée (rsi) : errno=aucune
+E2b — LA SUITE DES ERREURS (la cible huit fois après le couple)
+    10(READ_UNMAPPED) → aucune → aucune → aucune → aucune → aucune → aucune → aucune
+E2c — L'ORDRE INVERSÉ (la mutée d'abord, la base ensuite)
+    mutée-d'abord : 10(READ_UNMAPPED) puis la base : aucune (le témoin : base-d'abord 10(READ_UNMAPPED))
+E2d — SANS LE COUPLE ([2933, cible] et [5470, cible])
+    la cible après [2933] seul : errno=aucune
+    la cible après [5470] seul : errno=10(READ_UNMAPPED)
+    la cible après [] (nu) : errno=aucune
+E2e — LES VECTEURS (le mode observation : le hook INTR avale — la conduite CHANGE, le mode le dit)
+    2933 mov fs : errno=aucune vecteurs=[13] n_ins=1 evens=1
+    5470 mov cs : errno=10(READ_UNMAPPED) vecteurs=[] n_ins=1 evens=0
+    6051 la cible : errno=aucune vecteurs=[] n_ins=1 evens=0
+    la séquence : 2933 puis 5470(vecteurs=[]) puis la cible(vecteurs=[], errno=10(READ_UNMAPPED))
+E3 — LA TABLE DES COUPLES (LA MÉTHODE D'ANTAN : les deux instructions CONFRONTÉES par le juge, puis l'observer de la cible)
+    cs->cs:0  cs->ss:0  cs->ds:0  cs->es:0  cs->fs:0  cs->gs:0
+    ss->cs:15  ss->ss:0  ss->ds:0  ss->es:0  ss->fs:0  ss->gs:0
+    ds->cs:15  ds->ss:0  ds->ds:0  ds->es:0  ds->fs:0  ds->gs:0
+    es->cs:15  es->ss:0  es->ds:0  es->es:0  es->fs:0  es->gs:0
+    fs->cs:15  fs->ss:0  fs->ds:0  fs->es:0  fs->fs:0  fs->gs:0
+    gs->cs:15  gs->ss:0  gs->ds:0  gs->es:0  gs->fs:0  gs->gs:0
+E4 — LES VALEURS (la poison selon le sélecteur chargé — LA MÉTHODE D'ANTAN)
+    [rbx]@0x421aad = e4ae — fs reçoit 0xe4ae
+    fs := 0x0000 → 15 fantômes
+    fs := 0x0008 → 15 fantômes
+    fs := 0x002b → 15 fantômes
+    fs := 0x0033 → 15 fantômes
+    fs := 0xffff → 15 fantômes
+    fs := 0xaee4 → 15 fantômes
+E5 — LE FETCH SUIVANT (la cible remplacée — LA MÉTHODE D'ANTAN)
+    nop [90] : 17 fantômes (hors rien)
+    mov ebx, eax [89c3] : 17 fantômes (hors rien)
+    add edx, eax [01c2] : 15 fantômes (hors ['rax', 'rdx'])
+    jmp rel8 [eb00] : 17 fantômes (hors rien)
+    ret [c3] : 17 fantômes (hors rien)
+    mov eax, [rbx] [8b03] : 17 fantômes (hors rien)
+E6 — LES BASES AUX QUATRE MOMENTS
+    neuf : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après fs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après cs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après la cible : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+E7 — LA CONSOMMATION (la cible une 2e fois — le recoup B, LA MÉTHODE D'ANTAN)
+    1re observation : 15 fantômes ; 2e : 0
+LA MICROSCOPIE close — 7.3 s
+LA MICROSCOPIE DU MOTEUR (la passe 2, définitive) — 09/12/2026 22:09:42
+E0 — LE RECOUPE (LA MÉTHODE D'ANTAN : confront des rangées puis l'observer de la cible)
+    17 lectures dont 15 fantômes : r10, r11, r12, r13, r14, r15, r8, r9, rbp, rbx, rcx, rdi, rflags, rsi, rsp
+E1 — L'ANATOMIE (chaque rangée seule, oracles neufs)
+    2933 mov fs,[rbx] : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fs=0x0 fs_base=0x0
+    5470 mov cs,[rcx-0x5b2] : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fs=0x0 fs_base=0x0
+    6051 add edx,eax : errno=aucune n_ins=1 evens=[] fs=0x0 fs_base=0x0
+E2 — LA SÉQUENCE INSTRUMENTÉE (le même oracle, tout capté)
+    2933 mov fs : errno=21(FETCH_UNALIGNED) n_ins=1 evens=[('R', '0x421aad', 2)] fetch=[]
+    5470 mov cs : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    6051 la cible : errno=10(READ_UNMAPPED) n_ins=1 evens=[] fetch=[]
+    la cible mutée (rbx) : errno=aucune
+    la cible mutée (rsi) : errno=aucune
+E2b — LA SUITE DES ERREURS (la cible huit fois après le couple)
+    10(READ_UNMAPPED) → aucune → aucune → aucune → aucune → aucune → aucune → aucune
+E2c — L'ORDRE INVERSÉ (la mutée d'abord, la base ensuite)
+    mutée-d'abord : 10(READ_UNMAPPED) puis la base : aucune (le témoin : base-d'abord 10(READ_UNMAPPED))
+E2d — SANS LE COUPLE ([2933, cible] et [5470, cible])
+    la cible après [2933] seul : errno=aucune
+    la cible après [5470] seul : errno=10(READ_UNMAPPED)
+    la cible après [] (nu) : errno=aucune
+E2e — LES VECTEURS (le mode observation : le hook INTR avale — la conduite CHANGE, le mode le dit)
+    2933 mov fs : errno=aucune vecteurs=[13] n_ins=1 evens=1
+    5470 mov cs : errno=10(READ_UNMAPPED) vecteurs=[] n_ins=1 evens=0
+    6051 la cible : errno=aucune vecteurs=[] n_ins=1 evens=0
+    la séquence : 2933 puis 5470(vecteurs=[]) puis la cible(vecteurs=[], errno=10(READ_UNMAPPED))
+E3 — LA TABLE DES COUPLES (LA MÉTHODE D'ANTAN : les deux instructions CONFRONTÉES par le juge, puis l'observer de la cible)
+    cs->cs:0  cs->ss:0  cs->ds:0  cs->es:0  cs->fs:0  cs->gs:0
+    ss->cs:15  ss->ss:0  ss->ds:0  ss->es:0  ss->fs:0  ss->gs:0
+    ds->cs:15  ds->ss:0  ds->ds:0  ds->es:0  ds->fs:0  ds->gs:0
+    es->cs:15  es->ss:0  es->ds:0  es->es:0  es->fs:0  es->gs:0
+    fs->cs:15  fs->ss:0  fs->ds:0  fs->es:0  fs->fs:0  fs->gs:0
+    gs->cs:15  gs->ss:0  gs->ds:0  gs->es:0  gs->fs:0  gs->gs:0
+E4 — LES VALEURS (la poison selon le sélecteur chargé — LA MÉTHODE D'ANTAN)
+    [rbx]@0x421aad = e4ae — fs reçoit 0xe4ae
+    fs := 0x0000 → 15 fantômes
+    fs := 0x0008 → 15 fantômes
+    fs := 0x002b → 15 fantômes
+    fs := 0x0033 → 15 fantômes
+    fs := 0xffff → 15 fantômes
+    fs := 0xaee4 → 15 fantômes
+E5 — LE FETCH SUIVANT (la cible remplacée — LA MÉTHODE D'ANTAN)
+    nop [90] : 17 fantômes (hors rien)
+    mov ebx, eax [89c3] : 17 fantômes (hors rien)
+    add edx, eax [01c2] : 15 fantômes (hors ['rax', 'rdx'])
+    jmp rel8 [eb00] : 17 fantômes (hors rien)
+    ret [c3] : 17 fantômes (hors rien)
+    mov eax, [rbx] [8b03] : 17 fantômes (hors rien)
+E6 — LES BASES AUX QUATRE MOMENTS
+    neuf : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après fs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après cs : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+    après la cible : cs=0x0 ss=0x0 ds=0x0 es=0x0 fs=0x0 gs=0x0 fs_base=0x0 gs_base=0x0
+E7 — LA CONSOMMATION (la cible une 2e fois — le recoup B, LA MÉTHODE D'ANTAN)
+    1re observation : 15 fantômes ; 2e : 0
+LA MICROSCOPIE close — 7.2 s

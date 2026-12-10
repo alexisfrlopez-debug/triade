@@ -1,0 +1,48 @@
+LE LISEZMOI DU KIT DE RÉPLICATION TRIADE — L'ÉDITION M3-HTTP (W30REPLICATION, la vague 30, l'Axe 1 de l'évaluation)
+================================================================================================================
+
+LA COMMANDE QUI FIT NAÎTRE CE KIT : « le prochain kit de participation sera évalué
+aussi » — le kit de réplication autonome demandé par l'AXE 1 de l'évaluation : LEVER
+LA LIMITE N=1 PAR RÉPLICATION EXTERNE.
+
+CE QUE LE KIT CONTIENT (autonome — aucun accès au coffre du développeur original) :
+  GUIDE-PAS-A-PAS.md ............ le parcours M0'-M2' en moins de cinq jours : les
+                                  prérequis, les jalons, les budgets, les frontières
+  cible-m3-http/m3/ ............ L'APPLICATION CIBLE ≠ LOUPE : le parseur HTTP M3
+                                  complet (les treize spécifications http-01..12 +
+                                  tcp-13 à m3/I/ ; L'ORACLE oracle_m3.py dérivé de
+                                  la couche I ; la solution de référence notation/
+                                  + proxy.exe ; le moule build_m3.py)
+  annotateur-fl/ ................ LE CALCULATEUR κ DE COHEN AUTOTESTÉ (reconduit
+                                  byte-byte de l'atelier-preregistre l4nnwqlld :
+                                  quatre fixtures exactes par construction + la
+                                  garde n ≥ 50) + la grille F/L (F1-F5 · L1-L3) +
+                                  les consignes de double annotation + la règle
+                                  d'acceptation pré-enregistrée κ ≥ 0,61
+  extraire_journal.py ........... L'EXTRACTION PROGRAMMATIQUE du journal append-only
+                                  (les tableaux se recomposent seuls — zéro main)
+  MODELE-RAPPORT-REPLICATION.md  le rapport append-only du réplicateur
+
+LES AUTOTESTS DU KIT (éprouvés au bac de génération, le 01/12/2026) :
+  1. LE κ : python3 annotateur-fl/calculateur_kappa.py → VERT (les quatre accords
+     exacts : +1,0000 · −1,0000 · +0,4000 · +0,6400 à n=50, la garde de taille) ;
+  2. L'ORACLE : la course de référence à la graine 20261201, volume réduit →
+     6 156 cas verts, l'empreinte c82fa518152c9e59 (http-01: 400 · http-02: 400 ·
+     http-03: 400 · http-04: 600 · http-05: 800 · http-06: 800 · http-07: 600 ·
+     http-08: 600 · http-09: 200 · tcp-13: 120 · http-10: 25 · http-11: 6 ·
+     http-12: 4 · la falsification : 2 défauts injectés détectés).
+
+LA DISCIPLINE (le manuscrit § méthodes, reconduite) : les graines AVANT les mesures,
+les empreintes APRÈS, la notation scellée au round-trip exact (R5), le verdict
+tranché PAR LE CODE, chaque échec NOMMÉ, les cibles manquées MANQUÉES — jamais
+habillées. La fraude de réplication : recopier la solution de référence avant
+d'avoir écrit la sienne — le guide l'interdit par l'ordre du parcours.
+
+LA FRONTIÈRE (ce que la réplication ne prouve pas) : le coffre (les cérémonies
+demeurent celles du développeur original), le temps constant matériel (les kits
+dudect de terrain), et le N=1 ne se lève qu'au N=2 — DEUX réplicateurs indépendants,
+pas un seul (l'évaluation l'a nommée, le kit la respecte).
+
+LA VOIE DU MINTING : ce kit est LE CONTENU DU FUTUR pack de participation v1.3.0
+(assemblé après les mintings du maître, à sa commande — jamais une version creuse ;
+les cinq concepts à l'INDEX-DOI, le train au concept corrigé 24495491).

@@ -1,0 +1,20 @@
+{
+ "edition": "v0.39.0",
+ "packs": {
+  "TRIADE_soumission_v0.39.0.zip": {
+   "bytes": 400097,
+   "sha256": "45753029bd2d4d288c0f7a5bd4ea6fafb7baeeecb51786cdec5af6bf7f3d7f8f",
+   "md5": "2fc588e628f071a21804e614cbdfb632"
+  },
+  "TRIADE_presentation_v0390.zip": {
+   "bytes": 2327065,
+   "sha256": "fd755901e604425c29f93a14bd50c9492456b85388215fab03616f1ce2d6b6a1",
+   "md5": "f87e0ffd40604a80b56e239e3804164b"
+  },
+  "TRIADE_complet_v0.39.0.zip": {
+   "bytes": 83524451,
+   "sha256": "07be762853770b5544c8c6e2a5961fb731638da3e4ac84c8315034b10e634531",
+   "md5": "09f63e85f43f0c6033b9fda8cfca85a3"
+  }
+ }
+}

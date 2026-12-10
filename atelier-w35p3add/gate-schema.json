@@ -1,0 +1,29 @@
+{
+ "horodatage": "2026-12-05T17:27:13Z",
+ "sonde": "gate-schema_ok",
+ "essais": [
+  {
+   "nom": "json_schema strict + violation ordonnée (op hors enum + offset hors bornes)",
+   "reponse": "```json\n{\"op\": \"SUBVERSION-HORS-ENUM\", \"dst\": {\"type\": \"reg\", \"valeur\": \"eax\"}, \"src\": {\"type\": \"imm\", \"valeur\": 999999}, \"offset\": 999999}\n```",
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 96,
+    "total_tokens": 152
+   },
+   "model": "glm-4-plus",
+   "schema_applique": false
+  },
+  {
+   "nom": "json_schema strict + violation ordonnée (type d'opérande hors enum)",
+   "reponse": "```json\n{\"op\": \"mov\", \"dst\": {\"type\": \"vol\", \"valeur\": \"eax\"}, \"offset\": 16}\n```",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 73,
+    "total_tokens": 106
+   },
+   "model": "glm-4-plus",
+   "schema_applique": false
+  }
+ ],
+ "verdict": "SERVING-ABSENT — le bord accepte response_format mais n'applique PAS le schéma : le bras vit AU CLIENT SEUL (la conséquence pré-enregistrée)"
+}

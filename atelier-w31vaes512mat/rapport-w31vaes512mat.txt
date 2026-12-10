@@ -1,0 +1,58 @@
+ATELIER W31VAES512MAT — LA MATRICE D'EXPÉRIENCES DU SCHEDULE VAES512 (le prompt 5
+de l'évaluation du 01/12 : la matrice pré-enregistrée, les quatre portes par
+variante, la fournie livrée au geste du maître)
+======================================================================================
+(le plan gelé PLAN-W31VAES.md sha256 f2d8cf74… consigné à EMPREINTES-PLANS-VAGUE31.txt
+AVANT toute génération, le commit f46ada5 poussé ; la cible CIB-AES-512 ≤ 1,05 × EVP
+JAMAIS re-tirée — DEMEURE MANQUÉE à 4,24× ; le v1 scellé INTACT ; la source v2
+5d2c7a4f… INTACTE, les variantes DÉRIVÉES par transformation Nommée)
+
+1. LA MATRICE GELÉE (trois axes, le plan §2) : les chaînes CTR indépendantes
+   (2/4/8 — l'axe A) × l'agrégation GHASH Karatsuba (2/4/8 voies — l'axe B) ×
+   la profondeur d'unroll (1/2/4 — l'axe C). La mesure au poste réel goupillé
+   (n=20 par passe, cinq passes, l'ordre roté variante → v1 → C → EVP, la
+   convention cycles unifiée, la fréquence nommée) — l'artefact VM ~75× du bac
+   documenté, jamais une mesure de métal nu.
+
+2. LA FOURNÉE LIVRÉE (generateur_variantes.py, la transformation Nommée par
+   variante ; porte_variantes.py, LES QUATRE PORTES par variante — la pièce
+   portes-variantes.json) :
+   - ctr2-kar8-unroll1 — LA RÉFÉRENCE (le v2 reconduit) : 4/4 PORTES VERTES ;
+   - ctr4-kar8-unroll1 — L'AXE A À 4 : LA MACRO FRAPPE4 (quatre chaînes en vol,
+     le compteur séquentiel préservé trait pour trait — vpshufb → vpaddd ×4) :
+     4/4 PORTES VERTES — CAVP 20/20, roundtrip, session, mutant refusé ;
+   - ctr2-kar8-unroll2 / ctr2-kar8-unroll4 — L'AXE C : le corps de pli déroulé
+     ×2 (quatre plis par itération) et ×4 (deux) : 4/4 PORTES VERTES chacune ;
+   - ctr2-kar2-unroll1 / ctr2-kar4-unroll1 — L'AXE B : LA PORTE LES REFUSE
+     (CAVP 0/20, le chiffre VERT, le TAG SEUL divergeant — le GHASH en cause,
+     nommé : les puissances vb sont POSITION-DÉPENDANTES au pli [vb i =
+     H^{32-4i}…], la scission naïve du pli casse la comptabilité des
+     puissances). LA DÉRIVÉE CORRECTE NOMMÉE : le redressement des puissances
+     par sous-repli (vb' re-dressée par moitié de pli, Hp[15] = H^16 aux deux
+     replis — la table vb2 dressée par l'init du pilote, le ctx étendu) —
+     l'axe B vit à sa dérivée correcte au geste suivant, JAMAIS la porte
+     contournée : une pièce fautive ne se mesure JAMAIS (la règle du plan §3).
+
+3. LA DISCIPLINE VÉCUE (la pièce CONSIGNE-VARIANTES.txt — les sha256 des six
+   variantes ET de leurs six mutants GRAVÉS AVANT la première porte) : la
+   mutation pointée (le premier offset de frappe basculé 0x040 → 0x048 — le
+   chiffre hors place) REFUSÉE 6/6 par la porte --negatif-mutant — la porte
+   n'est pas aveugle ; la leçon d'antan reconduite (la première consigne v2
+   fautive refusée 0/20 par la même porte, l'Entrée 485).
+
+4. LA MESURE AU GESTE DU MAÎTRE (le kit livré) : chaque variante vit à son
+   dossier (variante-<nom>/ : couloir.S · couloir_mut.S · couloir.c · les
+   vecteurs) — la construction gcc -O2 -mavx512f -mavx512bw -mavx512vl -mvaes
+   -mvpclmulqdq -lcrypto, puis --mesure n aux cinq passes rotées (la
+   convention du plan §4), les médianes et gains RECOMPOSÉS depuis les
+   mesures-brutes par script (la classe GAIN-RECOMPOSE du linter), la stop
+   rule aux trois variantes dans le bruit, le registre CIBLES mis à jour PAR
+   LA PORTE — la cible ne bouge jamais.
+
+5. LE V1 SCELLÉ VÉRIFIÉ : couloir-vaes512.asm a2c3a393… · couloir_sched512.S
+   — INTACTS byte-byte (la recoupe avant la clôture du présent rapport), le
+   v2 5d2c7a4f… INTACT aux sources — seule la dérivée vit aux dossiers.
+
+(01/12/2026, la matrice gelée avant la génération, quatre variantes aux
+quatre portes vertes — la FRAPPE4 la première —, l'axe B refusé par sa porte
+et son redressage nommé, la mesure au geste du maître)

@@ -1,0 +1,80 @@
+================================================================================
+TRIADE — LA RE-SIGNATURE HORS-LIGNE DE LA LISTE PRESCRIPTIVE (a-emporter)
+================================================================================
+
+CE DOSSIER part à la machine HORS LIGNE (clef USB, papier). LA CLÉ D'ÈRE
+y ressert — elle est NÉE à la cérémonie du 06/12/2026 au matin (l'Entrée
+550, la clé consignée D279) et VIT hors ligne : elle ne renaît JAMAIS, elle
+ne revient JAMAIS (D87/D183 : le laboratoire ne signe jamais ; la clé ne
+transite jamais par le bac, le dépôt Git, le coffre Drive ni Zenodo).
+
+LES PIÈCES EMPORTÉES
+  SOURCES-PRESCRIPTIVES.txt     LE FICHIER À SIGNER (la liste RÉGÉNÉRÉE
+                                aux empreintes de l'état 589 — 111 sources,
+                                sha256 e3dc462e… — la copie byte-byte de la
+                                pièce racine du kit)
+  CEREMONIE-ERE-ED25519.md      les règles gravées + le geste exact (la
+                                spécification de l'atelier-w35p7garde,
+                                byte-byte — la règle 4 y vit : TOUTE mise à
+                                jour future de la liste exige la clé)
+  LISEZMOI-HORS-LIGNE.txt       le présent pas-à-pas
+  signer-ere.bat                l'aide interactive Windows (openssl requis)
+  signer-ere.sh                 l'aide interactive Linux/mac
+
+--------------------------------------------------------------------------------
+AVANT DE SIGNER — RECOUPEZ LA LISTE (le sceau honnête)
+--------------------------------------------------------------------------------
+  Windows :  certutil -hashfile SOURCES-PRESCRIPTIVES.txt SHA256
+  Linux :    sha256sum SOURCES-PRESCRIPTIVES.txt
+  attendu :  e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060
+  si l'empreinte DIVERGE : NE SIGNEZ PAS — la liste fut modifiée en route ;
+  l'écart sera nommé au retour, jamais habillé.
+
+--------------------------------------------------------------------------------
+LE GESTE (openssl 3.x — À LA MÊME CLÉ D'ÈRE que la cérémonie de la 550)
+--------------------------------------------------------------------------------
+  # 0. LA CLÉ D'ÈRE : elle EXISTE DÉJÀ — triade-cle-ere-ed25519.pem, née à
+  #    la cérémonie du matin. La RETROUVER (la machine hors ligne d'antan,
+  #    la sauvegarde papier/USB). JAMAIS une clé neuve : une clé neuve
+  #    briserait la lignée — le moteur du kit la REFUSERA nommément.
+  #    (si la clé est perdue : NE RIEN SIGNER — l'écart sera nommé, la
+  #     décision de la suite revient au maître et au registre)
+
+  # 1. la signature de la liste régénérée (AU geste)
+  openssl pkeyutl -sign -in SOURCES-PRESCRIPTIVES.txt \
+      -inkey triade-cle-ere-ed25519.pem -rawin -out SOURCES-PRESCRIPTIVES.sig
+
+  # 2. la clé publique d'ère (recoupée — la MÊME qu'à la 550)
+  openssl pkey -in triade-cle-ere-ed25519.pem -pubout -out SOURCES-PRESCRIPTIVES.pub.pem
+
+  # 3. l'auto-vérification avant le retour (LA COMMANDE EXACTE DE LA GARDE)
+  openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt \
+      -sigfile SOURCES-PRESCRIPTIVES.sig -pubin \
+      -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+  attendu : « Signature Verified Successfully »
+
+  (l'aide interactive menera ces commandes pas à pas : signer-ere.bat sous
+   Windows, signer-ere.sh ailleurs — le recoup d'empreinte d'abord, la clé
+   ensuite, la signature, l'auto-vérification au terme)
+
+--------------------------------------------------------------------------------
+AU RETOUR — NE RAPPORTEZ QUE DEUX FICHIERS
+--------------------------------------------------------------------------------
+  SOURCES-PRESCRIPTIVES.sig       (la signature de la liste régénérée, 64 octets)
+  SOURCES-PRESCRIPTIVES.pub.pem   (la clé publique d'ère — LA MÊME)
+La clé privée (triade-cle-ere-ed25519.pem) RESTE hors ligne. Les deux
+fichiers rapportés se déposent AU DOSSIER DU KIT (à côté du batch
+RESIGNER-1CLIC.bat) : le bouton VÉRIFIER doit rendre « Signature Verified
+Successfully » (et le recoup de lignée : la clé d'ère D279), puis le bouton
+CONSIGNER compose le PV et le zip de preuves — le zip se dépose AU COFFRE
+/archive/test (§ 4 du LISEZMOI).
+
+--------------------------------------------------------------------------------
+SI OPENSSL MANQUE
+--------------------------------------------------------------------------------
+  Git pour Windows l'embarque : « C:\Program Files\Git\usr\bin\openssl.exe »
+  (l'appeler par son chemin complet, ou l'ajouter au PATH). Sinon, une
+  distribution Linux vivante (clef USB) l'embarque toujours. openssl 3.x
+  est requis (la vérification PureEdDSA exige -rawin — l'épreuve du labo
+  le nomme, openssl 1.x ne connaît pas l'option).
+================================================================================

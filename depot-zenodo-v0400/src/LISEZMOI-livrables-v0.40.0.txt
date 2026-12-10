@@ -1,0 +1,66 @@
+LISEZMOI — LES LIVRABLES DE L'ÉDITION v0.40.0 (LA VAGUE 35 LA SUITE)
+====================================================================
+(la requalification d'échelle — le prompt P1 du maître ; les verdicts neufs
+de la vague 35 ; l'ère VAES512 ZMM scellée ; 6 décembre 2026)
+
+LES SIX PIÈCES
+--------------
+1. TRIADE_manuscrit_noyau_v0.40.0.pdf — le cœur IMRAD (23 p.) : la section
+   3.8 REQUALIFIÉE (la courbe du mur à CINQ tailles aux opérandes exacts,
+   l'opérande 14,0 Gio recomposé [l'écart 14,3 d'antan nommé, D278], la
+   lecture recomposable [T ~ M^0,47, R² 0,87 — la croissance sous-linéaire à
+   rendements décroissants, non monotone au point 14,0 Gio, quasi constante
+   de 22,0 à 49,5 Gio], la frontière bornée au périmètre éprouvé).
+2. TRIADE_annexes_v0.40.0.pdf — la pièce compagne (23 p.) : la note D.11
+   (la partition valeurs/statuts) + la note D.12 NOUVELLE (la requalification
+   D278) + le changelog gelé (l'entrée v0.40.0).
+3. Protocole_TRIADE_v0.15.20_Specification.pdf — la section « Ce que change
+   la v0.15.20 » (la requalification + la classe C40), l'annexe B étendue à
+   D75–D278 (les décisions D277 et D278 portées).
+4. Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf — la référence de spécification
+   portée à v0.15.20 (aucune règle touchée, aucune cérémonie modifiée).
+5. TRIADE_preuves_et_calculs_v0.40.0.pdf — l'écart intégral depuis v0.39.0 :
+   la requalification (la table des opérandes recomposés, l'écart nommé) +
+   les verdicts neufs (CIB-ADD-STRUC TENUE 18/18 à 656 tokens médians ·
+   PIPE-MCA au métal, CIB-AES-512-INTER MANQUÉE 4,29×/4,12×, la parité FIPS
+   197 256/256 · le rejeu L3 à la sixième environment + la décomposition par
+   paires · CIB-E2E-COMPOSE TENUE 14,90 × C) + le zip 1408 + la cérémonie
+   d'ère + la participation v1.4.0.
+6. TRIADE_presentation_v0400.pdf — la présentation (la requalification, les
+   verdicts neufs, le socle demeuré, ce qui reste au maître).
+
+LES TROIS PACKS
+---------------
+- TRIADE_soumission_v0.40.0.zip — les cinq pièces au patron (le manuscrit en
+  deux fichiers, le manifeste des empreintes, le rapport de vérification).
+- TRIADE_presentation_v0400.zip — le pack-v400 entier (13 entrées).
+- TRIADE_complet_v0.40.0.zip — chaque entrée du complet v0.39.0 servie de
+  l'arbre courant ou reprise telle quelle, PLUS les ajouts de l'écart : les
+  sept ateliers de la vague 35 suite (w35p3add · w35p4vaes · w35p5murs ·
+  w35p6e2e · w35p7garde · w35p8transfer · w35p1requal), la cérémonie d'ère
+  (atelier-ceremonie-ere-v200), la présente édition (pack-v400 +
+  scripts/vague35 + scripts/spec_v200 + scripts/livre_v22), les empreintes
+  des plans VAGUE35B, le présent LISEZMOI.
+
+LA CHAÎNE (la loi tenue à chaque geste)
+---------------------------------------
+- LE DOI RÉSERVÉ AVANT COMPILATION : 10.5281/zenodo.24875436 (le brouillon
+  né du record v0.39.0) — le registre, le record et le paragraphe Data
+  availability s'accordent à la naissance.
+- LA RECOMPOSITION : chaque opérande LU des sorties brutes consignées (le
+  module partagé atelier-w35p1requal/table_operandes.py — la MÊME source de
+  vérité que le linter C40 et le générateur).
+- LA CLASSE C40 CLAIM-SCALE : le linter à 40 classes — tout qualificatif
+  d'échelle porte ses opérandes et un test de recomposition ; 35/35
+  mutations refusées nommément (les 31 d'antan + les 4 de la vague 35 la
+  suite).
+- LES PORTES : la porte des valeurs V1..V7 VERTE (507 valeurs v0.39.0 → 538
+  v0.40.0, 2 perdues [les comptes dérivés, la partition D.11], 33 nouvelles
+  toutes à leur pièce consignée) ; la porte de génération V1..V7 + L1..L40
+  VERTE.
+- L'ANCRE RFC 3161 posée sur les pièces finales (freetsa.org, vérifiée hors
+  ligne, les jetons consignés au même geste que le journal).
+- AUCUNE valeur mesurée perdue, aucune fabriquée, aucun statut habillé :
+  INCOMPLETE demeure INCOMPLETE ; une cible manquée demeure MANQUÉE
+  (CIB-AES-512-INTER 4,29×/4,12×, jamais habillée) ; la frontière demeure LE
+  RÉSULTAT, au périmètre éprouvé.

@@ -1,0 +1,133 @@
+LIVRABLES POUR ÉVALUATION — TRIADE v0.39.0 (l'édition de LA VAGUE 35 — LA
+FRONTIÈRE PUBLIÉE [la voie 3 du maître : les murs formels acceptés comme le
+résultat honnête de la campagne] + LA PARTITION VALEURS/STATUTS [le prompt 1 de
+l'évaluation vague 35 : la dérivation obligatoire des statuts depuis les
+registres], 6 décembre 2026)
+====================================================================================
+COURANTS (cette édition — LE DOI RÉSERVÉ AVANT COMPILATION : 10.5281/zenodo.24867638
+[le brouillon né du record v0.38.0 ; le paragraphe Data availability du noyau DÉRIVÉ
+du registre des dépôts À LA GÉNÉRATION — le registre, le record et le paragraphe
+s'accordent à la naissance, PLUS JAMAIS « not minted » figé])
+- TRIADE_manuscrit_noyau_v0.39.0.pdf (LE NOYAU IMRAD À LA SECTION 3.8 NOUVELLE — 22
+  pages, 229 370 o, sha256 d5454f2b327f8f8… : « The formal-walls campaign (wave 33):
+  the measured frontier of automated verification » — LA COURBE DU MUR À QUATRE
+  TAILLES [mur-L2 : 11,2 Gio → 645,686 s · 14,3 → 617,98 · 22,0 → 1 053,744 · 82,0
+  Gio → 1 745,01 s : la superlinéarité démontrée sur un ordre de grandeur de mémoire
+  (×3,7)], LES TROIS MURS À 82 Gio [mur-L1a exit 251 à 805,461 s · mur-L2 exit 251 à
+  1 745,01 s · negatif-T1 TIMEOUT 1 802,212 s — la contrainte change : le négatif
+  demeure INCOMPLETE au TEMPS], LES CINQ REJEUX [L3 VERIFIED 31,097 s (1 122 pas) ·
+  L1c 17,429 s · L2a 16,967 s · occ FALSIFIED 0,144 s · ProVerif RUN COMPLET 0,013 s
+  — les verdicts IDENTIQUES aux CINQ environnements], L'ÉCART D'ENVIRONNEMENT NOMMÉ
+  [Ubuntu 24.04.4 + Maude 3.2 au A100], LA FRONTIÈRE PUBLIÉE COMME LE RÉSULTAT [la
+  carte du tranché : L3/L1c/L2a + la composition + q2/q3 VRAIES + q1 FAUSSE au témoin
+  trivial ; la carte du mur : L1a/L2 à quatre tailles, le négatif au temps ; le choix
+  du maître parmi les trois voies nommé] ; LA PARTITION [le paragraphe Data
+  availability DÉRIVÉ de DEPOTS.jsonl à la génération ; la plage D1–D276 et les
+  comptes du journal DÉRIVÉS ET DATÉS (15 486 lignes de worklog, 5 273 de décisions) ;
+  la table des statuts à l'état dérivé de PREUVES-STATUTS.json (la ligne CF3 Tamarin à
+  la frontière, la ligne de réplication à l'état vécu du passant) ; l'abstract à la
+  frontière (240 mots, la borne C14 tenue) ; LA PORTE DES VALEURS : 479 valeurs
+  d'antan, 0 PERDUE · 0 FABRIQUÉE, les 30 valeurs nouvelles AUTHENTIFIÉES une à une à
+  leurs pièces consignées, les 2 exceptions nommées de la partition (les comptes
+  dérivés) datées et motivées]
+- TRIADE_annexes_v0.39.0.pdf (LA PIÈCE COMPAGNE — 22 pages, 169 514 o, sha256
+  bd6e4ac75d2cc2f… : A les programmes étendus · B les tables engendrées · C le journal
+  OPT « distance to the floor » · D les notes post-édition D.1–D.11 [LA NOTE D.11
+  NOUVELLE : la partition valeurs/statuts — la règle de précédence consignée, toute
+  exception datée, pièce et raison] · le changelog gelé à l'entrée v0.39.0 à sa place
+  chronologique [la convention C8])
+- Protocole_TRIADE_v0.15.19_Specification.pdf (L'ANNEXE B ÉTENDUE à la plage réelle
+  D75–D276 [les huit décisions D269–D276 portées au tableau décisionnel, la
+  couverture dite exacte], L'ORDRE DES BLOCS 1.24/1.25 RÉPARÉ [le paragraphe D275
+  suit son titre — l'artefact nommé par l'évaluation], LA SECTION de la vague 35 —
+  74 pages, 999 345 o, sha256 293f96338cdd120e…)
+- Livre_du_Coffre_TRIADE_CF1-CF3_v1.18.pdf (la référence de spécification portée à
+  v0.15.19 — 30 pages, 845 052 o, sha256 feec87367c75270… : AUCUNE règle touchée,
+  aucune cérémonie modifiée)
+- TRIADE_preuves_et_calculs_v0.39.0.pdf (RÉGÉNÉRÉE : elle lit les rapports de L'ÉCART
+  verbatim — LA VAGUE 35 : la frontière [le 4e point de la courbe, le run A100 83,5
+  Go vécu à l'Entrée 534] + la partition [« la dernière édition MINTÉE » DÉRIVÉE du
+  registre, LES TÊTES COMPACTES DU REGISTRE DES CIBLES RECOMPOSÉES de leurs lignes
+  intégrales (CIB-HARNAIS-200 « 229/235 » la mesure qui fonde TENUE · CIB-EDIT-FAISAB
+  et CIB-EDIT-AMORTI leurs mesures courantes · CIB-LOC-BUDGET son étiquette d'ère),
+  OPT-16 À TROIS LECTURES (79,5 médiane · 9/18 faisabilité · 1 896 amorti — la classe
+  C39), le test du lecteur 9/9 énuméré] ; l'ancre RFC 3161 v0.39.0 posée sur les
+  pièces finales [jeton 773336fb… consigné au même geste que le journal] — 120 326
+  o, sha256 c339e86d1000674…)
+- TRIADE_presentation_v0390.pdf (RÉGÉNÉRÉE : les diapos portant la vague 35 — la
+  frontière publiée, la partition, le socle demeuré à OPT-16 trois lectures, ce qui
+  reste [le N=2, les prompts 2–8]) — 74 957 o, sha256 c382365437166b…
+- empreintes_livrables_v0.39.0.txt (les SIX pièces) ·
+  rapport_verification_v0.39.0.txt (LA PORTE : l'éditoriale V1..V7 [V7 = LA PARTITION
+  RECOUPÉE : le paragraphe se re-dérive du registre byte-exact, les comptes se
+  recomptent des fichiers mêmes] + la génération V1..V7 + L1..L39 [C37
+  STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE] ZÉRO ROUGE, 31/31
+  mutations refusées [les 27 reconduites + les 4 de la vague 35 : le DOI muté → C37
+  refuse ; la plage D tronquée → C37 refuse ; la tête de cible mutée → C38 refuse ;
+  la médiane sans faisabilité → C39 refuse], l'éditoriale 4/4 [la manquée AES
+  retirée → PERDUE ; la valeur inventée 12.34 → FABRIQUÉE ; le DOI muté → V7 refuse ;
+  le compte dérivé retiré → V7 refuse])
+- TRIADE_soumission_v0.39.0.zip · TRIADE_presentation_v0390.zip ·
+  TRIADE_complet_v0.39.0.zip (LES TROIS PACKS : la soumission 5 ENTRÉES {le
+  LISEZMOI + le noyau + la pièce compagne + le manifeste + le rapport} ; la
+  présentation le pack-v390 entier ; le complet CHAQUE ENTRÉE du v0.38.0 SERVIE de
+  l'arbre courant + LES AJOUTS DE L'ÉCART [l'atelier-w33mursformels {le run A100 et
+  ses sorties brutes} · l'atelier-w35frontiere {les sources de l'édition, la porte,
+  les contrôles négatifs} · pack-v390 + scripts/vague35 + scripts/spec_v190 +
+  scripts/livre_v21 · EMPREINTES-PLANS-VAGUE35.txt · EVALUATION-TRIADE-vague35.md ·
+  le LISEZMOI] — les md5 au MANIFESTE-PACKS-v0.39.0.json)
+
+LA LOI TENUE
+Aucune valeur mesurée d'antan perdue ou modifiée (479/479) · les valeurs nouvelles
+(la frontière) lues des sorties brutes consignées, AUTHENTIFIÉES une à une à leurs
+pièces · aucune cible re-tirée · INCOMPLETE demeure INCOMPLETE, la frontière EST le
+résultat · les MÉTADONNÉES-STATUT dérivées des registres à la génération (la note
+D.11), JAMAIS une prose figée · le journal append-only · les éditions d'antan
+archivées, jamais réécrites · aucun secret affiché ni commis.
+
+L'ÉTAT DES PROMPTS DE LA VAGUE 35 (l'évaluation aux huit prompts — l'état 537)
+1 LA PARTITION — VÉCUE à l'édition v0.39.0 (le DOI réservé avant compilation, la
+  dérivation tenue à la naissance) ;
+2 la réplication N=2 d'une AUTRE famille ou humain — AU MAÎTRE (le protocole des
+  deux journaux à atelier-w31replication2 ; le premier réplicateur mené à son
+  terme) ;
+3 la faisabilité « ajouter » sous contrainte client — VÉCUE (l'Entrée 537,
+  atelier-w35p3add : CIB-ADD-STRUC TENUE 18/18 à 656 tokens médians — le plan gelé
+  d5a45876…, le gate SERVING-ABSENT nommé, la fidélité 10 sorties zéro
+  hors-schéma, les contrôles 7/7, la clôture recomposée) ;
+4 le couloir AES VAES512 entrelacé profond — VÉCU AU MÉTAL (l'Entrée 537,
+  atelier-w35p4vaes : PIPE-MCA le gain −11,1 %/−11,3 % au runner EPYC 9V45, la
+  parité FIPS 197 256/256 NOUVELLE, CIB-AES-512-INTER MANQUÉE à 4,29×/4,12× —
+  l'écart exact publié, le mur vaesenc STRUCTUREL) ;
+5 les kits matériels — LA DÉCOMPOSITION PAR PAIRES LIVRÉE (l'Entrée 537,
+  atelier-w35p5murs : le rejeu L3 à la sixième environment, les dix modèles
+  CF3-v3e, la consigne-maître gravée) ; les gestes au maître (fence.i sur RV64,
+  le compteur NV, le dudect n≥10 × ≥2 machines, la bascule concurrente, la 3e
+  machine Loupe, la machine 25,5 Go aux dix paires) ;
+6 le moteur natif E2E — VÉCU (l'Entrée 537, atelier-w35p6e2e : CIB-E2E-COMPOSE
+  TENUE à 14,90 × C — la composition memo v2 + cache de verdict + cristallisation
+  R6, la froide 87,5 × C publiée côte à côte, l'entrée OPT-22) ;
+7 LA GARDE DE RELEASE fail-closed (JETON-ABSENT · JETON-NON-VERIFIE ·
+  ANCRE-INCOHERENTE · LISTE-NON-SIGNEE) — MÉCANISABLE au dépôt, livré au rapport de
+  session ;
+8 les artefacts transférables — VÉCUS EN EXTRACTION (l'Entrée 537,
+  atelier-w35p8transfer : le framework terrain-evidence à la SPEC, le linter de
+  provenance autonome — la démonstration externe 6 VERT 0 ROUGE, les contrôles
+  4/4 —, le protocole RL à récompense typée ; l'entraînement au compute du
+  maître).
+
+LES AUTRES PACKS (l'état à l'Entrée 539, le 06/12 — la commande du maître « fais
+les mises à jour si nécessaire ») :
+- LA PARTICIPATION v1.4.0 — MINTÉE au record 24871564 (DOI 10.5281/zenodo.
+  24871564, concept 10.5281/zenodo.24497299) : LA MISE À JOUR NÉCESSAIRE
+  (l'INDEX-DOI de la v1.3.0 pointait v0.34.0 et le kit dev v1.4.0,
+  supersédés) — les cinq kits aux versions courantes, le kit de réplication
+  v1.0.1, LE COMPLÉMENT v0390 (les jetons RFC 3161 v0.38.0/v0.39.0, la garde
+  de release, les 95 plans prescrits), les HUIT commandes vécues ; LA
+  RELEASE PASSÉE PAR LA GARDE (le prompt 7 : le refus nommé → l'acte
+  délibéré → la garde verte → publish) ; le set v1.3.0 SUPERSÉDÉ ;
+- le corpus v2.1 (24479882), le train v1.1.0 (24701223) et le kit dev
+  v1.4.1 (24803703) : AUCUNE MISE À JOUR NÉCESSAIRE — vérifiés courants au
+  bord (les données scellées immuables ; les pièces propres inchangées ;
+  l'unique pièce divergente du kit dev demeure la dernière) ; le kit de
+  réplication v1.0.1 vit au /livrables et dans le pack de participation.

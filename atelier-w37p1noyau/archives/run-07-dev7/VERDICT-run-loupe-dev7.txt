@@ -1,0 +1,52 @@
+VERDICT DU RUN TERRAIN M10-(e) — LOUPE dev.7 : T0→T5 TOUT VERT, LA SAUVEGARDE PROUVÉE — PUIS DEUX DÉFAUTS NOMMÉS D'UN MÊME TÉMOIN ([EAX-SANS-SIGNE] AU KIT, [D54-QUATRIÈME] À LA PIÈCE)
+==================================================================================================================================================================================
+Le run du 09/11/2026 (la vague dev.7 de l'Entrée 209 — l'artefact
+dev.6, sha256 13a869a3…, la carte génération 14 ; le kit voyagé
+HORS coffre par le canal du bac à sable, le terrain l'a vécu en
+loupe-kit-7/ ; le témoin déposé DANS le dossier du kit) :
+
+  - [T0] TOUT VERT : l'empreinte ASSERTÉE (loupe.exe 127 488 o,
+    sha256 13a869a3b31b41d6… — l'artefact dev.6 AUTHENTIQUE),
+    l'image cartographiée DONT_RESOLVE, LE CADRE NÉ MIROIR, les
+    scellés constatés, l'IAT 37 feuilles — l'affichage de la
+    version portait le LITTÉRAL PÉRIMÉ « 0x00010004 » (la
+    vérification comparait bien 0x00010006 — nommé, le kit dev.8
+    le rend DYNAMIQUE {VERSION_R10}) ;
+  - [T1]→[T5] TOUT VERT : la session sur L'OMBRE, la double
+    lecture, LE PANNEAU, les lignes, la recherche — ET LA BOUCLE
+    D'ÉDITION ENTIÈRE VÉCUE : l'octet 0 mûté 0x00→0x4D SEUL, la
+    taille CONSTANTE, la marque levée, la session close — LE
+    CONTRAT PUBLIÉ DE loupe-17 [0 = OK] PROUVÉ AU TERRAIN PAR LE
+    VRAI WriteFile, L'ENTRÉE 209 ACQUITTÉE ;
+  - [T6] ÉCHEC NOMMÉ [REJET-ABSENT] : « le chemin qui ne désigne
+    rien → 0xfffffffe != -2 ABSENT » — [EAX-SANS-SIGNE] : la pièce
+    rendait ses codes d'échec par « mov eax, imm32 » (EAX seul,
+    les 32 bits hauts de RAX à zéro — mov sur registre 32 bits
+    vide le haut), le contrat c_int64 du scénario lisait le qword
+    ENTIER : la pièce disait -2, le kit entendait 4294967294 ;
+    T7/S0 jamais atteints ;
+  - LA VITRINE : les DEUX fenêtres mortes 0xC0000005
+    (-1073741819), AUCUN rapport WER — alors que l'Entrée 209
+    avait câblé le fil [r12 = GetModuleHandleW(NULL), vérifié au
+    désassemblage] et que l'autopsie labo avait tout passé —
+    [D54-QUATRIÈME] NOMMÉ PAR LE DIFFÉRENTIEL : la lignée prouvée
+    (demo.exe 0.3.0, le scellé M2 dont la fenêtre VÉCUT au même
+    terrain) termine CHAQUE plage FirstThunk par un slot NULL
+    (5/5) ; le build posait les QUATRE plages CONTIGUËS
+    [kernel32@0x2400 · user32@0x2450 · gdi32@0x24E0 ·
+    double@0x2818 — 3/4 sans séparateur] : le chargeur du terrain
+    (le CHEMIN FirstThunk, la leçon D97) marche chaque plage
+    jusqu'au premier NULL — la marche de kernel32 déborde chez les
+    noms user32, RegisterClassExW résout à NULL, ET L'ENTRÉE
+    APPELLE LE NUL — QUATRIÈME manifestation de la dérive de
+    dépôt [D54, D68, D98, et celle-ci].
+
+LA DOUBLE RETOUCHE DE L'ENTRÉE 210 : la pièce dev.7 (l'IAT
+ENTIÈRE relogée à 0x3100 — QUATRE plages SÉPARÉES PAR NULL,
+préremplies des RVA de noms, dir[12] mis à jour, les 63 sites
+repointés, les vieilles plages VIDÉES ; les 20 rendus négatifs
+étendus au 64 bits par « push imm8 ; pop rax » ; sha256
+388d4680…, TAILLE INCHANGÉE 127 488 o, R7 tenue, le qword
+version 0x00010007) ET le kit dev.8 (LE CONTRÔLE D54 au T0 — le
+scénario MARCHE lui-même les quatre plages au compte exact ;
+l'affichage de la version DYNAMIQUE).

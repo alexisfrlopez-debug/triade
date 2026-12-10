@@ -1,0 +1,93 @@
+ATELIER W30TEMPS CONSTANT — LE RAPPORT FINAL MULTI-MACHINES (l'Axe 5, la vague 30)
+================================================================================
+(les hypothèses PRÉ-ENREGISTRÉES AVANT toute donnée à PRE-ENREGISTREMENT-N200.txt ;
+les trois machines : LE BAC (VM 2 vCPU, l'empreinte empreinte-cpu-bac.txt) · LE
+RUNNER GITHUB x86-64 bare metal (AMD EPYC 9V74 80-Core, 4 cœurs, l'empreinte
+empreinte-cpu-runner-x86-64.txt, c49b59d7…) · LE RUNNER GITHUB arm64 bare metal
+(4 cœurs, l'empreinte empreinte-cpu-runner-arm64.txt, 2c200838…) — l'étiquette
+AUTOTEST-DISTANT : jamais un statut terrain du maître)
+
+1. LA BATTERIE VÉCUE AUX TROIS MACHINES (la suite EVP : sha256 · md5 · hmac ·
+   hkdf · x25519 · aes-256-gcm ; l'ordre imposé N=60 → 200 → 400, n=10 runs,
+   échantillons entrelacés, warm-up, cœur épinglé taskset, le chrono porté par
+   silicium : rdtscp au x86-64 · cntvct_el0 + isb à l'ARM64) :
+
+   - LE BAC (VM) : TOUTES les primitives SOUS LE SEUIL aux trois N — AUCUN PIC
+     N=200 ; le témoin fautif ATTRAPÉ (|t| jusqu'à 70,9) ;
+   - LE RUNNER x86-64 BARE METAL : TOUTES les primitives SOUS LE SEUIL aux
+     trois N — AUCUN PIC N=200 ; le témoin fautif NON ATTRAPÉ là (|t| < 1 —
+     la limite de conception du témoin nommée au point 4) ;
+   - LE RUNNER arm64 BARE METAL : les primitives SOUS LE SEUIL — UN SEUL signal
+     marginal : sha256 à N=400, |t|=5,29, l'IC 95 % [26,6 ; 56,7] cycles, le
+     KS D = 0,968 (la statistique D — les distributions QUASI SÉPARÉES aux
+     4 000+4 000 échantillons, la p-value 0,0 : cohérent avec |t|=5,29 et l'IC
+     [26,6 ; 56,7] — l'étiquette explicite, le correctif de l'audit du 01/12 :
+     jamais un « KS 0,968 » sans son genre) — PUBLIÉ TEL QUEL (le seuil
+     |t|>5 a parlé, le verdict DÉPENDANCE siège au tableau), ET lu au point 3.
+
+2. LE BRAS NOTATION (au bac, l'émulation exacte) : les traces d'instructions
+   BIT-IDENTIQUES entre classes de secrets aux quatre familles (SHA
+   tls13-01..04 · X25519 tls13-13/14 · AES-GCM tls13-15..19 · HKDF
+   tls13-06..08), le hash complet par run, 4/4 VERT — le temps constant
+   STRUCTUREL tenu, H3 contredit au niveau des instructions.
+
+3. LE VERDICT D'HYPOTHÈSES (rendu sur les signatures pré-enregistrées) :
+
+   **LA QUESTION PRÉ-ENREGISTRÉE — LES PICS N=200 : AUCUN N'A REPRODUIT.** Les
+   dépendances d'antan (tls13-02 |t|=12,39 · tls13-13 |t|=5,19 au poste du
+   développeur, dissipées à N=400) ne sont APPARUES NULLE PART aux trois
+   machines de la présente batterie — le protocole pré-enregistré reconduit,
+   aucune dépendance N=200 mesurée sur la suite crypto EVP aux trois siliciums.
+
+   - **H1 (bruit d'horloges virtuelle) — CORROBORÉ PAR LA COMPARAISON bac/runner
+     x86** : le bac VM montre les médianes les plus dispersées et le témoin à
+     |t| jusqu'à 70 (l'amplitude du même témoin fond au runner bare metal) ;
+     les pics d'antan, mesurés AU POSTE (une machine à histoire — le registre
+     le nommait : « machine à histoire »), portaient la même signature : des
+     |t| élevés à un N, dissipés au N suivant — l'horloge et le bruit, pas la
+     donnée. La signature H1 (pics au bac/au poste, PAS au bare metal) est la
+     forme des faits.
+   - **H2 (interruption cœur partagé) — NON SÉPARÉE DE H1** (les signatures
+     attendues étaient identiques : les pics aux seules machines partagées) :
+     la batterie ne les DISCRIMINE pas — nommé, aucune fausse discrimination.
+   - **H3 (vrai gap de dépendance) — CONTREDIT DEUX FOIS** : (i) le bras
+     notation : les traces bit-identiques (aucune branche de données au
+     niveau instructions) ; (ii) le multi-machines : aucune dépendance qui se
+     reproduise au même N sur plusieurs siliciums. LE SIGNAL marginal arm64
+     (sha256 N=400, |t|=5,29) ne porte PAS la signature H3 (un vrai gap vit à
+     tous les N et sur les machines pareilles) — MAIS IL N'EST PAS ÉCARTÉ : il
+     est publié au tableau, nommé au rapport, et la batterie suivante le
+     re-visitera (le seuil a parlé une fois, jamais deux conclusions d'un
+     seul |t| marginal : la convention exige la reproduction).
+
+4. LES LIMITES DE LA BATTERIE, NOMMÉES (jamais cachées) :
+   - LE TÉMOIN FAUTIF NON ATTRAPÉ AU RUNNER x86-64 : la faute probable est à
+     la PIÈCE, pas au juge — le témoin (la boucle à itération dépendante)
+     retourne une valeur (void)acc-ée : l'élimination de code mort à -O2 peut
+     la retirer AU RUNNER (le gcc du bord diffère du bac) — LA CORRECTION
+     NOMMÉE pour la version suivante : l'accumulation volatile + la valeur
+     consommée (le témoin doit être inéliminable, faute de quoi la batterie
+     n'a plus de témoin) ;
+   - LE BRASECRET : le bras A mesure la SUITE EVP (l'ère de référence déployée)
+     — les UNITÉS DE NOTATION scellées vivent au bras B (les traces exactes) ;
+     leur chronométrage au silicium demeure au POSTE du maître (les kits
+     dudect d'antan, la batterie CI ne les remplace pas — l'étiquette
+     AUTOTEST-DISTANT le dit) ;
+   - LA FRÉQUENCE NON GOUPILLÉE au bac et au runner partagé (le caveat
+     reconduit de W20PERF → W29VAES512) : les CYCLES seuls sont publiés, les
+     ratios jamais les valeurs absolues hors convention.
+
+5. LES PIÈCES : batterie_tc.c (le chrono porté par silicium — le correctif du
+   premier échec, rdtscp impossible à la contrainte ARM, Nommé) ·
+   lanceur-batterie.sh · stats_tc.py · trace_notation.py · les six CSV (bac +
+   runner × 2) · les empreintes CPU · le workflow triade-w30-tempsconstant.yml
+   (le run 46514105025 COMPLETED success — les artefacts rapatriés du bord
+   GitHub par l'API au jeton, LA VOIE CLI demandée par le maître).
+
+LA CLÔTURE DE L'AXE 5 : la batterie multi-machines VÉCUE (trois siliciums, le
+protocole pré-enregistré reconduit, les stats Welch/bootstrap/KS), le bras
+notation 4/4 VERT, les hypothèses tranchées sur pièces (H1 corroborée par la
+forme · H2 non séparée, nommée · H3 contredit deux fois), le signal marginal
+arm64 publié tel quel et EN ATTENTE de reproduction, les limites nommées —
+le temps constant matériel demeure CE QU'IL EST : mesuré, borné, jamais
+« prouvé » (la lecture honnête du kit d'antan reconduite).

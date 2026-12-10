@@ -1,0 +1,8 @@
+LE MANIFESTE DU KIT v103 — LA VOIE (chaque empreinte LUE de la pièce même)
+
+loupe.exe (LA PIÈCE, byte-byte du v102) : c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1
+loupe-voie.exe (LA COPIE INSTRUMENTÉE — 42 octets diffèrent, nommés au rapport) : 6c02a489c3feb9f5a1e5bef2ef47bb58bcf2302a250c99f367b3cef66ae39223
+temoin-rejeu.bin (byte-byte) : 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff
+VITRINE-REF.exe (le contrôle, byte-byte du v102) : 0ba9bee2a942b106c9178ba23ddbe1b95f85ea7f0d38680054229be7a893dc7c
+TERRAIN-P4-VOIE.bat (le pilote — ASCII, CRLF)
+LISEZMOI-TERRAIN-P4-VOIE.txt

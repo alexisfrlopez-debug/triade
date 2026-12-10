@@ -1,0 +1,14 @@
+TRIADE — LE RAPPORT DE RECOMPOSITION — la famille tierce (le filet de clôture, la dette de l'Entrée 497)
+==============================================================================
+0 · LA PIÈCE : preuves-openweights-v2-tierce-20261202T005228Z.zip — sha256 f9ba4191ee9b7c66… == le rapport-poste VERT
+1 · LE JOURNAL BRUT : 162 lignes (108 standard · 54 comprimé), graine 20261117
+   la variante standard : 2 passe(s) (54, 54 lignes) — la grille puis la jambe H7 stratifiée
+   les 36 lignes de la grille recomposées du journal (les totaux par tâche) — TOUTES IDENTIQUES
+   agregat_standard : verts=0 · n=18 · mediane_completion=1536.0 · mediane_prompt=1952.5 · amorti_par_verte=62610.0 — recomposé IDENTIQUE
+   agregat_comprime : verts=0 · n=18 · mediane_completion=1536.0 · mediane_prompt=1315.0 · amorti_par_verte=51186.0 — recomposé IDENTIQUE
+   agregat_h7 : verts=0 · n=18 — recomposé IDENTIQUE
+2 · LES JAMBES OPT-21 : 218 lignes au journal (a-standard, c-cache, sonde)
+   a-standard : 0/18 verts — zéro verte, les coûts consommés portés par la pièce tels quels
+   c-cache : 0/18 verts — zéro verte, les coûts consommés portés par la pièce tels quels
+   fisher_a_vs_c porté par la pièce : 1.0
+LE VERDICT : TOUTE VERTE, TOUT AU TOUR 1 — les agrégats portés par la pièce RECOMPOSÉS IDENTIQUES du journal brut, zéro valeur tapée

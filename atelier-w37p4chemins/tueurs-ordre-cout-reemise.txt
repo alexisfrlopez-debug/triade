@@ -1,0 +1,20 @@
+LA CAMPAGNE RE-ÉMISE SUR LA BASE CORRIGÉE — CH-10 P4 (S02, la vague 37, le 09/12/2026 au soir)
+la commande du maître : « la campagne re-émise sur la base corrigée »
+les 832 mutants, la graine 20261111, l'ordre exact consigné, LES ARMES INTACTES
+LA SEULE MUTATION : TEM la CHAÎNE (la session ouvre — la cure de l'écart)
+
+  K1 LE ROUND-TRIP    : 268 tués (d'antan 268 — identique) — 0.56 s
+  K2 LA SIGNATURE     : 321 tués (d'antan 321 — identique) — 1.48 s
+  K3 LA COMPOSITION   : 206 tués (d'antan 187 — la boucle vit enfin) — 135.8 s
+  K4 LA BATTERIE DE FAUTES :  19 tués (d'antan 35) — 68.0 s
+  K5 LES DEUX SCÉNARIOS    :   0 tué (d'antan 0)
+
+  LA CAMPAGNE RE-ÉMISE : 814/832 tués (97.8 %) — 18 vivants
+  la cascade d'antan   : 776/832 (93,3 %) — 56 vivants
+  la batterie d'antan  : 811/832 (97,5 %) — 21 vivants
+
+  LES DÉPLACEMENTS : 2 T@K3→T@K4 (les artefacts du scénario mort),
+    18 des 35 kills de la batterie d'antan AVALES au K3 par la session vivante,
+    38 V→T, 0 T→V
+  LES 21 D'ANTAN : 3 tués (3, 4, 21), 18 vivants
+  LES VIVANTS NOMMÉS : rapport-campagne-reemise.txt — la table complète : campagne-reemise.csv

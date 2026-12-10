@@ -1,0 +1,44 @@
+LE RAPPORT DE FALSIFICATION — L'AUDIT msx64 v2 SUR LES DÉFAUTS HISTORIQUES RÉINTRODUITS (P2, CH-08, la vague 37)
+==============================================================================
+La loi 8 : tout garde neuf falsifié avant d'être déclaré tenant. Les copies de laboratoire : le binaire patché (rustine keystone MÊME LONGUEUR — les adresses intactes) + la notation mutée aux mêmes lignes ; la concordance notation↔pièce demeure TENUE sur chaque copie. L'ARTEFACT SCELLÉ INTACT (le sceau-I avant/après).
+
+LA RÉFÉRENCE (loupe-10 scellée) : 91 appels, 0 défaut, 1 note de périmètre, concordance TENUE
+
+F1 — loupe-10-peinture : le garde de .peindre ôté — pile ≡ 8 au TextOutW (run 4)
+    la copie : F1-loupe.exe + loupe-10-peinture.asm · concordance TENUE
+    91 appel(s) audité(s) · 2 constat(s)
+      [loupe-10-peinture] 0x514b → TextOutW : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+      [loupe-10-peinture] 0x514b → TextOutW : ZONE-D'ACCUEIL-ABSENTE (allocation 0) — l'appelé (/homeparams) écrit SUR l'adresse de retour : la classe X7 (le ret saute) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+F2 — loupe-11-defilement : le cadre 0x38 — pile ≡ 8 aux quatre appels IAT (run 4)
+    la copie : F2-loupe.exe + loupe-11-defilement.asm · concordance TENUE
+    62 appel(s) audité(s) · 5 constat(s)
+      [loupe-11-defilement] 0x52a3 → GetScrollInfo : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+      [loupe-11-defilement] 0x52eb → bloc 0x4240 : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+      [loupe-11-defilement] 0x5357 → SetScrollInfo : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+      [loupe-11-defilement] 0x5368 → InvalidateRect : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+      [loupe-11-defilement] 0x539f → GetLastError : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+F3 — loupe-01-ouvrir : l'argument 5 (disposition=3) au home space [rsp+0x10] (run 4, loupe-01 R4)
+    la copie : F3-loupe.exe + loupe-01-ouvrir.asm · concordance TENUE
+    64 appel(s) audité(s) · 1 constat(s)
+      [loupe-01-ouvrir] 0x40d4 → CreateFileW : ARGUMENT-PILE-NON-ÉCRIT — 1/3 argument(s) 5+ sans écriture à [rsp+0x20]+ (l'argument part au hasard de la pile) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+F4 — loupe-03-fermer : l'appel CloseHandle à l'allocation zéro — l'appelé écrit sur l'adresse de retour (X7, D41)
+    la copie : F4-loupe.exe + loupe-03-fermer.asm · concordance TENUE
+    6 appel(s) audité(s) · 8 constat(s)
+      [loupe-03-fermer] 0x439d → CloseHandle : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter
+      [loupe-03-fermer] 0x439d → CloseHandle : ZONE-D'ACCUEIL-ABSENTE (allocation 0) — l'appelé (/homeparams) écrit SUR l'adresse de retour : la classe X7 (le ret saute) ← ATTRAPÉ
+      [loupe-03-fermer] 0x43a7 → GetLastError : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter
+      [loupe-03-fermer] 0x43a7 → GetLastError : ZONE-D'ACCUEIL-ABSENTE (allocation 0) — l'appelé (/homeparams) écrit SUR l'adresse de retour : la classe X7 (le ret saute) ← ATTRAPÉ
+      [loupe-03-fermer] 0x43ad → bloc 0x4040 : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter
+      [loupe-03-fermer] 0x43ad → bloc 0x4040 : ZONE-D'ACCUEIL-ABSENTE (allocation 0) — l'appelé (/homeparams) écrit SUR l'adresse de retour : la classe X7 (le ret saute) ← ATTRAPÉ
+      [loupe-03-fermer] 0x43ed → bloc 0x13c0 : ALIGNEMENT rsp≡8 (mod 16) AU CALL — le VRAI kernel32/user32 (movaps) peut fautter
+      [loupe-03-fermer] 0x43ed → bloc 0x13c0 : ZONE-D'ACCUEIL-ABSENTE (allocation 0) — l'appelé (/homeparams) écrit SUR l'adresse de retour : la classe X7 (le ret saute) ← ATTRAPÉ
+    VERDICT : ATTRAPÉ — la sonde tient
+
+==============================================================================
+LE BILAN : 4/4 défauts historiques ATTRAPÉS par la sonde ; la référence scellée demeure VERTE. LA SONDE EST FALSIFIÉE TENANTE.

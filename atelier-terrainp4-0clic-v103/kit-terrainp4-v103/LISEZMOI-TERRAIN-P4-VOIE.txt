@@ -1,0 +1,68 @@
+LISEZMOI — TERRAIN P4, LA VOIE v103 (CH-10 — P4 les chemins non exercés, la vague 37)
+====================================================================================
+
+CE QUE v102 ÉTABLIT (au poste du maître, le 10/12 à ~11:55 Paris)
+----------------------------------------------------------------
+Le contrôle VITRINE-REF vécut (l'instrument est calibré : les paramètres mêmes
+de loupe-09 vivent au poste) ; les TROIS essais de loupe.exe moururent à
++31 ms exactement, code 0, sans fenêtre à la guette de 10 ms. LE SITE est donc
+LE DÉMARRAGE DU MOTEUR à ce poste. La statique ne peut pas trancher LA VOIE :
+le code 0 = la boucle rendit la main à sa première itération — soit WM_QUIT
+déjà dans la file, soit GetMessageW rendant -1.
+
+CE QUE v103 FAIT (un geste : double-clique TERRAIN-P4-VOIE.bat)
+----------------------------------------------------------------
+loupe-voie.exe est LA COPIE INSTRUMENTÉE de loupe.exe (jamais la pièce :
+une copie de laboratoire ; la pièce byte-byte vit au kit même, sha256
+c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1).
+La copie porte DEUX patchs nommés, 42 octets en tout :
+  (1) au retour de la boucle (win-03 .fin @0x15fb) : le retour de GetMessageW
+      est conservé, GetLastError est capté au même geste — la valeur part au
+      CODE DE SORTIE du moteur ;
+  (2) au site de sortie (loupe-09 @0x5d77) : ExitProcess(eax) — le code de
+      sortie DEVIENT la voie même.
+TOUT LE RESTE EST BYTE-BYTE la pièce (42 octets différents, chacun nommé au
+rapport de l'atelier — les arbres signés intacts, la pièce JAMAIS touchée).
+
+LA TABLE DE DÉCHIFFREMENT (ce que dira le code)
+----------------------------------------------------------------
+  code 273 (0x111)    → LA VOIE = WM_QUIT DÉJÀ DANS LA FILE — quelqu'un ou
+                        quelque chose posta WM_QUIT avant la première itération.
+  code 65536 + X      → LA VOIE = GetMessageW RENDIT -1 — GetLastError = X,
+                        L'ERREUR NOMMÉE (ex. 1400 = fenêtre invalide...).
+  code 0              → la mort survint AVANT la boucle (un fait nouveau,
+                        nommé tel quel — jamais habillé).
+  code 1              → la vitrine impossible E1/E2 (MessageBox — improbable :
+                        aucune MessageBox ne vit à la guette).
+  tout autre code     → un fait nouveau, consigné tel quel.
+
+LE GESTE PAS À PAS (30 secondes)
+----------------------------------------------------------------
+1. DÉZIPPE le kit où tu veux.
+2. DOUBLE-CLIQUE TERRAIN-P4-VOIE.bat — les quatre phases courent seules :
+   [1/4] le contrôle VITRINE-REF (~2 s, se referme seul) ; [2/4..4/4] les
+   trois essais de loupe-voie.exe (le harnais / la vitrine vide / le chemin
+   absolu quoté). Le .bat ÉCRIT journal-voie-terrain-p4-v103.txt au dossier.
+3. LIS LE VERDICT imprimé (la table de déchiffrement au-dessus).
+4. DÉPOSE journal-voie-terrain-p4-v103.txt au /test du coffre Drive
+   (ou copie son contenu au chat).
+
+LES PIÈGES NOMMÉS
+----------------------------------------------------------------
+1. Si une fenêtre Loupe VIVAIT enfin : le .bat attendra ta main — fais LA
+   SÉQUENCE K6F (End → 24 clics dans l'ascenseur sous le pouce → tape 4d →
+   observe → Alt+F4, peut-être DEUX FOIS) : la pièce de terrain serait servie
+   au même geste (le v100 en portait le détail).
+2. Un verdict SURVIVANT n'est PAS une absence de corruption (la C43) — le
+   verdict de terrain demeure LE TIEN.
+3. loupe-voie.exe est un INSTRUMENT, pas une pièce : son sha256
+   (6c02a489c3feb9f5a1e5bef2ef47bb58bcf2302a250c99f367b3cef66ae39223) est
+   consigné au MANIFESTE — le moteur de l'étude demeure loupe.exe, byte-byte.
+
+OÙ VIT QUOI
+----------------------------------------------------------------
+- L'atelier au dépôt : atelier-terrainp4-0clic-v103/ (le rapport, le plan
+  gelé, la copie instrumentée, le kit déplié, le zip).
+- Le kit : TRIADE_kit_terrain_p4_voie_v103.zip au dépôt (le lien direct à la
+  consigne au maître) ; le miroir coffre /livrables au relais.
+- La consigne : C-20261210-terrain-p4-v103 à AU-MAITRE/ (les deux bords).

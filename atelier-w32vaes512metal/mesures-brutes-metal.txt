@@ -1,0 +1,314 @@
+=== LA CONSTRUCTION (08:40:57Z) ===
+CONSTRUCTION : 9/9 binaires (les pièces + les mutants)
+=== LES PORTES (08:41:03Z) ===
+{
+ "horodatage": "2026-12-02T08:41:03+00:00",
+ "pieces": {
+  "sched512v2 (le schedule v2)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "sched512v1 (le schedule v1 scellé)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "portage-c (le portage C)": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr4-kar8-unroll1": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr2-kar8-unroll2": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  },
+  "variante-ctr2-kar8-unroll4": {
+   "cavp_20_20": {
+    "code": 0,
+    "sortie": "PORTE CAVP (schedule-v2) : 20/20 verts (octet pour octet, tag compris)",
+    "verdict": "VERT"
+   },
+   "roundtrip": {
+    "code": 0,
+    "sortie": "ROUND-TRIP (schedule-v2) : chiffre→EVP déchiffré VERT · tag vérifié VERT",
+    "verdict": "VERT"
+   },
+   "session": {
+    "code": 0,
+    "sortie": "SESSION (schedule-v2) : la convention recoupée octet pour octet VERT",
+    "verdict": "VERT"
+   },
+   "mutant_refuse": {
+    "code": 0,
+    "sortie": "NÉGATIF MUTANT (schedule) : REFUSÉ au premier vecteur (VERT)",
+    "verdict": "VERT"
+   },
+   "quatre_portes": "VERTES 4/4"
+  }
+ },
+ "mutants_nommes": {
+  "couloir_sched512mut.S (v1 : la frappe 0x040 → 0x048)": "9b0f08cacb18ab89557d94244fc15d13f9b74b0dfac5a8d5faab9f7c4719db63",
+  "couloir_vaes512mut.c (C : rk[0] → rk[1])": "fce821906087a09645f1b7eaa71c799e43b69d6d9ac8db7930e93468d6dbf715"
+ }
+}
+LES PORTES : 6/6 PIÈCES AUX QUATRE PORTES VERTES — la mesure peut courir
+=================== LA SESSION A (08:41:03Z) ===================
+----- la passe 1 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1027.1 ns · contexte-posé 491.8 ns
+--- SCHED-V1 passe 1 (08:41:03Z) ---
+MESURE-SCHED par-appel 1047.1 ns · contexte-posé 521.3 ns
+--- PORTAGE-C passe 1 (08:41:03Z) ---
+MESURE-C   par-appel 859.9 ns · contexte-posé 1139.0 ns
+--- EVP passe 1 (08:41:03Z) ---
+MESURE-EVP par-appel 1239.8 ns
+MESURE-EVP contexte-posé 100.7 ns
+--- VARIANTE-CTR4 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 974.5 ns · contexte-posé 438.1 ns
+--- VARIANTE-UNROLL2 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1090.7 ns · contexte-posé 492.2 ns
+--- VARIANTE-UNROLL4 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1188.8 ns · contexte-posé 492.2 ns
+----- la passe 2 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1026.5 ns · contexte-posé 495.7 ns
+--- SCHED-V1 passe 2 (08:41:03Z) ---
+MESURE-SCHED par-appel 1056.5 ns · contexte-posé 512.2 ns
+--- PORTAGE-C passe 2 (08:41:03Z) ---
+MESURE-C   par-appel 858.9 ns · contexte-posé 409.1 ns
+--- EVP passe 2 (08:41:03Z) ---
+MESURE-EVP par-appel 648.6 ns
+MESURE-EVP contexte-posé 100.7 ns
+--- VARIANTE-CTR4 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 953.5 ns · contexte-posé 429.6 ns
+--- VARIANTE-UNROLL2 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1066.2 ns · contexte-posé 487.7 ns
+--- VARIANTE-UNROLL4 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1165.8 ns · contexte-posé 487.2 ns
+----- la passe 3 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1058.1 ns · contexte-posé 495.3 ns
+--- SCHED-V1 passe 3 (08:41:03Z) ---
+MESURE-SCHED par-appel 1040.5 ns · contexte-posé 512.7 ns
+--- PORTAGE-C passe 3 (08:41:03Z) ---
+MESURE-C   par-appel 855.4 ns · contexte-posé 406.1 ns
+--- EVP passe 3 (08:41:03Z) ---
+MESURE-EVP par-appel 657.5 ns
+MESURE-EVP contexte-posé 100.2 ns
+--- VARIANTE-CTR4 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 974.5 ns · contexte-posé 433.7 ns
+--- VARIANTE-UNROLL2 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1121.7 ns · contexte-posé 499.8 ns
+--- VARIANTE-UNROLL4 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1187.8 ns · contexte-posé 498.8 ns
+----- la passe 4 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1052.6 ns · contexte-posé 500.2 ns
+--- SCHED-V1 passe 4 (08:41:03Z) ---
+MESURE-SCHED par-appel 1101.6 ns · contexte-posé 530.7 ns
+--- PORTAGE-C passe 4 (08:41:03Z) ---
+MESURE-C   par-appel 899.4 ns · contexte-posé 425.1 ns
+--- EVP passe 4 (08:41:03Z) ---
+MESURE-EVP par-appel 669.5 ns
+MESURE-EVP contexte-posé 102.7 ns
+--- VARIANTE-CTR4 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1000.5 ns · contexte-posé 444.1 ns
+--- VARIANTE-UNROLL2 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1123.7 ns · contexte-posé 503.3 ns
+--- VARIANTE-UNROLL4 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1190.7 ns · contexte-posé 501.7 ns
+----- la passe 5 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1076.1 ns · contexte-posé 504.8 ns
+--- SCHED-V1 passe 5 (08:41:03Z) ---
+MESURE-SCHED par-appel 1119.2 ns · contexte-posé 543.9 ns
+--- PORTAGE-C passe 5 (08:41:03Z) ---
+MESURE-C   par-appel 914.9 ns · contexte-posé 432.6 ns
+--- EVP passe 5 (08:41:03Z) ---
+MESURE-EVP par-appel 929.3 ns
+MESURE-EVP contexte-posé 165.2 ns
+--- VARIANTE-CTR4 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1195.8 ns · contexte-posé 458.8 ns
+--- VARIANTE-UNROLL2 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1126.2 ns · contexte-posé 514.2 ns
+--- VARIANTE-UNROLL4 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1258.9 ns · contexte-posé 523.8 ns
+=================== LA SESSION B (08:41:03Z) ===================
+----- la passe 1 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1568.8 ns · contexte-posé 507.8 ns
+--- SCHED-V1 passe 1 (08:41:03Z) ---
+MESURE-SCHED par-appel 1087.7 ns · contexte-posé 534.4 ns
+--- PORTAGE-C passe 1 (08:41:03Z) ---
+MESURE-C   par-appel 890.4 ns · contexte-posé 424.1 ns
+--- EVP passe 1 (08:41:03Z) ---
+MESURE-EVP par-appel 659.0 ns
+MESURE-EVP contexte-posé 106.1 ns
+--- VARIANTE-CTR4 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 984.4 ns · contexte-posé 438.8 ns
+--- VARIANTE-UNROLL2 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1092.7 ns · contexte-posé 495.8 ns
+--- VARIANTE-UNROLL4 passe 1 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1164.8 ns · contexte-posé 495.3 ns
+----- la passe 2 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1032.1 ns · contexte-posé 490.8 ns
+--- SCHED-V1 passe 2 (08:41:03Z) ---
+MESURE-SCHED par-appel 1054.5 ns · contexte-posé 518.8 ns
+--- PORTAGE-C passe 2 (08:41:03Z) ---
+MESURE-C   par-appel 865.8 ns · contexte-posé 411.1 ns
+--- EVP passe 2 (08:41:03Z) ---
+MESURE-EVP par-appel 645.5 ns
+MESURE-EVP contexte-posé 100.2 ns
+--- VARIANTE-CTR4 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 961.5 ns · contexte-posé 428.1 ns
+--- VARIANTE-UNROLL2 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1072.5 ns · contexte-posé 486.2 ns
+--- VARIANTE-UNROLL4 passe 2 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1195.8 ns · contexte-posé 497.8 ns
+----- la passe 3 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1166.3 ns · contexte-posé 537.3 ns
+--- SCHED-V1 passe 3 (08:41:03Z) ---
+MESURE-SCHED par-appel 1056.1 ns · contexte-posé 517.7 ns
+--- PORTAGE-C passe 3 (08:41:03Z) ---
+MESURE-C   par-appel 867.8 ns · contexte-posé 411.6 ns
+--- EVP passe 3 (08:41:03Z) ---
+MESURE-EVP par-appel 644.5 ns
+MESURE-EVP contexte-posé 101.1 ns
+--- VARIANTE-CTR4 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 957.0 ns · contexte-posé 429.1 ns
+--- VARIANTE-UNROLL2 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1048.1 ns · contexte-posé 485.1 ns
+--- VARIANTE-UNROLL4 passe 3 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1159.7 ns · contexte-posé 496.8 ns
+----- la passe 4 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1028.5 ns · contexte-posé 484.2 ns
+--- SCHED-V1 passe 4 (08:41:03Z) ---
+MESURE-SCHED par-appel 1876.3 ns · contexte-posé 511.4 ns
+--- PORTAGE-C passe 4 (08:41:03Z) ---
+MESURE-C   par-appel 854.3 ns · contexte-posé 405.2 ns
+--- EVP passe 4 (08:41:03Z) ---
+MESURE-EVP par-appel 1642.5 ns
+MESURE-EVP contexte-posé 95.7 ns
+--- VARIANTE-CTR4 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 955.0 ns · contexte-posé 422.6 ns
+--- VARIANTE-UNROLL2 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1090.7 ns · contexte-posé 480.8 ns
+--- VARIANTE-UNROLL4 passe 4 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1186.8 ns · contexte-posé 487.2 ns
+----- la passe 5 (l'ordre roté, chaque pièce à son process frais) -----
+--- SCHED-V2 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1030.6 ns · contexte-posé 490.8 ns
+--- SCHED-V1 passe 5 (08:41:03Z) ---
+MESURE-SCHED par-appel 1048.6 ns · contexte-posé 523.8 ns
+--- PORTAGE-C passe 5 (08:41:03Z) ---
+MESURE-C   par-appel 870.9 ns · contexte-posé 412.1 ns
+--- EVP passe 5 (08:41:03Z) ---
+MESURE-EVP par-appel 654.0 ns
+MESURE-EVP contexte-posé 97.7 ns
+--- VARIANTE-CTR4 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 963.5 ns · contexte-posé 429.2 ns
+--- VARIANTE-UNROLL2 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1081.5 ns · contexte-posé 490.2 ns
+--- VARIANTE-UNROLL4 passe 5 (08:41:03Z) ---
+MESURE-SCHED-V2 par-appel 1158.7 ns · contexte-posé 486.7 ns
+=== LA CLÔTURE DE LA CAMPAGNE (2026-12-02T08:41:03Z) — AUTOTEST-DISTANT ===

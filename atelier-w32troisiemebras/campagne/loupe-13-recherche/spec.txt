@@ -1,0 +1,20 @@
+**Notes d'auteur :**
+
+1.  **Intention :** Trouver la première occurrence absolue d'un motif (1-32 octets) dans une fenêtre de données, à partir d'un index de départ, en utilisant `memcmp` pour la comparaison.
+
+2.  **Préconditions (P) & Postconditions (Q) :**
+    *   **P :** Fenêtre (rcx) ≥ rdx octets, rdx ≥ 0, motif (r8) ≥ r9 octets, 1 ≤ r9 ≤ 32, 0 ≤ départ ≤ rdx.
+    *   **Q :** Si trouvé, rax = position absolue de la première occurrence (Q4) ; si non trouvé, rax = -1 (Q2, Q3).
+
+3.  **Invariants (I) :** Algorithme pur (pas d'IAT, pas de syscalls) ; comparaison uniquement via `libc-02 (memcmp)` ; fenêtre/motif non modifiés ; complexité O(n·m) honnête ; sauvegarde des registres non volatils.
+
+4.  **Échecs (E) & Verdicts :**
+    *   **E1 :** Motif vide (r9=0) → -5 (ENTRÉE).
+    *   **E2 :** Motif trop long (r9>32) → -5 (ENTRÉE).
+    *   **E3 :** Départ hors limites (départ>rdx) → -5 (ENTRÉE).
+
+5.  **Vecteurs de test (V) :**
+    *   **V1 :** Différentiel (10k cas aléatoires) vs `bytes.find` Python.
+    *   **V2 :** Doré (cas limites : 1er/dernier octet, occurrence double).
+    *   **V3 :** Rejet (E1, E2, E3) pour vérifier les -5.
+    *   **V4 :** Falsification (retourner la 2e occurrence) pour prouver l'exactitude.

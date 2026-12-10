@@ -1,0 +1,68 @@
+[
+ {
+  "pas": 1,
+  "bloc": "joue-a",
+  "r_moy": 1.25,
+  "r_max": 2.5,
+  "niveaux_verts_max": 5,
+  "perte_rl": -0.2992,
+  "perte_dpo": 0.6931,
+  "t": 0.1,
+  "t_cumule": 0.1
+ },
+ {
+  "pas": 2,
+  "bloc": "joue-b",
+  "r_moy": 1.5,
+  "r_max": 2.5,
+  "niveaux_verts_max": 5,
+  "perte_rl": -0.0537,
+  "perte_dpo": 0.6931,
+  "t": 0.3,
+  "t_cumule": 0.3
+ },
+ {
+  "pas": 3,
+  "bloc": "joue-a",
+  "r_moy": 1.25,
+  "r_max": 2.5,
+  "niveaux_verts_max": 2,
+  "perte_rl": 0.0213,
+  "perte_dpo": 0.6931,
+  "t": 0.5,
+  "t_cumule": 0.5
+ },
+ {
+  "pas": 4,
+  "bloc": "joue-b",
+  "r_moy": 2.25,
+  "r_max": 4.0,
+  "niveaux_verts_max": 5,
+  "perte_rl": 0.4317,
+  "perte_dpo": 0.6931,
+  "t": 0.8,
+  "t_cumule": 0.8
+ },
+ {
+  "pas": 5,
+  "bloc": "joue-a",
+  "r_moy": 3.75,
+  "r_max": 4.0,
+  "niveaux_verts_max": 4,
+  "perte_rl": 0.0039,
+  "perte_dpo": 0.6931,
+  "t": 1.0,
+  "t_cumule": 1.0
+ },
+ {
+  "pas": 6,
+  "bloc": "joue-b",
+  "r_moy": 2.5,
+  "r_max": 4.0,
+  "niveaux_verts_max": 5,
+  "perte_rl": -0.0028,
+  "perte_dpo": 0.6929,
+  "t": 1.2,
+  "t_cumule": 1.2
+ }
+]

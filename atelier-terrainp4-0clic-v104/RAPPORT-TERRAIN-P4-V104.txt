@@ -1,0 +1,134 @@
+LE RAPPORT DE LA v104 — LA SONDE D'ENTRÉE : LE POINT D'ENTRÉE COURUT-IL JAMAIS ? (10/12/2026, S02)
+====================================================================================
+
+LA DONNÉE QUI COMMANDA LA v104
+----------------------------------------------------------------------------
+Le retour v103 (le maître au chat, ~15:1x Paris, la relance rectificative
+vécue) : [1/4] le contrôle VITRINE-REF refermé À LA MAIN DU MAÎTRE au code
+0 (l'attendu — la promesse « se referme seule » était la faute du pilote,
+curée à la consigne rectificative ; le geste vécut AU POSTE) ; [2/4..4/4]
+les TROIS essais loupe-voie.exe (le harnais, la vitrine vide, le chemin
+absolu) : CODE 0 CHACUN — **LA MORT AVANT LA BOUCLE**, le fait nouveau que
+la table v103 prénommait. Ni 273 (WM_QUIT déjà dans la file), ni 65536+X
+(GetMessageW rendit −1, GetLastError = X) : les DEUX hypothèses du rapport
+v102 sont mortes TOUTES DEUX — la boucle ne fut JAMAIS entrée.
+
+LA STATIQUE RELUE AU BAC tient un paradoxe nommé : WinMain relue
+instruction par instruction (l'entrée 0x5c00 → le parseur à guillemet → le
+temoin ouvert à l'interne @0x4080 → la classe posée → RegisterClassExW →
+CreateWindowExW → ShowWindow → l'appel de la boucle @0x5d72 → mov ecx,eax
+@0x5d77 → call ExitProcess @0x5d79 ; les DEUX branches d'échec → MessageBoxW
+@0x5d95 → ExitProcess(1) @0x5da0) — dans ce flux, LE CODE 0 N'EXISTE QU'AU
+RETOUR DE LA BOUCLE (le seul chemin à 0x5d79 passe par .fin, et .fin porte
+le stub v103 : 273 ou 65536+X, JAMAIS 0) ; la branche MessageBox rend 1 et
+AUCUNE boîte ne vécut à la guette d'antan. DONC la sortie 0 vint d'ailleurs
+que le flux cartographié — ET LE SUSPECT QUI RESTE EST LE PLUS PROFOND :
+**LE POINT D'ENTRÉE LUI-MÊME NE COURUT PEUT-ÊTRE JAMAIS** — la main du
+chargeur, avant la première instruction. v101 le nommait déjà : « le point
+d'entrée réel du moteur ne courut JAMAIS nulle part » ; le postulat «
+l'entrée 0x5c00 == loupe-09 WinMain » resta TOUJOURS une lecture d'entête,
+JAMAIS un fait de terrain.
+
+LES DEUX FAUTES DE CONSTRUCTION DU PILOTE v103 LUES AU RETOUR (la
+permanente : la friction vécue devient garde) :
+- LA PROMESSE FAUSSE « elle vit ~2 s puis se referme seule » — déjà curée à
+  la rectificative ; la ligne [1/4] du pilote v104 PORTE LA VÉRITÉ : la main
+  du maître referme (c'est voulu, l'étalon n'a pas de minuterie) ;
+- LE JOURNAL TRONQUÉ — le fichier consigné au chat s'arrête à « (0 attendu »
+  (huit lignes seulement, sha256 53daa2e1…) : LA PARENTHÈSE FERMANTE DANS LE
+  BLOC `(> journal ( … ))` FERMA LE BLOC au premier « ) » — les lignes
+  suivantes ne vécurent qu'à la console. LA CURE v104 : le journal s'écrit
+  LIGNE À LIGNE (>> séquentiels, AUCUN bloc parenthésé) ; la parenthèse
+  fut-elle seule fautive ou la première d'une classe, l'épreuve du retour le
+  dira.
+
+L'IDÉE DE L'INSTRUMENT (le levier minimal)
+----------------------------------------------------------------------------
+Si la mort vit AVANT la première instruction, AUCUN marqueur ne peut vivre
+dans le flux (il ne courrait pas) — la seule sonde qui discrimine est CELLE
+QUI EST LA PREMIÈRE INSTRUCTION. Le levier minimal : LA SORTIE À L'ENTRÉE
+MÊME. La copie de laboratoire (JAMAIS la pièce — les arbres signés intact)
+porte ONZE OCTETS NOMMÉS, le prologue d'antan remplacé :
+
+  LE SITE D'ANTAN (recoupé à la notation AVANT l'écriture — jamais gravé de
+  tête) : 0x5c00: 57 (push rdi) ; 56 (push rsi) ; 41 54 (push r12) ;
+  48 81 EC B0 00 00 00 (sub rsp, 0xb0) — 11 octets exactement.
+
+  LA SONDE (11 octets, la même longueur, aucun octet ajouté) :
+    mov ecx, 0x5c0        ; B9 C0 05 00 00 — LE MARQUEUR : L'ADRESSE MÊME
+                           ;   DE L'ENTRÉE (1472)
+    call [rip-0x2afb]     ; FF 15 05 D5 FF FF — kernel32!ExitProcess
+                           ;   (IAT slot 0x3110 — LE MÊME SLOT que le call
+                           ;   de sortie d'antan @0x5d79 : ff 15 91 d3 ff
+                           ;   ff, 0x5d7f − 0x2c6f = 0x3110)
+
+LA SORTIE EST À LA PREMIÈRE INSTRUCTION : aucune fenêtre ne peut vivre de
+cet instrument, aucun argument ne peut l'atteindre (le parseur vit après le
+prologue remplacé), les codes v103 (273 / 65536+X / 1) sont IMPOSSIBLES ici
+— survenus quand même, un fait nouveau nommé tel quel.
+
+LA TABLE DE DÉCHIFFREMENT (le poste lira sans interprétation) :
+  1472 (0x5c0)   → L'ENTRÉE VÉCUT — l'image démarre au poste, le canal du
+                   code de sortie tient ; la mort v103 vit alors après
+                   l'entrée, dans le pré-boucle (la mesure suivante naîtra
+                   LES PORTES NOMMÉES)
+  0              → L'ENTRÉE NE VÉCUT JAMAIS — LA MORT AVANT L'ENTRÉE : le
+                   processus vécut (le pid d'antan) mais sa première
+                   instruction ne courut jamais — LA MAIN DU CHARGEUR, pas
+                   la pièce
+  tout autre     → un fait nouveau, consigné tel quel
+
+LES ÉPREUVES DU BAC (pas de Windows au labo — la limitation reconduite, nommée)
+----------------------------------------------------------------------------
+1. LA RECOUPE DU SITE AVANT L'ÉCRITURE : les 11 octets d'antan relus au
+   kit (57 56 41 54 48 81 EC B0 00 00 00) — la pièce sha256 c1115105…
+   recoupée INTACTE avant le premier geste.
+2. LA RECOUPE DES 11 OCTETS : la copie diffère de la pièce à EXACTEMENT 11
+   octets, TOUS contenus en 0x5c00..0x5c0a (fichier 0x4e00..0x4e0a) — rien
+   d'autre ne bouge ; la copie MÊME TAILLE que la pièce (127 488 o).
+3. LE DÉSASSEMBLAGE DE LA SONDE (EPREUVE-DESASSEMBLAGE-v104.txt) : les
+   DEUX instructions décodées AU PLAN (mov ecx, 0x5c0 ; call [rip−0x2afb]) ;
+   LE SLOT RECOUPÉ au call de sortie d'antan (le même 0x3110) ;
+   ExitProcess = la 3e importée de kernel32 (GetModuleHandleW,
+   GetCommandLineW, ExitProcess — pefile et le descriptor desc[0] FT
+   0x3100 s'accordent) ; LE CODE APRÈS LA SONDE DÉCLARÉ MORT (ExitProcess
+   ne rend jamais la main — les octets 0x5c0b suivants ne sont jamais
+   atteints).
+4. LE KIT ASSEMBLÉ AU SCRIPT : loupe.exe, temoin-rejeu.bin, VITRINE-REF.exe
+   BYTE-BYTE du kit v103 (c1115105… / 125282f6… / 0ba9bee2…) ; le zip
+   TRIADE_kit_terrain_p4_entree_v104.zip (136 653 o, sha256 fc48e065…)
+   testzip SANS erreur, les 7 pièces byte-byte au dépliage ; le .bat ASCII
+   CRLF (3 621 o, sha256 705301e0…).
+5. LE PILOTE À LA GARDE DOUBLÉE : la ligne [1/4] honnête (la main du
+   maître referme) ; LE JOURNAL LIGNE À LIGNE (aucun bloc parenthésé — la
+   faute v103 tronquée curée à la construction même).
+
+LES EMPREINTES DU GESTE
+----------------------------------------------------------------------------
+- loupe-entree.exe : 127 488 o — sha256
+  546fc6812e71a30521eb03ece722efe281efa65c5b4a949c52c423a3ff8f768d
+  (11 octets diffèrent de la pièce, tous nommés ci-dessus)
+- le zip : TRIADE_kit_terrain_p4_entree_v104.zip — 136 653 o — sha256
+  fc48e065d0aef5893e5a4ad32984e084ffba9b1d58176d180b78729fa2f4809e
+- la pièce loupe.exe au kit : byte-byte c111510535767a40… (jamais touchée)
+- l'étalon VITRINE-REF.exe : byte-byte 0ba9bee2a942b106… (à perpétuité)
+
+LE PÉRIMÈTRE (ce qui ne change PAS)
+----------------------------------------------------------------------------
+- LA PIÈCE loupe.exe : JAMAIS touchée — byte-byte au kit même.
+- L'ÉTALON VITRINE-REF.exe : JAMAIS touché — byte-byte le kit v102/v103.
+- LE VERDICT DE TERRAIN : AU MAÎTRE (la C43) — l'instrument NOMME, jamais il
+  n'interprète ; un écart est un écart, jamais habillé.
+- La clôture de CH-10 : À LA COMMANDE DU MAÎTRE.
+- Le miroir coffre /livrables : attend le retour du plugin Drive (le
+  précédent v102 reconduit — le dépôt fait foi, le coffre le miroir).
+
+OÙ VIT QUOI
+----------------------------------------------------------------------------
+- L'atelier : atelier-terrainp4-0clic-v104/ (le plan gelé, le présent
+  rapport, EPREUVE-DESASSEMBLAGE-v104.txt, loupe-entree.exe, le kit déplié,
+  le zip).
+- Le retour v103 consigné : atelier-terrainp4-0clic-v103/terrain-poste-v103/
+  (le journal du maître byte-byte + le RETOUR-CONSTAT).
+- La consigne C-20261210-terrain-p4-v104 à AU-MAITRE/ (le lien direct du
+  zip, le geste de 15 secondes).

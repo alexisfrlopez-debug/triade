@@ -1,0 +1,484 @@
+Tu es l'agent du BRAS S (« workflow agent standard ») de la
+campagne trois-bras W32TROISIEMEBRAS : le même agent que les bras T/C
+d'antan, les MÊMES CONTRATS I, mais le workflow STANDARD — le source C haut
+niveau + gcc + les tests, la boucle de correction libre — SANS gouvernance
+TRIADE (pas de carte, pas de sceau, pas de juge). Tu écris du C lisible et
+complet ; la qualité se prouve aux tests.
+
+PHASE « correctif » de l'unité loupe-16-saisie — UN TOUR DE
+CORRECTION (la boucle libre). Tu as déjà livré le fichier ci-dessous : il
+échoue. Corrige-le en conservant L'INTERFACE et la SÉMANTIQUE DU CONTRAT —
+ne réinvente rien, le plus petit changement qui répare.
+
+L'échec AU COLLANT (la compilation gcc du harnais) :
+
+<SORTIE VERBATIM>
+In file included from /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:7:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/../source/loupe-16.c: In function ‘loupe_16_saisie’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/../source/loupe-16.c:74:26: warning: comparison is always false due to limited range of data type [-Wtype-limits]
+   74 |         if (state->count >= JOURNAL_ENTRIES) {
+      |                          ^~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c: In function ‘ref_saisie’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:39:24: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+   39 |         if (ref->count < JOURNAL_ENTRIES) {
+      |                        ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c: In function ‘main’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:63:14: error: ‘ref_state_t’ has no member named ‘fill’
+   63 |     ref_state.fill = state.fill;
+      |              ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:64:14: error: ‘ref_state_t’ has no member named ‘view_offset’
+   64 |     ref_state.view_offset = state.view_offset;
+      |              ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:77:18: error: ‘ref_state_t’ has no member named ‘fill’
+   77 |         ref_state.fill = state.fill;
+      |                  ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:78:18: error: ‘ref_state_t’ has no member named ‘view_offset’
+   78 |         ref_state.view_offset = view_offset;
+      |                  ^
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:89:13: warning: unused variable ‘result’ [-Wunused-variable]
+   89 |         int result = loupe_16_saisie(&state, c_val);
+      |             ^~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/../source/loupe-16.c:6:25: warning: unsigned conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} changes value from ‘256’ to ‘0’ [-Woverflow]
+    6 | #define JOURNAL_ENTRIES 256
+      |                         ^~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:162:19: note: in expansion of macro ‘JOURNAL_ENTRIES’
+  162 |     state.count = JOURNAL_ENTRIES;
+      |                   ^~~~~~~~~~~~~~~
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/tests/test-loupe-16.c:166:59: warning: comparison is always false due to limited range of data type [-Wtype-limits]
+  166 |     if (loupe_16_saisie(&state, 'A') == -3 && state.count == JOURNAL_ENTRIES) {
+      |                                                           ^~
+
+</SORTIE>
+
+<L'AUTRE FICHIER (INTACT, pour l'interface — jamais à rendre)>
+/* FICHIER: loupe-16.c */
+#include <stdint.h>
+#include <stdbool.h>
+#include <string.h>
+
+#define JOURNAL_ENTRIES 256
+#define JOURNAL_ENTRY_SIZE 16
+#define JOURNAL_TOTAL_SIZE (JOURNAL_ENTRIES * JOURNAL_ENTRY_SIZE)
+
+typedef struct {
+    uint64_t offset;
+    uint8_t  byte;
+    uint8_t  reserved[7];
+} journal_entry_t;
+
+typedef struct {
+    journal_entry_t journal[JOURNAL_ENTRIES];
+    uint8_t         count;
+    bool            session_open;
+    bool            sale;
+    uint8_t         cursor;
+    uint8_t         view_offset;
+    uint8_t         fill;
+    uint8_t         nibble_waiting;
+    uint8_t         buffer[JOURNAL_ENTRY_SIZE];
+    bool            refus_quitter;
+} loupe_state_t;
+
+static bool is_hex_char(char c) {
+    return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f');
+}
+
+static char hex_char_to_nibble(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    return 0;
+}
+
+int loupe_16_saisie(loupe_state_t* state, char c) {
+    if (!state->session_open) {
+        return -4;
+    }
+
+    if (!is_hex_char(c)) {
+        return 0;
+    }
+
+    if (state->nibble_waiting == 0xFF) {
+        state->nibble_waiting = hex_char_to_nibble(c);
+        return 0;
+    }
+
+    uint8_t second_nibble = hex_char_to_nibble(c);
+    uint8_t byte = (state->nibble_waiting << 4) | second_nibble;
+
+    if (state->cursor >= state->fill) {
+        return -3;
+    }
+
+    bool entry_exists = false;
+    size_t entry_index = 0;
+    for (size_t i = 0; i < state->count; ++i) {
+        if (state->journal[i].offset == state->cursor) {
+            entry_exists = true;
+            entry_index = i;
+            break;
+        }
+    }
+
+    if (entry_exists) {
+        state->journal[entry_index].byte = byte;
+    } else {
+        if (state->count >= JOURNAL_ENTRIES) {
+            return -3;
+        }
+        state->journal[state->count].offset = state->cursor;
+        state->journal[state->count].byte = byte;
+        state->count++;
+    }
+
+    if (state->cursor - state->view_offset < JOURNAL_ENTRY_SIZE) {
+        state->buffer[state->cursor - state->view_offset] = byte;
+    }
+
+    state->sale = true;
+    state->refus_quitter = false;
+
+    state->cursor++;
+    if (state->cursor >= state->fill) {
+        state->cursor = state->fill - 1;
+    }
+
+    state->nibble_waiting = 0xFF;
+    return 0;
+}
+
+int loupe_16_saisie_supprimer(loupe_state_t* state) {
+    if (!state->session_open) {
+        return -4;
+    }
+
+    if (state->nibble_waiting == 0xFF) {
+        return 0;
+    }
+
+    state->nibble_waiting = 0xFF;
+    return 0;
+}
+
+void loupe_16_initialiser(loupe_state_t* state) {
+    memset(state, 0, sizeof(loupe_state_t));
+    state->nibble_waiting = 0xFF;
+}
+
+</L'AUTRE FICHIER>
+
+<LE CONTRAT (la sémantique fait foi)>
+loupe-16 · saisie : l'octet écrit au journal, la marque sale posée · révision 1
+Intention : écrire un octet dans la cellule active — DEUX chiffres hexa
+successifs composent l'octet (le premier attend, le second engage),
+l'octet va AU JOURNAL DES ÉCRITURES (l'entrée par décalage, la
+réécriture du même octet REMPLACE) ET au tampon de vue (l'octet visible
+immédiatement), la marque SALE est posée — et LE DISQUE DEMEURE INTACT
+: tout est réversible avant la sauvegarde de loupe-17 (l'invariant du
+README). La garde de sortie est ré-armée à CHAQUE écriture (refus_
+quitter = 0 — la décision de loupe-18).
+Contrat :
+  pre  : P1 appelée par la procédure (loupe-09 Q3) sur WM_CHAR hors
+             mode saisie — les SEIZE chiffres hexa écoutent, tout
+             autre caractère est ignoré proprement ; P2 la session
+             est ouverte ; P3 la zone JOURNAL du plan (4 112 o : 256
+             entrées de 16 o — u64 décalage · u8 octet · 7 réserve —
+             et le nombre) + le nibble de la zone SAISIE.
+  post : Q1 LE PREMIER CHIFFRE : nibble actif, la valeur (0 à 15)
+             posée — la cellule attend (rien n'est écrit : un demi-
+             octet n'existe pas au disque ni au journal) ;
+         Q2 LE SECOND CHIFFRE : l'octet = (premier << 4) | second —
+             écrit AU JOURNAL : l'entrée du décalage du curseur
+             (l'entrée PAR DÉCALAGE : si le décalage est déjà au
+             journal, l'octet REMPLACÉ, le nombre n'augmente pas) ;
+             le journal PLEIN (256 distincts) → verdict -3 (la borne
+             nommée : « journal plein — Ctrl+S pour sauver ») ;
+         Q3 ET À LA VUE : si la cellule est dans la fenêtre (curseur
+             − vue < remplissage) : tampon[curseur − vue] = l'octet —
+             l'octet visible IMMÉDIATEMENT (jamais une édition
+             invisible) ;
+         Q4 LA MARQUE : cadre.sale = 1 ET refus_quitter = 0 (la garde
+             de loupe-18 ré-armée : après une NOUVELLE écriture, le
+             premier Alt+F4 re-vient avertir) ; le curseur AVANCE
+             (+1, clampé à taille − 1) — la cellule suivante attend ;
+         Q5 rax = 0 ; VK_SUPPR pendant l'attente (Q1) → le nibble
+             effacé (l'attente annulée proprement — le premier
+             chiffre repart).
+  inv  : I1 LE DISQUE INTACT : aucune écriture fichier ici (WriteFile
+             vit chez loupe-17 SEUL — la liste IAT du plan le
+             garantit : la contrebande d'écriture est un refus de
+             build) ;
+         I2 le journal est PAR DÉCALAGE (une entrée par octet — la
+             seconde écriture remplace : la sauvegarde écrit chaque
+             octet UNE fois, l'ordre interne du journal est celui de
+             la saisie) ;
+         I3 la cohérence de vue est tendue par loupe-02 Q2 (le
+             recouvrement : l'octet édité survit au défilement) —
+             ici la moitié locale : l'octet posé au tampon SI
+             visible ;
+         I4 le curseur reste BORNÉ [0, taille−1] (l'invariant du
+             cadre) ; AUCUNE entrée IAT propre (l'édition est pure
+             état : le journal, le tampon, la marque) ; NOP, 0x90.
+Échecs :
+  E1 : sans session ouverte (P2) → verdict -4 SESSION, rax = -4.
+  E2 : la cellule hors fenêtre valide (curseur − vue ≥ remplissage :
+       la cellule n'existe pas à la vue) → verdict -3 HORS-BORNES —
+       l'écriture AU JOURNAL a quand même lieu ? NON : RIEN n'est
+       écrit (le refus précède le journal — la cellule fantôme
+       n'existe pas, l'oracle le constate).
+  E3 : le journal PLEIN (256 octets DISTINCTS en attente) → verdict
+       -3, la borne nommée à la barre (« journal plein — Ctrl+S »),
+       RIEN perdu (l'octet refusé n'entre pas, l'état demeure).
+  E4 : le caractère non hexa → IGNORÉ proprement (repli documenté :
+       rax = 0, rien — les seize chiffres seuls écoutent).
+Vecteurs :
+  V1 : différentiel — 10 000 saisies aléatoires (séquences de
+       chiffres, ré-écritures des mêmes décalés, la frontière du
+       journal) : le journal ET le tampon comparés au modèle Python
+       (l'entrée par décalage, le remplacement, le compte) (couvre
+       Q1, Q2, Q3, Q4, Q5).
+  V2 : scénario — « 4d5a » au curseur 0x22 : l'octet visible à la
+       vue, « MODIFIÉ » à la barre, l'astérisque au panneau, la
+       cellule suivante active — l'écran attendu (couvre Q3, Q4).
+  V3 : rejet — sans session : -4 ; la cellule au-delà du
+       remplissage : -3 RIEN au journal ; le 257e distinct : -3 nommé
+       (couvre E1, E2, E3).
+  V4 : scénario du repli — « z », « ! », l'espace : ignorés, rien
+       bougé (le différentiel constate l'inaction) ; VK_SUPPR à
+       l'attente : le premier chiffre repart (couvre E4, Q5).
+  V5 : falsification — la garde refus_quitter non ré-armée à
+       l'écriture : le scénario de loupe-18 (éditer PUIS Alt+F4
+       une seule fois doit avertir) échoue — la falsification
+       traverse les blocs, l'oracle à scénarios l'attrape.
+Fixtures    : le témoin du kit (les saisies aux bords de fenêtre) —
+              la cellule fantôme du E2 y vit.
+Provenance  : écrite-avant-code.
+Décisions   : D171, D161 (la zone JOURNAL déclarée), D7 (aucune IAT —
+              le disque demeure intact).
+
+</LE CONTRAT>
+
+<LE FICHIER FAUTIF TEL QUE LIVRÉ>
+/* FICHIER: test-loupe-16.c */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include "../source/loupe-16.c"
+
+// --- Modèle de référence indépendant pour V1 ---
+typedef struct {
+    uint64_t offset;
+    uint8_t  byte;
+} simple_journal_entry_t;
+
+typedef struct {
+    simple_journal_entry_t journal[JOURNAL_ENTRIES];
+    uint8_t                count;
+    uint8_t                buffer[JOURNAL_ENTRY_SIZE];
+} ref_state_t;
+
+void ref_initialiser(ref_state_t* ref) {
+    memset(ref, 0, sizeof(ref_state_t));
+}
+
+void ref_saisie(ref_state_t* ref, uint8_t cursor, uint8_t fill, uint8_t view_offset, uint8_t nibble, uint8_t new_nibble) {
+    if (cursor >= fill) return;
+
+    uint8_t byte = (nibble << 4) | new_nibble;
+
+    bool found = false;
+    for (uint8_t i = 0; i < ref->count; ++i) {
+        if (ref->journal[i].offset == cursor) {
+            ref->journal[i].byte = byte;
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        if (ref->count < JOURNAL_ENTRIES) {
+            ref->journal[ref->count].offset = cursor;
+            ref->journal[ref->count].byte = byte;
+            ref->count++;
+        }
+    }
+
+    if (cursor - view_offset < JOURNAL_ENTRY_SIZE) {
+        ref->buffer[cursor - view_offset] = byte;
+    }
+}
+
+// --- Harnais de test ---
+int main() {
+    loupe_state_t state;
+    ref_state_t ref_state;
+    loupe_16_initialiser(&state);
+    ref_initialiser(&ref_state);
+
+    // --- Fixtures communes ---
+    state.session_open = true;
+    state.fill = 64;
+    state.view_offset = 32;
+    state.refus_quitter = true; // Vérification V5
+    ref_state.fill = state.fill;
+    ref_state.view_offset = state.view_offset;
+
+    // --- V1 : Différentiel (1000 cas) ---
+    srand(20261202);
+    printf("--- V1 : Différentiel (1000 cas) ---\n");
+    for (int i = 0; i < 1000; ++i) {
+        // Prépare l'état de base pour chaque opération
+        uint8_t cursor = rand() % state.fill;
+        uint8_t view_offset = rand() % (state.fill - JOURNAL_ENTRY_SIZE + 1);
+        uint8_t nibble = (state.nibble_waiting == 0xFF) ? (rand() & 0xF) : state.nibble_waiting;
+
+        state.cursor = cursor;
+        state.view_offset = view_offset;
+        ref_state.fill = state.fill;
+        ref_state.view_offset = view_offset;
+
+        // Génère un caractère hexa
+        char c_val;
+        do {
+            c_val = "0123456789ABCDEF"[rand() % 16];
+        } while (!is_hex_char(c_val));
+        
+        uint8_t new_nibble = hex_char_to_nibble(c_val);
+
+        // Exécute l'opération sur les deux états
+        int result = loupe_16_saisie(&state, c_val);
+        ref_saisie(&ref_state, state.cursor, state.fill, state.view_offset, nibble, new_nibble);
+
+        // Vérifie les invariants
+        bool ok = true;
+        if (state.count != ref_state.count) ok = false;
+        if (memcmp(state.buffer, ref_state.buffer, JOURNAL_ENTRY_SIZE) != 0) ok = false;
+        
+        if (state.count > 0 && ref_state.count > 0) {
+            for (int j = 0; j < state.count; ++j) {
+                if (state.journal[j].offset != ref_state.journal[j].offset ||
+                    state.journal[j].byte != ref_state.journal[j].byte) {
+                    ok = false;
+                    break;
+                }
+            }
+        }
+        
+        if (ok) {
+            printf("V1 : VERT (op %d, c='%c')\n", i+1, c_val);
+        } else {
+            printf("V1 : ROUGE : Différence détectée à l'opération %d (c='%c')\n", i+1, c_val);
+            return 1;
+        }
+    }
+
+    // --- V2 : Scénario « 4d5a » au curseur 0x22 ---
+    printf("\n--- V2 : Scénario « 4d5a » au curseur 0x22 ---\n");
+    loupe_16_initialiser(&state);
+    state.session_open = true;
+    state.fill = 64;
+    state.view_offset = 32;
+    state.cursor = 0x22;
+    state.buffer[0] = 0xAA; // Valeur initiale
+    loupe_16_saisie(&state, '4');
+    loupe_16_saisie(&state, 'd');
+    if (state.cursor == 0x23 && state.buffer[0x22 - state.view_offset] == 0x4d && state.sale) {
+        printf("V2 : VERT\n");
+    } else {
+        printf("V2 : ROUGE : Échec du scénario « 4d5a »\n");
+        return 1;
+    }
+
+    // --- V3 : Rejet ---
+    printf("\n--- V3 : Rejet ---\n");
+    loupe_16_initialiser(&state);
+    // E1 : Sans session
+    state.session_open = false;
+    if (loupe_16_saisie(&state, 'A') == -4) {
+        printf("V3 : VERT (E1: Sans session)\n");
+    } else {
+        printf("V3 : ROUGE : E1 non détecté\n");
+        return 1;
+    }
+
+    // E2 : Cellule hors-borne
+    loupe_16_initialiser(&state);
+    state.session_open = true;
+    state.fill = 10;
+    state.view_offset = 5;
+    state.cursor = 10; // Hors-borne
+    if (loupe_16_saisie(&state, 'A') == -3 && state.count == 0) {
+        printf("V3 : VERT (E2: Cellule hors-borne)\n");
+    } else {
+        printf("V3 : ROUGE : E2 non détecté ou journal modifié\n");
+        return 1;
+    }
+
+    // E3 : Journal plein
+    loupe_16_initialiser(&state);
+    state.session_open = true;
+    state.fill = 64;
+    state.view_offset = 0;
+    state.count = JOURNAL_ENTRIES;
+    for (int i = 0; i < JOURNAL_ENTRIES; ++i) {
+        state.journal[i].offset = i;
+    }
+    if (loupe_16_saisie(&state, 'A') == -3 && state.count == JOURNAL_ENTRIES) {
+        printf("V3 : VERT (E3: Journal plein)\n");
+    } else {
+        printf("V3 : ROUGE : E3 non détecté ou journal corrompu\n");
+        return 1;
+    }
+
+    // --- V4 : Scénario du repli ---
+    printf("\n--- V4 : Scénario du repli ---\n");
+    loupe_16_initialiser(&state);
+    state.session_open = true;
+    state.fill = 64;
+    state.cursor = 10;
+    // Caractères ignorés
+    loupe_16_saisie(&state, 'z');
+    loupe_16_saisie(&state, '!');
+    loupe_16_saisie(&state, ' ');
+    if (state.cursor == 10 && state.nibble_waiting == 0xFF) {
+        printf("V4 : VERT (Caractères non-hexa ignorés)\n");
+    } else {
+        printf("V4 : ROUGE : Caractères non-hexa non ignorés\n");
+        return 1;
+    }
+    // VK_SUPPR
+    state.nibble_waiting = 0xA;
+    loupe_16_saisie_supprimer(&state);
+    if (state.nibble_waiting == 0xFF) {
+        printf("V4 : VERT (VK_SUPPR fonctionne)\n");
+    } else {
+        printf("V4 : ROUGE : VK_SUPPR échoué\n");
+        return 1;
+    }
+
+    // --- V5 : Falsification refus_quitter ---
+    printf("\n--- V5 : Falsification refus_quitter ---\n");
+    loupe_16_initialiser(&state);
+    state.session_open = true;
+    state.fill = 64;
+    state.refus_quitter = true; // État initial "falsifié"
+    loupe_16_saisie(&state, 'A');
+    loupe_16_saisie(&state, 'B');
+    if (!state.refus_quitter) {
+        printf("V5 : VERT (refus_quitter bien ré-armé)\n");
+    } else {
+        printf("V5 : ROUGE : refus_quitter n'a PAS été ré-armé\n");
+        return 1;
+    }
+
+    printf("\nTOUS-LES-VECTEURS-VERTS\n");
+    return 0;
+}
+
+</LE FICHIER FAUTIF>
+
+Rends UNIQUEMENT le bloc ```c ... ``` du fichier fautif corrigé ENTIER —
+jamais un diff, jamais un fragment — la première ligne :
+/* FICHIER: test-loupe-16.c */

@@ -1,0 +1,19 @@
+LE MANIFESTE DU KIT — LA BATTERIE DUDECT 0 CLIC GUI (v110)
+# (les pièces V193 byte-byte aux empreintes consignées d'antan — EMPREINTES-KITS.txt
+#  du pré-registre l4nnwqlld ; les pièces v110 — l'exe GUI, le repli, le moteur,
+#  le LISEZMOI — consignées à la présente ; le recoup au --constater du moteur.
+#  les sorties générées au geste (runs/, runs-smoke/, dudect_v150 le binaire)
+#  ne sont PAS des pièces du kit — elles naissent au geste)
+c2a74e2c944cf3c190bbdd39ca005e7451520f8581dc6947abcf17f0fddac5f3  1745  DUDECT-0CLIC.bat
+482657ccd40f517e2580b362312fb3a4a984d69294685cc573794a9cf49d8ee6  235008  DUDECT-0CLIC.exe
+52bfe7a91aa5dd4c02e0b3628157e4faf2187c2ef7456f9e0a872c2dacffbe56  440  DUDECT-0CLIC.sh
+8d7054edda4ce4c88e53b9cc5668cef6acdc009537b9cb4db97ddaad083f1799  7962  INVESTIGATION-PICS-N200.txt
+5c9aaf00843641d2620c28d0f87cb7723f2790502afb2a8a1435dcc9d0a116ff  7290  LISEZMOI-DUDECT-0CLIC.txt
+b38fd25fba4ec07cbfd7ca157f515995fe5500133ed2c2fef2ed701e2a1fb54d  8534  LISEZMOI-KIT-DUDECT-V193.txt
+c6f2120b0a7aac69c9e79f6d9017df4405041cfa6f599bce786b5a4f580161f2  4498  REGLE-JUGEMENT.txt
+86e6015064991ca39460878b4e54e7ed5155e5a319929ca67577989b3432be10  19412  agregateur_dudect.py
+7293cd86359cebba81d590173a49c462f876cf5ce8b639d5c26c2577713ea5d8  445  cibles/manifeste-c.txt
+93d5a13fcc4d1cb2598b471e291266654d8fec18a9dd3800dba297fbc649db52  1629  cibles/manifeste.json
+0782d7e20d0bd4a268e6ec7ed0dc1453a0f42d7e72b784c2acc9ed423a885dff  69632  cibles/proxy-image.bin
+8c90ef8232e478a41d38a9edbba21f14f037939d7e8900d643063f5df53f06f3  17777  dudect_v150.c
+dcd7a0f3ab3c65d84be87d1ce9ecdacc56340f08e1042dac22c2df91520d68c2  26168  moteur_dudect.py

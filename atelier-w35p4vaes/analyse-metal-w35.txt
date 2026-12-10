@@ -1,0 +1,17 @@
+LES MÉDIANES PAR PIÈCE ET SESSION (contexte posé, ns, 4 096 o) :
+  sched512v2   A=560.3 B=553.4
+  ctr4         A=451.6 B=451.1
+  ctr4mca      A=401.6 B=400.1
+  portage-c    A=462.7 B=468.7
+  EVP          A=93.6 B=97.2
+LES RATIOS RECOMPOSÉS (chaque ratio de ses opérandes non arrondis) :
+  ctr4/EVP SA = 4.825
+  ctr4mca/EVP SA = 4.291
+  sched512v2/EVP SA = 5.986
+  LE GAIN PIPE-MCA SA : +11.1 % (451.6 → 401.6 ns)
+  ctr4/EVP SB = 4.641
+  ctr4mca/EVP SB = 4.116
+  sched512v2/EVP SB = 5.693
+  LE GAIN PIPE-MCA SB : +11.3 % (451.1 → 400.1 ns)
+CIB-AES-512-INTER (≤ 1,5 × EVP) : 4.29 × (SA) / 4.12 × (SB) — MANQUÉE (l'écart exact publié)
+CIB-AES-512 (≤ 1,05 × EVP, d'antan, jamais re-tirée) : demeure manquée

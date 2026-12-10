@@ -1,0 +1,17 @@
+LE MANIFESTE DU KIT FORMAL-WALLS v1.0.0 — chaque pièce à son sha256
+(les dix modèles byte-identiques aux scellés du dépôt ; le statut L1a/L2
+ DEMEURE INCOMPLETE — le kit livre la frontière, il ne revendique rien)
+
+9be88921079b33952c2d2b7424bcb01113d7f65b5c1aabba02b5ccdf895f8569  CF3-v3e-paire-12.spthy
+cc88f59f6876c2f70bfac101286d6d3f0edce3da35303ab7796d350f4b6c2861  CF3-v3e-paire-13.spthy
+bf74c180d7062d1fddc6b3607a519f2f55873f6bc0883526287a9ce6008f33af  CF3-v3e-paire-14.spthy
+002a8f62b406ebaf8cf7e88fb0a30471f0c965af4a0f97367151d622b2487d78  CF3-v3e-paire-15.spthy
+e6118291c9cd6a887a5c2163f2de28cd4a79e8adfce030511c3174ac8bbf55f4  CF3-v3e-paire-23.spthy
+4caec98d81df435195f0f48ed4c40b6a8a4c339beef5b880e5e3891375ec65bc  CF3-v3e-paire-24.spthy
+ec4e93983b983e3f66b821394dfb9fb2565d02ae979c62399c513af08e7efaba  CF3-v3e-paire-25.spthy
+87d8e5fb5cd64a7e2def9e1012d8fadb466dadafb9142ba27daadefe162c9d26  CF3-v3e-paire-34.spthy
+af6bca7d47dd1de3ab08e9a189c0ebd1e4042e9946bd9dc0be2a6010467561c6  CF3-v3e-paire-35.spthy
+94e7d6044ad7cf309ba83c664272629beab4dee4e9ca53c38eb1548a0d1d34f7  CF3-v3e-paire-45.spthy
+7f445c0a28ef0140985cb14105901cbdb7c57fc67ac56c31da79a2989807daa9  COURBE-FORMAL-WALLS.txt
+81e7b43fdb954f99a28cf976fe7337560be9b796fe8ec7814a52c01a95dc9513  RUNBOOK-FORMAL-WALLS.txt
+8951afd3ca834c8c4d57f8bc34a36450ba00846b647f87159f9625a92a67a995  analyseur_bootstrap_w36.py

@@ -1,0 +1,4 @@
+SHA-256 (tls13-01..04): sorties_distinctes=True trace_identique=True VERT
+X25519 (tls13-13/14): sorties_distinctes=True trace_identique=True VERT
+AES-128-GCM (tls13-15..19): sorties_distinctes=True trace_identique=True VERT
+HKDF (tls13-06..08): sorties_distinctes=True trace_identique=True VERT

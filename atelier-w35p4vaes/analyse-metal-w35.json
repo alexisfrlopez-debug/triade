@@ -1,0 +1,47 @@
+{
+ "horodatage": "2026-12-05T18:14:15+00:00",
+ "silicium": "AMD EPYC 9V45 96-Core (Zen 5, famille 26 modèle 2 — l'empreinte consignée)",
+ "mediane_par_piece": {
+  "sched512v2": {
+   "A": 560.3,
+   "B": 553.4
+  },
+  "ctr4": {
+   "A": 451.6,
+   "B": 451.1
+  },
+  "ctr4mca": {
+   "A": 401.6,
+   "B": 400.1
+  },
+  "portage-c": {
+   "A": 462.7,
+   "B": 468.7
+  },
+  "EVP": {
+   "A": 93.6,
+   "B": 97.2
+  }
+ },
+ "ratios": {
+  "ctr4/EVP SA": 4.825,
+  "ctr4mca/EVP SA": 4.291,
+  "sched512v2/EVP SA": 5.986,
+  "gain PIPE-MCA SA (%)": 11.1,
+  "ctr4/EVP SB": 4.641,
+  "ctr4mca/EVP SB": 4.116,
+  "sched512v2/EVP SB": 5.693,
+  "gain PIPE-MCA SB (%)": 11.3
+ },
+ "cible": {
+  "CIB-AES-512-INTER": {
+   "cible": "≤ 1,5 × EVP à contexte posé au métal",
+   "mesure": [
+    4.29,
+    4.12
+   ],
+   "verdict": "MANQUÉE (l'écart exact publié)"
+  },
+  "CIB-AES-512": "demeure MANQUÉE d'antan (4,92×/4,90× W32) — jamais re-tirée"
+ }
+}

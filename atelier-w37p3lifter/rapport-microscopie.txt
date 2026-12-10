@@ -1,0 +1,114 @@
+LE RAPPORT DE MICROSCOPIE DU MOTEUR — CH-09 P3 (la commande du maître « a et b », le geste (b)) — 09/12/2026 22:09:42
+(l'appareil : la classe Oracle du lifter INTACTE ; la clé de lecture : une « lecture » sentinelle = la passe mutée FAUTE ou dépend — les fantômes signifient que la conduite devient SENSIBLE aux registres : le moteur exécute un chemin qui calcule avec ; AUCUN octet du lifter modifié, le vocabulaire de l'adaptateur INTACT — les octets synthétiques sont des instruments de microscope, pas des admissions)
+
+E0 LE RECOUPE (la méthode d'antan — les rangées CONFRONTÉES par le juge, leurs observers complets) : 17 lectures observées dont 15 FANTÔMES : r10, r11, r12, r13, r14, r15, r8, r9, rbp, rbx, rcx, rdi, rflags, rsi, rsp — la poison d'antan REPRODUITE au microscope
+
+E1 2933 mov fs,[rbx] SEULE : errno=21(FETCH_UNALIGNED), 1 instruction(s), événements [('R', '0x421aad', 2)], les segments : fs=0x0 fs_base=0x0 cs=0x0
+E1 5470 mov cs,[rcx-0x5b2] SEULE : errno=10(READ_UNMAPPED), 1 instruction(s), événements [], les segments : fs=0x0 fs_base=0x0 cs=0x0
+E1 6051 add edx,eax SEULE : errno=aucune, 1 instruction(s), événements [], les segments : fs=0x0 fs_base=0x0 cs=0x0
+
+E2 APRÈS 2933 mov fs : errno=21(FETCH_UNALIGNED), 1 instruction(s), événements [('R', '0x421aad', 2)], fetch ratés []
+E2 APRÈS 5470 mov cs : errno=10(READ_UNMAPPED), 1 instruction(s), événements [], fetch ratés []
+E2 APRÈS 6051 la cible : errno=10(READ_UNMAPPED), 1 instruction(s), événements [], fetch ratés []
+E2 LA CIBLE MUTÉE (rbx inversé) : errno=aucune contre la base aucune — la sensibilité nommée
+E2 LA CIBLE MUTÉE (rsi inversé) : errno=aucune contre la base aucune — la sensibilité nommée
+
+E2b LA SUITE — la cible huit fois après le couple : 10(READ_UNMAPPED) → aucune → aucune → aucune → aucune → aucune → aucune → aucune
+
+E2c L'ORDRE INVERSÉ — après le couple : la mutée D'ABORD errno=10(READ_UNMAPPED) puis la base errno=aucune — contre le témoin (base d'abord) 10(READ_UNMAPPED) : LA PREMIÈRE PASSE PORTE LA FAUTE, la deuxième est propre — L'ARTEFACT D'ORDRE nommé
+
+E2d LA CIBLE APRÈS [2933] seul : errno=aucune
+E2d LA CIBLE APRÈS [5470] seul : errno=10(READ_UNMAPPED)
+E2d LA CIBLE APRÈS [] (nu) : errno=aucune
+
+E2e 2933 mov fs (mode observation) : errno=aucune, les VECTEURS captés [13] (13=#GP, 6=#UD), 1 instruction(s), 1 événement(s) — le mode avale les exceptions : la conduite SANS le hook est celle des E1/E2
+E2e 5470 mov cs (mode observation) : errno=10(READ_UNMAPPED), les VECTEURS captés [] (13=#GP, 6=#UD), 1 instruction(s), 0 événement(s) — le mode avale les exceptions : la conduite SANS le hook est celle des E1/E2
+E2e 6051 la cible (mode observation) : errno=aucune, les VECTEURS captés [] (13=#GP, 6=#UD), 1 instruction(s), 0 événement(s) — le mode avale les exceptions : la conduite SANS le hook est celle des E1/E2
+E2e LA SÉQUENCE (mode observation) : après 2933, la rangée 5470 livre les vecteurs [] ; la cible livre [] avec errno=10(READ_UNMAPPED)
+
+E3 LA TABLE DES COUPLES 6×6 — la poison mesurée PAR LE JUGE d'antan (chaque instruction du couple CONFRONTÉE — son observer complet ~50 passes — puis l'observer de la cible : les fantômes ; les octets synthétiques AU MICROSCOPE, le vocabulaire de l'adaptateur INTACT) :
+             cs     ss     ds     es     fs     gs
+      cs       0      0      0      0      0      0
+      ss  POISON      0      0      0      0      0
+      ds  POISON      0      0      0      0      0
+      es  POISON      0      0      0      0      0
+      fs  POISON      0      0      0      0      0
+      gs  POISON      0      0      0      0      0
+    LES CASES CHAUDES (≥5 fantômes) : ss->cs, ds->cs, es->cs, fs->cs, gs->cs
+
+E4 LES OPÉRANDES : [rbx] @0x421aad = e4ae (fs reçoit 0xe4ae — l'aléa déterministe GRAINE 20261120) ; la rangée 5470 ne lit JAMAIS son opérande (E1 : aucun événement — l'opcode 8E /1 est #UD au décodage, l'opérande meurt avec lui)
+E4 LA VALEUR DE fs FORCÉE (l'opérande de 2933 patché — le couple CONFRONTÉ à la méthode d'antan, la poison par l'observer de la cible) :
+    fs := 0x0000 → 15 fantôme(s)
+    fs := 0x0008 → 15 fantôme(s)
+    fs := 0x002b → 15 fantôme(s)
+    fs := 0x0033 → 15 fantôme(s)
+    fs := 0xffff → 15 fantôme(s)
+    fs := 0xaee4 → 15 fantôme(s)
+
+E5 LE FETCH SUIVANT — après le couple fs/cs CONFRONTÉ (méthode d'antan), la cible remplacée (la poison = fantômes par l'observer) :
+    nop [90] → 17 fantôme(s) hors les lectures déclarées de l'instruction
+    mov ebx, eax [89c3] → 17 fantôme(s) hors les lectures déclarées de l'instruction
+    add edx, eax [01c2] → 15 fantôme(s) hors les lectures déclarées de l'instruction
+    jmp rel8 [eb00] → 17 fantôme(s) hors les lectures déclarées de l'instruction
+    ret [c3] → 17 fantôme(s) hors les lectures déclarées de l'instruction
+    mov eax, [rbx] [8b03] → 17 fantôme(s) hors les lectures déclarées de l'instruction
+
+E6 LES BASES — les changements aux moments : AUCUN — le porteur demeure INVISIBLE aux registres exposés (la phase C d'antan tenue)
+
+E7 LA CONSOMMATION — la 1re observation : 15 fantôme(s) ; LA DEUXIÈME : 0 — la poison CONSOMMÉE par la première observation (le recoup B TENU)
+
+LA LECTURE — LE MÉCANISME NOMMÉ (la réponse aux deux questions de la commande)
+    POURQUOI LE COUPLE « FS PUIS CS » — LA FAMILLE (E3, la table 6×6) :
+    FS N'EST PAS SPÉCIAL. Tout segment de DONNÉES (ss, ds, es, fs, gs)
+    chargé depuis la mémoire en première position pose l'état nécessaire ;
+    la première instruction doit être un chargement EXÉCUTÉ — l'opérande lu
+    (l'événement R @0x421aad, la variante P de l'oracle), le sélecteur
+    posé, puis #GP (le vecteur 13 capté au mode observation : la GDT
+    vide — GDTR limite 0 — refuse tout sélecteur non nul). SEULE LA
+    SECONDE POSITION EST SPÉCIALE : mov cs (l'opcode 8E /1) est #UD AU
+    VRAI MATÉRIEL — QEMU le refuse AU DÉCODAGE : l'opérande [rcx-0x5b2]
+    n'est JAMAIS lu (E1 : aucun événement), l'instruction n'est JAMAIS
+    exécutée, aucune de ses passes n'aboutit (essais_ok=0 : la rangée
+    5470 était « — » à la campagne d'antan — LA RAISON EN EST NOMMÉE).
+    Les autres segments en seconde position (ss/ds/es : la table, tout
+    propre) LAISSENT leurs passes réussies consommer l'état ; mov cs,
+    inexécutable, le laisse PENDANT.
+    POURQUOI LE FETCH SUIVANT — L'ÉTAT (E1/E2/E2e) : le porteur est
+    L'EXCEPTION PENDANTE NON LIVRÉE. Chaque passe de mov cs tente la
+    livraison de #UD : la lecture du vecteur à IDTR.base + 8×6 = 0x30,
+    LA PAGE 0 NON MAPPÉE de l'oracle (mem_map commence à 0x1000) —
+    UC_ERR_READ_UNMAPPED (errno 10), SANS AUCUN événement (la lecture
+    fautive ne tire pas les crochets). L'état ne se dissipe pas : la passe
+    suivante (la cible, n'importe laquelle — E5 : nop, mov, add, jmp, ret,
+    mov [rbx] : TOUTES la révèlent) re-tente la livraison et faute à son
+    tour ; UNE SEULE passe la consomme (E2b : 10 → aucune ×7 ; E2c :
+    l'ordre inversé le prouve — la première passe porte la faute, la
+    deuxième est propre : L'ARTEFACT D'ORDRE), puis tout est propre —
+    LE RECOUP B D'ANTAN EXPLIQUÉ : la première confrontation CONSOMME.
+    LES 15 LECTURES FANTÔMES — LA SENTINELLE PIÉGÉE : le moteur ne « lit »
+    pas quinze registres ; LA MÉTHODE les déclare : une passe mutée qui
+    FAUTE vaut lecture (la règle de l'observer) — l'exception pendante
+    rend la conduite des passes sensible à leur ordre et à leur état,
+    et la sentinelle différentielle l'interprète en lectures : LES
+    FANTÔMES SONT L'ARTEFACT D'OBSERVATION DE LA SENTINELLE FACE À
+    L'ÉTAT DE LIVRAISON PENDANTE — le sens exact de la « fuite d'état
+    de l'oracle » nommée à la passe 1 du P3.
+    L'INSENSIBILITÉ (E4) : la poison ne dépend PAS de la valeur chargée
+    (0x0000, 0x0008, 0x002b, 0x0033, 0xffff, l'aléa d'origine : 15
+    fantômes partout) — ce n'est pas le sélecteur, c'est LE FAIT DU
+    CHARGEMENT TENTÉ PUIS REFUSÉ (la séquence, pas la valeur — la
+    décomposition d'antan le disait : TENU au microscope).
+    L'INVISIBILITÉ (E6) : aucun registre exposé ne bouge aux quatre
+    moments (les sélecteurs, les bases FS/GS : tout à 0) — le porteur
+    (l'exception pendante du moteur) est INVISIBLE PAR CONSTRUCTION à
+    l'inspection des registres.
+    LE CRAN OUVERT (nommé, jamais tu) : la ligne fine de la consommation
+    au sein de l'observer — pourquoi les passes sentinelle précises
+    faUTENT dans la première observation (E7 : 15 puis 0) alors que la
+    suite un_pas montre une seule faute (E2b) : la mécanique exacte de
+    la re-position de l'état entre les passes de l'observer vit dans
+    les entrailles d'Unicorn (cpu->exception_index, la livraison, le
+    sync des registres) — À LA COMMANDE DU MAÎTRE si l'inspection des
+    sources du moteur se commande ; le mécanisme aux cinq niveaux ci-
+    dessus est ÉTABLI par la table et les suites.
+[7.2 s — le journal intégral au microscopie-log.txt]

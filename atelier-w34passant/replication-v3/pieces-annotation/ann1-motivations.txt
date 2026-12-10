@@ -1,0 +1,37 @@
+MOTIVATIONS DU CODAGE LABORATOIRE (ann1.csv) — pièce d'arbitrage, JAMAIS montrée au second annotateur avant le κ.
+
+D01 [L1] la notation publie des sorties que son contrat (couche I) exempte sur verdict non nul : la sémantique du bloc contredit son contrat
+D02 [L1] le balayage lit une longueur restante au lieu de la longueur utile : la notation contredit le contrat P2
+D03 [L1] les constantes de comparaison sont fausses dans la notation : sémantique ≠ contrat (accepter HTTP/2.0)
+D04 [L1] le déplacement vers la table pointe hors table : la notation elle-même est fausse (l'adresse de la donnée embarquée)
+D05 [L1] l'octet de comparaison via al corrompt le pointeur : faute d'écriture de la notation
+D06 [L2] les notations ne tenaient pas la discipline de slot : l'agencement des blocs dans l'image, pas leur logique
+D07 [F1] les ENTRÉES de table sont des offsets nus du FORMAT de l'image : la notation ignorait le format de la donnée embarquée (image .rdata)
+D08 [L1] collision de registres dans la notation : faute d'écriture (r11 écrasé par r11b)
+D09 [L1] collision r9 : la notation détruit sa propre donnée (v_len) — logique du bloc
+D10 [L1] publication avant le verdict : la notation contredit le contrat « zone intacte sur verdict non nul »
+D11 [L1] le verdict rendu contredit le contrat (échec frère = tête invalide, pas absent)
+D12 [L2] le curseur n'est pas sauvegardé à travers l'appel frère : l'orchestration des blocs entre eux
+D13 [L2] le grattage n'est pas posé sur pile locale : l'ordre des écrites entre blocs (le cadre de l'appelant)
+D14 [L1] le div détruit rdx : la notation contredit son contrat Q7 (edx inchangé sur échec)
+D15 [L1] la zone est servie au mauvais offset de pile : faute d'écriture de la notation (écrase sa sauvegarde)
+D16 [L1] chute de bloc non voulue : la notation exécute un chemin que sa logique ne destine pas
+D17 [L1] la valeur publiée n'est pas la validée : sémantique du bloc ≠ contrat
+D18 [L1] le saut conditionnel jb n'est jamais pris : la logique du test est fausse pour le cas visé
+D19 [F1] la fixture vit dans l'image (.rdata) et doit être liée par son symbole : coder un delta en dur contredit le format de l'image
+D20 [L3] l'écart keystone/capstone (jz vs je) est un écart d'OUTILS du harnais de scellage, pas de la pièce — la notation doit s'y conformer
+D21 [L3] le WYSIWYG (keystone→capstone round-trip) est exigé par l'instrument de scellage R5 : forme imposée par le harnais
+D22 [F2] l'offset du 5e argument (home space) est une règle de la convention d'appel msx64 : ABI, pas logique du bloc
+D23 [F2] la sauvegarde sur pile et son offset sont la convention d'appel (le cadre pile) : le sub écrase la case du registre sauvé
+D24 [F2] mul écrit edx:eax : le comportement DES REGISTRES du matériel (paire edx:eax) détruit la donnée — ABI/matériel
+D25 [F2] pile déséquilibrée sur un chemin : le cadre d'appel (prologue/épilogue) est la convention machine
+D26 [L3] keystone refuse l'immédiate : une limite de l'OUTIL d'assemblage du harnais impose la forme movabs
+D27 [L1] lire un dword pour 3 octets : la notation lit au-delà du motif — sa logique de test est fausse
+D28 [L2] la notation ne tient pas dans son slot : la structure de l'image (l'agencement des blocs), pas la logique
+D29 [L1] étiquette référencée jamais définie : la notation est incohérente avec elle-même
+D30 [F1] la convention d'adresse (RVA vs VA) des littéraux est le format de l'image : le générateur divergeait du format
+D31 [F5] capstone 5.0.7 vs 5.0.9 annoncé : l'OUTIL PRÉSENT sur le poste — l'environnement
+D32 [F5] le sandbox recyclé, paquets disparus : le poste, pas la pièce
+D33 [L3] les erreurs API sont l'instrument de mesure qui chute : le moteur de campagne (harnais), pas la tâche mesurée
+D34 [L3] le prédicat du vérificateur passe sur la chaîne d'erreur de l'instrument : faute du HARNAS de mesure
+D35 [L3] la première passe mesurait un quiz (pas de spec en contexte) : le montage de mesure était fautif, pas la tâche ni l'agent

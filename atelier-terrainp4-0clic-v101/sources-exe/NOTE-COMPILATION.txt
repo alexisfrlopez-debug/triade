@@ -1,0 +1,54 @@
+LA COMPILATION EXACTE DU PILOTE TERRAIN P4 0 CLIC (v101)
+=========================================================
+
+LE BAC (le 10/12/2026, la reprise de S02) : zig 0.17.1 (le paquet pip
+« ziglang », la voie du v100), la cible Windows, LE SUBSYSTEM GUI (jamais
+console) — la recette du v100 reconduite à l'octet près :
+
+  pip install ziglang
+  python3 -m ziglang cc -target x86_64-windows-gnu -O2 \
+      -Wl,--subsystem,windows -lgdi32 -luser32 \
+      -o TERRAIN-P4-0CLIC.exe TERRAIN-P4-0CLIC.c terrain_core.c
+
+  cc -O2 -Wall -Wextra -o bac_test_core bac_test_core.c terrain_core.c
+  ./bac_test_core                       # LE CŒUR RÉÉPROUVÉ AU BAC (Linux)
+
+  python3 garde_createprocess.py TERRAIN-P4-0CLIC.c   # LA GARDE : VERT
+
+LE PRODUIT (recoupé au bac par « file » — PE32+ GUI, la fenêtre, PAS la
+console) :
+
+  TERRAIN-P4-0CLIC.exe   PE32+ executable for MS Windows 6.00 (GUI),
+                         x86-64, 7 sections, 248 832 octets — sha256
+                         503363ef8b8720cd38b08db7a3284cd6e6961e03f978f409
+                         34b88f3ec66b53a1
+
+LA CURE v101 (la cause nommée au plan et au rapport) : la ligne de
+commande de CreateProcessW vit désormais dans un TAMON INSCRIPTIBLE
+(wchar_t ligne_lancement[64] — le v100 lui tendait un littéral en lecture
+seule, l'UB documenté, et mourut à son premier geste au poste du maître) ;
+le pid du moteur consigné au journal dès le lancement ; le verdict [6/6]
+écrit dans TOUS les chemins.
+
+LE CŒUR PORTABLE (terrain_core.c — AUCUNE dépendance Windows, INCHANGÉ)
+rééprouvé au bac à la cible Linux (bac_test_core.c) :
+
+  [VERT] sha256(vide)     e3b0c442…7852b855      (le vecteur canonique)
+  [VERT] sha256(abc)      ba7816bf…f20015ad      (le vecteur canonique)
+  [VERT] sha256(448 bits) 248d6a61…19db06c1      (le vecteur canonique)
+  [VERT] le témoin de la formule scellée : 125282f6…68ed0ff (2 000 octets,
+         (i*7+3)%256 — recoupé IDENTIQUE à la génération Python du dépôt)
+  [VERT] crc32("123456789") = cbf43926            (la valeur de contrôle IEEE)
+  [VERT] l'assembleur zip : 3 pièces assemblées, « unzip -t » SANS erreur,
+         les octets extraits recoupés IDENTIQUES (le témoin ET le motif)
+
+LA GARDE (garde_createprocess.py — la PERMANENTE : la friction vécue
+devient garde) : le v100 ROUGE (littéral attrapé ligne 326), le v101 VERT,
+le patron TRIADE-0CLIC-GUI.c et ses trois kits VERT (garde-sortie.txt).
+
+LA LIMITATION NOMMÉE (reconduite, la cause du v100 close) : pas de Windows
+au bac — le v101 ne court toujours pas ici. La logique est celle de la
+séquence K6F du harnais (les MÊMES messages, la MÊME géométrie), LE .BAT
+ET LES MAINS DU MAÎTRE DEMEURENT LE REPLI (valable au poste dès
+maintenant). L'exe attend son premier geste au poste du maître — mais le
+défaut précis qui tua le v100 est nommé, corrigé, gardé.

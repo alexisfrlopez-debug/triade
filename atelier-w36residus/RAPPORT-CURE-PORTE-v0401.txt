@@ -1,0 +1,114 @@
+==============================================================================
+LE RAPPORT DE LA CURE DE LA PORTE DES VALEURS v0.40.1 — CH-13, S04
+le 10/12/2026 — la cure des DEUX résidus de porte nommés à l'évaluation
+externe de la v0.40.1 (l'Entrée 582, la consigne C-20261210-evaluation-
+v0401 à AU-MAITRE/) — le porte_valeurs_v0401.py d'antan DEMEURE lisible
+à côté (l'histoire) ; la cure vit à porte_valeurs_v0401_v2.py.
+==============================================================================
+
+1. LA DONNÉE (l'évaluation externe — le partage Qwen au lien du maître)
+------------------------------------------------------------------------------
+Une analyse critique indépendante de l'enregistrement Zenodo 25039970 :
+deux incohérences alléguées, vérifiées aux pièces par S03 (l'Entrée 582) —
+le D278 tenu (la trace de l'erratum documenté : la v0.40.1 EST la
+forensique recomposante, l'append-only ne réécrit jamais) ; LA PORTE DES
+VALEURS : DEUX RÉSIDUS RÉELS — (a) la note de passage des comptes
+538↔639 absente du rapport publié ; (b) LA FAUTE CACHÉE : le rejeu
+de la passe VERT (exit 0) contre le compte « authentifiées : 17 » sur 18,
+le refus VALEUR-FABRIQUÉE non implémenté au __main__ — le VERT final
+imprimé INCONDITIONNELLEMENT, le rapport publié porte DEUX PHRASES
+CONTRADICTOIRES. La gravité nommée : 15.848 est un COMPTE DE LIGNES,
+jamais une valeur mesurée — la faute est à la porte.
+
+2. LA FAUTE DÉMONTRÉE AU REJEU (le témoignage à neuf — la porte d'antan
+   TELLE QUELLE, rejouée à l'instant par le présent script)
+------------------------------------------------------------------------------
+   les valeurs nouvelles : 18 — authentifiées : 17
+   + 15.848       ← —
+   [VERT] ZÉRO FABRICATION — toute valeur nouvelle est authentifiée à sa pièce consignée (la liste blanche relit chaque source)
+   l'exit code du rejeu : 0 — LE VERT TOMBE CONTRE UNE VALEUR NON
+   CLASSÉE : la partie (b) détectait les fabrications (le compte 17/18)
+   mais NE LES REFUSAIT JAMAIS — `refus` n'était rempli que des
+   VALEUR-PERDUE, le sys.exit(0) tombait inconditionnel : LA FAUTE au
+   __main__, à la ligne du verdict — lue au code même, démontrée au rejeu.
+
+3. LA CURE (porte_valeurs_v0401_v2.py — trois gestes)
+------------------------------------------------------------------------------
+   (1) LE REFUS VALEUR-FABRIQUÉE IMPLÉMENTÉ : toute valeur nouvelle ni
+       authentifiée à sa pièce consignée, ni classée (métadonnée dérivée /
+       éditoriale) → REFUS + exit 2 — le VERT ne tombe PLUS JAMAIS sur une
+       fabrication ;
+   (2) « 15.848 » CLASSÉE à MÉTA_DÉRIVÉES : le compte de lignes du worklog
+       au manuscrit (« its 15,848-line companion task log ») — l'instantané
+       daté D.11 : le worklog avança de 15 826 à 15 848 entre les deux
+       éditions, le compte se re-dérive, JAMAIS une valeur mesurée ;
+   (3) LA NOTE DE PASSAGE PORTÉE (le résidu a) : la porte REJOUE la
+       méthode d'antan à chaque passage et imprime la recomposition des
+       comptes 538 ↔ 639 — le lecteur externe peut comparer.
+
+   les valeurs nouvelles : 17 — authentifiées : 16 · éditoriales : 1 (MÉTA_SECTIONS) · métadonnées dérivées neuves exclues d'avance : 1 (15.848 — le compte de lignes du worklog au manuscrit, l'instantané daté D.11, le worklog avança de 15 826 à 15 848 entre les éditions)
+   les comptes SÉPARÉS : authentifiées / éditoriales (MÉTA_SECTIONS) / la
+   métadonnée dérivée neuve EXCLUE D'AVANCE ET NOMMÉE — jamais un compte
+   ambigu comme le « authentifiées : 17 » d'antan (qui mêlait l'éditoriale).
+
+4. LES ÉPREUVES (epreuve_cure_porte.py — rejouées à l'instant)
+------------------------------------------------------------------------------
+   [VERT] ÉPREUVE 1 — la v2 saine : exit 0, le VERT honnête (17 nouvelles classées, 15.848 exclue et nommée, la note de passage rejouée)
+   [VERT] MUTATION A — la classification de 15.848 ôtée : exit 2 — LA FAUTE D'ANTAN ATTRAPÉE : le refus VALEUR-FABRIQUÉE vit et attrape
+   [VERT] MUTATION B — l'authentification de 0.7971 ôtée : exit 2 — toute déclassification d'une valeur mesurée = le refus
+   ==============================================================================
+   LES ÉPREUVES : 3/3 — LA CURE ÉPROUVÉE : le VERT honnête, les deux mutations attrapées (le refus VALEUR-FABRIQUÉE vit — la faute d'antan ne revit plus)
+
+5. LA NOTE DE PASSAGE (le résidu a — LA RECOMPOSITION REJOUÉE aux pièces)
+------------------------------------------------------------------------------
+   LA NOTE DE PASSAGE (le résidu a de l'évaluation — la recomposition rejouée) :
+   le « 538 » du rapport v0.40.0 = LA MÉTHODE D'ANTAN (noyau ∪ annexes,
+   quatre genres n/f/c/r, le nettoyage d'antan) rejouée : 538 — REPRODUIT
+   la méthode NEUVE sur le même noyau ∪ annexes : 464 (la tokenisation unifiée au séparateur, les exclusions d'avance)
+   la méthode NEUVE aux SIX pièces : 639 (+175 valeurs portées par les quatre pièces supplémentaires — spécification, livre, preuves, présentation)
+   le « 639 » imprimé par la présente porte : REPRODUIT
+   les deux comptes NE SONT PAS COMPARABLES à la même méthode : le lecteur
+   qui compare les deux rapports lit la note ci-dessus — jamais un écart muet.
+   LES TROIS EFFETS NOMMÉS (chaque compte REPRODUIT au rejeu) :
+   — LA TOKENISATION : l'antan comptait QUATRE genres (n/f/c/r — « 15,554 »
+      (n) et « 15.554 » (f/c) étaient DEUX valeurs distinctes) ; la neuve
+      UNIFIE le séparateur (« 480,787 » = « 480.787 », LE même nombre) et
+      JOINT les milliers (« 1 242,333 » → « 1242.333 ») ;
+   — LES EXCLUSIONS : l'antan ne savait pas exclure les comptes dérivés
+      d'avance (sa partition les nommait aux perdues) ; la neuve les exclut
+      d'avance (MÉTA_DÉRIVÉES) — sur le même corpus noyau ∪ annexes :
+      538 (antan) → 464 (neuve) ;
+   — LE CORPUS : l'antan ne lisait QUE noyau ∪ annexes (2 pièces) ; la
+      neuve lit les SIX pièces — les quatre supplémentaires (spécification,
+      livre, preuves, présentation) portent +175 valeurs : 464 → 639.
+
+6. LA MATIÈRE DE L'ÉDITION SUIVANTE (CH-03 — à la commande du maître)
+------------------------------------------------------------------------------
+   L'édition suivante (l'édition N=2) portera, à la commande du maître :
+   — la déclaration N=2 et le κ aux registres (la matière désignée de CH-03 ;
+      le κ = +0,7971 vit déjà à PREUVES-STATUTS.json ligne replication_kappa) ;
+   — LES DEUX RÉSIDUS DE PORTE clos par la présente (la note de passage
+      imprimée au rapport ; le refus VALEUR-FABRIQUÉE implémenté au patron
+      — le patron de la porte N=2 = la v2 curée) ;
+   — le resource_type honnête (publication-other ou preprint — l'avis de S03
+      à l'évaluation, la décision au maître).
+   La chaîne de minting vit à scripts/vague36/ (le patron du minting suivant).
+
+7. LES LIMITES HONNÊTES
+------------------------------------------------------------------------------
+   — Le rapport PUBLIÉ (au pack Zenodo v0.40.1, gelé par empreinte au
+     MANIFESTE-PACKS) porte TOUJOURS les deux phrases contradictoires :
+     l'histoire lisible — l'append-only ne réécrit JAMAIS le publié ; la
+     correction vit à la présente, au dépôt, et à l'édition suivante à la
+     commande du maître ;
+   — la v2 CLASSIFIE 15.848 à la liste d'exclusion : la re-dérivation du
+     compte VIVANT (le worklog avance) exigera l'entretien de la liste à
+     chaque édition — le prix nommé d'une liste d'exclusion maintenue ;
+   — la liste blanche AUTHENTIFIÉES demeure CITÉE (pas re-lue source à
+     source comme la porte frontière v0.40.0 savait le faire) : le
+     renforcement possible de la v2, une matière de l'édition suivante si
+     le maître le commande.
+
+LES PIÈCES : porte_valeurs_v0401.py (l'antan, demeuré lisible) ·
+porte_valeurs_v0401_v2.py (la cure) · epreuve_cure_porte.py (les épreuves) ·
+le présent rapport_cure_porte.py (la loi 4 : tout recomposé des sorties).

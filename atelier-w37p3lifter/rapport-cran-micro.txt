@@ -1,0 +1,24 @@
+LES MICRO-TESTS DU CRAN — 09/12/2026 22:59:56
+   M1 mov fs ×5 (P, 0x202, réécrit) : 21(EXCEPTION) → 21(EXCEPTION) → aucune → aucune → aucune
+   M1b mov fs ×5 (P, flags d'essai variés) : 21(EXCEPTION) → 21(EXCEPTION) → aucune → aucune → aucune
+   M1c mov fs oracle neuf flags=0x202 : 21(EXCEPTION) — [('R', '0x421aad', 2)]
+   M1c mov fs oracle neuf flags=0x247 : 21(EXCEPTION) — [('R', '0x421aad', 2)]
+   M1c mov fs oracle neuf flags=0xa82 : 21(EXCEPTION) — [('R', '0x421aad', 2)]
+   M1c mov fs oracle neuf flags=0x602 : 21(EXCEPTION) — [('R', '0x421aad', 2)]
+   M1c mov fs oracle neuf flags=0x212 : 21(EXCEPTION) — [('R', '0x421aad', 2)]
+   M2 mov cs ×5 (P, 0x202, réécrit) : 10(INSN_INVALID) → 10(INSN_INVALID) → 10(INSN_INVALID) → 10(INSN_INVALID) → 10(INSN_INVALID)
+   M2b mov cs ×5 (SANS réécriture) : aucune → aucune → aucune → aucune → aucune
+   M3 [fs, cs, cs, cs] puis cible×3 (un seul oracle) : 21(EXCEPTION)
+   M3 [fs, cs, cs, cs] puis [cible×3] :
+      fs : 21(EXCEPTION) — sq=@0x400000+2 — [('R', '0x421aad', 2)]
+      cs : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cs : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cs : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cible : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cible : aucune — sq=@0x400000+2 — []
+      cible : aucune — sq=@0x400000+2 — []
+   M4 [cs, réécrit-cs, cible, cible] :
+      cs : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cs encore : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cible : 10(INSN_INVALID) — sq=@0x400000+TBBRUT — []
+      cible : aucune — sq=@0x400000+2 — []

@@ -1,0 +1,29 @@
+LE MANIFESTE DU KIT TERRAIN P4 0 CLIC (v101)
+=============================================
+
+LA PIECE DE TERRAIN DE CH-10 P4 (l'ecriture a indice negatif de loupe-16) au
+patron du maitre (« pour les tests windows, fais des .exe GUI 0 clic »).
+Le pilote eprouve l'existence des pieces AVANT tout geste (fail-closed) ;
+les empreintes ci-dessous recoupent le retour au coffre.
+
+LA CURE v101 : le v100 mourut a son premier geste au poste du maitre (le
+journal gela a [1/6] LE LANCEMENT) — la ligne de commande tendue a
+CreateProcessW etait un LITTERAL EN LECTURE SEULE (l'UB documenté) ; la
+ligne vit desormais dans un tampon INSCRIPTIBLE, le pid consigne au
+journal des le lancement, le verdict ecrit dans TOUS les chemins, la
+garde garde_createprocess.py attrape le motif au bac a jamais. loupe.exe
+et temoin-rejeu.bin : BYTE-BYTE du v100, le moteur JAMAIS touche.
+
+TERRAIN-P4-0CLIC.exe                   248832 octets  sha256 503363ef8b8720cd38b08db7a3284cd6e6961e03f978f40934b88f3ec66b53a1
+loupe.exe                              127488 octets  sha256 c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1
+temoin-rejeu.bin                         2000 octets  sha256 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff
+TERRAIN-P4-0CLIC.bat                     1096 octets  sha256 7604b9b2f47fc555554b0518a3072bdd0df2ba96a7dc5d7a1687d5aa8905a219
+LISEZMOI-TERRAIN-P4-0CLIC.txt            4845 octets  sha256 2a699f07eef4f89bc0475a911f2ef448082c18fe9068b4bd9d877bea4342b5f1
+
+loupe.exe         : byte-byte du depot (loupe/loupe.exe, 127 488 octets)
+temoin-rejeu.bin  : la formule scellee du rejeu v140 (2000 octets, (i*7+3)%256)
+le pilote         : PE32+ GUI (zig cc 0.17.1, x86_64-windows-gnu, subsystem
+                    windows) ; le coeur portable (sha256/crc32/zip) eprouve
+                    au bac a la cible Linux (bac_test_core.c : VERT) ;
+                    garde_createprocess.py : le v100 ROUGE (attrape ligne
+                    326), le v101 VERT, le patron et les trois kits VERT

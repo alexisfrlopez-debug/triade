@@ -1,0 +1,112 @@
+[22:41:15] ==================================================================
+[22:41:15] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:41:19] [A] la session triade-rlvr est là
+[22:41:24] [B] marqueurs : (aucun)
+[22:41:26] [B-1] le jeton relais posé
+[22:41:29] [B-1] stage posé : /content/triade_train.py
+[22:41:31] [B-1] stage posé : /content/triade_fusion_gguf.py
+[22:41:37] [B-1] stage posé : /content/triade_coffre.py
+[22:41:39] [B-1] stage posé : /content/lanceur.sh
+[22:41:41] [B-1] stage posé : /content/triade_rlvr.py
+[22:41:44] [B-1] stage posé : /content/veilleur.py
+[22:42:21] [B-1] les 11 cellules envoyées
+[22:42:21] [B-2] la cellule 1 lancée (détachée au bord)
+[22:42:28] [B-2] la cellule 1 : FAIT en 4 s
+[22:42:32] [C] marqueurs : CELLULE-1-FAIT
+[22:42:32] [C] cellules FAIT : 1/11 · la marche : non ouverte
+[22:42:45] ==================================================================
+[22:42:45] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:42:48] [A] la session triade-rlvr est là
+[22:42:52] [B] marqueurs : CELLULE-1-FAIT
+[22:42:52] [B-2] la cellule 2 lancée (détachée au bord)
+[22:43:47] [B-2] la cellule 2 : FAIT en 51 s
+[22:43:50] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT
+[22:43:50] [C] cellules FAIT : 2/11 · la marche : non ouverte
+[22:44:11] ==================================================================
+[22:44:11] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:44:13] [A] la session triade-rlvr est là
+[22:44:16] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT
+[22:44:16] [B-2] la cellule 3 lancée (détachée au bord)
+[22:44:23] [B-2] la cellule 3 : ROUGE en 4 s
+[22:44:23] [B-2] LE JOURNAL TEL QUEL : 
+[22:44:26] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-ROUGE
+[22:44:26] [C] cellules FAIT : 2/11 · la marche : non ouverte
+[22:46:38] ==================================================================
+[22:46:38] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:46:40] [A] la session triade-rlvr est là
+[22:46:44] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT
+[22:46:44] [B-2] la cellule 3 lancée (détachée au bord)
+[22:46:50] [B-2] la cellule 3 : FAIT en 4 s
+[22:46:54] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:46:54] [C] cellules FAIT : 3/11 · la marche : non ouverte
+[22:47:01] ==================================================================
+[22:47:01] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:47:04] [A] la session triade-rlvr est là
+[22:47:13] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:47:13] [B-2] la cellule 4 lancée (détachée au bord)
+[22:47:20] [B-2] la cellule 4 : ROUGE en 4 s
+[22:47:20] [B-2] LE JOURNAL TEL QUEL : 
+[22:47:23] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-ROUGE adapter-dpo-v1 genealogie-v1.json
+[22:47:23] [C] cellules FAIT : 3/11 · la marche : non ouverte
+[22:47:23] ==================================================================
+[22:47:23] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:47:26] [A] la session triade-rlvr est là
+[22:47:30] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-ROUGE adapter-dpo-v1 genealogie-v1.json
+[22:47:33] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-ROUGE adapter-dpo-v1 genealogie-v1.json
+[22:47:33] [C] cellules FAIT : 3/11 · la marche : non ouverte
+[22:47:33] ==================================================================
+[22:47:33] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:47:36] [A] la session triade-rlvr est là
+[22:47:39] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-ROUGE adapter-dpo-v1 genealogie-v1.json
+[22:47:43] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-ROUGE adapter-dpo-v1 genealogie-v1.json
+[22:47:43] [C] cellules FAIT : 3/11 · la marche : non ouverte
+[22:50:07] ==================================================================
+[22:50:07] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:50:09] [A] la session triade-rlvr est là
+[22:50:13] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:50:13] [B-2] la cellule 4 lancée (détachée au bord)
+[22:50:20] [B-2] la cellule 4 : FAIT en 4 s
+[22:50:22] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:50:22] [C] cellules FAIT : 4/11 · la marche : non ouverte
+[22:50:22] ==================================================================
+[22:50:22] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:50:26] [A] la session triade-rlvr est là
+[22:50:39] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:50:39] [B-2] la cellule 5 lancée (détachée au bord)
+[22:50:56] [B-2] la cellule 5 : FAIT en 13 s
+[22:51:09] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:51:09] [C] cellules FAIT : 5/11 · la marche : non ouverte
+[22:51:09] ==================================================================
+[22:51:09] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:51:13] [A] la session triade-rlvr est là
+[22:51:16] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:51:16] [B-2] la cellule 6 lancée (détachée au bord)
+[22:51:23] [B-2] la cellule 6 : FAIT en 3 s
+[22:51:26] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:51:26] [C] cellules FAIT : 6/11 · la marche : non ouverte
+[22:51:27] ==================================================================
+[22:51:27] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[22:51:29] [A] la session triade-rlvr est là
+[22:51:32] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT adapter-dpo-v1 genealogie-v1.json
+[22:51:32] [B-2] la cellule 7 lancée (détachée au bord)
+[22:52:27] [B-2] la cellule 7 : FAIT en 52 s
+[22:52:30] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT CELLULE-7-FAIT PID adapter-dpo-v1 genealogie-v1.json
+[22:52:30] [C] cellules FAIT : 7/11 · la marche : non ouverte
+[23:04:02] ==================================================================
+[23:04:02] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[23:04:04] [A] la session triade-rlvr est là
+[23:04:07] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT ETAPE-0-FAIT ETAPE-1-FAIT PID adapter-dpo-v1 config-entrainement-v1.json genealogie-v1.json
+[23:04:07] [B] journal :                ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~ | RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! | [LANCEUR] ETAPE-2 ROUGE — la marche s'arrête (fail-closed)
+[23:04:07] [B-2] la cellule 7 lancée (détachée au bord)
+[23:05:14] [B-2] la cellule 7 : FAIT en 64 s
+[23:05:17] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT CELLULE-7-FAIT ETAPE-0-FAIT ETAPE-1-FAIT PID adapter-dpo-v1 config-entrainement-v1.json genealogie-v1.json
+[23:05:17] [C] cellules FAIT : 7/11 · la marche : en marche
+[23:07:06] ==================================================================
+[23:07:06] LE TOUR DU PILOTE (idempotent — les marqueurs sont la loi)
+[23:07:09] [A] la session triade-rlvr est là
+[23:07:12] [B] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT ETAPE-0-FAIT ETAPE-1-FAIT PID adapter-dpo-v1 config-entrainement-v1.json genealogie-v1.json
+[23:07:12] [B] journal :                                   ~~^^^^^^^^ | KeyError: 'bloc' | [LANCEUR] ETAPE-2 ROUGE — la marche s'arrête (fail-closed)
+[23:07:12] [B-2] la cellule 7 lancée (détachée au bord)
+[23:07:21] [B-2] la cellule 7 : FAIT en 5 s
+[23:07:37] [C] marqueurs : CELLULE-1-FAIT CELLULE-2-FAIT CELLULE-3-FAIT CELLULE-4-FAIT CELLULE-5-FAIT CELLULE-6-FAIT CELLULE-7-FAIT ETAPE-0-FAIT ETAPE-1-FAIT PID adapter-dpo-v1 config-entrainement-v1.json genealogie-v1.json
+[23:07:37] [C] cellules FAIT : 7/11 · la marche : en marche

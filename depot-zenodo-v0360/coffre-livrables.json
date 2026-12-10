@@ -1,0 +1,22 @@
+{
+ "edition": "v0.36.0",
+ "montees": {
+  "TRIADE_soumission_v0.36.0.zip": {
+   "id": "1eA-76VyyJsTLaR368XcWp_B3GN7Jjx5m",
+   "bytes": 300971,
+   "sha256": "1b8ecc35711e5ae508ef0336fdb157de22f1351d53db775191c1b1107aa5df97"
+  },
+  "TRIADE_presentation_v0360.zip": {
+   "id": "1zfMpneNHmMSj63gZyCq-5ZCYgHTw9LID",
+   "bytes": 2249583,
+   "sha256": "8a32f1c2cbf89c7b519a59419b28863d307c350eacbdb1dd3d75ccf38bd5c61a"
+  },
+  "TRIADE_complet_v0.36.0.zip": {
+   "id": "1oriaF_EABRZjF05czI4zOWMM0NfZxnT2",
+   "bytes": 65462551,
+   "sha256": "5133af421c3a10f23c8ab3862c160d9d95a66c5278eb61b361a60e90648f5f60"
+  }
+ },
+ "recoup": "byte-byte au téléchargement, 3/3 VERT — au jeton relais",
+ "quand": "2026-12-02T01:44:13Z"
+}

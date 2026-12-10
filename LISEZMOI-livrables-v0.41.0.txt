@@ -1,0 +1,95 @@
+LISEZMOI — LES LIVRABLES DE L'ÉDITION v0.41.0 (L'ÉDITION N=2)
+====================================================================
+(la commande du maître « go édition suivante CH-03 » : LA DÉCLARATION
+N=2 ET LE κ AUX REGISTRES, les deux résidus de la porte des valeurs de
+l'évaluation externe corrigés, le resource_type honnête ; la matière des
+travaux depuis v0.40.1 ; le DOI naît du geste, jamais inventé avant :
+la règle du projet)
+
+LES SIX PIÈCES
+--------------
+1. TRIADE_manuscrit_noyau_v0.41.0.pdf — le cœur IMRAD : le corps INCHANGÉ
+   de la v0.40.1 (l'épreuve mot à mot — les écarts du noyau v0.40.1 →
+   v0.41.0 TOUS couverts par les paires de remplacement nommées) ; les
+   métadonnées dérivées au jour de la génération (la plage D1–D288, les
+   Entrées 305–582, le statut de dépôt honnête : la dernière mintée est
+   v0.40.1 au DOI 10.5281/zenodo.25039970 — DÉRIVÉE du registre ; le DOI
+   de la v0.41.0 naît du geste).
+2. TRIADE_annexes_v0.41.0.pdf — la pièce compagne : le changelog gelé
+   append-only avec L'ENTRÉE v0.41.0 (l'édition N=2 : la déclaration et
+   le κ, les deux résidus de la porte, le resource_type honnête, les
+   travaux depuis portés au complet, la spécification avancée à v0.15.22,
+   le Livre à v1.21).
+3. Protocole_TRIADE_v0.15.22_Specification.pdf — l'annexe B étendue à
+   D288 (les décisions D284–D288 de la reprise multi-sessions portées au
+   tableau décisionnel : la vague 37 débusquage et la classe C43, le noyau
+   transférable, la table corrigée, la taxonomie générative, l'adjudication
+   temps constant).
+4. Livre_du_Coffre_TRIADE_CF1-CF3_v1.21.pdf — la référence de
+   spécification portée à v0.15.22 (aucune règle touchée, aucune cérémonie
+   modifiée).
+5. TRIADE_preuves_et_calculs_v0.41.0.pdf — l'écart N=2 depuis v0.40.1 :
+   la déclaration N=2 et le κ (po = 0,846 · pe = 0,242 — 44 accords ·
+   8 désaccords, la règle pré-enregistrée κ ≥ 0,61 REMPLIE, D189 Landis-
+   Koch « substantiel »), les deux résidus de la porte corrigés, le
+   resource_type honnête, la matière des travaux depuis (les rapports
+   P6, le protocole des sessions, la cure terrain v101, lus verbatim),
+   le socle demeuré reconduit.
+6. TRIADE_presentation_v0410.pdf — la présentation (l'édition N=2, les
+   résidus corrigés, le socle demeuré, ce qui reste au maître).
+
+LES TROIS PACKS
+---------------
+- TRIADE_soumission_v0.41.0.zip — les cinq pièces au patron (le manuscrit
+  en deux fichiers, le manifeste des empreintes, le rapport de
+  vérification).
+- TRIADE_presentation_v0410.zip — le pack-v410 entier.
+- TRIADE_complet_v0.41.0.zip — chaque entrée du complet v0.40.1 servie de
+  l'arbre courant ou reprise telle quelle, PLUS les ajouts de l'écart :
+  LA MATIÈRE DES TRAVAUX DEPUIS v0.40.1 (le système multi-sessions : le
+  protocole PROTOCOLE-SESSIONS-Z.md, le TABLEAU-DE-BORD.md, les fiches
+  CHANTIERS/, les CONSIGNES/, les journaux SESSIONS/, l'instruction de
+  démarrage ; CH-12 P6 la conformance générative : atelier-w37p6conformance
+  ; les kits exe GUI : atelier-tests-windows-0clic-v100 · terrain P4 v100
+  et v101), la présente édition (pack-v410 + atelier-editionn2 +
+  scripts/editionn2 + scripts/spec_v220 + scripts/livre_v24), le présent
+  LISEZMOI.
+
+LA CHAÎNE (la loi tenue à chaque geste)
+---------------------------------------
+- LE DOI NAÎT DU GESTE (jamais inventé avant : la règle du projet) — le
+  brouillon de nouvelle version né du record v0.40.1 (25039970) ; le
+  registre (DEPOTS.jsonl), le record et le concept s'accordent à la
+  publication.
+- LA PROVENANCE : les six pièces recoupées au manifeste
+  empreintes_livrables_v0.41.0.txt (chaque sha256 RECALCULÉ du fichier
+  même — 6/6 VERT).
+- LES PORTES : la génération V1..V7 + L1..L43 ZÉRO ROUGE ; les contrôles
+  négatifs 42/42 (les 35 d'antan + les 4 de la vague 36 + les 3 de la
+  vague 37) ; LA PORTE DES VALEURS : 655 valeurs v0.40.1 → 661 v0.41.0 —
+  ZÉRO PERDUE, ZÉRO FABRIQUÉE (6 nouvelles TOUTES AUTHENTIFIÉES à leur
+  pièce consignée) ; LE REFUS VALEUR-FABRIQUÉE IMPLÉMENTÉ au __main__
+  (le résidu (b) de l'évaluation fermé — le VERT ne s'imprime plus
+  inconditionnellement) et SES DEUX mutations propres (une valeur
+  fabriquée injectée → REFUSÉE ; l'annotation ôtée → REFUSÉE) : 44/44
+  au total.
+- LA NOTE DE PASSAGE DES COMPTES imprimée au rapport (le résidu (a) fermé)
+  : le rapport v0.40.0 publia « 538 » à la méthode d'antan (les comptes
+  dérivés comptaient comme valeurs), le rapport v0.40.1 recompta le corpus
+  à 639 (la méthode neuve : métadonnées dérivées exclues d'avance,
+  séparateur unifié) — la divergence EXPLIQUÉE, le lecteur externe peut
+  comparer ; « 15.848 » annoté (un compte de lignes, JAMAIS une valeur
+  mesurée).
+- LE RESOURCE_TYPE HONNÊTE au mint : publication-other (le type de la
+  participation v1.4.0, DOI 10.5281/zenodo.24871564) — le patron d'antan
+  reconduisait publication-article sans revue ; la licence BUSL-1.1 et la
+  langue demeurent les choix du maître, consignés.
+- L'ANCRE RFC 3161 : le témoin posé auprès de Sectigo (freetsa.org
+  injoignable au geste — HTTP 500, deux tentatives — l'écart NOMMÉ au
+  reçu ; la vérification hors ligne openssl ts -verify : OK, le jeton et
+  le témoin consignés au même geste que le journal).
+- AUCUNE valeur mesurée perdue, aucune fabriquée, aucun statut habillé :
+  INCOMPLETE demeure INCOMPLETE ; une cible manquée demeure MANQUÉE, jamais
+  habillée ; la frontière demeure LE RÉSULTAT, au périmètre éprouvé.
+- LA DISCIPLINE TENUE : pré-enregistrer, mesurer, recomposer, ne jamais
+  habiller.

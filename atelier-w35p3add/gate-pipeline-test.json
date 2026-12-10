@@ -1,0 +1,40 @@
+{
+ "objet": "le test du pipeline pré-campagne (un appel réel du bord, la contrainte client vécue)",
+ "journal": [
+  {
+   "horodatage": "2026-12-05T17:29:23Z",
+   "phase": "w35p3",
+   "tache": 1,
+   "tour": 1,
+   "id": "2026120601292235c031bb23d74e62",
+   "modele": "glm-4-plus",
+   "prompt_tokens": 608,
+   "completion_tokens": 49,
+   "total_tokens": 657,
+   "duree_s": 1.026,
+   "response_format_pose": true,
+   "source": "log-api"
+  }
+ ],
+ "garde": [
+  {
+   "horodatage": "2026-12-05T17:29:23Z",
+   "tache": 1,
+   "tour": 1,
+   "reponse_api": {
+    "id": 1,
+    "ok": true,
+    "content": "{\"op\": \"mov\", \"dst\": {\"type\": \"reg\", \"valeur\": \"eax\"}, \"src\": {\"type\": \"cst\", \"valeur\": \"CST-001\"}, \"offset\": 256}",
+    "usage": {
+     "completion_tokens": 49,
+     "prompt_tokens": 608,
+     "total_tokens": 657
+    },
+    "model": "glm-4-plus",
+    "resp_id": "2026120601292235c031bb23d74e62",
+    "created": 1796491763,
+    "response_format_pose": true
+   }
+  }
+ ]
+}

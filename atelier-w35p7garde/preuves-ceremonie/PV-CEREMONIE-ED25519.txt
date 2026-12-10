@@ -1,0 +1,57 @@
+LE PROCÈS-VERBAL DE LA CÉRÉMONIE D'ÈRE ED25519 — TRIADE
+=========================================================
+Vécu le : 06/12/2026 à 10:47 UTC (composé par le moteur du kit au retour des pièces)
+Le geste : le maître signe LA LISTE PRESCRIPTIVE COURANTE à sa clé d'ère
+Ed25519 TENUE HORS LIGNE — la dette nommée à la naissance (l'Entrée 539,
+CEREMONIE-ERE-ED25519.md, l'atelier-w35p7garde) est SOLDÉE ; le mode
+non-régression prend fin.
+
+LE FICHIER SIGNÉ
+  SOURCES-PRESCRIPTIVES.txt — 9616 octets — sha256 30322dffe8d6b42ed4f4edb30d67150a6b3d467f69dae26940d2ecfec864da97
+  (la liste courante du dépôt, l'état 549 — l'empreinte attendue au kit :
+   30322dffe8d6b42e… ; l'empreinte ci-dessus EST celle de la
+   liste vérifiée)
+
+LA CLÉ PUBLIQUE D'ÈRE
+  SOURCES-PRESCRIPTIVES.pub.pem — sha256 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee
+  (l'empreinte de la clé publique — à consigner à l'entrée du registre)
+
+LA SIGNATURE
+  SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256 ec7783945ba9b88959ad7b209b0379d253975ceff2054a3b343faed4e1b8dafc
+  (PureEdDSA, message brut — 64 octets attendus)
+
+LA VÉRIFICATION (LA COMMANDE EXACTE DE LA GARDE)
+  $ openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt \
+      -sigfile SOURCES-PRESCRIPTIVES.sig -pubin \
+      -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+  Signature Verified Successfully
+
+LA DISPOSITION (après le dépôt de ce zip au /archive/test du coffre)
+  1. le commit au dépôt : la liste + la signature + la clé publique ENSEMBLE
+     (JAMAIS la clé privée) ; SOURCES-PRESCRIPTIVES.etat.json RETIRÉ au même
+     commit — le mode non-régression prend fin, la garde
+     (scripts/vague35/garde_release.py) détecte le .sig et passe au mode
+     signature AUTOMATIQUEMENT ;
+  2. l'entrée au registre des décisions (le bloc prêt-à-coller ci-dessous) ;
+  3. le labo lira ce zip au coffre, recoupera les pièces, consignera l'Entrée.
+
+L'ÉCART NOMMÉ (résolu par la cérémonie)
+  l'état d'antan (SOURCES-PRESCRIPTIVES.etat.json, dc2fed27f2093d49…, posé à
+  l'Entrée 539) divergeait de la liste courante (30322dffe8d6b42e…, régénérée à
+  l'Entrée 542 sans rafraîchir l'état) — le mode non-régression était en
+  dérive depuis la 542 ; le mode signature le remplace, la dérive disparaît.
+
+LE BLOC PRÊT-À-COLLER (l'entrée du registre des décisions — le numéro à la
+suite de la numérotation en vigueur)
+  D2xx — LA CÉRÉMONIE D'ÈRE ED25519 VÉCUE (le 06/12/2026) : la liste
+  prescriptive SOURCES-PRESCRIPTIVES.txt (sha256 30322dffe8d6b42ed4f4edb30d67150a6b3d467f69dae26940d2ecfec864da97) signée à la clé
+  d'ère Ed25519 tenue hors ligne (clé publique sha256 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee) — la signature
+  vérifiée à la commande exacte de la garde ; le mode non-régression prend
+  fin (SOURCES-PRESCRIPTIVES.etat.json retiré au même commit, la dérive de
+  l'état 542 close) ; seuls .sig et .pub.pem ont quitté la machine du
+  maître, la clé privée demeure hors ligne (D87/D183 : le laboratoire ne
+  signe jamais).
+
+LA GARDE (D87/D183) : ce PV fut composé par le moteur du kit au retour des
+DEUX fichiers du maître (.sig et .pub.pem) — AUCUNE clé privée n'entra au
+kit, au bac, au coffre ni au dépôt.

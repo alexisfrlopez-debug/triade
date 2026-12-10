@@ -1,0 +1,18 @@
+L'ÉPREUVE DU NOTEBOOK v11 — 471392f4885a9bf0… (120,572 octets, torch 2.15.0+cpu CPU)
+[extraction] la classe _LogprobPositions exécutée DEPUIS la cellule 16 même de la pièce — l'épreuve porte la pièce, pas une copie
+[A/valeur]    v10 -42.27252197 vs v11 -42.27252197 — écart 0.00e+00
+[A/gradient]  max |Δ| 5.96e-08
+[B/valeur]    bf16 [1,64,1000] : v10 -462.490875 vs v11 -462.490875 — écart 0.00e+00
+[B/gradient]  max |Δ| 9.54e-07 (un quantum bf16 ≈ 3.91e-03 relatif)
+[C/retenue]   les octets SAUVÉS pour le backward à [1, 64, 1000] : v10 512,512 octets (le log_softmax fp32 [m, V] retenu — l'entrée .float() ET la sortie, deux fois 256 Ko à ce torch) vs v11 128,512 octets (les logits bf16 seuls, 128 Ko) — RAPPORT 3.99×
+[D/câblage]   VERT : MODE_EXACT_LOGSOFTMAX = False (la mémoire à moitié par défaut)
+[D/câblage]   VERT : LE CLIQUET posé à l'OOM
+[D/câblage]   VERT : la passe démarre au cliquet
+[D/câblage]   VERT : la purge du rejeu v10 INTACTE (zero_grad — l'aveu : la v10 la portait déjà)
+[D/câblage]   VERT : le décès nommé
+[D/câblage]   VERT : le diagnostic LECTURE A/B
+[D/câblage]   VERT : les longueurs au journal
+[D/câblage]   VERT : l'alloué en tête de pas au journal
+[D/câblage]   VERT : le point VERSION 6 INTACT (la reprise du pas 8)
+
+L'ÉPREUVE QUATRE FOIS VERTE — la valeur et le gradient EXACTS (A, B), la retenue À MOITIÉ AU MOINS, MESURÉE (C : 3.99×), le câblage INTACT (D) ; AUCUN chiffre de la loi touché (PAS=240, K=4, lr=2e-5, beta=0,1, la graine 20261206, le budget 384, le point version 6 relu tel quel — le pas 8 du v10 repris d'office)

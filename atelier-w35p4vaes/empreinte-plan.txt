@@ -1,0 +1,2 @@
+c633332001c45d4bb0b344adda4d2552d9d0651f98fabc003cc16017373958ee  atelier-w35p4vaes/PLAN-W35P4VAES.md
+gelé avant toute génération — la vague 35, le prompt 4 (PIPE-MCA)

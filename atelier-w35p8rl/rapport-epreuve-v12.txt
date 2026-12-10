@@ -1,0 +1,59 @@
+L'ÉPREUVE DU NOTEBOOK v12 — 5f0f48326cec1d95… (140,479 octets, torch 2.15.0+cpu CPU)
+[extraction] la voie paliers exécutée DEPUIS la cellule 16 même de la pièce — l'épreuve porte la pièce, pas une copie
+[A/valeur]    littérale 134.78713989 vs paliers 134.78713989 — écart max 4.77e-07
+[A/gradients] dq 8.34e-07 · dk 1.07e-06 · dv 1.43e-06
+[B/bf16]      la valeur (écart max 1.56e-02) ; le gradient dq max 1.46e-02 (un quantum bf16 ≈ 3.91e-03 relatif)
+[B2/GQA]      2 kv / 4 requêtes : la valeur (écart max 5.36e-07) ; dq 7.15e-07 ; dk aux têtes kv max 2.65e+00 — le pli rend
+[B3/décodage] Lq=3, Lk=8 : le masque 4D tranché par palier (écart 2.38e-07) ; la causalité construite à l'alignement droit (écart 2.38e-07)
+[C/retenue]   à [1, 4, 1024, 64] (l'aspect du run, L ≫ D) : la formulation DÉPLIÉE du math (la classe de retenue du CUDA — le CPU de torch 2.15.0+cpu porte la ruse du LSE, le T4 ne la porte pas) retient 36,700,160 octets (les probs [H, L, L] AU graphe) vs la voie paliers 3,145,728 octets (q, k, v seuls) — RAPPORT 11.67× ; la sdpa littérale même : 4,210,688 octets — la voie paliers ne retient JAMAIS plus (True)
+[C/échelle]   au run même (le rejeté de 9 034 tok, 28 têtes) : les probs [28, L, L] bf16 = 4.26 Gio retenus par couche à la voie matérialisante, contre q, k, v = 0.18 Gio à la voie paliers — RAPPORT 24.5× — l'éléphant tué
+[D/câblage]   VERT : MODE_EXACT_ATTENTION = False (les paliers par défaut)
+[D/câblage]   VERT : le registre posé (ALL_ATTENTION_FUNCTIONS)
+[D/câblage]   VERT : la configuration portée au modèle
+[D/câblage]   VERT : LA GARDE DE DISPATCH (le compteur, fail-closed)
+[D/câblage]   VERT : LA SONDE DES BACKENDS (l'éléphant nommé au chargement)
+[D/câblage]   VERT : l'auto-test au chargement (la valeur ET les gradients)
+[D/câblage]   VERT : LE CLIQUET du palier posé à l'OOM
+[D/câblage]   VERT : le palier nommé au décès
+[D/câblage]   VERT : le point VERSION 6 INTACT (la reprise du pas 8)
+[D/câblage]   VERT : le remède v12 nommé au titre
+[D/câblage]   VERT : la doctrine nommée au markdown des outils
+
+L'ÉPREUVE CINQ FOIS VERTE — la valeur et les gradients EXACTS (A, B, B2, B3 : causal, bf16, GQA, décodage au cache, masque 4D tranché), la retenue MESURÉE (C : les probs [H, L, L] ne vivent plus — q, k, v seuls retenus, le rapport mesuré et le rapport analytique au run même), le câblage INTACT (D) ; AUCUN chiffre de la loi touché (PAS=240, K=4, lr=2e-5, beta=0,1, la graine 20261206, le budget 384, le point version 6 relu tel quel — le pas 8 repris d'office)
+
+[P] L'ÉPREUVE DE LA POSE — transformers 5.x au bac, le mini-Qwen2 de pièce
+[P] torch 2.15.0+cpu — la pièce 5f0f48326cec1d95… (140,479 octets)
+[P1] la pose exécutée DEPUIS la cellule 16 même — le registre, la configuration, la marche aux modules
+[P2] la garde de câblage : 2 appels d'attention comptés au micro-forward — le dispatch VIVANT
+[P3] les logits du modèle posé contre le modèle vierge (les mêmes poids) : écart max 2.09e-07
+[P4] le gradient : la perte 3.313982 vs 3.313979 (écart 2.38e-06) ; le gradient max 3.05e-05
+[P] LA POSE QUATRE FOIS VERTE — le registre 5.x PRIS, le dispatch COMPTÉ, les logits à l'ulpe, le gradient à l'ulpe : la pièce peut être posée au Colab telle quelle
+
+
+L'ADDENDUM 570 — LE HARNAIS REMIS (08/12 à la nuit, la suite de la 569 — le crash du bac
+Colab lu, le contrat 5.x nommé contre le harnais, le remède posé, re-éprouvé aux DEUX
+contrats et consigné)
+la pièce : 74f0ac03200c86c0872f22059a18e2ceeaf2ee81641a337638efb88070eef3f4 (140,754 octets, 25 cellules, la 16 seule touchée — torch 2.15.0+cpu au bac)
+[le fait]   le bac Colab du maître (T4, transformers 5.x) : l'auto-test v11 EXACT (écart
+            0,00e+00 ; gradients 2,98e-08) ; la sonde NOMMA l'éléphant (flash REFUSÉ ·
+            efficace-mémoire REFUSÉ · le math PRIS au bf16 — sm 7,5) ; la garde VIVANTE
+            (28 appels au micro-forward) — puis le crash à la ligne 378 : « The size of
+            tensor a (4) must match the size of tensor b (96) at non-singleton
+            dimension 2 »
+[le mal]    LE CONTRAT 5.x CONTRE LE HARNAIS : la voie paliers REND [B, L, H, D] à la
+            5.x (la transposition conditionnelle _V12_TRANSPOSE, posée à la 569 pour le
+            dispatch du module) — l'auto-test de la cellule 16 appelait la voie et buvait
+            sa sortie au [B, H, L, D] du bac : _pal [1, 96, 4, 32] contre _do [1, 4, 96, 32]
+            — le 4 = les TÊTES, le 96 = les positions, l'écart nommé à la dimension 2 ;
+            la faute de la 569 : le contrat fut posé au dispatch et prouvé à la pose (P3,
+            2,09e-07), jamais porté au HARNAIS de l'auto-test
+[le remède] DEUX insertions à la cellule 16, le harnais SEUL (les sous-tests A fp32 et
+            B bf16) : la sortie REMISE au [B, H, L, D] du bac quand _V12_TRANSPOSE — la
+            doctrine, _AttentionPaliers, la loi : INTACTES (la diff = 4 lignes nommées)
+[A/crash]    le harnais d'origine au contrat 5.x simulé : le crash du Colab REPRODUIT au bac — « The size of tensor a (4) must match the size of tensor b (96) at non-singleton dimension 2 » — l'identité même du bac du maître
+[B/remède]   le harnais REMIS au contrat 5.x (celui du Colab) : la valeur littérale -2.74924469 vs paliers -2.74922180 (écart max 4.17e-07) ; dq·dk·dv max 1.43e-06 ; le bf16 vécu : la valeur 1.17e-02, le gradient 2.34e-02 — la mémoire à moitié EXACTE
+[C/remède]   le harnais REMIS au contrat 4.x : la valeur littérale -2.74924469 vs paliers -2.74922180 (écart max 4.17e-07) ; dq·dk·dv max 1.43e-06 ; le bf16 vécu : la valeur 1.17e-02, le gradient 2.34e-02 — la pièce court à l'UN comme à l'autre convention
+[D/câblage] VERT : 25 cellules, 24 byte-identiques à la pièce d'avant, la 16 seule touchée (1 cellule) ; la diff = les 4 lignes nommées ; ast.parse VERT ; MODE_EXACT_ATTENTION = False ; LE_PALIER = [512] ; PAS=240 · K=4 · lr=2e-5 · beta=0,1 · la graine 20261206 INTACTS
+LE VERDICT : le crash était au HARNAIS de l'épreuve, jamais à la doctrine — le remède
+est 4 lignes, la valeur et les gradients EXACTS aux DEUX contrats (5.x transposé,
+4.x droit), le câblage et la loi intacts — la pièce re-lançable au Colab telle quelle.

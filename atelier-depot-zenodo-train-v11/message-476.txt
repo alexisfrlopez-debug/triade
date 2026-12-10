@@ -1,0 +1,61 @@
+TRIADE — LE CHOIX DU LABO EXÉCUTÉ (l'Entrée 476) : LA MONTÉE HUGGINGFACE v2
+VÉCUE (la première nommée à la clôture du notebook v109), LE PACK
+TRIADE-TRAIN v1.1.0 ASSEMBLÉ ET PRÉPARÉ (le minting au poste du maître),
+LA CONSIGNE INTÉGRALE.
+
+Le maître : « je te laisse choisir la suite pour un résultat qui tende le
+plus vers la perfection » — le choix du labo : LA MONTÉE HUGGINGFACE v2 (la
+première nommée à la clôture du notebook), PUIS la préparation TRIADE-TRAIN
+v1.1.0 — l'évidence du v109 CONTRE d'autres rounds (le ciblage n'atteint pas
+l'éval ; le plancher de l'amorti structurel) : la perfection visée = la
+chaîne de livraison close sur pièces, jamais les cibles habillées.
+
+LA MONTÉE v2 (le jeton du maître au /Tokens — whoami VERT, le compte
+aleksickx, jamais imprimé) : LE REPO CRÉÉ
+aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (privé le temps de
+la charge, BASCULÉ PUBLIC à la close — le geste v1), LA PIÈCE du run v109
+téléversée (adapter-rlvr-v2-lora.gguf, 161 508 128 o en 17 s — la voie LFS
+CLASSIQUE, le chemin xet tué par la mémoire au bac, la leçon du v1), la carte
+du modèle (7 225 o : la recette, LA COMPARAISON AUX QUATRE LIGNES TELLE
+QUELLE, l'usage, la provenance, les licences) + le manifeste de provenance
+(manifeste-piece-lora-v2.json — le schéma du v1 reconduit). LE RECOUP
+BYTE-BYTE AU BORD PUBLIC : la pièce re-téléchargée (200, 161 508 128 o en
+2,7 s) — sha256 659a673e604d1623dfa5cd04a3e8388543dbc4affbf3007f62a1f0d110
+e2a96e == local == le manifeste du coffre ; md5 95fb9fb3… — les empreintes
+exactes.
+
+LE PACK TRIADE-TRAIN v1.1.0 (assemblé au bac, PRÉPARÉ) : les trois pièces du
+v1.0.0 inchangées (RECETTES, les 48 paires, DATASET-CARD — les sha256 du
+manifeste v1.0.0 vérifiés), LES CINQ SCRIPTS byte-byte (extraits du notebook
+v109, les CINQ épingles sha256 confrontées : triade_train 9693580a… ·
+triade_rlvr ec934ba5… · triade_coffre f02b3d32… · triade_fusion 349b0d95…
+· lanceur 7658c9e6…), LE NOTEBOOK v1066 tiré du coffre /livrables
+(396 660 o) + le notebook v109 (243 712 o), LE BILAN DES ENTRAÎNEMENTS (les
+treize terrains, la comparaison aux quatre lignes, les repos publiés), LE
+MANIFESTE 13 pièces. LE ZIP : TRIADE_train_v1.1.0.zip (343 598 o, sha256
+7b1632164f137afe8af271f68fb6655e820f30ec1ea7d44e95dc04b2861ece83 — recoupé
+à la lecture, chaque sha256 vérifié) + les métadonnées
+(zenodo-metadata-train-v1.1.0.json — le type dataset, la licence busl-1.1, la
+structure du record v1.0.0 reconduite).
+
+L'API ZENODO RE-TESTÉE AU JETON NEUF (le zenodo.txt du bac, 60 o) : 403 IP —
+l'API ET le téléchargement des records refusent (le bloc est l'IP, pas le
+jeton) — LE MINTING AU POSTE DU MAÎTRE (le pousseur), le LISEZMOI du geste
+posé (atelier-depot-zenodo-train-v11/LISEZMOI-MINTING-v11.txt).
+
+LA MESURE DU COFFRE (la sonde d'écriture) : le compte de service — /test
+LECTEUR · la racine LECTEUR (les pièces v109 au /test tiennent du compte du
+maître : le monnoyeur au bord Colab, pas le SA) ; le SA ÉCRIT aux registres
+(PATCH media) et au TRIADE-sauvegarde-git (le miroir + le dossier neuf du
+pack).
+
+LA SYNCHRO : le push GitHub main (les registres ; atelier-depot-zenodo-train-
+v11 : le zip, les métadonnées, le LISEZMOI du minting, les scripts de la
+session, le message) ; le coffre (les registres racine patchés, les copies du
+TRIADE-sauvegarde-git, le dossier du pack déposé) ; la présente Entrée + le
+bloc d'état du REPRISE.
+
+LA SUITE : la génération des packs v0.34.x au labo (le manifeste de l'écart
+posé — l'ordre en cinq pas), LES MINTINGS du maître (la v1.1.0 + la chaîne
+v0.34.x), ou d'autres rounds à la commande (l'évidence du v109 contre —
+l'attracteur fort nommé).

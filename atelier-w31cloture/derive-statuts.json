@@ -1,0 +1,54 @@
+{
+ "horodatage": "2026-12-01T01:41:35+00:00",
+ "source": "les pièces pieces-runs/ — AUCUN statut tapé",
+ "runs": {
+  "run1-nv": {
+   "sujet": "le compteur NV TPM/RPMB au poste réel",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": [
+    "ANCRE-PERDUE",
+    "SCELAGE-NON-ENREGISTRE",
+    "RETOUR-EN-ARRIERE",
+    "INCREMENT-NON-MONOTONE"
+   ]
+  },
+  "run2-sacl": {
+   "sujet": "la sentinelle Windows SACL/4663",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": [
+    "Lecture non blanchie → 4663 consigné",
+    "PV + destruction locale"
+   ]
+  },
+  "run3-redteam": {
+   "sujet": "la restauration cohérente binaire+état",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": [
+    "CARTE-CONFORME",
+    "GIT-CONFORME",
+    "ANCRE-CONFORME"
+   ]
+  },
+  "run4-tamarin": {
+   "sujet": "Tamarin L1a/L2 entiers (machine > 4 Gio)",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": []
+  },
+  "run4-proverif": {
+   "sujet": "ProVerif aux six requêtes (machine > 4 Gio)",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": []
+  },
+  "run5-fencei": {
+   "sujet": "fence.i au silicium RISC-V",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": []
+  },
+  "run5-machine3": {
+   "sujet": "la troisième machine Loupe (T0–T7+S0)",
+   "statut": "INCOMPLETE — la pièce n'existe pas",
+   "les_refus_attendus": []
+  }
+ },
+ "recapitulatif": "0/7 runs vécus — INCOMPLETE demeure INCOMPLETE tant que la pièce n'existe pas"
+}

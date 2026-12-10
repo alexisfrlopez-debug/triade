@@ -1,0 +1,458 @@
+{
+ "machine": "runner-x86-64-w31",
+ "controle_positif_temoin": "VIVANT (|t|>5)",
+ "temoin_t": [
+  {
+   "N": 60,
+   "welch_t": -23.04
+  },
+  {
+   "N": 200,
+   "welch_t": -57.1
+  },
+  {
+   "N": 400,
+   "welch_t": -101.17
+  }
+ ],
+ "lignes": [
+  {
+   "primitif": "aes-256-gcm",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 4483.0,
+   "mediane_B": 4410.0,
+   "welch_t": -0.78,
+   "ic95_diff": [
+    -555.8,
+    131.6
+   ],
+   "ks_D": 0.745,
+   "ks_p": 0.0,
+   "tost_p": 0.700068,
+   "tost_marge_epsilon": 44.8,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0
+  },
+  {
+   "primitif": "aes-256-gcm",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 4484.0,
+   "mediane_B": 4434.0,
+   "welch_t": 1.53,
+   "ic95_diff": [
+    -41.0,
+    206.9
+   ],
+   "ks_D": 0.7135,
+   "ks_p": 0.0,
+   "tost_p": 0.796474,
+   "tost_marge_epsilon": 44.8,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0003
+  },
+  {
+   "primitif": "aes-256-gcm",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 4459.0,
+   "mediane_B": 4410.0,
+   "welch_t": -0.84,
+   "ic95_diff": [
+    -112.8,
+    31.9
+   ],
+   "ks_D": 0.5635,
+   "ks_p": 0.0,
+   "tost_p": 0.369427,
+   "tost_marge_epsilon": 44.6,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0
+  },
+  {
+   "primitif": "hkdf-sha256",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 759.5,
+   "mediane_B": 661.0,
+   "welch_t": 5.71,
+   "ic95_diff": [
+    49.6,
+    107.5
+   ],
+   "ks_D": 0.9883,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 7.6,
+   "equivalence_tost": false,
+   "verdict": "DÉPENDANCE (|t|>5)",
+   "p_holm": 2.8e-07,
+   "puissance_seuil5": 0.7585
+  },
+  {
+   "primitif": "hkdf-sha256",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 760.0,
+   "mediane_B": 661.0,
+   "welch_t": 1.32,
+   "ic95_diff": [
+    -33.7,
+    110.5
+   ],
+   "ks_D": 0.9925,
+   "ks_p": 0.0,
+   "tost_p": 0.877342,
+   "tost_marge_epsilon": 7.6,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0001
+  },
+  {
+   "primitif": "hkdf-sha256",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 760.0,
+   "mediane_B": 661.0,
+   "welch_t": 6.54,
+   "ic95_diff": [
+    62.7,
+    122.0
+   ],
+   "ks_D": 0.9915,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 7.6,
+   "equivalence_tost": false,
+   "verdict": "DÉPENDANCE (|t|>5)",
+   "p_holm": 0.0,
+   "puissance_seuil5": 0.9381
+  },
+  {
+   "primitif": "hmac-sha256",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 9335.0,
+   "mediane_B": 9065.0,
+   "welch_t": 2.89,
+   "ic95_diff": [
+    213.9,
+    938.4
+   ],
+   "ks_D": 0.98,
+   "ks_p": 0.0,
+   "tost_p": 0.99111,
+   "tost_marge_epsilon": 93.4,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.05501479,
+   "puissance_seuil5": 0.0184
+  },
+  {
+   "primitif": "hmac-sha256",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 9335.0,
+   "mediane_B": 9065.0,
+   "welch_t": 2.57,
+   "ic95_diff": [
+    47.3,
+    360.5
+   ],
+   "ks_D": 0.965,
+   "ks_p": 0.0,
+   "tost_p": 0.921773,
+   "tost_marge_epsilon": 93.4,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.12243344,
+   "puissance_seuil5": 0.0077
+  },
+  {
+   "primitif": "hmac-sha256",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 9359.0,
+   "mediane_B": 9089.0,
+   "welch_t": 8.09,
+   "ic95_diff": [
+    214.8,
+    353.4
+   ],
+   "ks_D": 0.9815,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 93.6,
+   "equivalence_tost": false,
+   "verdict": "DÉPENDANCE (|t|>5)",
+   "p_holm": 0.0,
+   "puissance_seuil5": 0.999
+  },
+  {
+   "primitif": "md5",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 14969.0,
+   "mediane_B": 14847.0,
+   "welch_t": 1.04,
+   "ic95_diff": [
+    -153.7,
+    618.0
+   ],
+   "ks_D": 0.9717,
+   "ks_p": 0.0,
+   "tost_p": 0.590847,
+   "tost_marge_epsilon": 149.7,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0
+  },
+  {
+   "primitif": "md5",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 14969.0,
+   "mediane_B": 14847.0,
+   "welch_t": 1.1,
+   "ic95_diff": [
+    -63.3,
+    254.4
+   ],
+   "ks_D": 0.967,
+   "ks_p": 0.0,
+   "tost_p": 0.218371,
+   "tost_marge_epsilon": 149.7,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0001
+  },
+  {
+   "primitif": "md5",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 14945.0,
+   "mediane_B": 14847.0,
+   "welch_t": 2.01,
+   "ic95_diff": [
+    2.9,
+    177.1
+   ],
+   "ks_D": 0.972,
+   "ks_p": 0.0,
+   "tost_p": 0.092544,
+   "tost_marge_epsilon": 149.5,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.44322185,
+   "puissance_seuil5": 0.0014
+  },
+  {
+   "primitif": "sha256",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 7154.0,
+   "mediane_B": 7032.0,
+   "welch_t": 1.81,
+   "ic95_diff": [
+    8.6,
+    443.1
+   ],
+   "ks_D": 0.9233,
+   "ks_p": 0.0,
+   "tost_p": 0.883012,
+   "tost_marge_epsilon": 71.5,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.63073801,
+   "puissance_seuil5": 0.0008
+  },
+  {
+   "primitif": "sha256",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 7154.0,
+   "mediane_B": 7056.0,
+   "welch_t": 1.23,
+   "ic95_diff": [
+    -60.9,
+    368.6
+   ],
+   "ks_D": 0.7195,
+   "ks_p": 0.0,
+   "tost_p": 0.706708,
+   "tost_marge_epsilon": 71.5,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0001
+  },
+  {
+   "primitif": "sha256",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 7154.0,
+   "mediane_B": 7056.0,
+   "welch_t": 2.74,
+   "ic95_diff": [
+    29.7,
+    166.3
+   ],
+   "ks_D": 0.9305,
+   "ks_p": 0.0,
+   "tost_p": 0.759289,
+   "tost_marge_epsilon": 71.5,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.08099839,
+   "puissance_seuil5": 0.0118
+  },
+  {
+   "primitif": "temoin-fautif",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 17321.0,
+   "mediane_B": 23153.0,
+   "welch_t": -23.04,
+   "ic95_diff": [
+    -6819.1,
+    -5785.7
+   ],
+   "ks_D": 0.9933,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 173.2,
+   "equivalence_tost": false,
+   "verdict": "TÉMOIN VIVANT (|t|>5)",
+   "puissance_seuil5": 1.0
+  },
+  {
+   "primitif": "temoin-fautif",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 17371.0,
+   "mediane_B": 23250.0,
+   "welch_t": -57.1,
+   "ic95_diff": [
+    -5924.5,
+    -5542.8
+   ],
+   "ks_D": 0.99,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 173.7,
+   "equivalence_tost": false,
+   "verdict": "TÉMOIN VIVANT (|t|>5)",
+   "puissance_seuil5": 1.0
+  },
+  {
+   "primitif": "temoin-fautif",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 17321.0,
+   "mediane_B": 23177.0,
+   "welch_t": -101.17,
+   "ic95_diff": [
+    -5966.6,
+    -5741.7
+   ],
+   "ks_D": 0.9905,
+   "ks_p": 0.0,
+   "tost_p": 1.0,
+   "tost_marge_epsilon": 173.2,
+   "equivalence_tost": false,
+   "verdict": "TÉMOIN VIVANT (|t|>5)",
+   "puissance_seuil5": 1.0
+  },
+  {
+   "primitif": "x25519",
+   "N": 60,
+   "nA": 600,
+   "nB": 600,
+   "mediane_A": 88077.0,
+   "mediane_B": 88077.0,
+   "welch_t": -2.12,
+   "ic95_diff": [
+    -1134.8,
+    -60.1
+   ],
+   "ks_D": 0.0367,
+   "ks_p": 0.8152,
+   "tost_p": 0.158537,
+   "tost_marge_epsilon": 880.8,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.37785198,
+   "puissance_seuil5": 0.0021
+  },
+  {
+   "primitif": "x25519",
+   "N": 200,
+   "nA": 2000,
+   "nB": 2000,
+   "mediane_A": 88078.0,
+   "mediane_B": 88078.0,
+   "welch_t": -3.24,
+   "ic95_diff": [
+    -949.0,
+    -233.3
+   ],
+   "ks_D": 0.0305,
+   "ks_p": 0.3101,
+   "tost_p": 0.053996,
+   "tost_marge_epsilon": 880.8,
+   "equivalence_tost": false,
+   "verdict": "SOUS LE SEUIL (non équivalent TOST, |t|≤5)",
+   "p_holm": 0.01812743,
+   "puissance_seuil5": 0.0394
+  },
+  {
+   "primitif": "x25519",
+   "N": 400,
+   "nA": 4000,
+   "nB": 4000,
+   "mediane_A": 88053.0,
+   "mediane_B": 88053.0,
+   "welch_t": -1.08,
+   "ic95_diff": [
+    -381.4,
+    117.8
+   ],
+   "ks_D": 0.0517,
+   "ks_p": 0.0,
+   "tost_p": 0.0,
+   "tost_marge_epsilon": 880.5,
+   "equivalence_tost": true,
+   "verdict": "ÉQUIVALENT (TOST, marge 1 %)",
+   "p_holm": 1.0,
+   "puissance_seuil5": 0.0
+  }
+ ]
+}

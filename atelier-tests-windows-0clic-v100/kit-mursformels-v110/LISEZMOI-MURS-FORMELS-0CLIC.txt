@@ -1,0 +1,100 @@
+================================================================================
+TRIADE — LE KIT DES MURS FORMELS 0 CLIC GUI (v110)
+================================================================================
+
+LA COMMANDE DU MAÎTRE (le 09/12/2026 au soir) : « pour les tests windows,
+fais des .exe GUI 0 clic ». Le kit FORMAL-WALLS v100 (la vague 36 P2 — les
+DIX paires byte-identiques aux scellés, la composition aux cinq tailles
+prescrites, le rejeu L3, l'analyseur bootstrap) DEVENU GUI 0 CLIC : LE
+DOUBLE-CLIC de l'exe, TOUT LE RESTE AUTONOME.
+
+--------------------------------------------------------------------------------
+§ 1 — LE GESTE UNIQUE (0 CLIC)
+--------------------------------------------------------------------------------
+
+  1. déziper ce kit où tu veux (Téléchargements, par exemple) ;
+  2. double-cliquer MURS-FORMELS-0CLIC.exe (le repli : MURS-FORMELS-0CLIC.bat) ;
+  3. ATTENDRE — LA FENÊTRE s'ouvre : le journal du moteur y défile EN DIRECT,
+     le dossier du kit s'ouvre LUI-MÊME au terme. Le moteur (autonome) :
+       [constat]  le MANIFESTE-KIT.txt recoupé pièce à pièce (fail-closed) ;
+       [chaîne]   tamarin-prover 1.12.0 (le tarball officiel, sha256 ÉPINGLÉ)
+                  + maude 3.x EN CASCADE — bâtie en ESPACE UTILISATEUR, la
+                  procédure geste1 reconduite (éprouvée à ton poste à
+                  l'Entrée 553), zéro sudo ;
+       [paires]   LES DIX PAIRES (lemme l1e_paire_<ij>), budget 600 s
+                  chacune — la prescription du runbook § 2 ;
+       [compose]  LA COMPOSITION L1a (l1a_connaissance_par_reconstitution au
+                  CF3-v3d.spthy) aux CINQ TAILLES prescrites — ulimit -v aux
+                  quotients 2²⁰ consignés (11,2 · 14,0 · 22,0 · 49,5 · 82,0
+                  Gio) : les temps AU MUR se consignent (le runbook § 3) ;
+       [l3]       LE REJEU L3 (absence_de_destruction_par_corruption au
+                  CF3-v3.spthy — le témoin d'antan : VERIFIED, 1 122 pas) ;
+       [analyse]  le runs-json scellé + l'analyseur bootstrap invoqué TEL
+                  QUEL (aux runs neufs, puis au témoin d'antan — l'épreuve
+                  de l'outil) ; la fusion à la série du labo vit AU RETOUR ;
+       [scellé]   preuves-mursformels-<horodatage>/ + le zip AU DOSSIER DU KIT.
+  4. déposer le zip AU COFFRE /test.
+
+LA DURÉE : l'installation ~5-10 minutes (internet requis UNE fois) ; les dix
+paires ~100 minutes (600 s chacune au budget prescrit) ; la composition aux
+cinq tailles ~1-2 heures (les murs d'antan : 646 s · 618 s · 1 054 s · …) ;
+le rejeu L3 ~31 s. Compte une à trois heures — la fenêtre défile le journal.
+
+--------------------------------------------------------------------------------
+§ 2 — LES EXIGENCES NOMMÉES (jamais habillées)
+--------------------------------------------------------------------------------
+
+  WSL (Ubuntu conseillé) : l'exe l'exige (la chaîne Tamarin/Maude est Linux).
+  LA RAM : le moteur REFUSE sous 11 Gio visibles (un run sous le seuil
+    produirait un mur FAUX). Si le WSL voit moins que ta machine ne porte :
+    %UserProfile%\.wslconfig → [wsl2] memory=24GB, puis `wsl --shutdown`,
+    rouvrir, relancer — le moteur ne l'écrit JAMAIS lui-même.
+  LES TAILLES AU-DELÀ DE LA RAM : les plafonds 49,5 et 82,0 Gio DÉPASSENT la
+    RAM visible d'une machine 25,5 Go — le moteur les COURT quand même et
+    NOMME l'écart : le mur atteint est le MUR PHYSIQUE, pas le plafond
+    prescrit ; le datum se consigne AVEC son écart (la machine 82 Gio —
+    l'A100 — mesura son plafond à elle). Jamais habillé.
+  INTERNET : requis au premier geste (~20 Mo, empreintes recoupées — un
+    écart = REFUS nommé). Les relances sautent l'installation.
+  PYTHON 3 : celui du WSL (préinstallé à Ubuntu — aucun pip, stdlib seule).
+
+--------------------------------------------------------------------------------
+§ 3 — SI LE MOTEUR REFUSE (fail-closed, l'écart TOUJOURS nommé)
+--------------------------------------------------------------------------------
+
+  « le kit vérolé »     : un octet diverge du MANIFESTE — retélécharge le
+                          zip intact, jamais un kit modifié en route ;
+  « LE SEUIL »          : le WSL voit < 11 Gio — le .wslconfig ci-dessus ;
+  « maude INTROUVABLE » : le remède nommé `sudo apt install maude` au WSL
+                          UNE FOIS, puis relancer ;
+  « SHA256 … ÉCART »    : un téléchargement modifié en route — REFUS.
+
+  AUCUN VERDICT N'EST JAMAIS FABRIQUÉ : les verdicts sont LUS des sorties
+  brutes ; INCOMPLETE au mur publié TEL QUEL (la frontière est le résultat
+  honnête — la doctrine v0.39.0) ; si une paire ou la composition VÉRIFIAIT
+  au plafond, l'événement est nommé et publié tel quel.
+
+--------------------------------------------------------------------------------
+§ 4 — LES PIÈCES DU KIT (les empreintes au MANIFESTE-KIT.txt)
+--------------------------------------------------------------------------------
+
+  MURS-FORMELS-0CLIC.exe     L'EXE GUI 0 CLIC (zig cc 0.17.1, x86_64-windows,
+                             PE32+ GUI ; compilé au bac, NON exécuté au bac —
+                             la limitation nommée du patron ; LA FENÊTRE)
+  MURS-FORMELS-0CLIC.bat     LE REPLI ÉPROUVÉ · MURS-FORMELS-0CLIC.sh le .sh labo
+  moteur_formalwalls.py      LE MOTEUR AUTONOME (stdlib seule, zéro pip)
+  TRIADE_kit_formal_walls_v100/  LE KIT v100 ENTIER byte-byte (le RUNBOOK, la
+                             COURBE, l'analyseur, modeles/ les DIX paires
+                             aux empreintes scellées)
+  CF3-v3d.spthy              le modèle de composition L1a (byte-byte du kit
+                             geste1 — l'empreinte consignée f00b039d…)
+  CF3-v3.spthy               le modèle du rejeu L3 (byte-byte du kit W33)
+  atelier-w35p1requal/table_operandes.py  le module qu'exige l'analyseur
+                             (byte-byte de l'atelier — posé au chemin attendu)
+  atelier-w33mursformels/    les CINQ synthèses d'antan byte-byte (le TÉMOIN
+                             de l'analyseur — la série Colab qui recompose la
+                             COURBE au chiffre : 645,686 · 617,98 · 1 053,744 ·
+                             1 062,643 · 1 745,01 s)
+  MANIFESTE-KIT.txt          les empreintes sha256 de chaque pièce
+  LISEZMOI-MURS-FORMELS-0CLIC.txt  le présent document
+================================================================================

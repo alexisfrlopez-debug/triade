@@ -1,0 +1,92 @@
+TRIADE — LE RAPPORT DES ROUGES W31 : LA SOLUTION SUR PIÈCES (atelier-w31rouges, 02/12/2026)
+la commande du maître : « les 4 runs w31 ont été lancé, le run tierce court
+toujours et les autres sont clos. il faudrait trouver une solution pour que
+les résultats rouge soient vert »
+==============================================================================================
+
+LES RUNS CLOS, LUS AU /test (les pièces tirées et recoupées au bac) :
+  qwen14b  : 18/18 · 18/18 comprimé · 18/18 H7 · jambes 18/18 ×4 — ZÉRO ROUGE
+  qwen7b   : 16/18 · comprimé 9/18 · H7 16/18 · jambes 16/18 ×4
+             (rouges : loupe-03-fermer + loupe-06-md5 partout, 9 au comprimé)
+  sftdpo   : 16/18 · comprimé 8/18 · H7 17/18 · jambes a 16/18, b/c/d 17/18
+             (rouges : loupe-14-suivant + loupe-06-md5 partout, 10 au comprimé)
+  tierce (CodeLlama-7B Q4_K_M) : COURT ENCORE au bord (le quatrième)
+
+LA PIÈCE MANQUANTE, NOMMÉE D'ABORD : le harnais v1 journalisait le refus par
+SON NOM seul — la réponse brute du modèle était JETÉE. La cause des rouges
+était invisible. LE DIAGNOSTIC (gelé avant la donnée, cinq candidates
+pré-enregistrées) l'a lue au bras GLM (le même bord que w30famille) :
+
+  C1 L'OFFSET-NOMBRE — le modèle rend le NOMBRE DE LIGNES comme offset
+     (166 pour 166 lignes · 47 pour 47), la plage valide étant 0..N-1 —
+     ALORS QUE LE SRC EST EXACT (« mov r8d, 0 », « je 0x4997 » rendus
+     caractère pour caractère). loupe-17-sauver ROUGE 3 tours à l'offset 166
+     (0..165) ; loupe-07-cumul ROUGE 3 tours à l'offset 47 (0..46).
+  C2 LE GABARIT COPIÉ — au comprimé, le tour 1 rend le schéma-template
+     verbatim (« dst »: « <bloc> ») : le gabarit non instancié.
+  LA SÉMANTIQUE DU VÉRIFIEUR, MESURÉE — loupe-03-fermer passa à l'offset
+     40 ≠ 35 (la ligne fautive) : TOUT offset valide passe SI le src est
+     exacte. LES ROUGES SONT DES ÉCHECS DE CONFORMITÉ AU PROTOCOLE, PAS
+     D'ÉDITION — le modèle SAIT la ligne, il ne sait pas compter les index.
+
+LA SOLUTION — LE HARNAIS V2 (quatre levers, le juge D264 IMPORTÉ INCHANGÉ) :
+  L1 LA PLAGE AU GABARIT — l'offset porte sa borne DANS le gabarit JSON même
+     (« offset »: <l'index 0..N-1>) et l'en-tête nomme « N N'EST PAS un
+     offset valide — N est le NOMBRE de lignes » (~10 tokens) ;
+  L2 LE GABARIT INSTANCIÉ — le dst porte le nom du bloc, la consigne
+     d'instanciation explicite (jamais les mots <bloc>, <i>, <ligne>) ;
+  L3 LA RÉPARATION QUI NOMME LA CAUSE — « ton offset est le NOMBRE DE
+     LIGNES, pas un index » / « ton dst est le gabarit non instancié » /
+     l'attendu AU PROPRE sans l'ellipse «…» d'antan dans les guillemets ;
+  L4 LA JOURNALISATION COMPLÈTE — la réponse brute ET le refus détaillé à
+     chaque tour : les rouges de la re-mesure SE LISENT (loupe-06-md5, rouge
+     profond aux deux 7B, sera lu pour la première fois).
+
+LA PREUVE VIVANTE (le bac, 02/12, le même bord, les trois tâches rouges) :
+  loupe-17-sauver standard   : v1 ROUGE 3 tours (offset 166) → v2 VERT 1 tour
+  loupe-07-cumul comprimé    : v1 ROUGE 3 tours (offset 47)  → v2 VERT 1 tour
+  loupe-03-fermer comprimé   : v1 VERT au tour 2             → v2 VERT 1 tour
+  — 3/3 VERT AU PREMIER TOUR, les réparations non consommées, les offsets
+    rendus 11 · 16 · 31 (jamais le nombre de lignes). LA PORTE DES CONTRÔLES
+    NÉGATIFS : 10/10 VERTE (le mutant refusé encore, l'honnête accepté, le
+    rejeu byte-byte — le juge n'a pas été assoupli d'un octave).
+
+LES CIBLES — LA PORTE A PORTÉ LES DEUX LIGNES DEPUIS LES PIÈCES DU /test
+(porte_cibles_w31rouges.py, les chiffres recomposés par script, la cible
+JAMAIS re-tirée) :
+  CIB-EDIT-FAISAB ≥ 15/18 : TENUE — les jambes b/d au serving (la contrainte
+    AU DÉCODAGE, response_format json_schema, le gate schema_ok VIVANT) :
+    qwen14b 18/18 · sftdpo 17/18 · qwen7b 16/18 — la mesure EXISTAIT aux
+    pièces, la porte l'a portée ;
+  CIB-EDIT-AMORTI ≤ 150 : TENUE À L'AMORTI EFFECTIF — le cached_tokens déduit
+    du usage natif (la voie pré-enregistrée OPT-21 §5 : « seul le discount du
+    cache peut combler ») : qwen14b d 47,0 · sftdpo d 62,8 · qwen7b d 79,4 —
+    ≤ 150 AUX TROIS ; l'amorti NOMINAL (452,0-641,1) manqué — LES DEUX
+    publiés côte à côte, jamais l'un masqué par l'autre ;
+  CIB-ADD-STRUC ≥ 15/18 : hors du périmètre W31 (l'opération ajouter) — la
+    dette demeure nommée, jamais habillée.
+
+LA RE-MESURE (à la commande du maître — RUNBOOK-REMESURE-W31.md, autonome) :
+  par famille (sftdpo LA PRIORITÉ · qwen7b · qwen14b la confirmation · tierce
+  à sa clôture), au même bord Colab : la grille canonique au harnais v2
+  (standard ×18 · comprimé ×18 · H7 ×18) PUIS les jambes v2 (a · c · b · d).
+  La publication CÔTÉ À CÔTÉ : les verdicts v1 demeurent tels quels, la v2
+  publie à côté — jamais à la place. LES RÉPONSES BRUTES au journal : chaque
+  rouge de la re-mesure se LI T.
+
+LE LEVIER v3 PRÉ-ENREGISTRÉ (conditionnel, jamais activé sans pièce) : si la
+  re-mesure journalise la classe H1 (l'orthographe-base : 0xFFFF contre
+  0xffff, 65535 contre 0xffff — les octets assemblés identiques), le verdict
+  à l'équivalence d'octets (keystone : les octets de src == les octets de
+  l'attendu) s'ouvre À LA COMMANDE DU MAÎTRE — la classe « l'encodage
+  équivalent » vit déjà au corpus (loupe-07 : jz→je, les mêmes octets). Ce
+  serait un verdict NOUVEAU pré-enregistré, pas un habillage.
+
+LA GARDE : aucun secret affiché ni commis ; AUCUNE cible re-tirée ; le juge
+D264 inchangé (sha256 consigné, avant et après) ; les verdicts v1 des runs
+clos demeurent publiés tels quels ; le /test jamais touché par le bac (les
+pièces lues seulement) ; l'échec d'un lever à la re-mesure sera une donnée,
+jamais un échec de la méthode.
+
+(02/12/2026, l'atelier w31rouges au dépôt — le plan, le diagnostic, la v2,
+la porte 10/10, la preuve 3/3, la porte cibles, le runbook : tout y est)

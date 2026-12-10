@@ -1,0 +1,22 @@
+[CONSTAT] le kit : le pilote, loupe.exe, temoin-rejeu.bin — la séquence K6F du harnais, message à message
+[CONSTAT] loupe.exe : sha256 c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1 (le binaire piloté fait foi)
+[CONSTAT] temoin-rejeu.bin : sha256 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff (la formule scellée, 2 000 octets)
+[CONSTAT] le poste : Windows 10.0.19045
+
+[1/6] LE LANCEMENT : loupe.exe temoin-rejeu.bin (la ligne de commande du harnais)
+[1/6] le moteur parti : pid 7564 — la fenêtre « LoupeHexa » guettée (10 s au plus)
+[ROUGE] le moteur MOURUT AVANT SA FENÊTRE (code 0 (fermé propre)) → la séquence ne courut pas
+[ROUGE] LE PILOTE S'ARRÈTA SUR UN ABORT NOMMÉ (le journal ci-dessus) — le .bat repli demeure : les mains du maître au clavier, le LISEZMOI porte la séquence.
+LE RETOUR : dépose preuves-terrain-p4.zip AU /test DU COFFRE Drive (le zip vit au dossier du kit, à côté de l'exe) — le verdict de terrain se lira de ton geste, la consigne demeure à AU-MAITRE/.
+
+La fenêtre peut être fermée — le dossier du kit s'ouvre.
+
+[consigne S02, 10/12/2026] — le journal VÉCU AU POSTE du maître (Windows 10.0.19045),
+transcrit du message même du maître au chat : les lignes du pilote, TELLES QUELLES.
+Le pilot v101 vécut SON RÔLE entier : le constat fail-closed VERT (les sha256
+recoupés — le kit INTACT), le lancement, LE PID CONSIGNÉ (la ligne de vie v101),
+l'abort NOMMÉ, le verdict écrit dans tous les chemins, le zip assemblé, le
+dossier ouvert. Ce qui mourut fut LE MOTEUR, pas le pilote — l'écart change
+de camp : la pièce de terrain est SANS VERDICT SUR L'OBSERVABLE K6F (la séquence
+ne courut jamais), et l'écart nommé est LE DÉMARRAGE MÊME DE LOUPE.EXE AU VRAI
+TERRAIN (voir DIAGNOSTIC-TERRAIN-P4-V101.txt à l'atelier).

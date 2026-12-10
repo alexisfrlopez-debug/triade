@@ -1,0 +1,77 @@
+RAPPORT DE VÉRIFICATION — L'ÉDITION v0.40.0 (la vague 35 la suite : la requalification)
+Généré aux portes mêmes — 2026-12-05T21:33:11Z
+
+=== LA PORTE DES VALEURS (V1..V7) ===
+[V1] noyau.pdf — 23 pages, la chaîne v0.40.0 portée
+[V1] annexes.pdf — 23 pages, la chaîne v0.40.0 portée
+[V1] la section §3.8 REQUALIFIÉE vit au noyau (la courbe à cinq tailles)
+  [partition] 15,486 — l'exception nommée (D.11/D278)
+  [partition] 5,273 — l'exception nommée (D.11/D278)
+[V2] v0.39.0 : 507 valeurs · v0.40.0 : 538 · perdues : 2 (dont 2 de la partition) · nouvelles : 33 (toutes à leur pièce consignée)
+[V3] C14 : l'abstract 240 mots ≤ 250 · C1/C4/C5/C8 zéro résidu
+[V4] la table trois-bras : le fichier ENGENDRÉ inchangé byte-byte
+[V5] chaque ligne de la v0.39.0 vit à la table v0.40.0 (les addenda portés)
+[V6] aucun secret aux pièces ni aux sources
+[V7] la partition recoupée : DOI 10.5281/zenodo.24875436 · D1–D278 · 15,554/5,276 lignes recomptées · les chaînes périmées d'antan absentes
+==============================================================================
+LA PORTE EST VERTE — V1..V7, la loi tenue : aucune valeur mesurée perdue, aucune fabriquée, la partition dérivée et recoupée, la requalification aux opérandes exacts
+
+=== LA PORTE DE GÉNÉRATION (V1..V7 + L1..L40) ===
+[V6] ancrage vérifié — témoin RFC 3161 v0.40.0 recoupé (freetsa.org, les fichiers jetons consignés au même geste que le journal)
+==============================================================================
+PORTE DE GÉNÉRATION v0.40.0 — V1..V7 + L1..L40 (le linter est la porte)
+==============================================================================
+[VERT] manuscrit      TRIADE_manuscrit_noyau_v0.40.0.pdf
+[VERT] annexes        TRIADE_annexes_v0.40.0.pdf
+[VERT] specification  Protocole_TRIADE_v0.15.20_Specification.pdf
+[VERT] livre          Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf
+[VERT] preuves        TRIADE_preuves_et_calculs_v0.40.0.pdf
+[VERT] presentation   TRIADE_presentation_v0400.pdf
+------------------------------------------------------------------------------
+[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · V5 aucun secret · V6 ancrage v0.40.0 · V7 tableau
+[VERT] L1..L40 — quarante classes, zéro résidu (C37 STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE · C40 CLAIM-SCALE comprises)
+
+=== LES CONTRÔLES NÉGATIFS (35 mutations) ===
+==============================================================================
+CONTRÔLES NÉGATIFS — TRENTE-CINQ MUTATIONS, TRENTE-CINQ REFUS NOMMÉS (les 31 reconduites + les 4 de la vague 35 la suite)
+==============================================================================
+[VERT] le qualificatif banni ressuscité (C40) → attendu C40 : [('C40', 'preuves', "le qualificatif d'échelle banni vit hors citation : 'superlinéarité démontrée' — CLAIM-SCALE (la requalification D278)")]
+[VERT] « ×10 » publié (C40) → attendu C40 : [('C40', 'preuves', "« ×10 » ne se recompose d'AUCUN opérande de la courbe (l'ordre de grandeur banni) — CLAIM-SCALE")]
+[VERT] l'opérande 14,3 ressuscité hors guillemets (C40) → attendu C40 : [('C40', 'preuves', "l'opérande 14,3 Gio/GiB ne se recompose pas de la table consignée — CLAIM-SCALE")]
+[VERT] l'exposant muté (C40) → attendu C40 : [('C40', 'preuves', "l'exposant publié (M^0,60) ne se recompose pas (0.47 / 0.25) — CLAIM-SCALE")]
+[VERT] le DOI de l'édition muté (C37) → attendu C37 : [('C37', 'manuscrit', '« latest MINTED v0.31.0 » diverge du registre (v0.40.0) — STATUT-DÉRIVÉ')]
+[VERT] la plage D tronquée au manuscrit (C37) → attendu C37 : [('C37', 'manuscrit', 'la plage D1–D269 diverge du journal (D1–D278) — STATUT-DÉRIVÉ')]
+[VERT] la tête de CIB-HARNAIS-200 mutée à 95/235 (C38) → attendu C38 : [('C38', 'preuves', 'la tête recomposée absente ou divergente : CIB-HARNAIS-200 — TENUE · mesuré 229/235 · périmètre : 235 exécutables sur 320 p…')]
+[VERT] la médiane OPT-16 sans sa faisabilité (C39) → attendu C39 : [('C39', 'preuves', 'la médiane OPT-16 sans sa faisabilité (9/18) à la fenêtre — LECTURE-TRIPLE')]
+[VERT] le ratio 3.22 retiré de l'union noyau ∪ annexes → attendu C5 : [('C5', 'manuscrit', 'le ratio corrigé 3.22 est absent')]
+[VERT] libellé de version muté → attendu C6 : [('C6', 'presentation', '§10 Manuscrit = v0.24.0 ≠ manifeste v0.40.0')]
+[VERT] ID hors plage → attendu C7 : [('C7', 'preuves', 'ID hors plage : D299 > D278')]
+[VERT] ligne de menace non qualifiée → attendu C11 : [('C11', 'specification', 'ligne « détecté » non qualifiée : détecté — session bloquée (classe')]
+[VERT] compte de banc muté → attendu C10 : [('C10', 'presentation', "le compte recomposé 16/16 n'est pas publié")]
+[VERT] version de prose mutée (Livre) → attendu C12 : [('C12', 'livre', 'version périmée v1.9 dans le Livre')]
+[VERT] résumé trop long → attendu C14 : [('C14', 'manuscrit', 'résumé 540 mots > 250')]
+[VERT] compte de registre muté → attendu C16 : [('C16', 'presentation', 'annonce 11 entrées ≠ registre 10')]
+[VERT] compte oracle muté → attendu C17 : [('C17', 'presentation', 'le compte « exécutés au contexte standard » = 95 est absent')]
+[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 40')]
+[VERT] vague de titre injectée → attendu C19 : [('C19', 'presentation', 'titre « vague 35 » ≠ édition vague 0')]
+[VERT] DOI inconnu du registre → attendu C21 : [('C21', 'manuscrit', 'DOI inconnu du registre : 10.5281/zenodo.99999999')]
+[VERT] version anglaise périmée → attendu C22 : [('C22', 'manuscrit', '« specification v0.15.2 … accompanies » ≠ v0.15.20')]
+[VERT] statut Tamarin contredit → attendu C23 : [('C23', 'presentation', 'statut Tamarin contradictoire avec le registre')]
+[VERT] opérandes inversés → attendu C24 : [('C24', 'preuves', 'opérandes inversés (19,66/63,39) — ordre canonique attendu')]
+[VERT] verdict retourné (à la ligne du registre) → attendu C25 : [('C25', 'preuves', 'CIB-ADD-COUT-4500 : mesure « 4 604 (médiane) » absente de sa ligne')]
+[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « NON DÉPLOYÉ » alors que le journal dit DÉPLOYÉ')]
+[VERT] statut partagé contredit (C26) → attendu C26 : [('C26', 'livre', "statut d'ancrage contredit le journal (DÉPLOYÉ) : « déploiement n'est pas fait »")]
+[VERT] compte d'arbres muté (C27) → attendu C27 : [('C27', 'specification', '« verifier 13 arbres » ≠ le sceau (14 arbres)')]
+[VERT] fragment français ressuscité (C29) → attendu C29 : [('C29', 'manuscrit', 'mot français dans le corps anglais : « rejoués »')]
+[VERT] le n= retiré d'une médiane publiée (C30) → attendu C30 : [('C30', 'manuscrit', 'la médiane « median 27.5 native tokens » publiée sans son n= à la portée de la phrase')]
+[VERT] la revendication sans scope (C31) → attendu C31 : [('C31', 'manuscrit', 'la revendication « presents the first system » sans scope ni source à la fenêtre')]
+[VERT] le ratio volontairement faux (C32) → attendu C32 : [('C32', 'preuves', "le ratio vitesse committé→généralisé (13.6) recomposé des registres n'est pas publié en ses formes ['13,6 ×'] — RATIO-RECOMPOSE")]
+[VERT] la médiane de session fautive ressuscitée (C33) → attendu C33 : [('C33', 'preuves', "la médiane v2 publiée (610,5) n'est pas la médiane recomposée de la session dédiée (609.5) — GAIN-RECOMPOSE")]
+[VERT] l'unité « c/octet » ressuscitée (C34) → attendu C34 : [('C34', 'preuves', "l'unité « c/octet » sans fréquence de référence nommée — la valeur recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE")]
+[VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
+[VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
+35/35
+
+=== LE SCEAU-I (avant livraison) ===
+[sceau-I] v06: vert (a8166442abe2d98f…)
+[sceau-I] verifier : 14 arbres VERTS — cle deposee reelle (ceremonie hors-ligne, D87)

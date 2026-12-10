@@ -1,0 +1,40 @@
+LA COMPILATION EXACTE DU PILOTE TERRAIN P4 0 CLIC (v100)
+=========================================================
+
+LE BAC (le 10/12/2026 au matin) : zig 0.17.1 (le paquet pip « ziglang », la
+voie du patron v100 des tests windows), la cible Windows, LE SUBSYSTEM GUI
+(jamais console) :
+
+  pip install ziglang
+  python3 -m ziglang cc -target x86_64-windows-gnu -O2 \
+      -Wl,--subsystem,windows -lgdi32 -luser32 \
+      -o TERRAIN-P4-0CLIC.exe TERRAIN-P4-0CLIC.c terrain_core.c
+
+  cc -O2 -Wall -Wextra -o bac_test_core bac_test_core.c terrain_core.c
+  ./bac_test_core                       # LE CŒUR ÉPROUVÉ AU BAC (Linux)
+
+LE PRODUIT (recoupé au bac par « file » — PE32+ GUI, la fenêtre, PAS la
+console) :
+
+  TERRAIN-P4-0CLIC.exe   PE32+ executable for MS Windows 6.00 (GUI),
+                         x86-64, 7 sections, 248 320 octets — sha256
+                         093d3427eed29443a5f43c233a041a5edd530995aa3f766b7683a0c636f82d50
+
+LE CŒUR PORTABLE (terrain_core.c — AUCUNE dépendance Windows) éprouvé au bac
+à la cible Linux (bac_test_core.c) :
+
+  [VERT] sha256(vide)     e3b0c442…7852b855      (le vecteur canonique)
+  [VERT] sha256(abc)      ba7816bf…f20015ad      (le vecteur canonique)
+  [VERT] sha256(448 bits) 248d6a61…19db06c1      (le vecteur canonique)
+  [VERT] le témoin de la formule scellée : 125282f6…68ed0ff (2 000 octets,
+         (i*7+3)%256 — recoupé IDENTIQUE à la génération Python du dépôt)
+  [VERT] crc32("123456789") = cbf43926            (la valeur de contrôle IEEE)
+  [VERT] l'assembleur zip : 3 pièces assemblées, « unzip -t » SANS erreur,
+         les octets extraits recoupés IDENTIQUES (le témoin ET le motif)
+
+LA LIMITATION NOMMÉE (le v100 reconduit) : pas de Windows au bac — l'exe ne
+fut PAS exécuté ici. La logique est celle de la séquence K6F du harnais (les
+MÊMES messages, la MÊME géométrie : WM_KEYDOWN VK_END → WM_VSCROLL
+SB_PAGEDOWN ×24 → WM_CHAR 0x34/0x64 → WM_PAINT → WM_CLOSE ×2), LE .BAT ET
+LES MAINS DU MAÎTRE DEMEURENT LE REPLI. L'exe attend son premier geste au
+poste du maître.

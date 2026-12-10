@@ -1,0 +1,8 @@
+LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.27.0 (vagues 20–22, 24/11/2026)
+(chaque empreinte RECALCULÉE du fichier même)
+
+435c1ab55feaf2228fe548eda13fa0eb0a20d36fc9dad317af6af11498509476  TRIADE_manuscrit_v0.27.0.pdf
+8385e33ded75a73b4570fa5a963d0d0e85dd1ce0928252177ba477605191e01a  Protocole_TRIADE_v0.15.12_Specification.pdf
+78797e4cf91bbc7a37780fce1eb18ca71ff3e8cbc4701d063fd6dfcd76fbf9ba  Livre_du_Coffre_TRIADE_CF1-CF3_v1.11.pdf
+4e1a1b9f68c343dc33b5b0280a4b99704040a3f5ec0f863f16bc63f3cc7099f1  TRIADE_preuves_et_calculs_v0.27.0.pdf
+24ef156503feb6cb3f73f5922a0b667c49d1465f8f106223e799697ff3e757a7  TRIADE_presentation_v0270.pdf

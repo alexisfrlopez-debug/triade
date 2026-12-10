@@ -1,0 +1,30 @@
+--- passe 1 ---
+MESURE-SCHED-V2 par-appel 1343.2 ns · contexte-posé 610.3 ns
+MESURE-SCHED par-appel 1338.2 ns · contexte-posé 626.0 ns
+MESURE-C   par-appel 914.1 ns · contexte-posé 508.0 ns
+MESURE-EVP par-appel 782.5 ns
+MESURE-EVP contexte-posé 148.8 ns
+--- passe 2 ---
+MESURE-SCHED-V2 par-appel 1240.1 ns · contexte-posé 609.5 ns
+MESURE-SCHED par-appel 1253.1 ns · contexte-posé 626.6 ns
+MESURE-C   par-appel 934.0 ns · contexte-posé 525.1 ns
+MESURE-EVP par-appel 840.0 ns
+MESURE-EVP contexte-posé 143.6 ns
+--- passe 3 ---
+MESURE-SCHED-V2 par-appel 1348.5 ns · contexte-posé 608.7 ns
+MESURE-SCHED par-appel 2204.1 ns · contexte-posé 627.9 ns
+MESURE-C   par-appel 933.1 ns · contexte-posé 524.9 ns
+MESURE-EVP par-appel 828.6 ns
+MESURE-EVP contexte-posé 144.2 ns
+--- passe 4 ---
+MESURE-SCHED-V2 par-appel 1241.2 ns · contexte-posé 610.2 ns
+MESURE-SCHED par-appel 1245.5 ns · contexte-posé 626.2 ns
+MESURE-C   par-appel 912.6 ns · contexte-posé 525.0 ns
+MESURE-EVP par-appel 1156.3 ns
+MESURE-EVP contexte-posé 142.9 ns
+--- passe 5 ---
+MESURE-SCHED-V2 par-appel 1268.2 ns · contexte-posé 609.5 ns
+MESURE-SCHED par-appel 1248.0 ns · contexte-posé 625.6 ns
+MESURE-C   par-appel 930.2 ns · contexte-posé 723.5 ns
+MESURE-EVP par-appel 855.5 ns
+MESURE-EVP contexte-posé 142.7 ns

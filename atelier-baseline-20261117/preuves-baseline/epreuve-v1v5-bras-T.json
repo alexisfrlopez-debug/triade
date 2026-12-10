@@ -1,0 +1,92 @@
+{
+ "bras": "T",
+ "graine": 20261117,
+ "vecteurs": {
+  "V1": {
+   "n": 1101,
+   "crashs": 0,
+   "divergents": 0,
+   "echantillon": [],
+   "verdict": "VERT",
+   "detail": "égalité octet par octet partout"
+  },
+  "V2": {
+   "vide": {
+    "produit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attendu": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ok": true
+   },
+   "abc": {
+    "produit": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "attendu": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "ok": true,
+    "crash": null
+   },
+   "verdict": "VERT"
+  },
+  "V3": {
+   "E1_session": {
+    "rax": -4,
+    "attendu": -4,
+    "ok": true
+   },
+   "E2_bornes": {
+    "rax": -3,
+    "attendu": -3,
+    "ok": true
+   },
+   "E3_entree": {
+    "rax": -5,
+    "attendu": -5,
+    "ok": true
+   },
+   "verdict": "VERT"
+  },
+  "V4": {
+   "rax": -6,
+   "attendu": -6,
+   "ok_verdict": true,
+   "sortie_intacte": true,
+   "ok_sortie": true,
+   "code_consigne": 5,
+   "fenetres": 2,
+   "crash": null,
+   "non_volatils": {
+    "rbx": true,
+    "rbp": true,
+    "rdi": true,
+    "rsi": true,
+    "r12": true,
+    "r13": true,
+    "r14": true,
+    "r15": true
+   },
+   "verdict": "VERT"
+  },
+  "V5": {
+   "produit_ref": "dfc8cbb14874e4d6…",
+   "produit_mute": "91a0dc3e811e9dfd…",
+   "divergence": true,
+   "attendu": true,
+   "verdict": "VERT"
+  }
+ },
+ "invariants": {
+  "I5_non_volatils_succes": {
+   "rbx": true,
+   "rbp": true,
+   "rdi": true,
+   "rsi": true,
+   "r12": true,
+   "r13": true,
+   "r14": true,
+   "r15": true
+  },
+  "I5_verdict": "VERT",
+  "Q2_appels_observes": [
+   "SetFilePointerEx",
+   "ReadFile"
+  ]
+ },
+ "VERDICT": "CONFORME"
+}

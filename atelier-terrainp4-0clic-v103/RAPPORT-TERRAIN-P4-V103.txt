@@ -1,0 +1,98 @@
+LE RAPPORT DE LA v103 — LA COPIE INSTRUMENTÉE QUI NOMME LA VOIE (10/12/2026, S02)
+====================================================================================
+
+LA DONNÉE QUI COMMANDA LA v103
+----------------------------------------------------------------------------
+Le retour v102 (le maître au /test à 11:55 Paris — preuves-terrain-p4-v102.zip,
+sha256 263b2311…) : LE CONTRÔLE VITRINE-REF VIVANT (l'instrument calibré : les
+paramètres mêmes de loupe-09 vivent au poste), LES TROIS ESSAIS loupe 3/3 MORTS
+À +31 MS EXACTEMENT (code 0, aucune fenêtre à la guette de 10 ms). LE SITE :
+LE DÉMARRAGE DU MOTEUR à ce poste. La statique (le rapport v102) ne peut pas
+trancher LA VOIE de la mort code 0 : WM_QUIT déjà dans la file, OU GetMessageW
+rendant −1 — « le poste seul nommera la voie ».
+
+L'IDÉE DE L'INSTRUMENT (le levier minimal)
+----------------------------------------------------------------------------
+Le code de sortie du moteur est le canal le plus sobre qui soit : il ne
+demande AUCUN affichage, AUCUN fichier, AUCUN protocole — le .bat le lit.
+La copie de laboratoire (JAMAIS la pièce — les arbres signés intacts) porte
+DEUX PATCHS NOMMÉS, 42 octets en tout :
+
+  (1) LE STUB DE LA VOIE au .fin de win-03 (@0x15fb — les 40 octets remplacent
+      l'épilogue d'antan de 16 o + 24 octets du padding NOP du bloc de 128 o) :
+        mov r10d, eax                ; le retour de GetMessageW, sauvegardé
+        call [rip+0x1b44]            ; GetLastError (l'IAT slot 0x3148, recoupé
+                                     ;   au call de loupe-03 @0x43a7)
+        test r10d, r10d
+        je   .wmquit                 ; r10d == 0 : LA VOIE WM_QUIT
+        or   eax, 0x10000            ; sinon (−1) : eax = GLE | 0x10000
+        jmp  .done
+     .wmquit:
+        mov  eax, 0x111              ; le marqueur de la voie WM_QUIT
+     .done:
+        add rsp, 0x50 ; pop r15..rbx ; L'ÉPILOGUE D'ANTAN INTÉGRAL
+  (2) LE PATCH DU CODE DE SORTIE à loupe-09 @0x5d77 : « xor ecx,ecx » (31 c9)
+      devient « mov ecx, eax » (89 c1) — 2 octets, la même longueur — :
+      ExitProcess(eax) : LE CODE DE SORTIE DEVIENT LA VOIE MÊME.
+
+LA TABLE DE DÉCHIFFREMENT (le poste lira la voie sans interprétation) :
+  273 (0x111)     → WM_QUIT DÉJÀ DANS LA FILE
+  65536 + X       → GetMessageW rendit −1, GetLastError = X — L'ERREUR NOMMÉE
+  0               → la mort avant la boucle (un fait nouveau, jamais habillé)
+  1               → la vitrine impossible E1/E2 (MessageBox — improbable)
+  tout autre      → un fait nouveau, consigné tel quel
+
+LES ÉPREUVES DU BAC (pas de Windows au labo — la limitation reconduite, nommée)
+----------------------------------------------------------------------------
+1. LA RECOUPE DES SITES AVANT L'ÉCRITURE : l'épilogue d'antan relu aux octets
+   (31 c0 48 83 c4 50 41 5f 41 5e 41 5d 41 5c 5b c3 à 0x15fb) ; le xor ecx,ecx
+   relu (31 c9 à 0x5d77) ; le call ExitProcess relu (ff 15 91 d3 ff ff à
+   0x5d79 → IAT 0x3110) ; le slot GetLastError relu à l'IAT 0x3148 (le call de
+   loupe-03 @0x43a7 le vise : 0x43ad − 0x1265 = 0x3148).
+2. LA RECOUPE DES 42 OCTETS : la copie diffère de la pièce à EXACTEMENT 42
+   octets, TOUS contenus dans les deux sites attendus (le stub 0x15fb..0x1623
+   et le mov ecx,eax à 0x5d77) — rien d'autre ne bouge.
+3. LE DÉSASSEMBLAGE INTÉGRAL DU STUB (EPREUVE-DESASSEMBLAGE.txt) : chaque
+   instruction décode AU PLAN — les sauts internes aux cibles exactes
+   (je → 0x1610, jmp → 0x1615), l'appel GetLastError au slot exact, l'épilogue
+   d'antan intact.
+4. LA BOUCLE INTACTE : win-03 @0x15d2..0x15fa relue — AUCUN octet touché (le
+   jle vise toujours .fin — devenu le stub).
+5. LE KIT ASSEMBLÉ AU SCRIPT : loupe.exe, temoin-rejeu.bin, VITRINE-REF.exe
+   BYTE-BYTE du kit v102 (c1115105… / 125282f6… / 0ba9bee2…) ; le zip
+   TRIADE_kit_terrain_p4_voie_v103.zip (136 418 o, sha256 eed9bb37…) testzip
+   SANS erreur, les 7 pièces byte-byte au dépliage ; le .bat ASCII CRLF.
+
+LES DEUX FAUTES ATTRAPÉES PAR LA GARDE (LA PERMANENTE TENUE — la faute vécue
+devient garde ; la première mouture du stub NE QUITTA PAS le bac)
+----------------------------------------------------------------------------
+- LA FAUTE D'ENCODAGE : « 45 89 c2 » décode « mov r10d, r8d » — PAS
+  « mov r10d, eax » (le REX.R de trop) ; le désassemblage la révéla à la
+  première passe ; l'encodage juste : « 41 89 c2 ».
+- LA FAUTE DE SAUTS : la première mouture visait .wmquit à 0x1613 alors que
+  l'instruction vivait à 0x1610 (l'arithmétique du layout décalée d'un saut) —
+  le je eût atterri AU MILIEU de « mov eax, 0x111 » au poste du maître : un
+  comportement indéfini livré au terrain. LA GARDE DU DÉSASSEMBLAGE
+  (l'épreuve vécue au BAC AVANT le terrain) l'attrapa — la règle de vie :
+  JAMAIS un stub d'instrument ne quitte le bac sans son désassemblage
+  instruction par instruction recoupé au plan.
+- (une faute de plume de plus, attrapée à la relecture : la table des sections
+  commence à opt + SizeOfOptionalHeader — JAMAIS à opt + SizeOfHeaders ; le
+  script reprisé.)
+
+LE PÉRIMÈTRE (ce qui ne change PAS)
+----------------------------------------------------------------------------
+- LA PIÈCE loupe.exe : JAMAIS touchée — byte-byte au kit même (c1115105…).
+- LA SÉQUENCE K6F : si la fenêtre vit au poste, le .bat attend la main du
+  maître et la séquence court AU MÊME GESTE (le LISEZMOI la porte).
+- LE VERDICT DE TERRAIN : AU MAÎTRE (la C43) — l'instrument NOMME, jamais il
+  n'interprète.
+- La clôture de CH-10 : À LA COMMANDE DU MAÎTRE.
+
+OÙ VIT QUOI
+----------------------------------------------------------------------------
+- L'atelier : atelier-terrainp4-0clic-v103/ (le présent rapport, le plan gelé,
+  loupe-voie.exe, EPREUVE-DESASSEMBLAGE.txt, le kit déplié, le zip).
+- Le kit au dépôt + le miroir coffre /livrables au relais.
+- La consigne C-20261210-terrain-p4-v103 à AU-MAITRE/ (le lien direct du zip,
+  les deux bords).

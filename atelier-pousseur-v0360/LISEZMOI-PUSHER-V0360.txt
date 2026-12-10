@@ -1,0 +1,65 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS — L'ASSEMBLAGE v0.36.0 (le flux unique édition)
+====================================================================================
+Le 02/12/2026, à la commande du maître : « go pour l'assemblage v0.36.0 + le minting
+(Entrée 487), la participation v1.3.0 au record 24701284 ». La vague de l'audit est
+CLOSE (les sept résidus corrigés aux sources, le linter étendu aux quatre classes,
+29/29 mutations refusées) — l'édition v0.36.0 fut ASSEMBLÉE sur la porte VERTE à
+l'instant (V1..V7 + L1..L36 zéro rouge, l'ancre RFC 3161 v0.36.0 RE-POSÉE sur les
+pièces finales à freetsa.org et vérifiée hors ligne — la seconde entrée au journal
+append-only, le patron v0.35.0) — LE MINTING AU MÊME CLIC, LE FLUX UNIQUE.
+
+TON GESTE — UN CLIC
+--------------------------------------------------------------------------------
+1. POSE TON JETON : le fichier token-zenodo.txt À CÔTÉ du moteur (dans ce dossier) —
+   le même jeton que le pousseur suite. LE LABO NE COPIE JAMAIS LE JETON : c'est TOI
+   qui le poses. Le moteur le lit au chargement, ne l'affiche jamais, ne l'écrit
+   nulle part ailleurs.
+2. DÉZIPPE PUSHER-ZENODO-WINDOWS-V0360.zip, double-clique PUSHER-V0360.bat (ou :
+   powershell -NoProfile -ExecutionPolicy Bypass -File moteur_v0360.ps1 ; -DryRun
+   pour tout voir sans toucher au bord ; -ParentEdition <n> pour forcer le numéro du
+   parent v0.35.0 si la relecture automatique hésitait).
+3. RIEN À ATTENDRE : le parent v0.35.0 (record 24701234) est DÉJÀ publié au bord —
+   le moteur le relit et l'ancre ; la garde UTC (publication_date 2026-12-02) passe
+   d'emblée.
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent)
+--------------------------------------------------------------------------------
+1. ÉDITION v0.36.0 — le concept 10.5281/zenodo.24367343 : LE PARENT v0.35.0 RÉSOLU
+   AU BORD (le record 24701234, la relecture du concept — jamais un numéro inventé) ;
+   les TROIS packs — soumission 300 971 o · présentation 2 249 583 o · complet
+   65 462 551 o (chaque empreinte vérifiée au MANIFESTE-LOT-V0360.json au chargement ;
+   le brouillon vivant repris, ses pièces sautées si conformes, les pièces du parent
+   retirées au nettoyage). L'ÉCART : la vague de l'audit (les sept résidus corrigés
+   par script, zéro valeur retapée, le linter aux quatre classes C33..C36), la chaîne
+   des prompts 2-7 (le témoin TC inéliminable aux trois machines, OPT-21 au bord
+   nommé, le kit open-weights, la matrice VAES512, la clôture matérielle, la
+   réplication N=2, le manuscrit v0.34.0 compilé) ET LA RE-MESURE CLOSE AUX QUATRE
+   FAMILLES (qwen14b 36/36 · qwen7b 36/36 tout au tour 1 · sftdpo 36/36 tout au tour
+   1 à la pièce lora épinglée · tierce 0/36 publiée telle quelle — la falsifiabilité
+   tenue aux deux bouts ; CIB-EDIT-AMORTI tenue à l'effectif 47,7-79,4 ≤ 150).
+   Les DEUX refus de la première passe de l'assemblage et leurs causes corrigées
+   sont NOMMÉS au rapport de vérification du lot.
+
+CE QUE ÇA NE TOUCHE PAS : la participation v1.3.0 (le record 24701284, MINTÉE le
+01/12 et CONFORME byte-byte — le faux rouge « md5-ecarts » de l'Entrée 486 diagnostiqué
+sur pièces, AUCUNE v1.3.1 requise : elle demeure TELLE QUELLE) ; le train v1.1.0 et le
+kit développeur v1.4.0 (AU POUSSEUR SUITE — l'autre lot, à ses gestes propres) ; le
+corpus v2.1 et la participation v1.2.0 (inchangés — la doctrine : aucune version
+creuse, jamais un DOI minté sans la commande explicite).
+
+LE MOTEUR — l'édition g du 26/11 reconduite trait pour trait (la voie des QUATRE
+formes de creators éprouvée une à une, la gagnante vérifiée par relecture brute ;
+l'idempotence entière ; les reprises 5xx à six essais ; TLS 1.2 ; le nettoyage du
+brouillon ; LA CONVERGENCE DU BORD à six lectures — le durcissement h de l'Entrée
+486 : le faux rouge « md5-ecarts » d'antan était une lecture hâtive à +2 s, le moteur
+attend désormais la convergence) + le durcissement du v0350 : le parent résolu au
+bord, les métadonnées lues du json du lot (aucune transcription à la main, la source
+unique), l'attente nommée au journal.
+
+LE JOURNAL : PUSHER-V0360-JOURNAL.log à côté du moteur — chaque geste y vit, le
+verdict final à la ligne RESULTAT|edition|VERT|<DOI>|<record>. Relance sûre : le
+moteur est idempotent (le parent relu au bord, le brouillon repris, le publié sauté).
+
+DIS-LE AU BAC quand c'est vert : la chaîne complète suivra (DEPOTS.jsonl, les
+livrables du coffre, l'OU-TROUVER, les supersédés, les miroirs, le worklog) — la
+chaîne de l'Entrée 486 reconduite pour le record.

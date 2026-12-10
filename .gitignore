@@ -1,0 +1,106 @@
+# Secrets — JAMAIS committer ni synchroniser
+.gdrive/
+*.token
+token_*.txt
+client_secret*.json
+*_sa.json
+service_account*.json
+credentials*.json
+git-credentials
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Journaux et temporaires
+*.log
+tmp/
+
+# Secrets de la carte (D12/D27) — centralisés au racine, jamais committes
+/.keys/
+m0/.keys/
+m1/.keys/
+
+# Coffre-fort des phrases maitresses (D75) — conteneur chiffre, jamais commite
+/.keys/coffre_fort.bin
+coffre_fort*.bin
+coffre_session.tmp
+
+# Export de continuité (D16) — conteneur de coffre, jamais commite
+m1/export/
+
+# Témoins temporaires de l'oracle natif m6 (régénérés à chaque run)
+m6/.tmp/
+
+# Témoins temporaires de l'oracle natif du jalon M6 (unix/, D149 — même
+# convention que m6/.tmp/ : régénérés à chaque run, jamais committés)
+unix/.tmp/
+
+# Instruments du jalon M7 (riscv/, D149) : qemu-user extrait localement
+# (SANS sudo — installer_qemu.sh, la PROCÉDURE est la pièce du dépôt, le
+# binaire est l'instrument) + témoins de l'oracle qemu (régénérés)
+riscv/.tmp/
+
+# Variante livraison du superviseur (annexe jetons intégrée, D49) — jamais committée
+terrain/livraison/
+
+# Bundles de passation locaux (D141 : le bundle vivant = la canonique au
+# miroir Drive ; la copie labo est une zone de travail, JAMAIS committée
+# — Entrée 132 : la convention devient mécanique, git add -A ne peut plus
+# l'avaler)
+bundles-*/
+triade-history.bundle
+
+# Zone de travail locale du labo (miroirs de pièces, index de clôture) —
+# JAMAIS committée (modèle bundles-*/, Entrée 132 ; les pièces durables
+# vivent au coffre Drive, jamais au dépôt)
+upload/
+riscv/export/
+
+# Les outils TLA+/Apalache : ENVIRONNEMENT, pas artefacts (re-téléchargeables,
+# empreintes recoupées par le vérifieur de clone frais)
+scripts/tla_v150/outils/
+scripts/tla_v150/_apalache-out/
+scripts/tla_v150/pbt_zone/
+
+# Le montage de l'édition MISE À JOUR — régénérable À L'OCTET par
+# scripts/kits_mesure_v150/edition_mise_a_jour/monter_edition_mise_a_jour.py
+# (le rejeu rend le même sha256 4e7270d7… : la preuve au journal, Entrée 249 ;
+#  le zip livré et les sources SONT versionnés, le paquet/ décompressé non)
+scripts/kits_mesure_v150/edition_mise_a_jour/paquet/
+epreuve-v1v5/harnais_c
+atelier-cout-boucle-cq01qv1za/bac-qemu-o1/
+atelier-cout-boucle-cq01qv1za/bac-qemu-o2/
+atelier-cout-boucle-cq01qv1za/lanceur_qemu
+atelier-cout-boucle-cq01qv1za/lanceur_qemu_divergent
+scripts/vague7/pack-v194/
+
+# Les DEUX régénérés du rejeu D210 (Entrée 374) — instruments régénérables,
+# jamais des pièces : loupe-01-c.c recoupé == la source canonique, epreuve_posix
+# le compilé du epreuve_posix.c suivi
+scripts/campagne_d204/unite-01-C/epreuves/epreuve_posix
+scripts/campagne_d204/unite-01-C/epreuves/loupe-01-c.c
+scripts/vague7/pack-v195/
+atelier-sequestre-ou6wn6wlv/clone-test/
+lab/
+
+# La zone de travail locale du labo AU DÉPÔT (depot/work/ — le jeton Colab y
+# vit, les miroirs de passage) — JAMAIS committée (modèle bundles-*/,
+# Entrée 132 ; le motif étendu à l'Entrée 461 après l'inventaire : aucun
+# fichier suivi n'y vivait, le git add -A aveugle ne pourra plus l'avaler)
+work/
+node_modules/
+
+# Le complet v0.41.0 dépasse le plafond GitHub (100 Mo) — il vit au coffre et à Zenodo ;
+# le dépôt porte l'édition ENTIÈRE en deux parties (division du 10/12/2026, S03 :
+# part1 + part2 ~56 Mio, le cat rend l'octet pour octet le md5 f66430e110fa3875f082a3f15ed7e661 ;
+# le kit de remontage 1-clic vit au dossier depot-zenodo-v0410/division/)
+depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip

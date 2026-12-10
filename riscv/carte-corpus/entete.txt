@@ -1,0 +1,6 @@
+[carte] version=0.4.0 generation=1
+  algo_hachage     : sha256
+  algo_signature   : ed25519
+  algo_chiffrement : xchacha20poly1305
+  profils          : riscv64-linux-elf64
+  empreinte_racine : sha256:f785e7f29c3faecaf5ef3ba2578ecbabeee9a73ec832a6b8f79176f18fcb54f3

@@ -1,0 +1,60 @@
+# triade-w31-tempsconstant.yml — LA RE-BATTERIE TEMPS CONSTANT (W31, le prompt 2
+# de l'évaluation du 01/12 : le témoin fautif INÉLIMINABLE — l'accumulation
+# volatile + la valeur consommée + le puits publié au flux ; l'élimination de
+# code mort à -O2 avait tué le témoin au runner x86-64 à la vague 30).
+#
+# Le protocole pré-enregistré RECONDUIT trait pour trait (N=60→200→400, n=10,
+# entrelacé, cœur épinglé, chrono par silicium) ; la marge TOST et la famille
+# Holm pré-enregistrées à PRE-ENREGISTREMENT-REBATTERIE.txt AVANT toute mesure.
+# DEUX siliciums réels DISTINCTS du bac VM : ubuntu-latest (x86-64 bare metal)
+# et ubuntu-24.04-arm (ARM64 bare metal). L'étiquette du run : AUTOTEST-DISTANT.
+name: "TRIADE — W31 re-batterie temps constant (le témoin inéliminable)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  batterie-x86-64:
+    name: "re-batterie — le runner x86-64 bare metal"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "La re-batterie vit (l'ordre imposé N=60→200→400, n=10, cœur 0, le témoin inéliminable)"
+        run: |
+          cd atelier-w31tempsconstant
+          gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
+          ./lanceur-batterie.sh runner-x86-64-w31 2> puits-temoin-runner-x86-64-w31.txt
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-x86-64-w31.csv runner-x86-64-w31 || echo "l'analyse différée au bac (le CSV est l'artefact)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w31-tempsconstant-x86-64
+          path: |
+            atelier-w31tempsconstant/mesures-runner-x86-64-w31.csv
+            atelier-w31tempsconstant/stats-runner-x86-64-w31.json
+            atelier-w31tempsconstant/empreinte-cpu-runner-x86-64-w31.txt
+            atelier-w31tempsconstant/puits-temoin-runner-x86-64-w31.txt
+
+  batterie-arm64:
+    name: "re-batterie — le runner ARM64 bare metal"
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: "La re-batterie vit (le silicium différent, le même protocole, le témoin inéliminable)"
+        run: |
+          cd atelier-w31tempsconstant
+          gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
+          ./lanceur-batterie.sh runner-arm64-w31 2> puits-temoin-runner-arm64-w31.txt
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-arm64-w31.csv runner-arm64-w31 || echo "l'analyse différée au bac (le CSV est l'artefact)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w31-tempsconstant-arm64
+          path: |
+            atelier-w31tempsconstant/mesures-runner-arm64-w31.csv
+            atelier-w31tempsconstant/stats-runner-arm64-w31.json
+            atelier-w31tempsconstant/empreinte-cpu-runner-arm64-w31.txt
+            atelier-w31tempsconstant/puits-temoin-runner-arm64-w31.txt

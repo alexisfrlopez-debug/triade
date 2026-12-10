@@ -1,0 +1,6 @@
+=== LE TERRAIN M10-(e) : LE RUN DE LOUPE (loupe.exe 0.1.0-dev.3) ===
+[env] Windows 11 · Python 64 bits · AMD64
+[T0] LE TÉMOIN — l'artefact relu avant tout geste
+[T0] loupe.exe : 127488 o, sha256 b494ff906bc60277… — L'EMPREINTE ASSERTÉE (la carte génération 13 prouve CES octets)
+[T0] l'image cartographiée DONT_RESOLVE @ 0x7ff740e20000 — le scénario est LE CHARGEUR, aucun point d'entrée exécuté
+ÉCHEC NOMMÉ [CADRE-NÉ] : le CADRE .data n'est pas né poignée INVALIDE (l'initialiseur du build)

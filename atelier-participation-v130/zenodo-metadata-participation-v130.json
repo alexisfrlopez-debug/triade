@@ -1,0 +1,26 @@
+{
+ "titre": "TRIADE Participation Pack v1.3.0: the five kits, evaluation, contribution and replication",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE Participation Pack v1.3.0 (1 December 2026).</strong> The five kits — the complete sources v0.34.0 (1,516 entries), the soumission and presentation packs of the v0.34.0 edition, the developer kit v1.4.0 and the training pack v1.1.0 — with CONTRIBUTING, EVALUATION (six commands plus the replication kit, each lived at the lab before assembly; the v0.34.0 archive gap NAMED and closed by complement-v0340: the archive alone lacks the vague20 linter, the intention seal and its fourteen trees, and the provenance register sources) and INDEX-DOI (the five concepts; participation concept 24497299, the training pack at its corrected concept 24495491) — PLUS THE AUTONOMOUS REPLICATION KIT (evaluation Axis 1: lifting the N=1 limit by external replication — the M0'-M2' under-five-days guide, the M3-HTTP target application with its thirteen signed specifications and its oracle, the self-tested Cohen's kappa calculator with the pre-registered acceptance rule, the append-only report template). Everything needed to evaluate the protocol, contribute to it and replicate it.</p>",
+ "licence": "busl-1.1 (reconduite du record v1.2.0)",
+ "type": "publication-other (« other », l'alignement au parent)",
+ "version": "v1.3.0",
+ "publication_date": "2026-12-01",
+ "fichiers": [
+  {
+   "nom": "TRIADE_participer_v1.3.0.zip",
+   "octets": 56723890,
+   "sha256": "dd7c26dd2f798571a16c5c432a7339d12b0dfa067e2baea4bf37d41d15ea02a9"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24497299",
+ "record_v120": "10.5281/zenodo.24545356",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et pack PRÉPARÉS à la session du 01/12/2026 (l'Entrée 484 — la suite à la commande du maître « minting zenodo en cours, on enchaine sur la suite ») : le pack au dépôt GitHub (depot-zenodo-v0340/ et l'atelier atelier-participation-v130/) et la livraison download/participation-v13/ du bac ; l'API Zenodo frappée au 403 IP depuis le bac (le bloc est l'IP, pas le jeton) ; LE MINTING AU POSTE DU MAÎTRE. Le recoupe du zip : testzip OK, les 5 kits recoupés byte-byte aux empreintes canoniques (MANIFESTE-PACKS-v0.34.0.json, les entrées 476/477/479), les 192 pièces du kit de réplication et les 232 pièces du complément recoupées à leurs manifestes, le calculateu κ re-éprouvé VERT depuis le zip déplié. La voie du navigateur au LISEZMOI-MINTING-V130.txt."
+}

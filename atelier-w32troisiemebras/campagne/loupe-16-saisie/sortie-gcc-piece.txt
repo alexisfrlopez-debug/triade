@@ -1,0 +1,5 @@
+$ gcc -O2 -std=c11 -Wall -Wextra -c /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/source/loupe-16.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/source/piece.o -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/shim
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/source/loupe-16.c: In function ‘loupe_16_saisie’:
+/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-16-saisie/source/loupe-16.c:74:26: warning: comparison is always false due to limited range of data type [-Wtype-limits]
+   74 |         if (state->count >= JOURNAL_ENTRIES) {
+      |                          ^~

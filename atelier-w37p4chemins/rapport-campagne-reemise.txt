@@ -1,0 +1,127 @@
+LA CAMPAGNE RE-ÉMISE SUR LA BASE CORRIGÉE — CH-10 P4 (S02, la vague 37)
+========================================================================
+
+LA COMMANDE : « la campagne re-émise sur la base corrigée » (le maître au chat S02, le 09/12/2026 au soir — la
+réponse à la consigne C-20261209-ecarts-campagne-p4, geste 2 : « S02 la rejoue en une passe »).
+
+LA SEULE MUTATION : TEM la CHAÎNE « temoin-rejeu.bin » (la déclaration d'antan vécut en OCTETS — CreateFileW
+rendit -2 à chaque run depuis v0.14.0 : la campagne d'antan vécut sur une SESSION JAMAIS OUVERTE, l'écart
+nommé au rapport-scenario-etendu.txt). LES ARMES INTACTES : K1/K2/K3 (les mêmes messages winmain, LE
+MÊME OBSERVABLE à cinq champs : exit, crash, disque, écran, fenêtre), K4 la batterie de la vague 7 TELLE
+QUELLE (son harnais propre déclare en chaîne — vérifié), K5 les deux scénarios de la vague 9 TELS
+QUELS. Les 832 mutants à la graine 20261111, l'ordre
+exact, l'identité byte-exacte recoupée ordre par ordre contre campagne-rangs.csv — TENUE
+(et K1 268 · K2 321 reproduits : la graine fit foi).
+
+LES DÉCOMPTES RE-ÉMIS (contre la mesure d'antan) :
+
+  K1 LE ROUND-TRIP    : 268 tués (d'antan 268 — identique, la graine)
+  K2 LA SIGNATURE     : 321 tués (d'antan 321 — identique, la graine)
+  K3 LA COMPOSITION   : 206 tués (d'antan 187 ; dont 0 crashes) — la boucle VIT enfin
+  K4 LA BATTERIE DE FAUTES :  19 tués (d'antan 35)
+  K5 LES DEUX SCÉNARIOS    :   0 tué (d'antan 0)
+
+  LA CAMPAGNE RE-ÉMISE : 814/832 tués (97.8 %) — 18 vivants
+  la cascade d'antan   : 776/832 (93,3 %) — 56 vivants
+  la batterie d'antan  : 811/832 (97,5 %) — 21 vivants
+
+LA LECTURE DES DÉPLACEMENTS (le rang de mort de chacun,
+l'antan contre la re-émise — la cascade EST l'ordre de
+coût, le rang lu à la base vivante fait foi) :
+
+  d'antan T@K3 → re-émise T@K4 : 2 — LES ARTEFACTS DU SCÉNARIO MORT (le mutant
+    « divergeait » dans l'état sans session ; la base vivante le voit CONVERGER au STD, la
+    batterie le reprend (l'arme demeure nécessaire) :
+      loupe-01@0x61 0x00->0x51 — K4 F1-ouverture-manquée : l'observable diverge
+      loupe-11@0x24 0x00->0x2a — K4 F1-ouverture-manquée : l'observable diverge
+  d'antan V@K3 → re-émise T@K3 : 21 — la session vivante expose au STD
+    ce que la batterie d'injection arrachait d'antan (18 des 35 kills de la batterie)
+  d'antan V@K3 → re-émise T@K4 : 17 — les kills qui demeurent à la batterie
+  d'antan V@K3 → re-émise V@K3 : 18 — les vivants nommés ci-dessous
+  d'antan T@K3 → re-émise V    : 0 (aucun revivant — la mesure est cohérente)
+
+LES CHANGEMENTS DE VERDICT (38 V→T, 0 T→V — l'aveugle mesuré) :
+  V→T ordre  13 loupe-01@0xca 0xeb->0xe6 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  34 loupe-03@0x1b 0x00->0xd0 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  35 loupe-03@0x3b 0x00->0xc4 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  64 loupe-04@0xe 0xd9->0x39 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  66 loupe-05@0xcb 0x40->0x76 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  69 loupe-05@0x123 0xff->0x7f — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre  83 loupe-06@0xf1 0x00->0x34 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  85 loupe-06@0x78 0x00->0xcc — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  90 loupe-06@0x344 0xff->0x59 — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre  91 loupe-06@0x108 0x00->0x90 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  93 loupe-06@0x2f3 0x00->0xbd — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre  98 loupe-07@0x17 0x38->0x31 — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre  99 loupe-07@0x3e 0x00->0x93 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 106 loupe-07@0x1a 0xc9->0xe4 — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 109 loupe-07@0x64 0x5b->0x5a — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 115 loupe-08@0xe4 0x20->0x0d — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 118 loupe-08@0x7c 0x3c->0x5d — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 125 loupe-08@0x8e 0x4c->0x81 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 126 loupe-08@0xd7 0xd2->0xc9 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 128 loupe-08@0x8e 0x4c->0x93 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 152 loupe-10@0x575 0x00->0x50 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 163 loupe-11@0x143 0x18->0x5b — K4 F7-ligne-incomplete : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 177 loupe-12@0xa2 0x61->0xd9 — K4 F4-aller-hexa : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 189 loupe-12@0x2af 0xff->0x2d — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 190 loupe-12@0x1b4 0x17->0xb8 — K4 F4-aller-hexa : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 192 loupe-12@0xfb 0x00->0x66 — K4 F3-aller-hors-bornes : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 206 loupe-13@0x73 0x20->0x24 — K4 F5-chercher-la-fin : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 209 loupe-14@0x2f1 0x00->0xfe — K4 F5-chercher-la-fin : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 210 loupe-14@0xeb 0x00->0xad — K4 F5-chercher-la-fin : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 214 loupe-14@0x3a5 0x39->0x33 — K4 F5-chercher-la-fin : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 219 loupe-14@0x0 0x53->0x52 — K4 F9-fautes-bloc : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 221 loupe-14@0x26b 0xf1->0xf6 — K4 F5-chercher-la-fin : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 239 loupe-15@0x1d 0x00->0xe1 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 242 loupe-16@0x1e5 0x54->0xea — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 243 loupe-16@0x142 0x16->0x4a — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 246 loupe-16@0x4a 0x20->0x77 — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+  V→T ordre 253 loupe-16@0x42 0x02->0xf4 — K4 F6-journal-plein : l'observable diverge (d'antan : vivant à K3)
+  V→T ordre 272 loupe-17@0x207 0xe0->0xcc — K3 composition (la boucle diverge) (d'antan : vivant à K3)
+
+LE SORT DES 21 D'ANTAN (3 tués, 18 vivants à la re-émise) :
+  TUÉS au K1→K5 re-émis (3) : n° 3 (loupe-03@0x1b — K3 composition (la boucle diverge)), n° 4 (loupe-03@0x3b — K3 composition (la boucle diverge)), n° 21 (loupe-17@0x207 — K3 composition (la boucle diverge))
+  DEMEURENT VIVANTS : n° 1, n° 2, n° 5, n° 6, n° 7, n° 8, n° 9, n° 10, n° 11, n° 12, n° 13, n° 14, n° 15, n° 16, n° 17, n° 18, n° 19, n° 20
+  LA LECTURE HONNÊTE des neufs prédits : la base corrigée S0-corrige (le rapport
+  scénario étendu) re-tue SIX d'antan à son observable ÉTENDU (n° 3, 4, 5, 6, 7, 21 — les
+  champs compte/mode/panneau y vivent) ; l'observable DE CAMPAGNE (cinq champs,
+  les armes intactes) n'en voit que TROIS (n° 3, 4, 21 — exits/crash/écran/fenêtre) ; les
+  n° 5/6 (le compte fantôme) et n° 7 (le mode résiduel) divergent sur des champs
+  HORS de l'observable de campagne — ils demeurent vivants à la présente, tués au
+  scénario étendu seul ; les n° 1, 13, 14, 16, 18, 19 demeurent (tués aux K6/K7
+  seulement) ; les NEUF VIVANTS NOMMÉS du verdict (2, 8, 9, 10, 11, 12, 15, 17, 20)
+  traversent la re-émise INTACTS.
+
+LES 18 VIVANTS RE-ÉMIS (chacun nommé) :
+  vivant : loupe-01 0x143: 0x0c->0x17 — vivants (K1→K5 passés)
+  vivant : loupe-03 0x41: 0x00->0x42 — vivants (K1→K5 passés)
+  vivant : loupe-03 0x19: 0x10->0x2c — vivants (K1→K5 passés)
+  vivant : loupe-03 0x5a: 0x00->0xf1 — vivants (K1→K5 passés)
+  vivant : loupe-03 0x41: 0x00->0xff — vivants (K1→K5 passés)
+  vivant : loupe-04 0x28: 0xc0->0xcd — vivants (K1→K5 passés)
+  vivant : loupe-07 0x11: 0x10->0x25 — vivants (K1→K5 passés)
+  vivant : loupe-09 0x387: 0x01->0xd9 — vivants (K1→K5 passés)
+  vivant : loupe-11 0x137: 0x04->0xb7 — vivants (K1→K5 passés)
+  vivant : loupe-11 0x1d5: 0x00->0xc5 — vivants (K1→K5 passés)
+  vivant : loupe-11 0x1df: 0xf1->0xe3 — vivants (K1→K5 passés)
+  vivant : loupe-12 0x27b: 0xe1->0xc9 — vivants (K1→K5 passés)
+  vivant : loupe-14 0xdc: 0x00->0xde — vivants (K1→K5 passés)
+  vivant : loupe-14 0x21b: 0x01->0xed — vivants (K1→K5 passés)
+  vivant : loupe-15 0x1b: 0x02->0xe2 — vivants (K1→K5 passés)
+  vivant : loupe-15 0xfb: 0xd0->0xc1 — vivants (K1→K5 passés)
+  vivant : loupe-16 0x238: 0x00->0x4f — vivants (K1→K5 passés)
+  vivant : loupe-16 0x21e: 0x18->0xa2 — vivants (K1→K5 passés)
+
+  (les 18 vivants re-émis SONT la table des 21 moins les n° 3, 4, 21 — la cohérence
+   tenue : AUCUN vivant hors table, AUCUN revivant)
+
+LA DURÉE VÉCUE : 205.9 s (les bases fraîches + les 832 + les confrontations K4/K5).
+
+LES LIMITES HONNÊTES : la re-émise demeure LA MESURE DU HARNAIS — au bac, le vrai
+Windows n'existe pas ; les scénarios K6/K7 de l'atelier (le rapport scénario étendu)
+tuent au-delà de K5 (n° 1, 13, 14, 16, 18, 19) et l'observable étendu re-tue les n° 5, 6, 7 —
+la campagne mesure au sien, le scénario étendu au sien, JAMAIS fusionnés ; les lectures
+« au vrai terrain » restent des lectures du code. La table de requalification d'antan
+(requalification-securite.md) demeure la mesure du SCÉNARIO MORT — append-only ; la
+présente est la mesure du scénario VIVANT, publiée à côté.

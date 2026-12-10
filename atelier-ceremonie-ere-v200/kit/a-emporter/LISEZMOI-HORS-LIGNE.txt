@@ -1,0 +1,20 @@
+TRIADE — la signature HORS-LIGNE de l'ère couloir-vaes512.asm
+============================================================
+
+1. Copiez CE DOSSIER (a-emporter/) vers la machine hors ligne (clef
+   USB, papier) — la clé privée du maître n'entre jamais au bac.
+2. Re-vérifiez la notation à la machine : l'empreinte sha256 de
+   couloir-vaes512.asm doit être a2c3a393… (celle de la charge) :
+     python3 signeur_hors_ligne.py autotest
+     (puis hash de votre côté : certutil -hashfile couloir-vaes512.asm
+      SHA256 sous Windows, ou sha256sum sous Linux)
+3. Signez la charge À VOTRE CLÉ du sceau (la continuité D163 — la clé
+   qui signe les 14 arbres signe l'ère) :
+     python3 signeur_hors_ligne.py signer ere-vaes512-a-signer.txt cle-I-privee.txt
+   (l'outil du dépôt v06/ceremonie_hors_ligne.py signe la MÊME charge
+    telle quelle — la forme est la même : « nom balise empreinte »)
+4. Remettez signatures-I.txt au kit (le bouton « Vérifier la
+   signature revenue » puis « Installer le sceau d'ère »).
+
+LA GARDE : la clé privée ne traverse JAMAIS le bac à sable ; le
+laboratoire ne signe JAMAIS (D87/D183).

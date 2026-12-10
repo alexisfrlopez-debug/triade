@@ -1,0 +1,26 @@
+{
+ "controles": [
+  {
+   "nom": "MEMO-DIVERGENTE (un vecteur muté)",
+   "attendu": "MEMO-DIVERGENTE",
+   "obtenu": "MEMO-DIVERGENTE",
+   "motif": "la clé diverge — refus",
+   "vert": true
+  },
+  {
+   "nom": "CONSOLE-MUTÉE (la console cachée mutée)",
+   "attendu": "CONSOLE-MUTÉE",
+   "obtenu": "CONSOLE-MUTÉE",
+   "motif": "la console diverge — refus",
+   "vert": true
+  },
+  {
+   "nom": "L'IDENTITÉ (la console chaude == la froide)",
+   "attendu": "identique",
+   "obtenu": "identique",
+   "vert": true
+  }
+ ],
+ "verts": 3,
+ "total": 3
+}

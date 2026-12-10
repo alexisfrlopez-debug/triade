@@ -1,0 +1,20 @@
+[
+ {
+  "nom": "TRIADE_kit_entrainement_v107.zip",
+  "taille": 162532,
+  "sha256": "4890c57c7df433719c5b00dbb0dd794712fdaf720c72d39735854c3cf2430440",
+  "drive_id": "1Uv5ZLOGn6U2U5NyKwHN6OSjOeDKpS2Fo"
+ },
+ {
+  "nom": "Entrainement-Colab-v107-RLVR-VIVANTE.ipynb",
+  "taille": 202489,
+  "sha256": "34b954762b5eb92baa75b3a7bb9f560c2da42f451acf729613b3652afa74eec8",
+  "drive_id": "1-pH68dMo3wNHh5J8iIjhIqTnzPLICmbo"
+ },
+ {
+  "nom": "LISEZMOI-V107-RLVR.txt",
+  "taille": 5783,
+  "sha256": "49536e79f668fd63e3daf4e8c23ffec96f23bfed170e8ca55a70e974f1778907",
+  "drive_id": "1BuCsrKiiFApSoj-jAOFU8gwwGJS23V7J"
+ }
+]

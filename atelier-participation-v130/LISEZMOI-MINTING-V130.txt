@@ -1,0 +1,53 @@
+TRIADE — LE LISEZMOI DU MINTING v1.3.0 (le geste au poste du maître)
+======================================================================
+
+L'API Zenodo est frappée au 403 IP depuis le bac (re-testée le 01/12/2026 :
+le bloc est l'IP, pas le jeton — l'API ET le bord anonyme refusent pareil).
+LE MINTING VIT AU POSTE DU MAÎTRE — la voie mesurée depuis l'Entrée 470
+(le pousseur) OU la voie du navigateur ci-dessous. JAMAIS un DOI minté sans
+la commande explicite du maître — la règle du projet.
+
+LE CONCEPT (recoupé DEUX fois : le relevé public de l'Entrée 478 ET la ligne
+du record v1.2.0) : le pack de participation vit au CONCEPT
+10.5281/zenodo.24497299 — le record v1.2.0 publié est 10.5281/zenodo.24545356
+(le 26/11). LE GESTE : une NOUVELLE VERSION du record 24545356 → v1.3.0.
+
+LA PIÈCE PRÉPARÉE (au dépôt GitHub depot-zenodo-v0340/ et la livraison
+download/participation-v13/ du bac) :
+
+  - TRIADE_participer_v1.3.0.zip — 56 723 890 o, sha256
+    dd7c26dd2f798571a16c5c432a7339d12b0dfa067e2baea4bf37d41d15ea02a9
+    (l'autotest : testzip OK, les 5 kits recoupés byte-byte à leurs
+    empreintes canoniques, les 192 pièces du kit de réplication et les
+    232 pièces du complément recoupées à leurs manifestes, le calculateu
+    κ re-éprouvé VERT depuis le zip déplié).
+  - zenodo-metadata-participation-v130.json — les métadonnées prêtes
+    (le titre, la description, la licence busl-1.1, le type « other »
+    aligné au parent v1.2.0, la version v1.3.0, la date de publication
+    2026-12-01).
+
+LA VOIE DU NAVIGATEUR (la plus courte, dix minutes au poste) :
+  1. https://zenodo.org — Session (le jeton Zenodo au coffre /Tokens si
+     besoin) ;
+  2. ouvrir le record 10.5281/zenodo.24545356 → « New version » ;
+  3. RETIRER l'ancienne pièce (TRIADE_participer_v1.2.0.zip) du brouillon ;
+  4. DÉPOSER TRIADE_participer_v1.3.0.zip (l'empreinte ci-dessus vérifiable
+     au Powershell : Get-FileHash -Algorithm SHA256) ;
+  5. les métadonnées : le titre, la version et la description du json (la
+     licence busl-1.1, le type « other », la date de publication
+     2026-12-01 — reconduits du record v1.2.0, seuls le titre, la version
+     et la description changent) ;
+  6. « Publish» — LE DOI DE VERSION neuf rendu : le noter (il va à
+     l'INDEX-DOI du pack suivant et à la chaîne du retour au bac :
+     DEPOTS.jsonl, les livrables, les supersédés, les miroirs).
+
+LA CHAÎNE APRÈS LE MINT (au bac, à la commande) : la v1.2.0 SUPERSÉDÉE au
+/livrables (le lot livrables_supersedes), le LISEZMOI-livrables porté à
+l'état v1.3.0, la ligne à DEPOTS.jsonl, l'OU-TROUVER, la présente pièce
+archivée — la chaîne complète de l'Entrée 436 reconduite.
+
+(01/12/2026, la session de la suite — le minting des TROIS au poste du
+maître en cours, la participation v1.3.0 préparée sur pièces : les packs
+v0.34.0 + le TRAIN v1.1.0 + l'INDEX-DOI aux cinq concepts + le kit de
+réplication de l'Axe 1, l'écart du complet nommé et comblé par le
+complément)

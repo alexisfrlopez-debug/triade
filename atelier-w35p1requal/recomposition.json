@@ -1,0 +1,368 @@
+{
+ "environments_lus": {
+  "bac-v2": {
+   "source": "atelier-w33mursformels/runs/bac-v2/synthese-bac-v2.json",
+   "ram_go": 3.9,
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "maude": "3.4",
+   "ulimit_v_kio": 2516582,
+   "budget_gio": 2.3999996185302734,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 59.239,
+     "exit": "251",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    },
+    "mur-L1a": {
+     "duree_s": 5.215,
+     "exit": "0",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE (sans verdict)"
+    },
+    "mur-L2": {
+     "duree_s": 68.373,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    }
+   }
+  },
+  "colab-12.7": {
+   "source": "atelier-w33mursformels/synthese-preuves-colab.json",
+   "ram_go": 12.7,
+   "os": "Ubuntu 24.04.5 LTS",
+   "maude": "3.2",
+   "ulimit_v_kio": 11744051,
+   "budget_gio": 11.199999809265137,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 368.689,
+     "exit": "251",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    },
+    "mur-L1a": {
+     "duree_s": 5.5,
+     "exit": "0",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE (sans verdict)"
+    },
+    "mur-L2": {
+     "duree_s": 645.686,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    }
+   }
+  },
+  "colab-15.5": {
+   "source": "atelier-w33mursformels/resultats-colab-20261205/synthese-preuves-colab.json",
+   "ram_go": 15.5,
+   "os": "Ubuntu 26.04.1 LTS",
+   "maude": "3.5.1",
+   "ulimit_v_kio": 14680064,
+   "budget_gio": 14.0,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 480.787,
+     "exit": "251",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    },
+    "mur-L1a": {
+     "duree_s": 5.347,
+     "exit": "0",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE (sans verdict)"
+    },
+    "mur-L2": {
+     "duree_s": 617.98,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    }
+   }
+  },
+  "colab-23.5": {
+   "source": "atelier-w33mursformels/resultats-colab-20261205-1057/synthese-preuves-colab.json",
+   "ram_go": 23.5,
+   "os": "Ubuntu 26.04.1 LTS",
+   "maude": "3.5.1",
+   "ulimit_v_kio": 23068672,
+   "budget_gio": 22.0,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 686.736,
+     "exit": "251",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    },
+    "mur-L1a": {
+     "duree_s": 572.393,
+     "exit": "251",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    },
+    "mur-L2": {
+     "duree_s": 1053.744,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE (échec d'allocation)"
+    }
+   }
+  },
+  "colab-51": {
+   "source": "atelier-w33mursformels/resultats-colab-20261205-1408/synthese-preuves-colab.json",
+   "ram_go": 51.0,
+   "os": "Ubuntu 24.04.4 LTS",
+   "maude": "3.2",
+   "ulimit_v_kio": 51904512,
+   "budget_gio": 49.5,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 1242.333,
+     "exit": "251",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE VIRTUELLE 49.5 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique reste < 100 %, le mur tranche avant le plafond, par construction)"
+    },
+    "mur-L1a": {
+     "duree_s": 668.247,
+     "exit": "251",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE VIRTUELLE 49.5 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique reste < 100 %, le mur tranche avant le plafond, par construction)"
+    },
+    "mur-L2": {
+     "duree_s": 1062.643,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE VIRTUELLE 49.5 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique reste < 100 %, le mur tranche avant le plafond, par construction)"
+    }
+   }
+  },
+  "colab-83.5": {
+   "source": "atelier-w33mursformels/resultats-colab-20261205-1436/synthese-preuves-colab.json",
+   "ram_go": 83.5,
+   "os": "Ubuntu 24.04.4 LTS",
+   "maude": "3.2",
+   "ulimit_v_kio": 85983232,
+   "budget_gio": 82.0,
+   "runs": {
+    "negatif-T1": {
+     "duree_s": 1802.212,
+     "exit": "TIMEOUT",
+     "budget_s": 1800,
+     "verdict": "INCOMPLETE (sans verdict)"
+    },
+    "mur-L1a": {
+     "duree_s": 805.461,
+     "exit": "251",
+     "budget_s": 14400,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE VIRTUELLE 82.0 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique reste < 100 %, le mur tranche avant le plafond, par construction)"
+    },
+    "mur-L2": {
+     "duree_s": 1745.01,
+     "exit": "251",
+     "budget_s": 7200,
+     "verdict": "INCOMPLETE — MUR MÉMOIRE VIRTUELLE 82.0 Gio (ulimit -v = RAM − 1,5 Gio : la RAM physique reste < 100 %, le mur tranche avant le plafond, par construction)"
+    }
+   }
+  }
+ },
+ "courbe_mur_L2": [
+  {
+   "budget_gio": 11.2,
+   "temps_mur_s": 645.686,
+   "ulimit_v_kio": 11744051,
+   "exit": "251"
+  },
+  {
+   "budget_gio": 14.0,
+   "temps_mur_s": 617.98,
+   "ulimit_v_kio": 14680064,
+   "exit": "251"
+  },
+  {
+   "budget_gio": 22.0,
+   "temps_mur_s": 1053.744,
+   "ulimit_v_kio": 23068672,
+   "exit": "251"
+  },
+  {
+   "budget_gio": 49.5,
+   "temps_mur_s": 1062.643,
+   "ulimit_v_kio": 51904512,
+   "exit": "251"
+  },
+  {
+   "budget_gio": 82.0,
+   "temps_mur_s": 1745.01,
+   "ulimit_v_kio": 85983232,
+   "exit": "251"
+  }
+ ],
+ "courbe_L1a_legitime": [
+  {
+   "budget_gio": 22.0,
+   "temps_mur_s": 572.393
+  },
+  {
+   "budget_gio": 49.5,
+   "temps_mur_s": 668.247
+  },
+  {
+   "budget_gio": 82.0,
+   "temps_mur_s": 805.461
+  }
+ ],
+ "negatif_T1": [
+  {
+   "env": "colab-12.7",
+   "budget_gio": 11.2,
+   "duree_s": 368.689,
+   "exit": "251"
+  },
+  {
+   "env": "colab-15.5",
+   "budget_gio": 14.0,
+   "duree_s": 480.787,
+   "exit": "251"
+  },
+  {
+   "env": "colab-23.5",
+   "budget_gio": 22.0,
+   "duree_s": 686.736,
+   "exit": "251"
+  },
+  {
+   "env": "colab-51",
+   "budget_gio": 49.5,
+   "duree_s": 1242.333,
+   "exit": "251"
+  },
+  {
+   "env": "colab-83.5",
+   "budget_gio": 82.0,
+   "duree_s": 1802.212,
+   "exit": "TIMEOUT"
+  }
+ ],
+ "segments": [
+  {
+   "de_gio": 11.2,
+   "a_gio": 14.0,
+   "memoire_x": 1.25,
+   "temps_x": 0.9571,
+   "expo_local_b": -0.197,
+   "delta_temps_pct": -4.3
+  },
+  {
+   "de_gio": 14.0,
+   "a_gio": 22.0,
+   "memoire_x": 1.571,
+   "temps_x": 1.7051,
+   "expo_local_b": 1.181,
+   "delta_temps_pct": 70.5
+  },
+  {
+   "de_gio": 22.0,
+   "a_gio": 49.5,
+   "memoire_x": 2.25,
+   "temps_x": 1.0084,
+   "expo_local_b": 0.01,
+   "delta_temps_pct": 0.8
+  },
+  {
+   "de_gio": 49.5,
+   "a_gio": 82.0,
+   "memoire_x": 1.657,
+   "temps_x": 1.6421,
+   "expo_local_b": 0.983,
+   "delta_temps_pct": 64.2
+  }
+ ],
+ "grandeurs_derivees": {
+  "plage_complete_memoire_x": 7.32,
+  "plage_complete_temps_x": 2.7,
+  "segment_22_82_memoire_x": 3.73,
+  "segment_22_82_temps_x": 1.656,
+  "segment_22_82_expo": 0.38,
+  "ajustement_L2": {
+   "b": 0.47,
+   "b_3d": 0.472,
+   "a": 201.3361,
+   "R2": 0.873,
+   "n_points": 5
+  },
+  "ajustement_L1a": {
+   "b": 0.25,
+   "R2": 0.965,
+   "n_points": 3
+  },
+  "non_monotonie_14": {
+   "temps_11_2": 645.686,
+   "temps_14_0": 617.98,
+   "delta_pct": -4.3
+  },
+  "quasi_constance_22_49_5": {
+   "temps_22_0": 1053.744,
+   "temps_49_5": 1062.643,
+   "delta_pct": 0.8
+  }
+ },
+ "ecart_operande_antan": {
+  "publie_v0390": "14,3 Gio",
+  "brut_kio": 14680064,
+  "quotient_exact_2p20": 14.0,
+  "quotient_glisse_1024x1000": 14.336,
+  "les_quatre_autres_recomposes": {
+   "colab-12.7": 11.2,
+   "colab-23.5": 22.0,
+   "colab-51": 49.5,
+   "colab-83.5": 82.0
+  },
+  "lecture": "le plafond brut 14 680 064 Kio = 14,0 Gio exactement (quotient 2^20, comme les quatre autres plafonds : 11,2000 · 22,0000 · 49,5000 · 82,0000) ; le « 14,3 Gio » publié à la v0.39.0 (le worklog d'antan porta « 14 800 064 Kio = 14,3 Gio ») ne se recompose d'AUCUNE sortie brute — les DEUX glisses nommées et recomposées (le numérateur transcrit fautivement 14 680 064 → 14 800 064 : 14 800 064 ÷ 2²⁰ = 14,11 et 14 800 064 ÷ 1 024 000 = 14,45, jamais « 14,3 Gio » ; le quotient « 14,3 » ne recompose que du vrai numérateur au diviseur glissé : 14 680 064 ÷ 1 024 000 = 14,34), la correction portée à l'édition v0.40.0, aucune valeur mesurée touchée (l'octet mesuré est le plafond Kio même, 14 680 064, inchangé)"
+ },
+ "recoups_registre": [
+  {
+   "attendu": "645,686",
+   "brut": 645.686,
+   "au_registre": true
+  },
+  {
+   "attendu": "617,98",
+   "brut": 617.98,
+   "au_registre": true
+  },
+  {
+   "attendu": "1 053,744",
+   "brut": 1053.744,
+   "au_registre": true
+  },
+  {
+   "attendu": "1 062,643",
+   "brut": 1062.643,
+   "au_registre": true
+  },
+  {
+   "attendu": "1 745,01",
+   "brut": 1745.01,
+   "au_registre": true
+  },
+  {
+   "attendu": "572,393",
+   "brut": 572.393,
+   "au_registre": true
+  },
+  {
+   "attendu": "668,247",
+   "brut": 668.247,
+   "au_registre": true
+  },
+  {
+   "attendu": "805,461",
+   "brut": 805.461,
+   "au_registre": true
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+[CONSTAT] le kit d'instrument v102 : le pilote, loupe.exe, temoin-rejeu.bin, VITRINE-REF.exe — le contrôle, puis les essais
+[CONSTAT] loupe.exe : sha256 c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1 (le binaire sujet, JAMAIS touché — c'est LUI la pièce)
+[CONSTAT] temoin-rejeu.bin : sha256 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff (la formule scellée, 2 000 octets)
+[CONSTAT] VITRINE-REF.exe : sha256 0ba9bee2a942b106c9178ba23ddbe1b95f85ea7f0d38680054229be7a893dc7c (le contrôle de l'instrument)
+[CONSTAT] le poste : Windows 10.0.19045
+
+[1/7] LE CONTRÔLE : VITRINE-REF.exe — une fenêtre minimale aux PARAMÈTRES MÊMES de loupe-09 (classe 80 o, fond NULL, menu (LPCWSTR)5, style 0x00EF0000, 640×480, la même boucle)
+  le contrôle parti : pid 15532 — la fenêtre guettée (10 ms la passe)
+  la fenêtre du contrôle vécut (classe "TRIADERefV102", 3860 ms au moins)
+  le contrôle ferma proprement : code 0 (fermé propre)
+
+[2/7] ESSAI 1 : loupe.exe temoin-rejeu.bin — LA LIGNE DU HARNAIS (le geste mort au v101) — la guette à 10 ms sur 10 s
+  le moteur parti : pid 15424
+  essai 1 : le moteur MOURUT à +31 ms — code 0 (fermé propre)
+  essai 1 : AUCUNE fenêtre ne vit à la guette (10 ms la passe — une fenêtre morte avant 10 ms peut lui échapper : l'écart nommé)
+
+[3/7] ESSAI 2 : loupe.exe SEUL — la vitrine vide (le chemin du double-clic nu) — la guette à 10 ms sur 10 s
+  le moteur parti : pid 8496
+  essai 2 : le moteur MOURUT à +31 ms — code 0 (fermé propre)
+  essai 2 : AUCUNE fenêtre ne vit à la guette (10 ms la passe — une fenêtre morte avant 10 ms peut lui échapper : l'écart nommé)
+
+[4/7] ESSAI 3 : loupe.exe « chemin absolu du témoin » — la ligne du .bat (le chemin QUOTÉ ; le parseur de loupe-09 y verra le guillemet ouvrant — l'écart latéral nommé au source)
+  la ligne lancée : loupe.exe "D:\Downloads\TRIADE_kit_terrain_p4_instrument_v102\kit-terrainp4-v102\temoin-rejeu.bin"
+  le moteur parti : pid 2304
+  essai 3 : le moteur MOURUT à +31 ms — code 0 (fermé propre)
+  essai 3 : AUCUNE fenêtre ne vit à la guette (10 ms la passe — une fenêtre morte avant 10 ms peut lui échapper : l'écart nommé)
+
+[5/7] LA SYNTHÈSE DES FAITS :
+  le contrôle  : VIVANT — la vitrine de référence vécut au poste (l'instrument est calibré)
+  la séquence K6F : NE COURUT PAS — la fenêtre du moteur ne vécut pas jusqu'à la séquence (la pièce demeure SANS VERDICT sur l'observable)
+  les essais loupe : 3/3 morts avant le terme, 0/3 où une fenêtre vécut un éclair à la guette de 10 ms
+
+[6/7] LE VERDICT D'INSTRUMENT :
+  LE DÉMARRAGE DU MOTEUR MEURT AU POSTE — le contrôle vécut, les TROIS essais moururent avant le terme : le site est LE MOTEUR À CE POSTE (son démarrage spécifique — le PE artisanal, les blocs scellés, la boucle héritée — le poste seul nommera la voie : WM_QUIT déjà dans la file, ou GetMessageW rendant −1)
+  La clôture de CH-10 demeure À TA COMMANDE ; la pièce de terrain demeure SANS VERDICT SUR L'OBSERVABLE tant que la séquence K6F n'a pas couru (la C43).

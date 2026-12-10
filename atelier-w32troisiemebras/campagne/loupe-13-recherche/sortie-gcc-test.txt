@@ -1,0 +1,1 @@
+$ gcc -O2 -std=c11 -Wall -Wextra /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/tests/test-loupe-13.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/tests/binaire-test -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/shim

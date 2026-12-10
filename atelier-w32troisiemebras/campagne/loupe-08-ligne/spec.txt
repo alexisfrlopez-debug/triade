@@ -1,0 +1,29 @@
+**Notes d'auteur :**
+
+1.  **Intention :** Formatter une ligne de 1 à 16 octets en une chaîne de 77 caractères fixe, présentant un décalage hexadécimal, les octets en groupes hexadécimaux et leur miroir ASCII.
+
+2.  **Préconditions (P) & Postconditions (Q) :**
+    *   **P1/P3 :** Pointeurs source et sortie valides.
+    *   **P2 :** Longueur `rdx` entre 1 et 16.
+    *   **P4 :** Décalage `r9` multiple de 16.
+    *   **Q1 :** Sortie de 77 octets au format exact, terminée par NUL.
+    *   **Q2 :** Miroir ASCII : imprimables (0x20-0x7E) affichés, autres remplacés par '.'.
+    *   **Q3 :** Ligne incomplète : groupes/miroir au-delà de la longueur remplis par des espaces.
+    *   **Q4 :** Retourne `rax = 0` en cas de succès.
+
+3.  **Invariants (I) :**
+    *   **I1 :** Fonction pure, sans effet de bord ni appel système.
+    *   **I2 :** Écriture exacte de 77 octets, sans débordement.
+    *   **I3 :** La source n'est jamais modifiée.
+    *   **I4 :** Utilisation d'une table hexadécimale fixe et majuscule.
+
+4.  **Échecs (E) & Verdicts :**
+    *   **E1/E2 :** Longueur invalide (0 ou > 16) → Verdict `-5` (ENTRÉE).
+    *   **E3 :** Pointeur source/sortie nul → Verdict `-5` (ENTRÉE).
+    *   *Comportement :* En cas d'échec, rien n'est écrit dans le tampon de sortie.
+
+5.  **Vecteurs de test (V) :**
+    *   **V1 :** Cas "doré" avec la première ligne de `proxy.exe` et la ligne finale incomplète.
+    *   **V2 :** 10 000 cas aléatoires pour validation différentielle (format et miroir).
+    *   **V3 :** Cas de rejet (longueurs 0/17, pointeurs nuls) pour vérifier les préconditions.
+    *   **V4 :** Cas de falsification (décalage d'espace) pour tester la rigidité du format.

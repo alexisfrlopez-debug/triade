@@ -1,0 +1,82 @@
+LIBÉRATION DU COFFRE DRIVE — LES MODÈLES D'ENTRAÎNEMENT SUPPRIMÉS
+Registre permanent du geste du 04/12/2026 au soir très tard (Entrée 524)
+========================================================================
+
+LA COMMANDE DU MAÎTRE
+« Un fait exige ton geste : le coffre Drive est plein — 15,49 Go pour 15 Go.
+Bizarre, j'ai un forfait Drive 200 Go. C'est peut-être le coffre Git ?
+Je ne trouve les modèles, supprime les toi. »
+
+LE DIAGNOSTIC RÉVISÉ (sur pièces)
+- LE MAÎTRE AVAIT RAISON : son compte alexis.fr.lopez@gmail.com porte
+  214 748 364 800 o de plafond (le forfait 200 Go, VÉRIFIÉ par le relais,
+  about.storageQuota) à 126 946 246 779 o d'usage — JAMAIS PLEIN.
+- LE VRAI BLOCAGE : la politique Google neuve — « Service Accounts do not
+  have storage quota » (raison storageQuotaExceeded rendue par l'API) : le
+  compte de service z-ai-811@physichong.iam.gserviceaccount.com ne peut
+  plus écrire UN OCTET nulle part. Témoin : la création d'un fichier VIDE
+  passe, l'écriture de 38 o est refusée.
+- L'ERREUR D'HIER (Entrée 523) CONSIGNÉE TELLE QUELLE : « le coffre plein —
+  15,49 Go pour 15 Go » confondait la TAILLE de l'arbre (15,494 Go, exact)
+  avec un plafond gratuit que le compte du maître n'a jamais eu. Le 403
+  était authentique ; l'interprétation était fausse.
+- LE COFFRE GIT HORS CAUSE : le dépôt github.com/alexisfrlopez-debug/triade
+  pèse quelques centaines de Mo (le dépôt local : 75,33 MiB d'objets hors
+  pack + 9 522 objets en pack) — aucune limite en jeu.
+
+OÙ VIVAIENT LES MODÈLES (pourquoi le maître ne les trouvait pas)
+Deux jeux aux empreintes identiques (md5 rendus par l'API Drive) :
+- JEU 1 — dans le coffre, ARCHIVE/test (les originaux du bac Colab,
+  préfixe « TRIADE_entrainement_colab_v1__ ») ;
+- JEU 2 — HORS du coffre : le dossier TRIADE-pieces-v1065 à la racine du
+  Drive personnel du maître (partagé au SA, invisible dans la vue projet).
+
+LA PREUVE DE NON-PERTE AVANT CHAQUE SUPPRESSION
+- Q6_K (6 254 199 456 o, md5 2742dcfe9062…), Q4_K_M (4 683 074 208 o,
+  md5 b96643a89668…), adapter-dpo-v1 (80 767 776 o, md5 7e33765ad793…),
+  adapter-rlvr-v2 (161 508 128 o, md5 95fb9fb38cad…) : publiés au bord
+  PUBLIC HuggingFace, tailles octet-exactes rendues par l'API au 04/12 :
+  aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 (total
+  11 018 049 832 o — les sha256 des montées recoupées byte-byte à
+  l'Entrée 470) et aleksickx/…-SFT-DPO-RLVR-v2 (161 508 128 o, Entrée 476).
+- adapter-rlvr-v1 (161 508 128 o, md5 df7eb7490c14…) : JAMAIS publié —
+  TÉLÉCHARGÉ AU BAC AVANT LA FRAPPE : /home/z/my-project/modeles/
+  adapter-rlvr-v1-lora.gguf (sha256 29ac53a4cc3e75be82f885038914572b
+  fbb42bf284ac29085f6864228ddc3cb5) — LE VERROU : aucune suppression
+  n'aurait eu lieu si la sauvegarde avait divergé.
+
+LA FRAPPE (suppression PERMANENTE, par le relais — le compte du maître,
+propriétaire de 100 % des 4 422 fichiers de l'arbre ; le SA refusé :
+403 insufficientFilePermissions)
+1. 1DV7XO6_AtPs2YXF0cx34KjUs3ZpmiQYD  TRIADE_entrainement_colab_v1__…Q6_K.gguf          6 254 199 456 o  [ARCHIVE/test]
+2. 19_dmnIhgI53SlEO0XsvikNQYx07ve08T  TRIADE_entrainement_colab_v1__…Q4_K_M.gguf        4 683 074 208 o  [ARCHIVE/test]
+3. 1TYE0obFJpZVnEA4K0--N1kMwMndW4d31  TRIADE_entrainement_colab_v1__adapter-rlvr-v2…      161 508 128 o  [ARCHIVE/test]
+4. 18I26I5ujwGp0kqC-ZRs85dbsp0bC8DeQ  adapter-dpo-v1-lora.gguf                              80 767 776 o  [ARCHIVE/test]
+5. 1NetOAbjpYmfTerFc51fwzSxsFrrxekgm  TRIADE_entrainement_colab_v1__adapter-rlvr-v1…      161 508 128 o  [ARCHIVE/test]
+6. 1FTtqkjB5_8GDvvycic-0kWEi7n2gzsQ6  Qwen2.5-…-SFT-DPO-v1-Q6_K.gguf                     6 254 199 456 o  [pieces-v1065]
+7. 1Si6FGjAXWwtXzz7JDYdhwRlNulWrIBVO  Qwen2.5-…-SFT-DPO-v1-Q4_K_M.gguf                   4 683 074 208 o  [pieces-v1065]
+8. 1Bme5a4OSxDsiRJKR1jkhMr1Z2tDsECco  adapter-rlvr-v2-lora.gguf                           161 508 128 o  [pieces-v1065]
+9. 1gCDI2dpqIWzFMpzQ2AfjJl2MhULqEl0Q  adapter-rlvr-v1-lora.gguf                           161 508 128 o  [pieces-v1065]
+                                                                                      ------------------
+  TOTAL SUPPRIMÉ DÉFINITIVEMENT :                                                     22 601 569 624 o (22,601 Go)
+
+LA PIÈCE NON PUBLIÉE RE-MONTÉE
+adapter-rlvr-v1-lora.gguf — UN exemplaire à son lieu (ARCHIVE/test),
+recoupé par re-téléchargement : 161 508 128 o, md5 df7eb7490c14… == bac.
+La sauvegarde au bac demeure. Les manifestes minuscules du dossier
+TRIADE-pieces-v1065 demeurent (5 fichiers texte, < 4 Ko).
+
+LES MESURES AVANT / APRÈS
+- L'arbre du coffre : 15,494 Go → 4,314 Go (mesure récursive complète).
+- Le compte du maître : 126,946 Go → 104,51 Go (les 22,60 Go libérés
+  comptaient dans son quota ; il reste ~110 Go libres).
+- La corbeille du coffre : vidée (2 entrées propriété SA, ~0 o).
+
+LE REMÈDE STRUCTUREL
+LE COMPTE DE SERVICE NE MONTERA PLUS JAMAIS D'OCTETS. Toutes les écritures
+Drive du projet passent désormais PAR LE RELAIS (le compte du maître,
+jeton oauth_token_relais.json au /Tokens du coffre — rafraîchi à chaque
+geste, jamais imprimé, jamais committé). Le SA garde le listage, la lecture
+et le téléchargement. L'outillage : scripts/vague34/sync_drive_524.py.
+
+La consigne intégrale : worklog.md, Entrée 524.

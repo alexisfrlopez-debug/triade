@@ -1,0 +1,4 @@
+[tireur] 2026-11-29T16:11:21Z — la boucle ouverte
+[tireur] 16:11:25Z essai 1 : [colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.
+essai 1 (16:25:01Z) : 77f3a7f........&variant=GPU&accelerator=T4: Service Unavailable
+essai 2 (16:27:49Z) : b5b6064........&variant=GPU&accelerator=T4: Service Unavailable

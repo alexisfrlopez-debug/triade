@@ -1,0 +1,86 @@
+L'ATELIER-W34EDITO — LE NOYAU COMPACT (le prompt D de la vague 34, l'éditorial,
+exécuté le 04/12/2026 après-midi)
+====================================================================================
+
+CE QUE CET ATELIER PORTE
+- TRIADE_manuscrit_noyau_v0.38.0.pdf — LE NOYAU IMRAD COMPACT (21 pages, la
+  réduction de la v0.37.0 [36 pages] à son cœur : Abstract/Résumé ·
+  Introduction · Methods · Results [RQ1–RQ4 + §3.6 vague 30 + §3.7 vague 32 +
+  la table des statuts portée aux lignes v0.37.0] · Discussion · Threats ·
+  Related work · Conclusion · Declarations · References · le renvoi aux
+  annexes) — sha256 505bec4a608d100c…, 221 828 o
+- TRIADE_annexes_v0.38.0.pdf — LA PIÈCE COMPAGNE (21 pages : A les
+  programmes étendus · B les tables engendrées · C le journal OPT · D les
+  notes post-édition D.1–D.10 [la D.9 v0.37.0 portée] · le changelog gelé
+  [les entrées v0.37.0 et v0.38.0 ajoutées à leur place chronologique]) —
+  sha256 2ca6878b3f1f4851…, 166 622 o
+- sources/ — LES SOURCES REPRODUCTIBLES : noyau.tex (116 875 o) ·
+  annexes.tex (67 220 o) · donnees/ [statuts_v238.tex la table portée ·
+  table-trois-bras.tex ENGENDRÉE PAR SCRIPT de la pièce · macros ·
+  table-campagne · refs.bib]
+- generer_table_trois_bras.py — la table trois-bras recomposée de la pièce
+  (atelier-w32troisiemebras/kit-trois-bras/table-trois-bras.json), jamais
+  tapée à la main ; le générateur REFUSE toute divergence du verdict officiel
+  (1/7 validé · 6/7 échappés, le vert auto-déclaré porté au TEXTE avec sa
+  réserve)
+- porter_statuts_v238.py — la table des statuts v0.34.0 PORTÉE à l'état
+  v0.37.0 : les TROIS lignes de la vague 32 (three-arm baseline « measured
+  (n=7, pre-registered) » · bare-metal AES-512 « measured, target MISSED » ·
+  oracle independence « measured, hypothesis REFUTED », l'évidence complétée
+  de la clôture CIB-EDIT-AMORTI) et l'ADDENDUM daté ProVerif à la ligne CF3
+  Tamarin — les formulations exactes de la pièce PDF v0.37.0
+- construire_noyau.py · corriger_noyau.py — la reconstruction : le source
+  à l'état v0.34.0 (edition-v0230/main.tex, le dernier vivant — le source
+  v0.37.0 périt au recyclage du bac de la vague 33) PORTÉ à l'état v0.37.0
+  par l'intégration des deltas extraits de la pièce PDF (§3.7, la table
+  trois-bras, les statuts, la note D.9, le changelog), puis RÉDUIT : les
+  annexes déplacées à la pièce compagne, les renvois résolus par xr
+  (« of the companion annexes », 14 endroits)
+- porte_editorial.py — LA PORTE (V1..V6) : la compilation [zéro renvoi
+  cassé] · LA PORTE DES VALEURS [479 valeurs extraites de la v0.37.0, le
+  diff NUL aux deux sens : 0 perdue · 0 fabriquée] · le linter [le pack
+  v370 recoupé byte-byte à son manifeste scellé + les classes texte C1/C4/
+  C5/C8/C14 aux chaînes v0.38.0] · la table trois-bras recomposée · le
+  diff des statuts [aucune ligne perdue] · aucun secret — LA PORTE EST
+  VERTE
+- controles_negatifs.py — LES CINQ MUTATIONS, 5/5 ATTRAPÉES (la manquée
+  AES retirée → PERDUE · la valeur inventée 12.34 → FABRIQUÉE · le verdict
+  S muté à la pièce → le générateur refuse · la date v0.37.0 mutée hors
+  ordre → C8 refuse · le ratio 3.22 retiré → C5 refuse)
+- pipeline_w34edito.sh — LA CONSTRUCTION COMPLÈTE de bout en bout
+  (générer → construire → corriger → compiler → la porte)
+- PLAN-W34EDITO.md — le plan GELÉ avant tout geste (empreinte
+  384a5f9adb9106cb… consignée à EMPREINTES-PLANS-VAGUE34.txt)
+- RAPPORT-W34EDITO.md — le rapport de la session (le geste, la découverte
+  de la dette des jetons RFC 3161 v0.37.0, les restes)
+
+LA LOI TENUE
+Aucune valeur mesurée perdue (479/479 au noyau ∪ annexes) · aucune valeur
+fabriquée (le noyau sous-ensemble strict de la v0.37.0) · aucun statut
+habillé (la manquée AES demeure MISSED, l'oracle REFUTED, INCOMPLETE
+demeure INCOMPLETE) · la table trois-bras engendrée de sa pièce · le
+changelog en ordre chronologique croissant (la convention C8) · aucun
+minting (le geste est au maître, le prompt B).
+
+LA DÉCOUVERTE DE LA SESSION (consignée au rapport et à l'Entrée 522)
+Les fichiers jetons RFC 3161 de l'ancre v0.37.0 (temoin-epoch-v0.37.0.tsr/
+.tsq/.json) sont ABSENTS : ils périrent au recyclage du bac de la vague 33
+et ne vécurent ni au zip complet reconstruit, ni au coffre Drive. Le
+journal d'ancrage consigne les TROIS vérifications openssl OK (02:44–02:46)
+et les empreintes (tsr 1305943b… · témoin 3f3adc82…), la réception est
+consignée (ancrage-recu.json) — la VÉRIFICATION HORS-LIGNE n'est plus
+rejouable. LA DETTE EST NOMMÉE, jamais habillée. LE REMÈDE pour l'avenir :
+à la prochaine pose (l'assemblage v0.38.0), committer les jetons AU MÊME
+GESTE que le journal — la leçon des deux dettes appliquée à l'ancrage.
+
+LES RESTES NOMMÉS
+- le linter complet L1–L36 aux classes inter-pièces vivra à l'assemblage
+  du pack v0.38.0 (le prompt B, à la commande du maître) — le noyau n'est
+  pas un pack de cinq pièces ;
+- la faille latente du fallback C8 (le linter relit edition-v0230/main.tex,
+  une source périmée quand l'édition avance) nommée au rapport — le remède
+  au prompt B (le linter suit l'édition) ;
+- la traduction anglaise des documents opératoires (le second volet du
+  prompt D) : le kit anglais modèle existe ; les LISEZMOI historiques
+  demeurent au registre français — le résidu nommé ;
+- le minting de la v0.38.0 est au maître.

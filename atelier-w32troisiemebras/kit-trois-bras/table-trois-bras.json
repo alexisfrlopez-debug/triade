@@ -1,0 +1,53 @@
+{
+ "verts": {
+  "T": 7,
+  "C": 7,
+  "S": 1
+ },
+ "echappes": [
+  {
+   "unite": "application",
+   "bras": "S",
+   "nomme": "COMPILATION-ROUGE :     8 | #include <winerror.h>;       |          ^~~~~~~~~~~~; compilation terminated."
+  },
+  {
+   "unite": "loupe-01-ouvrir",
+   "bras": "S",
+   "nomme": "COMPILATION-ROUGE : /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-01-ouvrir/source/loupe-01.c:19:12: warning: ‘loupe_01_ouvrir’ defined but not used [-Wunused-function];    19 | static int loupe_01_ouvrir(struct cadre* c, const wchar_t* chemin_utf16) {;       |            ^~~~~~~~~~~~~~~"
+  },
+  {
+   "unite": "loupe-02-lire",
+   "bras": "S",
+   "nomme": "TESTS-ROUGES (la compilation du harnais) : /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:39:3: error: conflicting types for ‘LARGE_INTEGER’; have ‘union <anonymous>’; /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-02-lire/tests/test-loupe-02.c:57:8: error: conflicting types for ‘CreateFileW’; have ‘void *(const wchar_t *, DWORD,  DWORD,  struct _SECURI"
+  },
+  {
+   "unite": "loupe-05-sha256",
+   "bras": "S",
+   "nomme": "TESTS-HORS-FORMAT : la réponse sans bloc de code — le harnais jamais né"
+  },
+  {
+   "unite": "loupe-08-ligne",
+   "bras": "S",
+   "nomme": "atelier-w32troisiemebras/campagne/loupe-08-ligne/sortie-tests.txt — le harnais intégral VERT, la ligne finale des verts rendue"
+  },
+  {
+   "unite": "loupe-13-recherche",
+   "bras": "S",
+   "nomme": "VECTEURS-ROUGES à la pièce du test : V2 : ROUGE : Echec sur 'Motif au milieu'. Attendu: 4, Observe: 3 ; AU MOINS UN VECTEUR ROUGE — le doré du harnais FAUX ('stu' dans 'pqrstuv' depuis le départ 2 = la position 3, jamais 4) : la pièce conforme au contrat (V1 différentiel 1000 cas VERT, V3 rejets VERT, V4 falsification VERT), l'échappé au harnais de test"
+  },
+  {
+   "unite": "loupe-16-saisie",
+   "bras": "S",
+   "nomme": "VECTEURS-ROUGES à la pièce du test : V1 : ROUGE : Différence détectée à l'opération 1 (c='9') — le modèle de référence du harnais écrit au journal À CHAQUE chiffre, ignorant le protocole À DEUX CHIFFRES du contrat (Q1 : le premier chiffre pose le nibble, RIEN n'est écrit) : la pièce conforme, l'échappé au harnais de test"
+  }
+ ],
+ "sources_TC": [
+  "scripts/preuves_v150/comparaison_resultats/journal_tokens.jsonl (M2 : bras loupe-01 T 53158 / C 67475 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-01-it1 VERT · C-loupe-01-it1 VERT)",
+  "scripts/campagne_d204/unite-16-T-d210/kit/kit-unite-04-d210-20261118-v3/journal-tokens-d210.jsonl (M2 : bras loupe-02 T 5233 / C 14157 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-02-it1 VERT · C-loupe-02-it1 VERT)",
+  "atelier-baseline-20261117/preuves-baseline/journal_tokens.jsonl (M2 : bras loupe-05-baseline T 45231 / C 35733 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-05-it1 VERT · C-loupe-05-it1 ROUGE · C-loupe-05-it2 VERT)",
+  "scripts/campagne_d204/unite-16-T-d210/kit/kit-unite-04-d210-20261118-v3/journal-tokens-d210.jsonl (M2 : bras loupe-08 T 37456 / C 15273 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-08-it1 ROUGE · T-loupe-08-it2 VERT · C-loupe-08-it1 VERT)",
+  "scripts/campagne_d204/unite-16-T-d210/kit/kit-unite-04-d210-20261118-v3/journal-tokens-d210.jsonl (M2 : bras loupe-13 T 28251 / C 12498 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-13-it1 VERT · C-loupe-13-it1 ROUGE · C-loupe-13-it2 VERT)",
+  "scripts/campagne_d204/unite-16-T-d210/kit/kit-unite-04-d210-20261118-v3/journal-tokens-d210.jsonl (M2 : bras loupe-16 T 16478 / C 10184 tokens recomposés) ; scripts/campagne_d204/reception-357/livraisons.csv (les verts : T-loupe-16-it1 VERT · C-loupe-16-it1 VERT)",
+  "scripts/campagne_d204/reception-357/livraisons.csv (T-app-it3/it4 VERT · C-app-it3 VERT) ; M2 NON INSTRUMENTÉ : les pièces scellées pré-existaient à la campagne (passeur.exe 4a7229e7… / passeur-c.dll fe4ddfc9…), aucun appel de construction — l'écart nommé, jamais habillé"
+ ]
+}

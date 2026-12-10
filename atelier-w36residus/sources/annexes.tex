@@ -1,0 +1,959 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage[french,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{liaison}{RGB}{0,62,114}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=2pt,leftmargin=*}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\externaldocument{noyau}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, linkcolor=liaison, citecolor=liaison,
+            urlcolor=liaison, unicode=true,
+            pdftitle={TRIADE: historical annexes to the academic edition v0.40.1 (the core)},
+            pdfauthor={Alexis Lopez}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape TRIADE — academic edition v0.40.1 (the core) — historical annexes}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+
+\input{donnees/macros_v235}
+
+\title{\textbf{TRIADE: historical annexes to the academic edition v0.40.1
+(the core)\\
+\large The extended results programmes, the generated evidence tables, the
+optimisation journal, the post-edition notes and the frozen changelog ---
+the companion piece to the IMRAD core}}
+\author{Alexis Lopez\thanks{Independent researcher; corresponding author.
+Project repository: \code{alexisfrlopez-debug/triade} (GitHub mirror).}}
+\date{9 December 2026 $\cdot$ Academic edition v0.40.1 (the core) — annexes}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent These annexes are the companion piece to the IMRAD core
+(\code{TRIADE\_manuscrit\_noyau\_v0.40.0.pdf}, reconducted byte-byte at the
+corrective edition): the historical annexes the core edition moved out of the
+manuscript proper. Every measured value they
+carry is unchanged from the full edition v0.37.0 (DOI
+10.5281/zenodo.24810408); together, the core and this piece carry every
+value of that edition --- none dropped, none gained.
+
+\appendix
+
+
+% ===================================================================
+\section{The extended results programmes}\label{sec:renforce-annexe}
+The three programmes below were core results subsections until the
+present edition; they are moved verbatim to this annex by the IMRAD
+restructure, and every measured value they carry is unchanged.
+
+% ------------------------------------------------------------------
+\subsection{Strengthened evidence (the v0.11.0 programme)}\label{sec:renforce}
+
+The second edition added six laboratory instruments to the evidence base
+(Table~\ref{tab:preuves}); all run with fixed, consigned seeds and are
+reproducible from the scripts shipped with this edition.
+
+\paragraph{Mutation testing --- re-run with composition killers (v0.14.0).} The 832
+single-byte mutants of v0.11.0 were re-run (same seed, same module,
+same generation order) with a new semantic killer: a \emph{composition
+harness per mutant} --- the full application loop for the Loupe domain
+(open, cascade, paint, type, scroll, save, quit; the saved disk and
+screen bytes confronted to the sane baseline), the ClientHello composition
+plus record protection for the tls13 orchestration blocks, and the
+autonomous sys harness for the sys domain (D195). Result: 776/832
+killed (93.3\%, up from 83.4\%) --- tls13 and sys now at 100\%, the
+56 remaining Loupe survivors \emph{named} (mutations in paths the
+scenario does not exercise: error branches, unreached offsets,
+neutral bytes). The original campaign: 832 single-byte mutants of the sealed blocks
+(instructions, operands, offsets --- one byte mutated in a laboratory copy,
+the sealed artifact untouched), killed by the existing instruments in
+order of cost: the round-trip check, the structural oracle, and --- for the fourteen
+blocks of the cryptographic families (the thirteen tls13 crypto blocks
+and loupe-06's md5; 224 mutants, Table~\ref{tab:preuves}) --- the
+semantic differential against official vectors. Result: 694/832 killed (83.4\%);
+the cryptographic families reach 100\%. The 138 survivors concentrate in
+the orchestration and UI blocks, where the semantic killer is not wired
+at the isolated-mutant level (their semantics are verified by the full
+harnesses in composition, not per mutant): this gap is \emph{named}, not
+hidden, and is the primary target of the next edition.
+
+\paragraph{Fault-injection battery (v0.19.5).} The fifty-six named
+survivors were re-run under a \emph{fault-injection battery}: sixteen
+application scenarios at the evidence conventions --- the missed,
+locked and refused opens; the GO mode ran end-to-end (the empty
+commit, out-of-bounds, the hexa keys, DEL, ESC); the search to the end
+and past the last occurrence (the occurrence count read from the file
+itself); the full 256-distinct-byte journal and the non-hexa
+character; the incomplete bottom line; the boundary keys; the handle
+at the most-significant word; and the block-level faults (no session,
+outside file, null exit, the \code{ReadFile} shim failing, the search
+string at the input convention --- the clean state at every call, the
+non-volatiles verified, the verdicts read at the block). The battery
+reproduces the v0.14.0 console \emph{identically first} (776/832 at
+the consigned seed 20261111 --- no new draw), then kills thirty-five
+of the fifty-six: \textbf{811/832 (97.5\%)} --- 83.4\% $\rightarrow$
+93.3\% $\rightarrow$ 97.5\% across the three programmes. The
+twenty-one remaining survivors are each named to one of thirteen cause
+families (six the dying state --- fields written at close die with the
+window, no observable reads them back; three the blind shim --- the
+scroll and invalidation calls read neither flag nor handle; two the
+post-entry view tracking; and one each: the never-served error code,
+the volatile RBP under msx64, the adjacent sentinel, the off-table
+transfer site, the never-served handle, the field beyond the pattern,
+the never-served failure path, the converging guards, the reframe
+path, the diverted target falling back). \emph{No killer weakened}:
+the original console was reproduced before the battery ran, and the
+sealed pieces were never touched --- the battery writes to the
+emulations.
+
+\paragraph{Coverage-guided fuzzing.} The two untrusted-input blocks were
+attacked under instrumentation: \code{loupe-\allowbreak 01} (the file path, through
+the harness's virtual OS with canaries around the path buffer) reached
+60.5\,\% block-instruction coverage over 400 iterations with zero crashes
+and zero canary violations; the \code{http-10} parser (on the sealed 0.4.0
+artifact) reached 358 distinct instructions with zero emulation crashes
+and zero named faults, growing a 17-entry corpus. The limits are stated:
+coverage is per-block under emulation, and crashes are emulation faults,
+not terrain deaths.
+
+\paragraph{Bounded static memory safety.} An abstract interpretation of
+all 52 blocks (the extension of the msx64 ABI audit born at run 4):
+2{,}098 memory accesses classified --- 1{,}181 stack accesses verified
+against the frame bound (zero out-of-frame: the stack-smash class is
+absent), 263 accesses mediated by contract-bounded argument pointers, 191
+constant \code{[rip]} accesses, 463 unresolved accesses \emph{named}
+(volatile-recomputed bases, composed indices). The analysis is linear
+(no path enumeration, loop bodies verified once, no alias analysis): a
+bounded verification, not a proof.
+
+\paragraph{Constant-time (emulation --- reformulated as exact trace equality).}
+The earlier editions reported the Welch statistics of a t-test on
+executed-instruction counts between fixed-secret and random-secret
+classes (N=60 each) as uniformly zero. That formulation was an artefact
+twice over, both
+facets found by the present edition's replay. First: on bit-identical
+instruction traces the variance is null and Welch's $t$ is \emph{undefined}
+(0/0), not zero --- a t-test is the wrong instrument for an equality that
+is exact. Second: on two of the six targets (hmac, aes-gcm) the v0.11.0
+instrument had never activated its instruction counter (the counts were
+all zeros; the hkdf target had run with an accidentally truthy flag) ---
+the vacuous measurements are named, and the replay measures all six for
+real. The correct statement is \emph{exact equality of the executed-
+instruction traces}, and the replay verifies it as such: each of the six
+targets (sha-256, hmac, hkdf, x25519, aes-gcm, md5) executes a single
+instruction count across all 120 measurements --- sha-256 4{,}469, hmac
+18{,}371, hkdf 18{,}407, x25519 exactly 1{,}238{,}959 for every key,
+aes-gcm 11{,}695, md5 132{,}509 (grain consigned, the v0.11.0 protocols
+replayed verbatim). N=60 per class is an exact \emph{structural}
+control, never a statistical power test. The present edition promotes
+the instrument: every run now hashes its \emph{complete} trace ---
+each executed instruction (address and size) and each data access
+(type, address and size; values never hashed) --- and the six targets
+each show \emph{one distinct hash} across all 120 measurements
+($N{=}60$ per class, seed consigned): bit-identical execution flows
+\emph{and} memory-access patterns across the secret classes, the count
+subsumed by the hash (two traces of different lengths cannot share
+it), the x25519 count confirmed within it. The single-count equality
+remains true; it is no longer alone. The metric remains
+emulation-structural; the real-hardware wall-clock timing is a separate,
+now measured, claim (the dudect kit runs below).
+
+\paragraph{Comparative benchmarks --- audited and corrected (v0.13.0).} The
+v0.11.0 edition reported a ``15.3$\times$ instruction advantage'' for
+the hand-written SHA-256 blocks over a compiled reference. The audit
+required by the present edition found that figure to be a \emph{measurement
+artifact}: the instrument read the emulation counter after the hash
+pipeline returned, but the counter resets at every block invocation ---
+the published 4{,}524 instructions were the \emph{finalisation stage
+alone}, compared against the reference's \emph{complete} operation (the
+implausible 4.2 instructions per SHA-256 round was the tell; a scalar
+round needs an order of magnitude more). Re-measured stage by stage,
+digest verified against \code{hashlib} before counting and the 17
+compression invocations confirmed mechanically, the complete operation
+costs 75{,}983 instructions for the blocks against 69{,}132 for
+gcc~14.2 -O2 and 77{,}505 for -Os, in the same emulator on the same
+input --- under the explicit convention that every percentage here is
+\emph{the cost of the notation relative to the reference, positive =
+the notation more expensive}: the hand notation sits \emph{between}
+the two compiler levels at $+9.9\%$ executed instructions against -O2
+and $-2.0\%$ against -Os (the v0.11.0 text had both signs inverted;
+every sign and value is recalculated from the raw CSV by the numeric
+linter of the present edition, which now checks the signs too), is
+1.45$\times$ more compact than the -O2 function (1{,}021 vs 1{,}482
+bytes including the shared K table) but less compact than -Os (548
+bytes), and neither camp uses any ISA extension beyond the x86-64
+baseline --- no AVX, no SHA-NI (the -O2 reference does use baseline SSE2
+moves for buffer setup, which the pure-GPR notation does not; the gap
+is reported unadjusted and strict GPR-to-GPR parity is not claimed).
+The 15.3$\times$ claim is \emph{withdrawn}; the corrected statement is
+that the WYSIWYG notation is competitive with a modern compiler on its
+own turf --- the price of direct auditability is nearly nil, and the
+spectacular premium does not exist.
+
+\paragraph{Oracle independence --- second agent (v0.14.0).} The oracle was
+re-generated by a second, \emph{isolated} agent instance (fresh context,
+no shared conversation) deriving the MD5 $T[64]$ and SHA-256 $K[64]$
+tables from the mathematical definitions alone: \emph{zero divergences}
+across the 128 constants (agent == plan == definitions), confirmed by an
+integer-exact cube-root route executed independently. The named gap:
+the laboratory's agent infrastructure exposes only one model family ---
+true cross-family independence remains open. The v0.11.0 routes: the
+MD5/SHA tables re-derived
+through decimal arithmetic, the RFC 1321 gold vectors confronted
+spec$\leftrightarrow$\allowbreak harness$\leftrightarrow$\allowbreak hashlib, the differentials
+re-run with a new seed and the system generator (\code{os.urandom}):
+zero divergences across all confrontations. A second \emph{agent} remains
+to be tried (the replication protocol is proposed in the next edition).
+
+% ------------------------------------------------------------------
+\subsection{The controlled compiler comparison (the v0.14.0 programme)}\label{sec:comparaison}
+
+The pre-registered plan (D193, hash-consigned before any measurement)
+compares six sealed Loupe blocks spanning the five families against a C
+reference implemented \emph{from the same layer-I contracts}, compiled
+with gcc 14.2 -O2/-Os (clang absent, the deviation named), calling the
+\emph{same mini-OS shims} through an \code{ms\_abi} pointer table, and
+confronted with the \emph{same vectors} (D195). The headline result is
+\emph{behavioural}: zero divergence across all contract vectors ---
+the hand notation and the compiled reference are observationally
+equivalent at the contract level.
+
+\emph{Instructions (complete operations, the audited counting convention).}
+On SHA-256 range hashing the notation is at \emph{parity at equal work}:
+9{,}089 vs 9{,}146 instructions (the 384-byte block composes the sealed
+765-byte inherited implementation through the card; the 1{,}707-byte C
+function embeds its own). Windowed file reads are at parity (48 vs 47). On
+the simpler pure blocks the compiler's tight loops win: hex-line
+composition 641 vs 477, byte search 193 vs 69, keystroke entry 39 vs 16.
+The full session-open cascade (window + fingerprint panel) reads
+102{,}176 vs 75{,}560 --- \emph{not at equal work}: the compiled camp
+computes only the SHA-256 half of the panel (no audited C MD5 exists;
+the v0.11.0 reference was rejected as faulty), so the comparison
+carries its mark until an audited C MD5 exists. The per-vector audit
+of the present edition names a further artefact: the loupe-01 median
+(1{,}025 vs 32 instructions) falls on a \emph{refusal} vector (four
+of the five suite vectors are refusals), where the notation composes
+its controls in-piece and the compiled reference stays short --- the
+real opening costs 102{,}136 vs 75{,}525 ($1.35\times$, still not at
+equal work), reported per vector in the data archive.
+
+\emph{Sizes.} Mixed, honestly: the notation is more compact on
+SHA-256 (384+765 shared inheritance bytes vs 1{,}707) and on the
+session-open block (448 vs 494 bytes), less compact on keystroke
+entry (704 vs 413) and search (192 vs 105) --- the directions
+corrected in the present edition against the raw table, where the
+previous edition had inverted the open and keystroke entries.
+
+\emph{Mutation (same protocol, same seed, same draw for both camps).}
+Camp notation: 5--13/16 killed per block under the differential
+killer at -O2 (3--13 across both optimisation levels; every bound
+recalculated from the raw table by the numeric linter of the present
+edition), the survivors named (consistent with the orchestration
+class). Camp compiled: 16/16 on the OS-calling blocks (the call-
+sequence killer catches everything), 12--14/16 under the differential
+killer on the pure blocks --- and 16/16 in \emph{total} everywhere,
+the remaining mutants falling to the cheaper killers. The reading we
+pre-registered as H4-D193 holds at the level that matters: both camps
+kill 96/96 mutants in total --- \emph{testable to the same degree},
+the killer profiles differing (the notation's kills concentrate in
+the differential killer, the compiled camp's spread across
+differential and call-sequence).
+
+
+\subsection{The unbounded model and conformance testing
+(the v0.15.0 programme)}\label{sec:v150}
+
+\paragraph{From bounded to unbounded.} The v0.12.0 model checked the
+vault's claims by exhaustive exploration up to three epochs --- an
+artificial ceiling inherited from the explorer, not from the design (the
+implementation's closing step is $e \leftarrow e+1$ without a cap). The
+v0.15.0 programme removes the ceiling and moves the proof to an
+\emph{inductive invariant} $I$ over the operational semantics:
+$I_1$ (a learned secret implies the full three-element threshold),
+$I_2$ (no unjust destruction flag), $I_3$ (the trap media and the CF2
+fragments are never touched), $I_4$ (epochs stay positive). The proof
+obligations are discharged mechanically: initialisation holds at the
+initial state; preservation is checked for \emph{each of the 13 rules}
+over the finite set of state shapes (288 shapes satisfying $I$, the
+epoch instantiated over both guard classes $\{1\}$ and $\{\ge 2\}$); the
+epoch-uniformity of the class $\ge 2$ is \emph{structural} --- the
+rules only ever compare the epoch to 1 and take its successor, a fact
+of the rule text audited mechanically (the epoch is read by
+$\{e > 1, e + 1\}$ only) --- and witnessed in replay by re-running the
+whole proof under epoch translations $\delta \in \{7, 50, 1000\}$ with
+bit-identical verdicts. The present edition adds the \emph{coverage
+lemma} that was previously implicit: every concrete reachable state is
+represented by at least one of the 288 abstract shapes, so the
+preservation check over the shapes covers the entire reachable space.
+The lemma is discharged in three obligations: (O1)~the abstraction
+$\alpha$ is total on well-typed states (its domains are the typing
+constraints); (O2)~those domain constraints are \emph{inductive} ---
+verified by Apalache over unbounded integers (initialization and
+preservation both NoError, with a negative control: a weakened domain
+is caught, Error~12); (O3)~the 288 shapes are \emph{exactly} the image
+of the well-typed invariant-satisfying states under $\alpha$ --- a
+verified bijection (288~forms, none outside the invariant, all
+reachable bounded states covered). The TLA+ model submitted to the
+model checkers is aligned with the operational semantics \emph{rule by
+rule}: a strict transpiler reads the thirteen actions of \code{CF3.tla}
+and confronts guards and effects with the Python semantics over 512
+concrete states per rule (both epoch classes, every subset, every
+boolean) --- all thirteen aligned, any unrecognized construct a refusal.
+The independent model-checker replay of the present edition (TLC the
+bounded fidelity: 154 states, 1{,}152 transitions reproduced exactly;
+Apalache/SMT the unbounded induction
+$\mathrm{Init} \Rightarrow I$ and $I \wedge \mathrm{Next} \Rightarrow I'$,
+negative controls caught) returns 8/8 green. Monotonicity (no rule ever decreases the epoch)
+is checked unconditionally over 4{,}096 shapes; the two replay rules
+return the state unchanged. The four properties are therefore
+\emph{proved unbounded}: any epoch, any depth, under hypotheses
+A1--A4, with A5 (side channels, implementation flaws, three-element
+compromise, quantum) explicitly out of model.
+
+\paragraph{Fidelity and bounded cross-checks.} The ported explorer
+reproduces the v0.12.0 counts \emph{exactly} under the historical
+ceiling (154 states, 1{,}152 transitions --- the proof of a faithful
+port); with the ceiling removed, the extended bounds ($e \le 5$ at depth
+8: 228 states / 1{,}902 transitions; $e \le 7$ at depth 12: 372 /
+3{,}342) find zero reachable states outside $I$ and zero property
+counterexamples --- the bounded evidence now confirms the unbounded
+proof instead of substituting for it.
+
+\paragraph{Model--implementation conformance (renamed in the present
+edition; formerly ``refinement'') --- now a generative campaign.} The
+v0.15.0 evidence was a directed game of 34 replayed steps (every
+abstract rule against the real Python implementation, a test vault
+under a publicly marked test passphrase; the real vault is never opened
+by a test): the honest cycle across \emph{five} successive epochs, fifteen
+wrong-passphrase attempts (zero destruction, zero sealing), the proven
+container falsification, the trap falsification, the past-epoch replay
+in three variants, the absent trap, the foreign vault's trap, and the
+below-threshold adversary (32 forged key-halves triples, zero verifier
+passes) --- zero gaps, every failure path included. The present edition
+replaces the chosen-steps design with a \emph{generative} campaign:
+10{,}000 random transition sequences (seed consigned, 3--8 steps per
+trace, weighted draws over the actions \emph{offered} by the model,
+every rule and every refusal path covered --- accepted and refused
+counts per rule are read from the generation logs), each trace driving
+the abstract model and the concrete test vault in parallel, every
+verdict confronted step by step, every divergence shrunk (ddmin) and
+archived. Result: \textbf{660 divergent traces, exactly one class} ---
+\code{falsifie\_conteneur} during an open session: the model's guard
+offers the rule only in the canonical phase, while the concrete
+sentinel runs on the canonical container and \emph{does} destroy on
+proven falsification mid-session (local destruction, PV raised, the
+trap media and CF2 untouched). The analysis: a state-coverage gap of
+the \emph{model} (an under-approximation discovered by the campaign
+--- the directed 34-step game never crossed it, the randomization
+crosses it 660 times in 10{,}000), \emph{not} a threat to the
+properties: the concrete destruction remains proven falsification and
+remains local (P3 and P4 hold on every divergent trace); the shrinker
+(ddmin) reduces every divergent trace to its minimal failing sequence:
+655 of the 660 reach the two-step minimum [\code{ouvrir\_correct},
+\code{falsifie\_conteneur}], their per-trace minima consigned in the
+campaign's raw register. The replay at identical seed reproduces the
+10{,}000 verdict digests bit for bit. \textbf{The gap is now closed}
+(the present edition, the v0.15.3 model extension): the guard aligned
+with the concrete sentinel --- falsification offered in both phases,
+the destruction local, the media and fragments untouched --- and the
+campaign re-played \emph{to zero divergence}: 30{,}000 traces across
+three seeds (the consigned 20261112 plus two new ones), every rule and
+refusal path covered, the replay bit-identical twice; against the
+consigned v0.18.0 register, exactly the 660 traces of the divergence
+class changed and \emph{nothing else} (the 9{,}340 other digests
+identical, every fin type identical) --- the extension changed
+precisely the discovered gap. The bounded cross-check confirms the
+reachability space is invariant: the TLC fidelity chain still finds
+154 distinct states at the historical bounds, only the fired
+transitions grow (896 to 926 --- the in-session falsifications now
+offered); the unbounded proofs were re-discharged on the extended
+model (the inductive invariants hold, the 13-rule alignment is
+SMT-unbounded, the epoch-translation lemma is re-proven, 31 negative
+controls caught --- including the extension-annulled guard restored
+as a mutation, and the destruction that overflows onto the media). Three concrete gestures sit outside the abstract model
+(the out-of-band epoch witness, the foreign vault, the forged halves)
+and remain consigned as such, with their concrete verdicts matching
+the specification.
+
+\paragraph{The hardware runs: the dudect timing measured; two kits still
+waiting.} The real-time dudect kit ran on the developer's machine,
+twice, with dated and hand-signed witnesses (13 November 2026; four
+targets extracted from the sealed proxy piece, RDTSC/QPC timing, core
+affinity 0, the native call validated against the FIPS~180-4 ``abc''
+vector). At N=200 per class the Welch statistics read $|t| = 12.39$
+(tls13-02) and $5.19$ (tls13-13) --- above the $|t|>5$ threshold,
+consigned exactly as measured --- with tls13-16 at $0.94$ and tls13-17
+at $3.11$; the N=400 run reads $0.84$, $1.55$, $-0.30$ and $2.02$ ---
+all four under the threshold, the N=200 dependencies dissipated at the
+larger sample. The honest reading is the kit's own: no threshold
+divergence on that sample, that machine, one run at each N --- never
+``constant time proven''; cache-timing and power side channels remain
+out of scope, and the single-run scope is part of the claim. The present edition
+delivers the \emph{pre-registered repetition protocol} that the
+single-run scope called for: $n{\ge}10$ independent executions per
+$N{\in}\{60, 200, 400\}$, at least two machines (each with its
+consigned CPU fingerprint and effective frequency state), fixed core
+affinity, and the tls13-02/tls13-13 N=200 peaks investigation
+pre-registered with its candidate causes named \emph{before} any data
+(a clock-noise false positive, a shared-core interruption, or a real
+constant-time gap --- the repetition and the median criterion decide,
+no cause is elected in advance); the sealed measurer is carried
+unchanged, the aggregation tool refuses any missing run (fail-closed),
+and the kit waits for the developer's gesture --- no figure fabricated.
+Two kits also remain \emph{awaiting a hardware run}:
+\code{fence.i} semantics on physical RISC-V silicon (the executed M7
+terrain runs were TCG emulation --- the reserve is named), and a
+third-machine Loupe field run (the full T0--T7+S0 scenario). For
+those, no number exists and none is fabricated; the claims table stays
+honest until the runs are on record.
+
+% ------------------------------------------------------------------
+% ------------------------------------------------------------------
+\section{The generated evidence tables}\label{sec:tables-annexe}
+The eight long tables below lived inside Methods and Results until the
+present edition; they are moved verbatim to this annex by the IMRAD
+restructure (the plan's ``long tables to annexes''), every value
+unchanged, every in-text reference resolving to this annex.
+
+\input{donnees/tables_generees_v180}
+
+\input{donnees/table-campagne}
+
+\input{donnees/table-campagne-d210}
+
+
+% ------------------------------------------------------------------
+\section{Distance to the floor (the optimisation journal)}\label{sec:floor}
+\paragraph{Scope convention (mandatory before any comparison).}
+Each ratio below is measured over the \emph{total} operation cost
+(material read, prescription prose, emitted response), with each field
+also reported separately in the campaign artifacts; the floors are
+named with their computation method, and no ratio is ever compared
+across different scopes.
+
+\paragraph{Security.} Of the 2{,}098 memory accesses classified by the
+bounded analysis, \sureteDecharges{} are discharged by proof (95.6\,\%)
+--- loop-invariant inference, interval and alias analysis, and bounded
+model checking over the lifted notation --- and \sureteNOMMES{} carry
+named causes together with a satisfiability certificate proving that no
+static bound exists without the external invariant (OS contract, caller
+structure, layout runtime field); zero out-of-frame accesses. The
+mutation battery stands at \mutationBrutNum/\mutationDenomBrut{} raw
+(97.5\,\%) and \mutationAjusteNum/\mutationDenomAjuste{} adjusted
+(99.3\,\%, the 15 excluded equivalents labelled
+proved-argued-bounded --- twelve semantic arguments, three bounded
+sweeps, never mechanical unbounded proofs),
+the two scores always presented side by side. The CF3 inductive
+invariant is mechanised in an independent proof assistant
+(\cfTroisObligations{} obligations, certificates archived), and the
+static non-interference proof covers 16 blocks across seven crypto
+families (the eleventh wave adds tls13-04 at the refined model ---
+the state secret, the total length a named public metadata --- and
+tls13-08), proven under the lifter-soundness hypothesis --- which the
+eleventh wave establishes \emph{on its validated domain}: 942 distinct
+encodings confronted at zero divergence by the exact method (the
+writes observed at the diff and the write hooks, the reads by the
+differential sentinel), and a 7{,}769-mutant corpus whose 155
+divergences are \emph{all} out-of-vocabulary --- the guard that
+follows: the lifter declares its soundness over the modelled classes
+and refuses any unmodelled class at load time (fail-closed, the
+refusal named). The GHASH key~H is covered as a secret (tls13-17 at
+the third argument: neither branch nor address tainted); the
+negative control caught in both directions.
+
+\paragraph{Performance.} The M4 session runs at a median of
+\mquatreAvantMediane{}\,s unoptimised ($n{=}5$ sessions, the unrounded
+medians consigned), \mquatreChaudMediane{}\,s warm
+with the memo stack (the unrounded medians 6.912\,s and 2.056\,s; the
+29.7\,s run is the observed 1-in-10 audit), and \mquatreBrasC{}\,s at
+the compiled reference arm: a floor-ratio of \mquatreRatioChaud{} against
+the C arm at equal work, recalculated from the unrounded medians
+($6.912/2.056 = 3.362$, cited at one decimal wherever the current
+measurement is meant). The byte-search SSE2 variant was
+corrected and re-measured: the prior variant broadcast a four-byte
+pattern instead of the first byte (a fault surfaced by a
+planted-occurrence differential the prior confrontation could not
+see, 406 of 564 planted occurrences missed); the corrected variant
+passes all 88 vectors at zero divergence and costs \sseDeuxVdeuxInstructions{}
+instructions per operation --- 0.04$\times$ the gcc-O2 instruction
+count --- while on hardware (RDTSC, pinned core, $n{=}20$) it runs
+\sseDeuxTempsReel{} cycles per absent 4{,}096-byte search against
+\gccODeuxTempsReel{} for gcc-O2, \idiomeMemchrTempsReel{} for the
+memchr-and-memcmp idiom and 933 for libc \code{memmem}: the
+hand-written SSE2 notation sits \emph{inside the class of the library's
+SIMD primitives} (1.5$\times$ above the memchr idiom, 1.1$\times$
+below \code{memmem}), 19.3$\times$ below the compiled scalar path
+--- both ratios restated at one decimal from the unrounded cycle
+counts (833/561 and 16{,}040/833; the prior edition's ``1.6$\times$''
+and ``two orders'' were coarser roundings of the same measurements,
+corrected by the numeric linter of the present edition). The
+AES-NI descent is already the sealed domain (the era profile requires
+it), and the CPUID dispatch is hoisted out of the per-block loop in
+the laboratory variant (45 to 34.4 instructions per block, at exact
+parity with the sealed block under the same carrier).
+
+\paragraph{Optimisation.} Every lever in the OPT journal is founded on
+a measured hot path (R11); the wave adds the crystallisation certificate
+(a one-block diff re-verifies 3 of 18 blocks), the double engine at
+session opening (divergence zero at volume), and the deterministic
+oracle compiler (968 oracle tokens removed over three units); the
+tenth batch adds the edit window (OPT-10: the reread material down
+7.0$\times$, the total median 2{,}452 to 1{,}146 at $n{=}18$ with the
+independent re-tokenisation at zero drift and the pointer's four
+named refusals re-verified fail-closed); the eleventh batch adds the
+round-trip verdict cache (the key bound to the notation, the engine
+and the profile --- a hit returns the verdict without re-execution,
+the session-opening re-verification 285.725 to 0.418\,ms, a
+683.6$\times$ gain (the recomposed canon, the unrounded operands
+published --- the reader recomputes), every key divergence forcing
+the complete re-verification back) and the incremental crystallisation (the transitive closure of
+the real diff alone re-verified: 13 of 28 blocks, $-54\,\%$ of the
+verification post --- the 1-in-10 audit named a probabilistic net,
+never a proof; the capture demonstrated at the sought seed).
+
+\paragraph{Token cost.} The pointer-only localiser stands at a median
+of 1{,}053 native request tokens (the v0.21.0 \mbox{total-perimeter} record
+of 1{,}103 dated alongside; $n{=}18$ at each wave); the hierarchical
+locator at 627 ($-40.5\,\%$: the coarse index of identifiers and
+short fingerprints first, then the fine pointer --- the expansion
+re-checked client-side); the templated editor at 674 ($-39.1\,\%$
+against the window re-measure at 1{,}106: the versioned template
+TPL-EDIT-v1 carries the format grammar once, its sha-256 engraved at
+the prompt, the prescription prose down 57\,\% --- 866 to 372 cl100k
+tokens, the lever the tenth wave had named); the add-by-skeleton at
+2{,}200 ($-28.4\,\%$ against the whole-notation 3{,}073.5 at the same
+perimeter, its feasibility 3 to 7 greens across the four passes
+(the skeleton, then the domain dictionary, then the grammar with its
+repair loop, then the counter-example repair --- the wave-13 loop
+converts none of the honest refusals, the wave-14 counter-example
+repair converts its first (loupe-11) at 7/18 for a median 3{,}990
+tokens ($n{=}18$ tasks); the third pass measures 3{,}844 tokens per validated change at
+(2026) 6/18, (2026) 18/18 for the edit operation at 712), the fifth
+campaign (the structured expansion diff at
+opcode/operand/offset --- the line as written, its expansion at the
+exact point it breaks, the canonical pattern admitted; Nov 2026) at
+5/18 ($n{=}18$ tasks) for a median
+4{,}604 tokens: the
+Nov 2026 pre-registered target of $\ge$15/18
+missed, the cost target of $\le$4{,}500 missed by 104 --- the
+unfavourable reading consigned, never a number adjusted, never a
+target re-drawn; the named cause is the subject's CLI variance (the
+three wave-14 greens lost at identical prompts, the judges intact, the
+chronic refusals unconverted --- the free-text HORS-FORMAT class
+remains), the residual gap named by
+refusal class at the third pass (nine expansion-divergent, two
+out-of-format, one unknown-id): the gap has moved from domain
+knowledge to the stability of the model's machine writing against
+the expansion judge); the edit floor ratio is
+24.5$\times$ at the \emph{same} tokenizer --- the real diff pair
+re-tokenised through the campaign's own usage field (median 27.5
+native tokens over the eighteen tasks, $n{=}18$; the cl100k floor line --- 18
+tokens, the mixed ratio 63.6$\times$ of the v0.21.0 edition ---
+remains dated history), the locate and add floors named as ever
+(the literal pointer, the block body).
+
+\paragraph{Memory safety at one hundred percent.} The 92
+runtime-based accesses of the prior edition now close the
+classification: 34 address computations (LEA) are discharged
+relationally (the computed value feeds already-classified use
+sites), and the 58 true dereferences are requalified
+\emph{conditional (assumption-discharged)} on the sealed artifact:
+each is a proof obligation conditional on a named external invariant
+--- the exhaustive trusted-computing base reads 24 plan-field
+accesses (the 960-byte CADRE layout), 23 caller-contract accesses
+(the AEAD context) and 11 OS accesses (the system-call buffer). The
+runtime guards themselves are \emph{emitted in laboratory copies
+only} (the OPT-01 margin-$0\times$10000 model, never in the sealed
+binary): a two-sided check proven by an UNSAT certificate per guard
+(58/58 re-verified), falsified per guard in the laboratory variant
+(the violated invariant is refused at both zone boundaries and on
+the index face, the honest address admitted). Every access carries
+its proof-strength label (statically sound / bounded /
+conditional-assumption-discharged); zero out-of-frame accesses. The
+fifteenth wave re-drew the register by stages --- the 24 plan-field
+guards discharged by the layout proof, the 23 caller-contract guards
+discharged at composition by the caller's own certificate, the 11 OS
+accesses the named residual assumptions (the TCB $58\to34\to11$)
+--- and emitted the eleven OS guards as a real corridor at the
+virgin margin 0xFC00 (424 bytes, 116 instructions, the round-trip
+green, R4/R7 preserved --- no sealed address moves; the falsified
+guard refused at both boundaries and on the index face, the harness
+36/36; the dispatch cost named --- a median 22 instructions per call
+against the 7 of the inlined guard, the price of the single-field
+eleven-window emission); the rejeu of the 116 certificates is
+consigned at its corrected invocation (58 UNSAT $+$ 58 SAT, the
+first-pass invocation bug --- an option meant for stdin --- named in
+an append-only erratum beside the untouched report).
+
+\paragraph{The SIMD corridors.} The three corridors are measured on
+hardware (RDTSC, pinned core, the sealed margins intact, the battery
+of \batterieVecteurs{} vectors per search corridor --- the exact partition \batteriePartition{} (sixteen buffer-tail vectors at every alignment of the last 16-byte block plus three at the buffer end, four overlapping patterns at periods one to four, thirteen lengths covering 1--33 --- the nominal list 1, 2, 3, 4, 15, 16, 17, 18, 19, 20, 31, 32, 33 ---, three page crossings, eight multi-occurrence cases, 512 property-based at the consigned seed --- summing to \batterieVecteurs{} exactly) at zero divergence): the hybrid memchr+memcmp byte-search at
+\hybrideCycles{} cycles [IQR \hybrideIqr{}] per absent 4{,}096-byte
+search, \hybrideGain{} below the sealed GPR notation (\scelleGprCycles{})
+--- inside the class of the library's SIMD primitives; the SHA-NI
+compression body at \shaniCorpsCbloc{} cycles per block (\shaniGain{}
+below the sealed SHA-256 at equal work, the dispatch hoisted out of
+the loop, 202 cycles named); the AVX2 corridor dominated by its
+CPUID polling at the virtualised laboratory (the probe costs
+$\approx$\cpuidSondage{} cycles per call --- the hoisting to one probe
+per session is the named condition of its use; 5{,}846 cycles measured
+as sealed, the gap named).
+
+\paragraph{The carrier loop restructured.} The AES-NI carrier loop
+of the GCM seal reaches \porteuseVquatreInline{} cycles per block [IQR
+\porteuseVquatreIqr{}] in its inline form (the key schedule exposed
+at independent addresses, the block body in the loop, no call): the
+pre-registered target of $\le$\porteuseCible{} cycles per block
+envelope included is \emph{met}, a \porteuseGain{} gain over the v2
+flow at \porteuseVdeuxFlux{} --- joining the class of the compiler-called sealed block (7.62); the variants that did not break
+the dependency chain are named (the address table 53.11, the unrolling alone 53.17 --- the independent addressing mode is the
+lever, not the precomputation). The FIPS~197 key-schedule parity
+holds byte for byte at 256/256, the mutated-unrolling negative
+control caught at the first vector, the out-of-bound count refused
+fail-closed (nothing encrypted past the bound).
+
+\paragraph{The vault hardened on laboratory copies.} The seven
+hardening gestures (a)--(g) are proved on laboratory copies at the
+public control passphrase (no real vault, no real phrase --- the
+absolute rule): the ciphertext fingerprint bound to the key and
+verified \emph{before} the AEAD (corruption refused without
+destruction, falsification under a valid naive fingerprint destroyed
+with a formal report), the trap derivation epoch-bound (the
+anti-rollback extended to the trap), the Argon2 re-parametering
+ceremony versioned (the entropy floor verified: the strong passphrase
+admitted at 184 bits against the 60-bit gate, three weak ones
+refused), the phrase change under three-part escrow (the old phrase
+inoperant), the RAM guard specified and demonstrated (mlock,
+explicit zeroing verified byte for byte, the dumpable flag cleared),
+the epoch-witness anchoring and the FIDO2 prototype specified --- the
+network gesture and the physical token awaiting the developer's
+command, the gaps named. A z3 state machine proves the four
+invariants of the sentinel (the control names the unguarded machine
+where corruption destroys). The D81 delivery instructions are
+purged from the operational documents (the Book of the Vault v1.7
+and the specification v0.15.8: the five-share threshold-three Shamir
+escrow is the active guard, the repository public --- the runbook
+simulation refused the
+trap gesture at the first named step, the \purgeCommitsScannes{}-commit
+history scan found zero leak).
+
+\paragraph{The canonical adopted-budgets table.} One table, every value carrying its decision ID, scope and status: locate 1{,}053 $\to$ \gabaritLocaliserApres{} native (hierarchical, adopted D222/OPT-14) · edit 1{,}106 $\to$ \gabaritEditerApres{} (TPL-EDIT-v1, adopted OPT-14; the thirteenth wave's repair loop measures 712 per validated change at (2026) 18/18) · add 3{,}074 (the published record; the unrounded canon 3{,}073.5) $\to$ \gabaritAjouterApres{} skeleton (measured OPT-14; the 2026 record: 3/18, then 5/18 at the twelfth wave, then 6/18 at the thirteenth (2026), then 7/18 at the fourteenth --- the wave-13 repair loop converts none, the wave-14 counter-example repair converts its first (loupe-11); the fifth campaign (Nov 2026) at 5/18, its target missed and the reading consigned; the gap named by refusal class; the thirteenth wave measures 3{,}844 per validated change, the fourteenth 3{,}990, the fifth 4{,}604) --- the earlier perimeters (M1 51/719/1{,}088, content-only 580/2{,}143/3{,}510, whole-notation 3{,}374) remain dated history, labelled as such; the specification's dashboard (Table 19) is aligned on this table, its M1 budgets becoming dated history. The verification-side canons at unrounded operands: the round-trip cache 285.725 ms $\to$ 0.418 ms at the oracle opening (a 683.6$\times$ gain, the key bound to the notation, the engine and the profile); the wave-eleven regime ratio 39.24/2.163 $=$ 18.1$\times$; the fifteenth wave's native oracle engine at 0.960 ms $\to$ 0.000185 ms on the memo hit (a $5189\times$ gain recomputed at the unrounded medians, the engine line-identical to the Unicorn twin on both sealed crypto bodies, the mechanisms orthogonal to the regime memoisation and the incremental crystallisation); the interleaved CTR$\times$GHASH composition at 0.7271 cycles per byte at 4\,KiB (2{,}978.2 cycles [IQR 5.6] per 4{,}096-byte call, $n{=}20$ on the pinned core; the pre-registered target of 2.0 held at 36 per cent; OpenSSL EVP at 0.5757 (2{,}357.9 cycles [IQR 19.3]) --- the corridor within $1.26\times$ of the tuned library; the sealed per-block chain at 49.9376 (204{,}544.5 cycles) --- $68.7\times$ behind, no control removed; the parity at the rig itself: the corridor and the fallback produce the same 4{,}112 bytes on the rig's input, the guard green before the measurement).
+
+\paragraph{The pre-registered kits.} Six kits close the ``awaiting''
+lines of the evidence tables \emph{without producing a result} (the
+rule): the RISC-V \code{fence.i} silicon probe, the third-machine
+Loupe run, the dudect replications at three sample sizes, the
+stratified H7 hypothesis, the second annotator at the pre-registered
+$\kappa$, and the CF3 Tamarin model --- thirty fingerprints consigned
+before delivery, the 57 autotest checks green, no measurement taken
+(the developer's gesture remains the only source of terrain
+evidence); the Tamarin kit now carries the \emph{v2 reformulation}
+(q8kugkpdu: the porting restriction removed, the implication lemma
+stated, the threshold witness added, the new model hashed and
+consigned --- the fourteenth wave ran it at the sandbox: the implication
+lemma falsified at the first effective run (a two-step trace, the shares
+as public variables making the knowledge trivially satisfiable --- a
+modelling defect named, the model amended by writing and re-hashed),
+the five other lemmata incomplete at budget; no verdict fabricated).
+\paragraph{The adoption-side ecosystem (fifteenth wave).} Assembled
+by construction from the repository (\code{git ls-files}, never a
+manually maintained list): the training corpus of 109 triples (v2, historical; v2.1: 127/24/19 + 48 DPO)
+extracted mechanically from the append-only campaign journals (57 at
+the third, 52 at the fourth version; the splits sealed at the
+consigned seed --- 28/4/4 tasks, 77/16/16 triples, the held-out
+carrying the validators alone, no golden notation; the contamination
+canary unique; ten bit-identical rebuilds); the training environment
+with the typed multi-level reward (syntax, expansion, round-trip,
+oracle, mutation --- cumulative and strict; the reward is the judge's
+own verdict at every level, never a similarity; the anti-hacking
+check at the reward); the re-playable capability ladder (the rungs
+name the frontier, never an average; the checkpoint-kit-judges matrix
+fail-closed; the procedural generator resists contamination); the
+model-independent agent guide (the eleven rules, the graceful
+degradation named --- never a weakened judge --- and the pre-registered
+bench embedded); the canonical-English documentation core at the
+measured budgets (216 and 167 tokens against the 1{,}500 and 800
+ceilings); the 156-piece developer kit (the version-compatibility
+gate fail-closed, no trust anchor shipped, the genesis ceremony
+air-gapped by construction); the feedback, triage and reporting tools
+(the schema frozen by fingerprint before any report, the secrets
+gates lived at the refusal, the decision proposals addressed to the
+developer --- never applied); and the pre-registered hardware
+protocols with their fail-closed aggregator (a missing run refuses,
+never a partial verdict; the machine runs remain the developer's
+gesture).
+
+% ------------------------------------------------------------------
+\section{Post-edition notes}\label{sec:notes}
+The notes below were post-edition subsections (8.1--8.7) until the
+present edition; they are moved verbatim to this annex, each frozen at
+its wave, the detail living in the wave reports.
+
+\subsection{Post-edition note (v0.25.0): bounded guarantees, atomicity, provenance}
+
+This edition carries three consolidations of the eighteenth wave and no new
+measurement. First, the hot-patch guarantee is reduced to what the architecture
+actually provides: a naturally atomic store is at most eight bytes (Intel SDM
+vol.~3 \S~8.1.1), sixteen bytes are published only by a locked
+\texttt{CMPXCHG16B}, and an instruction-cache coherent publication for a
+cross-modifying core requires an explicit rendezvous --- the atomicity of the
+store alone protects no thread whose instruction pointer lies in the replaced
+range (D253). Second, the loading-time guarantee (R10) is stated for what it is
+worth: integrity, authenticity and freshness are three distinct properties, the
+real anchor differs per profile (Authenticode, IMA appraisal or package
+signature, signed boot chain), and a coherent restore of a binary together with
+its local state escapes every local anchor --- only the vault's off-machine
+witnesses see it (D254). Third, every number of the dossier is now traced to a
+canonical committed source by a provenance register, with four living refusals
+(value, ratio, count, status); the reader's test on the previous edition found
+one published ratio that did not recompose from its printed operands
+($63.39/19.66 = 3.2243$, printed $3.23$ instead of $3.22$), corrected here at
+the source (D255). The laboratory's measurements remain virtualised: no bare-metal
+claim is made in this edition.
+
+
+\subsection{Post-edition note (v0.26.0): the gate carries the linter, and the decisions reach the journal}
+
+This edition carries no new measurement. The generation gate of the pack now runs the
+ported five-class edition linter \emph{and} six fail-closed classes added here: the
+presentation's version table is confronted with the pack manifest; every cited decision
+identifier must fall inside the table's range; the frozen changelog must be in strict
+chronological order; one single reference convention is enforced (the specification's own
+PDF numbering, never a document's section number used for another); every announced bench
+count is recomposed from the kit's own cases; and every row of the specification's
+threat model that claims a refusal names its adversary class and its model edge --- the
+table no longer claims that every threat is neutralised, since a coherent binary-plus-state
+restore escapes every local anchor (D254, D267). The six residues named by the review are
+closed at the source: the presentation's section 10 now prints the current versions, the
+proofs' section 2 cites the specification's real section numbers, and the decision chain
+D261--D267 is carried in the journal and the specification. No sealed artefact was touched;
+the v0.24.0 and v0.25.0 PDFs remain byte for byte.
+
+
+\subsection{Post-edition note (v0.27.0): the gate now reads the prose}
+
+This edition carries no new measurement. The edition linter gains four fail-closed classes:
+version prose (every ``current edition vX'' or ``revision vX'' in the five pieces is
+confronted with the pack manifest --- the gap that let the Book announce v0.15.10 and
+revision v1.9), wave continuity (every ``wave N'' resolves to a dated changelog entry), the
+abstract length (250 words), and the reader-test count (the count recomposes from its
+enumerated cases, one line per case). The four residues named by the review are closed at
+the source: the Book's cover, title page and section references now carry the current
+versions; the presentation cites wave 15 for the language-model campaigns (wave 16 was the
+corpus and kit wave, which carries no edition and therefore no changelog entry); the
+-35.7% reduction is annotated with its integer operands (611/1714 = 35.653%, published at
+one decimal) and pinned in the provenance register; and the reader test is decomposed. No
+sealed artefact was touched; the v0.24.0 to v0.26.0 PDFs remain byte for byte.
+
+
+\subsection{Post-edition note (v0.28.0): relative targets and derived bounds}
+
+This edition carries no new measurement of speed or cost. Three consolidations. The
+decision-range class no longer holds a constant: it reads the highest decision of the journal,
+so a decision added there can never leave the pieces out of range. The per-block harnesses ---
+IAT stubs, a wide data page, the argument frame --- are built and measured: 95 of 235
+executable vectors run, unchanged from the previous context, while the twenty-seven blocks
+that still fault are named with their cause (an unmapped fetch into a neighbouring block, an
+unmapped read of a global). And the two absolute targets that had stopped discriminating
+become relative: AES-GCM is targeted at 1.05 times OpenSSL EVP measured on the same volume
+(our side absent from this sandbox, so no gain is claimed), and add is targeted at a ratio of
+3.0 against the adopted edit budget --- today 3.264, published as missed.
+
+
+\subsection{Post-edition note (v0.29.0): the status is derived, not typed}
+
+This edition carries no new measurement. The anchoring status no longer appears as prose: it is
+read from the append-only anchor journal, and the linter refuses any piece whose status
+contradicts the journal --- the contradiction that ran through three pieces in v0.28.0 cannot
+recur. Three classes join the gate: the announced class count must recompose from the linter
+source, the title's wave must equal the edition's wave, and the semantic statuses must recompose
+from their registers; a typographic normalisation catches spaced capitals and the ``est la vX''
+variants. The Book's guard header and foreword, the presentation's wave title, the companion
+specification reference and the multiplication ratio are corrected at the source. Form: the
+release note leaves the title, one keyword line per language, and the French abstract is
+aligned to 233 words.
+
+
+\subsection{Post-edition note (v0.30.0): four statuses that were typed, now derived}
+
+The review of v0.29.0 found four residues, all of one class --- a status written by hand. Data
+availability announced a version DOI that belongs to v0.23.2 while this edition is unminted; the
+Tamarin/ProVerif line still said absent though both are installed; Section~2.1 still accompanied
+v0.15.8; the multiplication ratio in the proofs carried its operands reversed. Two of them were
+corrections announced in v0.29.0 whose replacement never matched the text. Each now derives from
+a registry: \code{DEPOTS.jsonl} (twelve deposits, one DOI per line) for the archival paragraph,
+\code{PREUVES-STATUTS.json} for the symbolic verdicts, the table itself for the appendix title.
+Four classes join the gate with their negative controls: C21 (cited DOI), C22 (English version
+prose), C23 (proof status), C24 (operand order).
+
+
+\subsection{Post-edition note (v0.31.0): one registry for targets}
+
+Three ``add'' targets coexisted without a canonical table and the 1.05$\times$ AES-GCM target did
+not name its subject. \code{CIBLES.md} now holds eleven targets, one line each, with the verdict
+carried as published --- the fifth campaign's 5/18 and its 4{,}604 against a 4{,}500 budget, the
+3.264 add/edit ratio against 3.0, the harness's 95 vectors against 200, the VAES corridor
+awaiting code, and the interleaved corridor recorded as \emph{out of scope} of the 1.05$\times$
+target rather than failed against it. Class C25 refuses a piece that publishes a measurement or a
+verdict the registry does not carry.
+
+% ------------------------------------------------------------------
+
+\subsection{Post-edition note (v0.33.0): the IMRAD core, the derived
+harness, the generalised engine}
+The twenty-eighth wave restructures the manuscript into the core the
+review asked for: this edition's core is Introduction, Methods, Results
+(RQ1--RQ4, the four-arm decomposition hoisted from the journal, the
+status table), Discussion, Threats, Related Work and Conclusion; the
+optimisation journal, the extended-results programmes, the post-edition
+notes and the frozen changelog are annexes, every measured value
+unchanged. The wave's own measurements, all pre-registered: the
+derived-memory harness executes 229 of 235 oracle vectors with the map
+derived mechanically from the card C (the jumeau console line-identical
+81/81, six tls-06 vectors refused as DEPASSEMENT --- the timeout gate:
+an honest stop is not an OK); the generalised native engine runs the
+12,000-case volume at a 4.56x C hot regime against the bare-call pilot
+(the committed engine's 1056x C and the 77x C end-to-end convention
+published alongside --- the regime quotient 13.6x recomposing only at the
+unrounded registry operands, 1056.04 $\div$ 77.49 $=$ 13.63, the printed
+roundings 1056 $\div$ 77 giving 13.71: the rounding gap named, the
+corrective release v0.40.1 carrying it); the structured edit holds its 150-token target at
+a 79.5 median. No measured value changed and no target re-aimed.
+
+\subsection{Post-edition note (v0.34.0): the wave-30 campaigns enter the Results}
+\label{sec:note-v0340}
+This edition carries the two strongest wave-30 results into the IMRAD core
+(\S\ref{sec:crossfamille-tc}): the cross-family compression negative (Fisher
+$p=0.000945$ on feasibility, amortised cost 743.4 vs.\ 2167.0, the compressed
+prompt withdrawn from production) and the multi-machine constant-time
+adjudication, as re-measured by the wave-31 re-battery (the ineliminable
+witness firing on all three machines, the withdrawn melting corroboration, the
+unreproduced ARM64 marginal). The optimisation journal (\S\ref{sec:floor}) and
+the earlier post-edition notes remain annexes; the OPT-21 campaign (the
+client-side grammar arm measured 7/18 at amortised 1019.9 vs.\ the standard
+11/18 at 1510.8, Fisher $p=0.318$, the border named SERVING-ABSENT for schema
+application and cached tokens) remains at its atelier with the Colab legs
+delivered to the open-weights kit. No measured value changed and no target
+re-aimed.
+
+\subsection{Post-edition note (v0.37.0): the wave-32 campaigns enter the
+Results}
+
+This edition carries the four wave-32 results into the IMRAD core
+(§\ref{sec:vague32}): the three-arm baseline (T 7/7, C 7/7, S 1/7 --- the
+table generated by script from \code{table-trois-bras.json}, the six named
+escapes, the D207 stop, the 3.6--4.6$\times$ cost, Fisher $p = 0.0047$ with
+the self-declared-green reserve), the bare-metal AES miss
+(4.92$\times$/4.90$\times$ --- the target missed, never dressed) beside the
+held schedule target (1.03$\times$/1.04$\times$, the llvm-mca prediction
+confirmed both ways), the closed cost target at three families
+(101.7/121.6/121.3 at account v3, the refactured reading and the earlier
+miss published beside), and the falsified oracle-independence hypothesis
+(0/128 at both families, a clean negative). No measured value changed and
+no target re-aimed; the three-arm table is the only generated table and
+recomposes from its piece byte-exactly.
+
+
+
+\subsection{Post-edition note (v0.39.0): the values/status partition}\label{sec:partition}
+
+This edition partitions what the editorial gates freeze. \textbf{Measured
+values} (every decimal the campaigns produced) are immutable: the values
+gate still verifies both directions, zero lost, zero fabricated, and the
+frontier numbers of the core's §\ref{sec:frontiere} enter through it from
+the consigned run outputs alone. \textbf{Status metadata} --- the data
+availability paragraph, the decision range, the journal counts, the
+compact target heads, the minted-version prose --- is \emph{derived} at
+generation time from the registries that own it (\code{DEPOTS.jsonl},
+\code{PREUVES-STATUTS.json}, the decision log, \code{CIBLES.md}), dated
+as snapshots, never frozen prose: the wave-34 core inherited a
+byte-subset data-availability paragraph that said ``the latest MINTED
+version is v0.31.0'' while v0.38.0 was minted --- that class of staleness
+is closed here by derivation. The precedence rule, consigned append-only
+in the decision log: when a frozen-plan constraint and a derived-status
+obligation conflict on \emph{status} prose, derivation wins and the
+conflict is named in the edition note; any exception carries its date,
+its piece and its reason. No measured value changed, no target re-aimed;
+the DOI of this edition was reserved before compilation so that the
+registry, the record and the paragraph agree at birth.
+
+\subsection{Post-edition note (v0.40.0): the scale requalification (D278)}\label{sec:requalification}
+
+This edition requalifies the scale reading of the published frontier to
+what the operands support, and closes the class of error that let the
+previous prose through. \textbf{The operand corrected}: the ``14.3\,GiB''
+budget published at v0.39.0 does not recompose from any consigned run
+output --- the raw ceiling is \code{ulimit -v} $=$ 14{,}680{,}064\,KiB,
+whose exact $2^{20}$ quotient is \textbf{14.0\,GiB} (as the four other
+ceilings recompose: 11.2000, 22.0000, 49.5000, 82.0000); the slip is named,
+the correction carried, and \emph{no measured byte is touched} (the measured
+value is the ceiling itself). \textbf{The claims withdrawn} (quoted history,
+never living prose again): ``superlinearity demonstrated'', ``more memory
+holds strictly longer'', ``an order of magnitude of memory ($\times 3.7$)'',
+``unassailable'' and the ``did not try bigger reproach is closed'' --- the
+operands contradict each of them: the time-to-wall is \emph{non-monotone} at
+14.0\,GiB ($-4.3\,\%$ against 11.2\,GiB), \emph{quasi-constant} from 22.0 to
+49.5\,GiB ($+0.8\,\%$), and grows sub-linearly at diminishing returns over
+the full range ($\times 2.70$ in time over $\times 7.32$ in memory; the
+log-log fit over the five points $T \sim M^{0.47}$, $R^{2} = 0.87$; the
+22.0$\to$82.0\,GiB segment: $\times 3.73$ memory for $\times 1.66$ time).
+\textbf{The scope named}: the wall held at every size \emph{tested}, under
+virtual ceilings posed by the notebook itself; whether it is structural
+beyond the tested perimeter is not claimed --- no uncapped run separates the
+wall of the tool from the wall of the problem. \textbf{The class closed}:
+the edition linter gains C40 CLAIM-SCALE (forty classes) --- every scale
+qualifier carries its operands and a recomposition test; mutating an
+operand or a qualifier is a named refusal. The five verdicts, the INCOMPLETE
+statuses and the path-three decision are unchanged; the frontier remains
+the result, at the tested perimeter.
+
+
+
+\section*{Edition changelog (frozen)}\label{sec:changelog}
+\noindent The body above states the current state in one voice; the waves are frozen history, one line each, the detail in the wave reports:
+\begin{itemize}\itemsep2pt
+\item v0.14.0 (17 Nov 2026) --- the mutation battery re-run with composition killers; the compiler-reference comparison.
+\item v0.15.x (17--18 Nov 2026) --- the proof-status table born; the explorer reproduced.
+\item v0.18.x (18 Nov 2026) --- the two-arm campaign D204.
+\item v0.19.0--v0.19.6 (19--20 Nov 2026) --- the OPT-04 pointer; the fault-injection battery; the kit v1.0.0.
+\item v0.20.0 (20 Nov 2026) --- the floor edition: the four-axis dashboard, the memory-safety discharge, CF3 mechanised.
+\item v0.21.0 (20 Nov 2026) --- the SSE2 re-measure; the edit-window; the third arm.
+\item v0.22.0 (21 Nov 2026) --- the eleventh wave: the SIMD corridors, the carrier loop, the fourth arm, the lifter, the templates.
+\item v0.22.1 (21 Nov 2026) --- the corrective release: the purged chains, the regenerated vault of ateliers.
+\item v0.23.0 (22 Nov 2026) --- the thirteenth wave carried, the requalifications, the equalised ventilation, the exact partition, the aligned abstracts.
+\item v0.23.1 (22 Nov 2026) --- the corrective release: the corrected sources and the six ateliers of the fourteenth wave in the complete archive; the five documents unchanged (the soumission and presentation packs carried byte-byte).
+\item v0.23.2 (22 Nov 2026) --- the corrective generation: the ten sourced corrections (a)--(j) carried to the five documents, every published ratio at its unrounded operands, the F/L replication grid, the extended cross-piece linter; the fourteenth wave carried (the GHASH aggregation, the regime memoisation, TPL-ADD-v4, the H7 draw, the first effective Tamarin run).
+\item v0.23.3 (23 Nov 2026) --- the fifteenth wave released: the five documents regenerated under the five-class linter (the semantic phrases, the decision ranges, the dated feasibility sequences, the post-deposit version claims, the English gallicisms); the wave carried (the composition measurement, the TCB reduction, the native oracle engine, TPL-ADD-v5 with its target missed, the H7 campaign served, CF3-v3 at the verdict machine, the adoption-side ecosystem).
+\item v0.24.0 (24 Nov 2026) --- the seventeenth wave: the publication of a switch is atomic up to eight natural bytes and no further, quiescence mandatory (D253); the R10 guarantee bounded to what its anchor is worth, integrity, authenticity and freshness separated, the coherent binary+state restore named as invisible to any local anchor (D254); the provenance register (eleven lines recomposed from canonical sources, four living refusals), and the manuscript's one ratio that did not recompose (63.39/19.66 = 3.2243, published 3.23) corrected at the source (D255). No measured value changed.
+\item v0.25.0 (24 Nov 2026) --- the eighteenth wave: the five documents regenerated under the ported five-class linter; the residues closed (abstract and changelog order, the decision range, the corpus named historical, the data availability); the specification gains the five residual hazards of the rendezvous (D261), the closed prescriptive whitelist (D262), the NV TPM counter (D263) and the structured expansion (D264). No measured value changed.
+\item v0.26.0 (24 Nov 2026) --- the nineteenth wave: the pack generation gate now runs the ported five-class linter plus six fail-closed classes (version table, decision range, changelog order, numbering, bench count, semantic threat), and the six residues named by the review are closed (the presentation's stale version table, the unqualified threat rows, the decisions D262--D264 absent from the specification, the +1 of the 16/16 bench, the changelog order, the mixed numbering of the proofs' section 2); the decision chain D261--D267 enters the journal and the specification (prescriptive whitelist, NV counter, structured expansion, transparency anchoring). No measured value changed.
+\item v0.27.0 (24 Nov 2026) --- the twentieth wave: the edition linter passes from eleven to fifteen classes (version prose, wave continuity, abstract length, reader-test count) and the four residues found by the review are closed at the source (the Book's prose version references, the presentation's wave number, the -35.7% operands pinned to the provenance register, the reader test decomposed one line per case). No measured value changed.
+\item v0.28.0 (24 Nov 2026) --- the twenty-first wave: the decision-range bound is derived from the journal itself, the per-block harnesses are measured (95 of 235 vectors execute; the twenty-seven blocks that fault are named with their cause), and the two absolute targets become relative (AES-GCM against OpenSSL EVP; add against the adopted edit budget, ratio 3.264 against a target of 3.0, published as missed).\item v0.29.0 (24 Nov 2026) --- the twenty-second wave: the six residues of the review are closed at the source (the anchoring status derived from the append-only journal, the presentation's wave title, the Book's guard header and foreword, the class count, the companion specification, the multiplication ratio), the edition linter gains three classes that close the holes demonstrated (count, title wave, status recomposition) with a typographic normalisation, and the manuscript's form is cleaned (release note out of the title, one keyword line per language, French abstract aligned to 233 words). No measured value changed.\item v0.30.0 (24 Nov 2026) --- the twenty-third wave: the prose of status is derived, not typed (D275) --- the Data availability paragraph from the deposit registry (the latest minted version is v0.26.0; this edition is explicitly unminted), the Tamarin/ProVerif status from the proof-status registry (L3 verified, L1/L2 incomplete at the memory wall, ProVerif port delivered), the specification accompanied in Section 2.1 pinned to v0.15.15, the multiplication ratio in canonical operand order, and the vault appendix title recomposed from the table itself; four linter classes close the holes shown (C21 DOI, C22 English version prose, C23 proof status, C24 operand order). No measured value changed.\item v0.31.0 (24 Nov 2026) --- the twenty-fourth wave: the targets, like the statuses, move into a registry (D276) --- one line per target with its exact subject, perimeter, pre-registered value, measurement and verdict, published in the proofs; the interleaved AES-GCM corridor is named what it is (measured at 1.26x EVP, no relative target of its own) while the 1.05x target belongs to the VAES corridor, which is not written; class C25 recomposes every published verdict from the registry. No measured value changed and no target re-aimed.
+\item v0.32.0 (26 Nov 2026) --- the twenty-fifth wave: the pack's own review is answered at the source --- the D267 anchoring divergence between the five pieces is settled by deriving the single status from the append-only journal (class C26 recomposes every shared semantic status across all five pieces), the four editorial residues are closed (the fourteen signed trees of Table 12, the two wave-24 section titles distinguished, the French fragments of the English manuscript, the Book's chronology reordered; classes C27--C29), the targets registry gains its era table and every TENUE verdict cites its perimeter or carries the dated-historical label, the constrained-decoding campaign is delivered as a ready harness with the named SERVING-ABSENT refusal (the border accepts the schema field and does not apply it), the symbolic proofs advance natively (two sub-lemmas verified, the occurrence semantics of the checker named, the real-machine kit at a logged fingerprint), and the VAES corridor is written on its frozen notation and measured: the gate is green first (20/20 NIST vectors against the independent reference, the mutated variant refused at the first vector), the pre-registered 1.05x target is MISSED at 5.66x EVP and published as missed, and the native oracle engine session runs the 235-vector corpus at 0.266 s median against its 10 s target. No measured value changed and no target re-aimed.\item v0.33.0 (26 Nov 2026) --- the previous IMRAD restructuring, the twenty-eighth wave: the manuscript is restructured into the IMRAD core the reviewer asked for --- the optimisation journal, the extended results programmes, the post-edition notes and the frozen changelog moved to annexes, the four-arm decomposition hoisted into the core results, the related-work section enriched with the verified structured-output benchmark and constrained-decoding backends, AutoVecCoder, LLM4Decompile and SLaDe; the wave's measured results are the derived-memory harness (the map derived mechanically from the card C: 229 of 235 vectors executable, the jumeau console line-identical 81/81, six tls-06 vectors refused as DEPASSEMENT --- the timeout gate: an honest stop is not an OK), the generalised native engine at volumes (12,000 cases, the hot regime at 4.56x C against the bare-call pilot, the console deferred and line-identical, the audit one-in-ten at zero discrepancy), the structured edit at the token floor (OPT-16: the median at 79.5 native tokens against the 150 target, HELD), the symmetric replay of the T piece (five core-contract probes green) and the pre-registered terrain-wave plan; two linter classes (C30 N-VALUE, C31 CLAIM-SCOPE) and the per-wave token budget (OPT-20). No measured value changed and no target re-aimed.\item v0.34.0 (1 Dec 2026) --- the twenty-ninth wave: the wave-30 campaigns enter the IMRAD core --- the cross-family compression negative (17/18 vs.\ 7/18, Fisher $p=0.000945$, amortised 743.4 vs.\ 2167.0) and the multi-machine constant-time adjudication as re-measured by the wave-31 re-battery (the ineliminable witness firing on all three machines, the melting corroboration withdrawn as the DCE confounder, the ARM64 marginal unreproduced, the shared signals named and awaiting reproduction); every added median carries its $n$= and every claim its scope. No measured value changed and no target re-aimed.
+\item v0.37.0 (4 Dec 2026) --- the wave-32 edition: the three-arm baseline (T 7/7, C 7/7, S 1/7, the named escapes, Fisher $p = 0.0047$), bare metal (AES missed 4.92$\times$, schedule held 1.03$\times$, llvm-mca confirmed), the cost target closed at three families (101.7/121.6/121.3, the refactured and the earlier miss beside), the falsified oracle-independence hypothesis (0/128).
+\item v0.38.0 (4 Dec 2026) --- the core edition (the wave-34 editorial): the manuscript reduced to its IMRAD core, the historical annexes (the extended results programmes, the generated tables, the optimisation journal, the post-edition notes, this frozen changelog) moved to the separate companion piece \code{TRIADE\_annexes\_v0.38.0.pdf}; the wave-32 results carried in the core (§\ref{sec:vague32}); no measured value lost, none gained, no target re-aimed --- the core is a strict subset of v0.37.0, the value gate verifies both directions.
+\item v0.39.0 (6 Dec 2026) --- the frontier edition (the wave-35 gesture: the developer's path-three decision --- the walls accepted as the honest result --- and the values/status partition of the wave-35 prompt 1): the formal-walls campaign published as the measured frontier of automated verification (the wall curve at four sizes to 82\,GiB, an A100 runtime beyond the named 64\,GB scale; L3, L1c, L2a and the ProVerif queries verified at every size; L1a/L2 at the wall; the negative incomplete on time; §\ref{sec:frontiere}); the data-availability paragraph, the decision range (D1--D276), the journal counts and the minted-version prose now derived at generation from the registries (the note D.11 partition); the specification v0.15.19 (the decision annex extended to D276, the block-order repair); the DOI reserved before compilation. No measured value lost, none gained from anywhere but the consigned run outputs, no target re-aimed.
+\item v0.40.0 (6 Dec 2026) --- the requalification edition (the wave-35 suite: the master's prompt P1 --- the scale reading corrected at the exact operands, the linter class C40 CLAIM-SCALE, and the wave's new verdicts): the wall curve recomposed from the consigned run outputs at \emph{five} sizes (11.2, 14.0, 22.0, 49.5 and 82.0\,GiB --- the 49.5 point read from the zip 1408; the 14.3 operand published at v0.39.0 corrected to the exact 14.0 quotient of the consigned ulimit, the slip named, D278), the scale claims requalified to what the operands support (time-to-wall globally $\times 2.70$ over the $\times 7.32$ memory range, non-monotone at 14.0\,GiB at $-4.3\,\%$, quasi-constant 22.0--49.5\,GiB at $+0.8\,\%$, the log-log fit $T \sim M^{0.47}$ with $R^{2} = 0.87$ --- sub-linear at diminishing returns; ``superlinearity demonstrated'', ``strictly longer'', ``an order of magnitude ($\times 3.7$)'' and ``unassailable'' withdrawn as quoted history), the frontier scoped to the tested perimeter (structural beyond it not claimed), the replays at six environments; C40 CLAIM-SCALE added to the edition linter (forty classes: every scale qualifier carries its operands and a recomposition test); the wave-35 suite verdicts carried (CIB-ADD-STRUC held 18/18 at 656 median tokens under client-side constrained decoding; the PIPE-MCA interleaved corridor at the bare-metal EPYC --- CIB-AES-512-INTER missed at 4.29$\times$/4.12$\times$ with the $-11.1\,\%$/$-11.3\,\%$ interlacing gain and the FIPS~197 parity 256/256; the L3 replay verified at a sixth environment and the ten pair models CF3-v3e delivered with the master's consigne; CIB-E2E-COMPOSE held at 14.90$\times$C with the cold reading 87.5$\times$C beside; the terrain-evidence framework, the autonomous provenance linter and the typed-reward RL protocol; the VAES512 ZMM era sealed at the master's offline key). No measured value lost, none gained from anywhere but the consigned run outputs, no target re-aimed; the specification advances to v0.15.20 (D278 at the decision annex); the DOI reserved before compilation.
+\item v0.40.1 (9 Dec 2026) --- the corrective release (the wave-36 evaluation, prompt P1: the six editorial residuals closed --- no measured value touched, no target re-aimed): the frozen changelog reordered at equal dates (v0.39.0 now precedes v0.40.0, the semantic secondary order --- the new linter class C41 refuses the equal-date inversion); the post-edition note (v0.31.0) moved to its version rank before the note (v0.33.0), the note numbering D.7--D.12 following; the specification \S7.10 status now derived from the registries (the served campaign ran: CIB-ADD-STRUC held 18/18 at 656 median tokens under client-side constrained decoding, the serving-side structured output still absent at the border --- the SERVING-ABSENT gate named; the stale ``EN ATTENTE'' prose retired); the CIB-AES-512 register line now carries the wave-32 bare-metal measurement (4.92$\times$/4.90$\times$ at EVP 100.7/100.2\,ns, atelier-w32vaes512metal) and the compact head recomposes from the integral line (the new class C42); the D278 erratum forensics now recomposes itself (the quoted numerator 14\,800\,064 at the slipped divisor 1\,024\,000 gives 14.45, not 14.34 --- both slips named: the numerator mis-transcribed 14\,680\,064 $\to$ 14\,800\,064 AND the divisor 1\,048\,576 $\to$ 1\,024\,000, the quoted ``14.3'' recomposing only from the true numerator at the slipped divisor, 14\,680\,064 $\div$ 1\,024\,000 $=$ 14.34); the regime quotient 13.6$\times$ now carrying its unrounded operands (1\,056.04 $\div$ 77.49 $=$ 13.63, the printed roundings 1\,056 $\div$ 77 giving 13.71 --- the rounding gap named); the edition linter gains C41 CHANGELOG-EQUAL-DATE and C42 REGISTRE-COUVERTURE, extended by the wave-37 flaw-hunting discussion (the master's second Qwen discussion, prompt P8): C43 CLAIM-SECURITY --- the banned security qualifiers outside quotation, the perimeter requirement on full audits, the coverage requirement on crash counts; forty-three classes). The specification advances to v0.15.21; the DOI will be reserved at the master's minting station (the registry, the record and the paragraph agreeing at birth --- none invented before).
+\end{itemize}
+
+% ------------------------------------------------------------------
+
+\end{document}

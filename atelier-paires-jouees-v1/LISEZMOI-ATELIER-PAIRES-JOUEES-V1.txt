@@ -1,0 +1,47 @@
+LISEZMOI — L'ATELIER PAIRES JOUÉES v1 (le rejeu local des paires DPO au juge du gym)
+====================================================================================
+Ce que cet atelier est : le vécu du kit paires à jouer v1 — les 48 paires DPO
+scellées du corpus TRIADE-CORPUS v2.1 rejouées AU JUGE du gym (la chaîne
+complète : syntaxe → expansion → round-trip keystone/capstone → oracle →
+mutation), DEUX FOIS, sur DEUX machines indépendantes, aucun LLM, aucun GPU.
+C'est l'assise locale de la boucle RL du notebook (atelier-w35p8rl) : la
+preuve que la chaîne du juge discriminate les paires, Au poste comme au bac.
+
+LE KIT (TRIADE_kit_paires_a_jouer_v1.zip — 16 181 o, sha256 bd1b54e9…) :
+  src/jouer_paires.py        l'automate (la porte P2 byte-byte, le jeu typé)
+  src/COMMENCER-PAIRES.bat   le geste Windows (le double-clic)
+  src/lancer-paires-wsl.sh   le geste WSL/Linux/macOS
+  src/LISEZMOI-PAIRES.txt    le guide du kit (la loi : JUGE-INTACT, le canari
+                             jamais joué, l'écart nommé un résultat)
+
+LES DEUX REJEUX (le même kit, deux machines, le même verdict) :
+  rejeu-bac-linux/           Linux 5.10.134 — CPython 3.12.16 — 02:09
+                             (dépôt en place, sans git)
+  rejeu-maitre-windows/      Windows 11 — CPython 3.14.3 — 02:18
+                             (le sparse clone e9b1e4e45c05 au poste du maître)
+  Chacun : rapport-paires-jouees.txt (auto-portant) +
+  journal-paires-jouees.jsonl (96 lignes append-only, une par membre).
+
+LE VERDICT (COMMUN aux deux machines — VERT) :
+  LA CHAÎNE (chosen v3/v4)      20/20 paires à la discrimination PLEINE
+                                (chosen 5.0/5.0, rejected refusé, chosen > rejected)
+  L'INSTRUMENT v6 (chosen v6)   12 rejouées VERTES à la chaîne
+  LES REJETÉS                   48/48 refusés au niveau nommé
+                                (EXPANSION-DIVERGENTE ×24 · HORS-FORMAT ×16 ·
+                                FORME-INVALIDE ×8)
+  AUCUN RETOURNEMENT            0 rejected n'atteint la récompense pleine
+  LE CANARI                     jamais joué
+  LE JUGE                       INTACT (les 7 empreintes avant/après)
+
+L'ÉCART NOMMÉ (la donnée, jamais maquillée) : 16 chosen v6 REFUSÉS à la
+chaîne d'assemblage — des lignes inassemblables (l'immédiat non signé
+0xfffffff0, le mov r64/r/m8) que la grammaire GBNF de l'instrument v6
+admettait et que keystone refuse. Ces paires NE DOIVENT PAS entrer au DPO
+telles quelles. LA SUITE VÉCUE : l'arbitrage v2.2 (corpus-v22-arbitre —
+les 16 paires écartées fail-closed) puis l'atelier réparer v6.1
+(atelier-reparer-v61-q7f3mz8wk — les trois cibles fautive réparées au juge,
+le corpus v2.3 aux 44 paires toutes prouvées).
+
+LA FILIATION : corpus v2.1 (immuable, l'historique) → rejeu du kit v1 (ici)
+→ corpus v2.2 arbitré → atelier réparer v6.1 → corpus v2.3 → le notebook RL
+corrigé (atelier-w35p8rl/Entrainement-Colab-RL-v1-RECOMPENSE-TYPIEE-corrige.ipynb).

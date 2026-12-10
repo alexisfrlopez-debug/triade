@@ -1,0 +1,63 @@
+LE RAPPORT DU SCAN DE SYNTAXE DES NOTEBOOKS v5 — au bac, le 07/12/2026 au soir
+===============================================================================
+
+LA COMMANDE DU MAÎTRE (le message du 07/12/2026 au soir) : « déjà une
+erreur sur le notebook au lancement : <>:36: SyntaxWarning: 'str' object
+is not callable; perhaps you missed a comma? … TypeError: 'str' object
+is not callable (ipykernel_412, la ligne 36) … vérifie s'il n'y en a pas
+d'autres ».
+
+LE DIAGNOSTIC (lu de la lettre même du maître, jamais deviné) :
+la ligne 36 de la cellule 8 du v5 [la cellule du JUGE EMPREINTÉ] :
+
+    print(f"[sorties] {SORTIES} — "
+          ("AU DRIVE MONTÉ : les points de reprise SURVIVENT aux sessions"
+           if _MONTE.is_dir() and SORTIES == _MONTE / "sorties-rl-v1"
+           else "ÉPHÉMÈRES : …"))
+
+LA F-STRING IMMÉDIATEMENT SUIVIE D'UNE PARENTHÈSE = UN APPEL DE LA
+CHAÎNE : le '+' (ou la virgule) manquait entre les deux morceaux du
+print — Python 3.12 nomme la faute au compile même (SyntaxWarning
+« 'str' object is not callable; perhaps you missed a comma? »), puis
+l'exécution meurt au TypeError : la lettre du maître, mot pour mot.
+
+LA GARDE NÉE DE LA PÊCHE (scan_syntaxe_notebooks.py, 4 008 o, sha256
+439d3ae1…) : la faute est SYNTAXIQUEMENT VALIDE — ast.parse seul ne la
+voit JAMAIS, et l'épreuve du mécanisme est une TRANSPOSITION (elle
+n'exécute pas les cellules mêmes) : la coquille lui échappait toujours.
+LA PRÉSENTE GARDE, sur CHAQUE cellule code de CHAQUE notebook :
+  1. SyntaxError (ast.parse) ;
+  2. SyntaxWarning au compile (missed comma, invalid escape…) ;
+  3. LE MOTIF « chaîne appelée » : un noeud Call dont la fonction est
+     un littéral Constant str / JoinedStr (f-string) — l'erreur exacte
+     du lancement, invisible autrement ;
+  4. la souscription d'un littéral collé ("txt"[…]) — la même famille.
+
+LE VERDICT DU SCAN (le 07/12/2026 au soir, les six notebooks — les cinq
+de l'atelier + la copie du drive au recoup) :
+  - v1, v2 (corrige), v3, v4 : PROPRES — 0 problème ;
+  - v5 : UNE SEULE occurrence de la famille — la cellule 8, la ligne 36
+    même (les DEUX signaux : le SyntaxWarning au compile ET le motif
+    AST « appel d'une f-string ») ;
+  - la copie du drive (_recoup_nb5.ipynb) : LA MÊME faute, identique
+    byte pour byte — le drive portait la pièce fautive ;
+  - « vérifie s'il n'y en a pas d'autres » : IL N'Y EN A PAS D'AUTRES.
+
+LE REMÈDE : le '+' de concaténation posé au batir_notebook_v5_reprise.py
+(63 769 o, sha256 e03048bb…), le notebook RÉGÉNÉRÉ —
+Entrainement-Colab-RL-v1-RECOMPENSE-TYPIEE-corrige-v5.ipynb 58 176 o
+sha256 ad656dca80c7b9ecc54844189c266e4a53a23cb299a92b17a1a9f842da284c5b
+— la diff : UNE SEULE cellule touchée [3 lignes : le '+' et
+l'indentation de continuation], VINGT-DEUX cellules byte-identiques,
+AUCUN chiffre de la loi touché (PAS=240, K=4, lr=2e-5, beta=0,1, la
+graine 20261206, le budget 384, la matière v2.3 INTACTS).
+
+LA FUMÉE AU BAC : la ligne fautive exécutée rend
+« [sorties] … — ÉPHÉMÈRES : monter le Drive (ou copier le dossier) pour
+la reprise » ; la branche AU DRIVE MONTÉ éprouvée au bac factice — la
+cellule vit jusqu'au bout (au bac local les fichiers du juge n'y sont
+pas : le FileNotFoundError qui suit est le défaut du BAC, jamais du
+notebook — au Colab la cellule 1 clone le dépôt entier).
+
+LE RE-SCAN : la garde sur les cinq notebooks de l'atelier — 0 problème.
+LA LOI À VENIR : la garde courue AVANT TOUTE LIVRAISON DE NOTEBOOK.

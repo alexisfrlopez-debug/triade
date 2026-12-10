@@ -1,0 +1,94 @@
+L'AUTOPSIE MÉCANIQUE DU v13 — LE SECOND DÉCÈS DU PAS 9 (le 09/12/2026)
+la capture du maître : le pas 9 mourut DEUX FOIS, les cliquets 256/256
+posés, le rejeté de 9 034 tok — la pièce v13 (la mémoire à moitié
+GÉNÉRALISÉE) au poste T4 14,56 Gio.
+
+[LE FAIT — LES DEUX MORTS AU MÊME PAS]
+  essai 1/2 (le palier 512 vivant) : l'OOM frappa à la TÊTE du backward
+    de la branche REJETÉE — alloué 14,12 Gio, refus de 150,00 Mo à
+    105,81 Mo libres ; le cliquet du palier DEMI à 256 (la ligne
+    [RL/palier] tira DANS _AttentionPaliers même), le cache LAVÉ, le RNG
+    REPOSÉ, le pas REJOUÉ À L'IDENTIQUE ;
+  essai 2/2 (les DEUX cliquets 256/256) : l'OOM revêt — alloué 14,11 Gio
+    / 14,56 Gio, le processus 14,52 Gio, réservé-non-alloué 284,25 Mo
+    (LA FRAGMENTATION NOMMÉE), libre 41,81 Mo, refus de 328,00 Mo.
+
+[OÙ ELLE MOURUT — LA TRACE NOMMÉE, LIGNE À LIGNE]
+  (-coefficient * lp).backward()                       la branche rejetée
+  → Variable._execution_engine.run_backward            le moteur
+  → torch/utils/checkpoint.py unpack_hook              LA RECALCULE
+  → recompute_fn → fn(*args)                           le forward rejoué
+  → modeling_qwen2.py MLP.forward                      LA COUCHE (×28)
+  → bitsandbytes matmul_4bit                           le 4 bits
+  → ops.py : if not use_custom → _dequant_linear_fallback   LE REPLI
+  → F.linear(A, B_dq)                                  L'ALLOCATION REFUSÉE
+  TROIS ENSEIGNEMENTS DANS CETTE TRACE :
+  (1) LE REMÈDE v13 TIENT — la mort n'est PLUS à la tête ni à
+      l'attention : elle mourut AUX PROFONDEURS du backward, dans la
+      recalcule du checkpoint même (l'unpack_hook) — la tête recalculée
+      et l'attention sans empreinte ONT FAIT LEUR OFFICE (le pas 9 v12
+      mourut à la première opération du backward ; le v13 traversa la
+      tête ET l'attention) ;
+  (2) LE REPLI BNB NOMMÉ — le noyau FUSIONNÉ gemm_4bit ne fut PAS pris
+      au poste (use_custom = faux) : chaque linéaire 4 bits du MLP
+      DÉQUANTISE le poids ENTIER en bf16 avant le matmul (un B_dq
+      [18944, 3584] ≈ 129,6 Mio par projection — trois par couche),
+      TRANSITOIRE mais répété, au milieu d'une recalcule où la carte
+      n'a plus rien : le poste du maître contre le bac, l'écart de
+      version RENOUVELÉ (le bac n'a point de GPU : le compte de la 571
+      ne vit JAMAIS ce repli) ;
+  (3) L'ALLOCATION DE 328 Mo DÉCODÉE — elle n'est NI un poids NI un
+      prob : 9 034 × 18 944 × 2 o = 326,7 Mio ≈ 328 : L'INTERMÉDIAIRE
+      DU MLP DE LA SÉQUENCE ENTIÈRE (le act_fn(gate)×up du rejeté,
+      [seq, 18944], à UNE couche de la recalcule) — LA PREUVE QUE LE
+      PIC ÉCHELLE À LA SÉQUENCE : le checkpoint recalcule COUCHE PAR
+      COUCHE mais la tranche recalculee est LA SÉQUENCE ENTIÈRE, et
+      aucun palier ne divise [seq, 18944].
+
+[LES TROIS POINTS — LA DROITE DU PIC]
+  les 8 pas vécus (le journal lu du point — l'ère v12/v13 au palier 512) :
+    seq ≤ 4 800 tok → pics 11,87 · 11,95 · 11,96 · 12,10 · 12,17 ·
+    12,69 · 12,22 · 12,22 Gio (le plancher vécu ~12,45 Gio en moyenne,
+    le bruit du pas ±0,4 Gio — la part RL des contrats varie) ;
+  les deux morts au rejeté de 9 034 tok : il fallait ≥ 14,2-14,4 Gio ;
+  la pente entre les deux points : (14,3 − 12,45) / (9 034 − 4 800)
+    ≈ 0,44-0,50 Mio/tok — les frontières du checkpoint ([seq, 3584] × 28
+    couches = 61,5 Mio/1 000 tok) + les transitoires du MLP recalcule
+    ([seq, 18944] × 3 par couche) + le repli B_dq + la fragmentation
+    (284 Mo réservés-non-alloués à la mort même) ;
+  la projection : à 5 346 tok (la pire paire sous le seuil) ~12,7-13,2
+    Gio → LA MARGE ≥ 1,3 Gio ; à 7 708 tok ~13,9 Gio (la zone morte) ;
+    à 9 034 tok ~14,5 Gio (la mort vécue ✓ — la droite REFERME le compte).
+
+[LA ZONE MORTE DU DATASET — LES 13 MONSTRES NOMMÉS]
+  les 44 paires mesurées au tokenizer Qwen (tokens-paires-v23.json) :
+    l'index  8 : seq rejetée 9 034 tok — LA TUEUSE PROUVÉE (le pas 9) ;
+    l'index 12 : 11 397 tok — MORT PAR CONSTRUCTION (le pas 13, nommée
+                  d'antan à la 571) ;
+    les index 13-15 : 7 708-7 709 tok — la zone morte ;
+    les index 16-19 : 8 118-8 122 tok — la zone morte ;
+    les index 20-23 : 11 255-11 256 tok — les pas 21-24 morts par
+                  construction ;
+  ET LE VIDE NOMMÉ : AUCUNE paire entre 5 346 et 7 708 tok — le seuil
+  coupe dans le vide, rien ne vit entre la marge et la zone morte.
+
+[LE VERDICT]
+  le pic ne vit PLUS dans les paliers (les probs [H, P, L] tués à la
+  v11/v12, la tête et l'attention à la v13) : il vit dans CE QUI ÉCHELLE
+  À LA SÉQUENCE — les frontières du checkpoint et les transitoires du
+  MLP recalcule. AUCUN cliquet ne divise [seq, 18944] : la paire trop
+  longue ne passera JAMAIS à la T4, ni à 256 ni à 128 (le demi-palier
+  d'essai 1 à essai 2 gagna ~0,1 Gio et la mort revêtit aux profondeurs
+  — 14,12 alloués contre 14,11 : LE PALIER N'EST PLUS LE LEVIER).
+  LE REMÈDE v14 : LE SEUIL D'ADMISSION — la paire dont la séquence
+  (contrat + réponse, la branche la plus longue) dépasse 6 000 tok
+  N'ENTRE JAMAIS AU PAS : 31 paires admises, 13 EN QUARANTAINE NOMMÉE
+  dès le chargement (la liste imprimée, l'état au journal — fail-closed :
+  jamais entraînée, jamais muette) ; ET LA QUARANTAINE AU DÉCÈS — si
+  l'essai 2/2 tombait malgré le seuil, la paire EXCLUE NOMMÉE au
+  journal, le pas REPREND à la paire admissible suivante, le RNG REPOSÉ
+  au début du pas (les générations re-tirent À L'IDENTIQUE — le pas
+  substitué est le MÊME pas) : LE RUN NE MEURT PLUS D'UNE PAIRE. Le
+  point version 7 porte la quarantaine (la reprise la relit). AUCUN
+  chiffre de la loi touché (PAS=240, K=4, lr=2e-5, beta=0,1, les
+  cliquets 256/512, la graine).

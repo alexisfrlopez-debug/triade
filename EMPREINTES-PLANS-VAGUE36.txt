@@ -1,0 +1,9 @@
+EMPREINTES DES PLANS GELÉS — LA VAGUE 36 (l'évaluation v0.40.0 du 09/12/2026, les prompts P2–P6 — les hash consignés AVANT toute donnée neuve ; la graine 20261209 là où le hasard entre)
+(chaque plan PRÉ-ENREGISTRÉ : ses cibles ne seront JAMAIS re-tirées après mesure — la loi du registre)
+
+fd74126c156e9f3ce72ab1bc8d7c457e2db9fc6208e3c55c53dc52029c0dbd9a  atelier-w36murstat/PLAN-W36MURSTAT.md
+3579d59388cd7d7fef7810de3766b9c6af8b00afbc86d9bd3d3cc9c9d91a7f67  atelier-w36roofline/PLAN-W36ROOFLINE.md
+66d792e7a0bde13e8c6396efc8a0a7bcb9acb9b715c208845a73511074823e8c  atelier-w36heritage/PLAN-W36HERITAGE.md
+934c39434ef648eb26ffada4b391350a14887b4987f5e2ceecbe288d75458807  atelier-w36oracle/PLAN-W36ORACLE.md
+9f693a37cc8f5aa0184a9caa21b785295cdae3142dc1be303598222db9cce043  atelier-w36l1a/PLAN-W36L1A.md
+8951afd3ca834c8c4d57f8bc34a36450ba00846b647f87159f9625a92a67a995  atelier-w36murstat/analyseur_bootstrap_w36.py

@@ -1,0 +1,51 @@
+L'AUTOPSIE MÉCANIQUE DU v12, DEUXIÈME PASSE — l'ensemble vivant par gc
+la pièce : 140,754 octets — torch 2.15.0+cpu — transformers 5.27.0
+le mini-Qwen2 : 4 couches, 4 têtes de requête, 2 têtes kv, cachés 64, séquence 256
+
+[A] sdpa native + le checkpointing — LE TÉMOIN :
+       0.438 Mio ×  7  (1, 256, 64) float32
+       0.312 Mio × 10  (128, 64) float32
+       0.125 Mio ×  4  (64, 128) float32
+       0.125 Mio ×  8  (64, 64) float32
+       0.062 Mio ×  8  (32, 64) float32
+       0.031 Mio ×  2  (1, 256, 16) float32
+       0.019 Mio ×  4  (5056,) uint8
+    LE VIVANT TOTAL : 1.11 Mio — la part attention (1, 4, 256, 16) : 0.00 Mio
+
+[B] la voie paliers v12 (la pièce verbatim) + le checkpointing — LE RUN MÊME :
+       0.438 Mio ×  7  (1, 256, 64) float32
+       0.312 Mio × 10  (128, 64) float32
+       0.125 Mio ×  4  (64, 128) float32
+       0.125 Mio ×  8  (64, 64) float32
+       0.062 Mio ×  8  (32, 64) float32
+       0.031 Mio ×  2  (1, 256, 16) float32
+       0.019 Mio ×  4  (5056,) uint8
+    LE VIVANT TOTAL : 1.11 Mio — la part attention (1, 4, 256, 16) : 0.00 Mio
+
+[C] la voie paliers v12 SANS checkpointing — LE CONTRÔLE :
+       2.000 Mio × 16  (1, 256, 128) float32
+       1.688 Mio × 27  (1, 256, 64) float32
+       0.750 Mio × 12  (1, 4, 256, 16) float32
+       0.312 Mio × 10  (128, 64) float32
+       0.250 Mio ×  4  (1, 256, 4, 16) float32
+       0.125 Mio ×  4  (64, 128) float32
+       0.125 Mio ×  8  (64, 64) float32
+       0.062 Mio ×  8  (32, 64) float32
+       0.031 Mio ×  2  (1, 256, 16) float32
+    LE VIVANT TOTAL : 5.34 Mio — la part attention (1, 4, 256, 16) : 0.75 Mio
+
+[LE VERDICT DE LA MESURE — L'ÉCART DE VERSION NOMMÉ]
+  (A) sdpa + ckpt : le vivant 1.11 Mio, l'attention 0.00 Mio
+  (B) paliers + ckpt (le run) : le vivant 1.11 Mio, l'attention 0.00 Mio
+  (C) paliers sans ckpt : le vivant 5.34 Mio, l'attention 0.75 Mio
+  AU BAC (transformers 5.27, torch 2.15) : le checkpointing non-réentrant
+  LIBÈRE les saves de la Function custom — (B) ≈ (A), l'éléphant invisible ;
+  AU RUN (la capture : alloué 14,05 au backward de la TÊTE, les DEUX
+  cliquets jamais descendus) le compte ne se ferme QUE si les saves de
+  l'attention RESTENT au graphe (28 × 185,3 Mio = 5,07 Gio au rejeté de
+  9 034 tok) : le poste du maître ne les libère point — L'ÉCART DE
+  VERSION NOMMÉ ; au pire du dataset (la paire 12, 11 397 tok) la
+  retenue monte à 28 × 234,2 Mio = 6,4 Gio — MORT PAR CONSTRUCTION au
+  pas 13 même. LE REMÈDE DOIT TENIR AUX DEUX MONDES (v13 : l'état de
+  l'attention HORS du GPU, la tête recalculée — la retenue ne dépend
+  PLUS du poste).

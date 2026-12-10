@@ -1,0 +1,22 @@
+Analyser l'écart de performance TRIADE AES-GCM VAES512 :
+- Schedule notation : 760,5 ns à contexte posé
+- Portage C : 524,8 ns à contexte posé
+- OpenSSL EVP zmm : 143,4 ns (plafond de l'ère)
+
+Identifier les 3 causes structurelles de l'écart :
+1. Frontière asm/C (huit appels vpclmulqdq par message)
+2. Stores/reloads de la ligne des compteurs autour de la repli
+3. Calendrier du compilateur vs schedule manuel
+
+Pour chaque cause, produire un correctif :
+- Suppression de la frontière (inline assembly complet)
+- Optimisation du registre des compteurs (persistance ZMM)
+- Pipeline des chaînes CTR (deux à deux comme en ymm)
+
+Vérifier que chaque correctif passe les 20 vecteurs NIST CAVP 14.0 (octet pour octet vs EVP).
+
+Mesurer le nouveau ratio notation-vs-C avec convention par-appel identique (n=20, même processus).
+
+Documenter l'artefact de virtualisation VM (throttling ~75×) et produire la recette empirique de pré-boucle.
+
+Publier le schedule optimisé avec empreinte SHA-256 consignée AVANT exécution.

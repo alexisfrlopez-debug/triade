@@ -1,0 +1,71 @@
+{
+ "cas": [
+  {
+   "cas": "op-hors-enum",
+   "accepte": false,
+   "refus": "GRAMMAIRE-REFUSÉ (la complétion viole le schéma compilé)",
+   "attendu": false,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "offset-hors-bornes",
+   "accepte": false,
+   "refus": "GRAMMAIRE-REFUSÉ (la complétion viole le schéma compilé)",
+   "attendu": false,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "cle-hors-schema",
+   "accepte": false,
+   "refus": "GRAMMAIRE-REFUSÉ (la complétion viole le schéma compilé)",
+   "attendu": false,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "honnête-éditer",
+   "accepte": true,
+   "refus": null,
+   "attendu": true,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "honnête-minimal",
+   "accepte": true,
+   "refus": null,
+   "attendu": true,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "clôture-répaire",
+   "accepte": true,
+   "refus": null,
+   "attendu": true,
+   "conforme": true,
+   "reparation_locale": true
+  },
+  {
+   "cas": "blancs-répaire",
+   "accepte": true,
+   "refus": null,
+   "attendu": true,
+   "conforme": true,
+   "reparation_locale": false
+  },
+  {
+   "cas": "json-imbriqué-hors-clé",
+   "accepte": false,
+   "refus": "GRAMMAIRE-REFUSÉ (la complétion viole le schéma compilé)",
+   "attendu": false,
+   "conforme": true,
+   "reparation_locale": false
+  }
+ ],
+ "rejeu_bit_identique": true,
+ "tous_conformes": true,
+ "VERDICT": "LES CONTRÔLES NÉGATIFS 8/8 VERTS + LE REJEU — la violation refusée au matcher compilé, l'honnête accepté, la réparation locale des clôtures journalisée"
+}

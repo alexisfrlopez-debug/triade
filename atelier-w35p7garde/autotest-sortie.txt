@@ -1,0 +1,24 @@
+L'AUTOTEST DU MODULE NATIF DE ZÉROÏSATION — AUX VECTEURS PUBLICS
+(phrases publiques marquées, aucune pièce du coffre réel touchée)
+==================================================================
+[VERT] V1 phrase publique (55 o) — mlock VERT (la page verrouillée)
+[VERT] V1 phrase publique (55 o) — zéroïsé, relu octet par octet : tout nul
+[VERT] V1 phrase publique (55 o) — dumpable 1 → 0 (prctl 0)
+[VERT] V2 motif public 0xA5 (64 o) — mlock VERT (la page verrouillée)
+[VERT] V2 motif public 0xA5 (64 o) — zéroïsé, relu octet par octet : tout nul
+[VERT] V2 motif public 0xA5 (64 o) — dumpable 0 → 0 (prctl 0)
+[VERT] V3 l'octet seul (1 o) — mlock VERT (la page verrouillée)
+[VERT] V3 l'octet seul (1 o) — zéroïsé, relu octet par octet : tout nul
+[VERT] V3 l'octet seul (1 o) — dumpable 0 → 0 (prctl 0)
+[VERT] V4 la page entiere (4 096 o) — mlock VERT (la page verrouillée)
+[VERT] V4 la page entiere (4 096 o) — zéroïsé, relu octet par octet : tout nul
+[VERT] V4 la page entiere (4 096 o) — dumpable 0 → 0 (prctl 0)
+[VERT] V5 le franchissement de page (8 192 o, LCG public) — mlock VERT (la page verrouillée)
+[VERT] V5 le franchissement de page (8 192 o, LCG public) — zéroïsé, relu octet par octet : tout nul
+[VERT] V5 le franchissement de page (8 192 o, LCG public) — dumpable 0 → 0 (prctl 0)
+[VERT] V6 la taille non alignee (97 o) — mlock VERT (la page verrouillée)
+[VERT] V6 la taille non alignee (97 o) — zéroïsé, relu octet par octet : tout nul
+[VERT] V6 la taille non alignee (97 o) — dumpable 0 → 0 (prctl 0)
+[VERT] NEGATIF le dump non zeroise (l'octet 18 vivant) — refusé à l'octet 18 — la porte attrape
+------------------------------------------------------------------
+BILAN : 19/19 — LE MODULE NATIF EST VERT (mlock/munlock au bac ci-dessus, zéroïsation vérifiée octet par octet, dumpable cleared)

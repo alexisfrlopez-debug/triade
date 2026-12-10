@@ -1,0 +1,8 @@
+{
+ "taille": 86419363,
+ "sha256": "c32c85c54cba0da3c4b594092dca69cb203941670574efae23a99e3b8741ffaa",
+ "md5": "7d0b719ef7b62d601c8413d3b05eff90",
+ "pieces": 322,
+ "liste_blanche_pack_sha": "5b3b971baf1e59c33b4d6f5b3555706dd43b72c6716ad869dbeedeeb461325d3",
+ "reprise_instantane_sha": "f9a08c1802ad546638a13d9d21e0801bc40addef6ba89eb8cbaa8aa951912db6"
+}

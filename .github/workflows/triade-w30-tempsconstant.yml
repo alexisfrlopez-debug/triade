@@ -1,0 +1,58 @@
+# triade-w30-tempsconstant.yml — LA BATTERIE TEMPS CONSTANT MULTI-MACHINES (W30,
+# l'Axe 5 de l'évaluation ; le plan gelé PLAN-W30AXES.md, les hypothèses
+# pré-enregistrées à PRE-ENREGISTREMENT-N200.txt AVANT toute mesure).
+#
+# DEUX siliciums réels DISTINCTS du bac VM : ubuntu-latest (le serveur x86-64
+# bare metal) et ubuntu-24.04-arm (le serveur ARM64 bare metal) — la
+# discrimination H1/H2 (le bruit d'horloge virtuelle / l'interruption cœur
+# partagé du bac) contre H3 (le vrai gap, qui vivrait sur toutes les machines).
+# L'étiquette du run : AUTOTEST-DISTANT — le silicium est réel, le geste est
+# celui du labo (jamais un statut terrain du maître).
+name: "TRIADE — W30 temps constant (l'Axe 5, multi-machines)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  batterie-x86-64:
+    name: "batterie — le runner x86-64 bare metal"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "La batterie vit (l'ordre imposé N=60→200→400, n=10, cœur 0)"
+        run: |
+          cd atelier-w30tempsconstant
+          gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
+          ./lanceur-batterie.sh runner-x86-64
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-x86-64.csv runner-x86-64 || echo "l'analyse différée au bac (le CSV est l'artefact)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w30-tempsconstant-x86-64
+          path: |
+            atelier-w30tempsconstant/mesures-runner-x86-64.csv
+            atelier-w30tempsconstant/stats-runner-x86-64.json
+            atelier-w30tempsconstant/empreinte-cpu-runner-x86-64.txt
+
+  batterie-arm64:
+    name: "batterie — le runner ARM64 bare metal"
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: "La batterie vit (le silicium différent, le même protocole)"
+        run: |
+          cd atelier-w30tempsconstant
+          gcc -O2 -o batterie_tc batterie_tc.c -lcrypto
+          ./lanceur-batterie.sh runner-arm64
+          python3 -m pip install --quiet numpy scipy 2>/dev/null || pip3 install --quiet numpy scipy 2>/dev/null || true
+          python3 stats_tc.py mesures-runner-arm64.csv runner-arm64 || echo "l'analyse différée au bac (le CSV est l'artefact)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w30-tempsconstant-arm64
+          path: |
+            atelier-w30tempsconstant/mesures-runner-arm64.csv
+            atelier-w30tempsconstant/stats-runner-arm64.json
+            atelier-w30tempsconstant/empreinte-cpu-runner-arm64.txt

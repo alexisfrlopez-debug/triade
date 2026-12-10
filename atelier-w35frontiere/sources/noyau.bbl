@@ -1,0 +1,289 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software
+  engineering.
+\newblock In \emph{Advances in Neural Information Processing Systems 37
+  (NeurIPS 2024)}, 2024.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html}.
+\newblock arXiv:2405.15793.
+
+\bibitem[Leroy(2009)]{leroycompcert}
+Xavier Leroy.
+\newblock Formal verification of a realistic compiler.
+\newblock \emph{Communications of the ACM}, 52\penalty0 (7):\penalty0 107--115,
+  2009.
+\newblock \doi{10.1145/1538788.1538814}.
+
+\bibitem[Schkufza et~al.(2013)Schkufza, Sharma, and Aiken]{stoke}
+Eric Schkufza, Rahul Sharma, and Alex Aiken.
+\newblock Stochastic superoptimization.
+\newblock In \emph{Proceedings of the Eighteenth International Conference on
+  Architectural Support for Programming Languages and Operating Systems (ASPLOS
+  2013)}, pages 305--316, 2013.
+\newblock \doi{10.1145/2451116.2451150}.
+
+\bibitem[Wei et~al.(2026)Wei, Suresh, Tan, Xu, Singh, Wang, and
+  Aiken]{supercoder}
+Anjiang Wei, Tarun Suresh, Huanmi Tan, Yinglun Xu, Gagandeep Singh, Ke~Wang,
+  and Alex Aiken.
+\newblock Supercoder: Assembly program superoptimization with large language
+  models, 2026.
+\newblock URL \url{https://arxiv.org/abs/2505.11480}.
+\newblock arXiv:2505.11480v4 (8 August 2026); verified against the arXiv
+  abstract page: 95.0\% test-pass rate and 1.46$\times$ average speedup over
+  gcc -O3.
+
+\bibitem[Zhang et~al.(2025)Zhang, Gao, Liu, Xing, Wu, and Zhao]{laac}
+Hongbin Zhang, Shihao Gao, Yang Liu, Mingjie Xing, Yanjun Wu, and Chen Zhao.
+\newblock Exploring the feasibility of end-to-end large language model as a
+  compiler.
+\newblock In \emph{International Joint Conference on Neural Networks (IJCNN
+  2025)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.04132}.
+\newblock The LaaC/CompilerEval dataset and framework.
+
+\bibitem[Jiang et~al.(2025)Jiang, Wang, Liu, Xu, Tan, Zhang, and Babkin]{nova}
+Nan Jiang, Chengxiao Wang, Kevin Liu, Xiangzhe Xu, Lin Tan, Xiangyu Zhang, and
+  Petr Babkin.
+\newblock Nova: Generative language models for assembly code.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations (ICLR 2025)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2311.13721}.
+
+\bibitem[Geng et~al.(2025)Geng, Cooper, Moskal, Jenkins, Berman, Ranchin, West,
+  Horvitz, and Nori]{jsonschemabench}
+Saibo Geng, Hudson Cooper, Micha{\l} Moskal, Samuel Jenkins, Julian Berman,
+  Nathan Ranchin, Robert West, Eric Horvitz, and Harsha Nori.
+\newblock {JSONSchemaBench}: A rigorous benchmark of structured outputs for
+  language models, 2025.
+\newblock the constrained-decoding benchmark: 10K real-world JSON schemas,
+  efficiency, coverage and output quality.
+
+\bibitem[Dong et~al.(2025)Dong, Ruan, Cai, Xu, Zhao, Lai, and Chen]{xgrammar}
+Yixin Dong, Charlie Ruan, Yaxing Cai, Ziyi Xu, Yilong Zhao, Ruihang Lai, and
+  Tianqi Chen.
+\newblock {XGrammar}: Flexible and efficient structured generation engine for
+  large language models.
+\newblock In \emph{Proceedings of the 29th ACM/USENIX Symposium on Networked
+  Systems Design and Implementation (MLSys 2025 Conference)}, 2025.
+\newblock the grammar-constrained decoding backend exposed by serving engines.
+
+\bibitem[Willard and Louf(2023)]{outlines}
+Brandon~T. Willard and R.~Louf.
+\newblock Efficient guided generation for large language models, 2023.
+\newblock the Outlines constrained-generation library.
+
+\bibitem[{Guidance contributors and Microsoft Research}(2023--2026)]{guidance}
+{Guidance contributors and Microsoft Research}.
+\newblock Guidance: A language for controlling large language models and the
+  llguidance decoder.
+\newblock \url{https://github.com/guidance-ai/guidance}, 2023--2026.
+\newblock the guidance steering language and its llguidance
+  constrained-decoding backend.
+
+\bibitem[Li et~al.(2026)]{autoveccoder}
+Shuze Li et~al.
+\newblock {AutoVecCoder}: Teaching llms to generate explicitly vectorized code,
+  2026.
+\newblock VecPrompt (automated vectorisation data synthesis) and VecRL;
+  source-level explicit vectorisation.
+
+\bibitem[Tan et~al.(2024)Tan, Luo, Li, and Zhang]{llm4decompile}
+Hanzhuo Tan, Qi~Luo, Jing Li, and Yuqun Zhang.
+\newblock {LLM4Decompile}: Decompiling binary code with large language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2024}, 2024.
+\newblock the first open-source decompilation LLM series (1.3B--33B, Linux
+  x86\_64 binaries).
+
+\bibitem[Armengol-Estape et~al.(2023)Armengol-Estape, Brownlie, and
+  O'Boyle]{slade}
+Jordi Armengol-Estape, Adam~James Brownlie, and Michael F.~P. O'Boyle.
+\newblock {SLaDe}: A portable small language model decompiler for optimized
+  assembly, 2023.
+\newblock across ISAs and optimisation levels; up to six times the IO accuracy
+  of Ghidra.
+
+\bibitem[Meyer(1992)]{meyer1992}
+Bertrand Meyer.
+\newblock Applying ``design by contract''.
+\newblock \emph{Computer}, 25\penalty0 (10):\penalty0 40--51, 1992.
+\newblock \doi{10.1109/35.165509}.
+
+\bibitem[Claessen and Hughes(2000)]{claessen2000}
+Koen Claessen and John Hughes.
+\newblock {QuickCheck}: A lightweight tool for random testing of {Haskell}
+  programs.
+\newblock In \emph{Proceedings of the Fifth ACM SIGPLAN International
+  Conference on Functional Programming (ICFP 2000)}, pages 268--279, 2000.
+\newblock \doi{10.1145/351240.351266}.
+
+\bibitem[Avizienis(1985)]{avizienis1985}
+Algirdas Avizienis.
+\newblock The {N}-version approach to fault-tolerant software.
+\newblock \emph{IEEE Transactions on Software Engineering}, SE-11\penalty0
+  (12):\penalty0 1491--1501, 1985.
+\newblock \doi{10.1109/TSE.1985.231893}.
+
+\bibitem[{RTCA}(2011)]{do178c}
+{RTCA}.
+\newblock Software considerations in airborne systems and equipment
+  certification ({DO-178C}).
+\newblock Standard, RTCA, Inc., Washington, DC, USA, 2011.
+\newblock URL \url{https://www.rtca.org}.
+\newblock Also issued as EUROCAE ED-12C.
+
+\bibitem[Lamb and Zacchiroli(2022)]{lamb2022}
+Chris Lamb and Stefano Zacchiroli.
+\newblock Reproducible builds: Increasing the integrity of software supply
+  chains.
+\newblock \emph{IEEE Software}, 39\penalty0 (2):\penalty0 62--70, 2022.
+\newblock \doi{10.1109/MS.2021.3073045}.
+
+\bibitem[Torres-Arias et~al.(2019)Torres-Arias, Afzali, Kuppusamy, Curtmola,
+  and Cappos]{intoto2019}
+Santiago Torres-Arias, Hammad Afzali, Trishank~Karthik Kuppusamy, Reza
+  Curtmola, and Justin Cappos.
+\newblock in-toto: Providing farm-to-table guarantees for bits and bytes.
+\newblock In \emph{28th USENIX Security Symposium (USENIX Security 19)}, pages
+  1393--1410, 2019.
+\newblock ISBN 978-1-939133-06-9.
+\newblock URL
+  \url{https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias}.
+
+\bibitem[{SLSA — Supply-chain Levels for Software Artifacts}()]{slsa}
+{SLSA — Supply-chain Levels for Software Artifacts}.
+\newblock Slsa: A security framework for supply chain integrity.
+\newblock \url{https://slsa.dev}.
+\newblock Accessed 11 November 2026.
+
+\bibitem[Samuel et~al.(2010)Samuel, Mathewson, Cappos, and Dingledine]{tuf2010}
+Justin Samuel, Nick Mathewson, Justin Cappos, and Roger Dingledine.
+\newblock Survivable key compromise in software update systems.
+\newblock In \emph{Proceedings of the 17th ACM Conference on Computer and
+  Communications Security (CCS 2010)}, pages 61--72, 2010.
+\newblock \doi{10.1145/1866307.1866315}.
+
+\bibitem[Newman et~al.(2022)Newman, Meyers, and Torres-Arias]{sigstore2022}
+Zachary Newman, John~Speed Meyers, and Santiago Torres-Arias.
+\newblock Sigstore: Software signing for everybody.
+\newblock In \emph{Proceedings of the 2022 ACM SIGSAC Conference on Computer
+  and Communications Security (CCS 2022)}, pages 2357--2373, 2022.
+\newblock \doi{10.1145/3548606.3560596}.
+
+\bibitem[Arends et~al.(2005)Arends, Austein, Larson, Massey, and Rose]{rfc4033}
+Roy Arends, Rob Austein, Matt Larson, Dan Massey, and Scott Rose.
+\newblock {DNS} security introduction and requirements, 2005.
+
+\bibitem[Shamir(1979)]{shamir1979}
+Adi Shamir.
+\newblock How to share a secret.
+\newblock \emph{Communications of the ACM}, 22\penalty0 (11):\penalty0
+  612--613, 1979.
+\newblock \doi{10.1145/359168.359176}.
+
+\bibitem[Hicks and Nettles(2002)]{hicks2002}
+Michael Hicks and Scott Nettles.
+\newblock Dynamic software updating.
+\newblock In \emph{Proceedings of the ACM SIGPLAN 2002 Conference on
+  Programming Language Design and Implementation (PLDI 2002)}, pages 13--23,
+  2002.
+\newblock \doi{10.1145/512529.512553}.
+
+\bibitem[Hayden et~al.(2012)Hayden, Smith, Denchev, Hicks, and
+  Foster]{hayden2012kitsune}
+Christopher~M. Hayden, Edward~K. Smith, Michail Denchev, Michael Hicks, and
+  Jeffrey~S. Foster.
+\newblock Kitsune: Efficient, general-purpose dynamic software updating for
+  {C}.
+\newblock In \emph{Proceedings of the 27th ACM SIGPLAN Conference on
+  Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA
+  '12)}, pages 249--264, 2012.
+\newblock \doi{10.1145/2384616.2384635}.
+
+\bibitem[Chen et~al.(2007)Chen, Yu, Chen, Zang, and Yew]{polusDSU}
+Haibo Chen, Jie Yu, Rong Chen, Binyu Zang, and Pen-Chung Yew.
+\newblock {POLUS}: A powerful live updating system.
+\newblock In \emph{29th International Conference on Software Engineering
+  (ICSE'07)}, pages 271--281, 2007.
+\newblock \doi{10.1109/ICSE.2007.65}.
+
+\bibitem[Poimboeuf et~al.()Poimboeuf, Mihelcic, Sandler, et~al.]{kpatch}
+Josh Poimboeuf, Michael Mihelcic, Seth Sandler, et~al.
+\newblock kpatch: Dynamic kernel patching.
+\newblock \url{https://github.com/dynup/kpatch}.
+\newblock Red Hat live-patching infrastructure for the Linux kernel; white
+  paper 2014.
+
+\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and
+  Liang]{liu2024}
+Nelson~F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua,
+  Fabio Petroni, and Percy Liang.
+\newblock Lost in the middle: How language models use long contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 157--173, 2024.
+\newblock \doi{10.1162/tacl\_a\_00638}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Chen, Zhang, Keung, Liu, Zan, Mao, Lou, and
+  Chen]{zhang2023}
+Fengji Zhang, Bei Chen, Yue Zhang, Jacky Keung, Jin Liu, Daoguang Zan, Yi~Mao,
+  Jian-Guang Lou, and Weizhu Chen.
+\newblock {RepoCoder}: Repository-level code completion through iterative
+  retrieval and generation.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP 2023)}, pages 2471--2484, Singapore, 2023.
+  Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2023.emnlp-main.151}.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations (ICLR 2024)}, 2024.
+\newblock \doi{10.48550/arXiv.2310.06770}.
+
+\bibitem[Cummins et~al.(2024)Cummins, Seeker, Grubisic, Roziere, Gehring,
+  Synnaeve, and Leather]{cummins2024llmcompiler}
+Chris Cummins, Volker Seeker, Dejan Grubisic, Baptiste Roziere, Jonas Gehring,
+  Gabriel Synnaeve, and Hugh Leather.
+\newblock Meta large language model compiler: Foundation models of compiler
+  optimization, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.02524}.
+
+\bibitem[Jakobi et~al.(1995)Jakobi, Husbands, and Harvey]{jakobi1995reality}
+Nick Jakobi, Phil Husbands, and Inman Harvey.
+\newblock Noise and the reality gap: The use of simulation in evolutionary
+  robotics.
+\newblock In \emph{Advances in Artificial Life: Third European Conference on
+  Artificial Life (ECAL 1995)}, Lecture Notes in Computer Science, pages
+  704--720, Berlin, Heidelberg, 1995. Springer.
+\newblock \doi{10.1007/3-540-59496-5_337}.
+
+\bibitem[Peng et~al.(2018)Peng, Andrychowicz, Zaremba, and
+  Abbeel]{peng2018simtoreal}
+Xue~Bin Peng, Marcin Andrychowicz, Wojciech Zaremba, and Pieter Abbeel.
+\newblock Sim-to-real transfer of robotic control with dynamics randomization.
+\newblock In \emph{2018 IEEE International Conference on Robotics and
+  Automation (ICRA)}, pages 3803--3810, 2018.
+\newblock \doi{10.1109/ICRA.2018.8460528}.
+
+\bibitem[Bacic(2005)]{bacic2005hil}
+Marko Bacic.
+\newblock On hardware-in-the-loop simulation.
+\newblock In \emph{Proceedings of the 44th IEEE Conference on Decision and
+  Control (CDC 2005)}, pages 3194--3198, 2005.
+\newblock \doi{10.1109/CDC.2005.1582653}.
+
+\end{thebibliography}

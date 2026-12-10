@@ -1,0 +1,148 @@
+{
+ "loupe-01-ouvrir": {
+  "constats": [],
+  "notes": [],
+  "appels": 64,
+  "voies": 13,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-02-lire": {
+  "constats": [],
+  "notes": [],
+  "appels": 13,
+  "voies": 9,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-03-fermer": {
+  "constats": [],
+  "notes": [],
+  "appels": 6,
+  "voies": 3,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-04-cadre": {
+  "constats": [],
+  "notes": [],
+  "appels": 1,
+  "voies": 1,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-05-sha256": {
+  "constats": [],
+  "notes": [],
+  "appels": 18,
+  "voies": 8,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-06-md5": {
+  "constats": [],
+  "notes": [],
+  "appels": 39,
+  "voies": 65,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-07-cumul": {
+  "constats": [],
+  "notes": [],
+  "appels": 2,
+  "voies": 4,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-08-ligne": {
+  "constats": [],
+  "notes": [],
+  "appels": 0,
+  "voies": 10,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-09-ecran": {
+  "constats": [],
+  "notes": [],
+  "appels": 78,
+  "voies": 43,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-10-peinture": {
+  "constats": [],
+  "notes": [
+   "[loupe-10-peinture] 0x514b → TextOutW : zone d'accueil 8 < 0x28 — l'appelé-DÉVERSANT écrirait dans le cadre de l'appelant ; la feuille ne déverse pas toujours (LE PÉRIMÈTRE NOMMÉ, pas un défaut)"
+  ],
+  "appels": 91,
+  "voies": 59,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-11-defilement": {
+  "constats": [],
+  "notes": [],
+  "appels": 62,
+  "voies": 17,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-12-aller": {
+  "constats": [],
+  "notes": [],
+  "appels": 47,
+  "voies": 31,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-13-recherche": {
+  "constats": [],
+  "notes": [],
+  "appels": 1,
+  "voies": 4,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-14-suivant": {
+  "constats": [],
+  "notes": [],
+  "appels": 73,
+  "voies": 45,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-15-curseur": {
+  "constats": [],
+  "notes": [],
+  "appels": 37,
+  "voies": 21,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-16-saisie": {
+  "constats": [],
+  "notes": [],
+  "appels": 32,
+  "voies": 26,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-17-sauver": {
+  "constats": [],
+  "notes": [],
+  "appels": 21,
+  "voies": 23,
+  "imprecis": false,
+  "concordance": true
+ },
+ "loupe-18-quitter": {
+  "constats": [],
+  "notes": [],
+  "appels": 11,
+  "voies": 7,
+  "imprecis": false,
+  "concordance": true
+ }
+}

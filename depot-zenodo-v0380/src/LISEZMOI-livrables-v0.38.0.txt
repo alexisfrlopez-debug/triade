@@ -1,0 +1,107 @@
+LIVRABLES POUR ÉVALUATION — TRIADE v0.38.0 (l'édition de LA VAGUE 34 — l'épreuve
+du passant au kit autonome, le noyau compact de l'éditorial, la dette des
+jetons RFC 3161 nommée et son remède appliqué, 4 décembre 2026 au soir)
+====================================================================================
+COURANTS (cette édition — MINTÉE le 05/12 : DOI 10.5281/zenodo.24865992)
+- TRIADE_manuscrit_noyau_v0.38.0.pdf (LE NOYAU IMRAD COMPACT — 21 pages,
+  221 828 o, sha256 505bec4a608d100c… : la réduction de la v0.37.0 [36 pages]
+  à son cœur — Abstract/Résumé · Introduction · Methods · Results [RQ1–RQ4 +
+  W30 §3.6 + W32 §3.7 à la table trois-bras ENGENDRÉE PAR SCRIPT de la pièce +
+  la table des statuts portée aux lignes v0.37.0] · Discussion · Threats ·
+  Related work · Conclusion · Declarations · References — le renvoi aux annexes
+  par xr, ZÉRO renvoi cassé. LA PORTE DES VALEURS : 479 valeurs extraites de
+  la v0.37.0, 0 PERDUE · 0 FABRIQUÉE — le noyau est un SOUS-ENSEMBLE STRICT
+  [DOI de la v0.37.0 : 10.5281/zenodo.24810408])
+- TRIADE_annexes_v0.38.0.pdf (LA PIÈCE COMPAGNE — 21 pages, 166 622 o, sha256
+  2ca6878b3f1f4851… : A les programmes étendus · B les tables engendrées · C
+  le journal OPT « distance to the floor » · D les notes post-édition D.1–D.10
+  [le ratio corrigé 3.22 à la note D.4] · le changelog gelé aux entrées
+  v0.37.0 et v0.38.0 à leur place chronologique [la convention C8] — ensemble,
+  le noyau et cette pièce portent l'intégralité des valeurs de la v0.37.0)
+- Protocole_TRIADE_v0.15.18_Specification.pdf (RECONDUITE byte-byte de la
+  v0.37.0)
+- Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf (RECONDUIT byte-byte de la v0.37.0)
+- TRIADE_preuves_et_calculs_v0.38.0.pdf (RÉGÉNÉRÉE : elle lit les rapports de
+  L'ÉCART verbatim — LA VAGUE 34 : l'épreuve du passant [le passant ZCode,
+  famille GLM, session neutre : M0' EXACT aux deux témoins identiques — le kit
+  est AUTONOME ; l'outrepassation aux huit notations R5 ; le juge complété
+  2/8 verts ttp-03 · http-06, six rouges nommés ; les cinq défauts du kit
+  corrigés à la v1.0.1 documentation seule ; le kit v1.0.1 publié 483 883 o,
+  228 fichiers, sha256 b07ce9c2… ; le verdict du passant : la session NE LÈVE
+  PAS le N=1] ; le noyau compact [36 → 21 + 21 pages, la porte des valeurs
+  479/479 au diff nul, la table engendrée par script, le plan gelé 384a5f9a…,
+  les sources reconstituées VIVANTES — la dette de la source close] ; la dette
+  des jetons RFC 3161 v0.37.0 NOMMÉE et le remède appliqué ; la reprise des
+  registres [tableaux-rapport-W30.md sauvé du coffre] ; les statuts dérivés
+  des registres, l'ancre RFC 3161 v0.38.0 posée sur les pièces finales)
+- TRIADE_presentation_v0380.pdf (RÉGÉNÉRÉE : les diapos portant la vague 34 —
+  l'épreuve du passant, le noyau compact, la dette des jetons et son remède,
+  le socle demeuré, ce qui reste)
+- empreintes_livrables_v0.38.0.txt (les SIX pièces — le manuscrit vit en deux
+  fichiers depuis l'éditorial) · rapport_verification_v0.38.0.txt (la porte
+  V1..V7 + L1..L36 ZÉRO ROUGE, 30/30 mutations refusées [les 29 reconduites +
+  l'épreuve de l'union : le ratio 3.22 retiré du noyau ∪ annexes → C5 refuse],
+  LES QUATRE CORRECTIONS de l'assemblage nommées [la pièce manuscrit lue à
+  l'union noyau ∪ annexes ; le fallback C8 relit la source COURANTE —
+  l'épreuve ad hoc vécue 3/3 ; les versions et titres aux sources de l'édition
+  ; le témoin d'ancrage aux six pièces], LE REMÈDE AUX JETONS VÉCU [jeton
+  605d3b34… consigné au même geste que le journal], LE RÉSIDU Data
+  availability REPORTÉ — la loi du plan gelé l'interdisait, jamais habillé)
+- TRIADE_soumission_v0.38.0.zip · TRIADE_presentation_v0380.zip ·
+  TRIADE_complet_v0.38.0.zip (MINTÉS le 05/12 au record 24865992, DOI
+  10.5281/zenodo.24865992, concept 10.5281/zenodo.24367343 — CONFORMES
+  byte-byte 3/3 : les md5 du bord [f602dc55… · ed243f10… · e4ae70b3…] ==
+  les md5 du MANIFESTE au dépôt, la lecture par la voie publique [doi.org
+  200] ; LA VOIE API VÉCUE à la commande du maître : brouillon né du record
+  v0.37.0 [24810408] → le bucket [application/octet-stream] → les
+  métadonnées [la porte records : titre/version/description/créateurs ; la
+  porte deposits : licence busl-1.1 + la note] → LE RECOUP 3/3 AVANT LE
+  PUBLISH → PUBLISH)
+- TRIADE_kit_replication_v1.0.1.zip : PUBLIÉ au /livrables (483 883 o, 228
+  fichiers, sha256 b07ce9c2… — le set v1.0.0 supersédé au lot
+  livrables_supersedes_20261204) — l'annonce aux canaux du maître à SA COMMANDE
+  · TRIADE_kit_developpement_v1.4.1.zip (MINTÉ le 04/12 au record 24803703,
+  DOI 10.5281/zenodo.24803703, concept 24457514)
+  · TRIADE_participer_v1.3.0.zip : MINTÉ le 01/12 au record 24701284, DOI
+  10.5281/zenodo.24701284 (demeure TELLE QUELLE — aucune v1.3.1 requise)
+  · TRIADE_train_v1.1.0.zip (MINTÉ le 01/12 au record 24701223, DOI
+  10.5281/zenodo.24701223)
+- les modèles publiés : aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 et
+  aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (HuggingFace, les
+  enregistrements publics)
+
+LA LOI TENUE
+Aucune valeur mesurée perdue (479/479 au noyau ∪ annexes — la porte des valeurs
+au diff nul aux deux sens) · aucune valeur fabriquée · aucun statut habillé
+(AES MISSED · oracle REFUTED · INCOMPLETE demeure INCOMPLETE) · la table
+trois-bras engendrée de sa pièce (table-trois-bras.json, jamais tapée) · les
+trente mutations de la porte attrapées 30/30 · la porte V1..V7 + L1..L36 VERTE.
+
+LA DÉCOUVERTE DE L'ÉDITION — LA DETTE DES JETONS RFC 3161 v0.37.0, LE REMÈDE VÉCU
+Les fichiers temoin-epoch-v0.37.0.tsr/.tsq/.json périrent au bac de la vague 33
+(le journal consigne les trois vérifications openssl OK et les empreintes tsr
+1305943b… · témoin 3f3adc82… — la preuve que l'ancre vécut, sa vérification
+hors-ligne n'est plus rejouable, jamais habillée). LE REMÈDE APPLIQUÉ à la
+présente édition : l'ancre v0.38.0 posée sur les pièces finales (freetsa.org,
+le patron v0.35.0), le jeton vérifié hors ligne (sha256 605d3b34…), et les
+FICHIERS JETONS CONSIGNÉS AU MÊME GESTE que l'entrée de journal — la leçon des
+deux dettes appliquée à l'ancrage.
+
+OÙ TROUVER LE RESTE
+- Le pack-v380 au dépôt GitHub (alexisfrlopez-debug/triade) : les six pièces,
+  le manifeste des empreintes, le rapport de vérification ; les sources
+  reproductibles du noyau et de sa pièce compagne à l'atelier-w34edito
+  (noyau.tex · annexes.tex · donnees/ · les cinq scripts · le pipeline complet
+  pipeline_w34edito.sh · le plan gelé PLAN-W34EDITO.md, empreinte 384a5f9a…
+  consignée avant tout geste · le rapport RAPPORT-W34EDITO.md) ; l'épreuve du
+  passant à l'atelier-w34passant (le zip du passant TEL QUEL + le juge complété
+  + le kit v1.0.1 et ses 228 pièces dépliées + l'annonce).
+- Les éditions mintées : le concept 10.5281/zenodo.24367343 — la v0.38.0 au
+  DOI 10.5281/zenodo.24865992 (la présente, le manuscrit en deux fichiers),
+  la v0.37.0 au DOI 10.5281/zenodo.24810408 (le manuscrit complet 36 pages y
+  demeure la pièce de référence), la v0.36.0 au DOI 10.5281/zenodo.24741962
+  (supersédée — le set v0.37.0 porté au lot livrables_supersedes_20261205
+  au coffre).
+- L'ÉVALUATION DU PROJET à la présente session : EVALUATION-PROJET-v0380.md au
+  dépôt (le bilan de la trajectoire, les dettes nommées, la trajectoire
+  restante).

@@ -1,0 +1,8 @@
+    la trace d'antan : IndexError: list index out of range — la trace du tierce v1 TELLE QUEL
+[VERT] (1) la faute d'antan reproduite (IndexError attendu)
+[VERT] (2) l'amendement : le bras 0/18 rend [null, null], aucun crash
+    ic_nominal=[None, None] · ic_effectif=[None, None] · agrege: verts 0/18, amorti_nominal 18504.0 (max(verts,1) — la pièce d'antan)
+    16 comparaisons (bras réels × champs) — la graine 20261201 la même
+[VERT] (3) le rejeu byte-byte : 16 comparaisons, zéro divergence
+
+LA PORTE : 3/3 — VERTE

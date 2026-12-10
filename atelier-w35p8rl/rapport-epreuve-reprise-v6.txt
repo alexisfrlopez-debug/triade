@@ -1,0 +1,162 @@
+LE RAPPORT DE L'ÉPREUVE DU MÉCANISME DE REPRISE v6 — LE POINT À CHAQUE PAS — au bac, le 07/12/2026 au soir
+============================================================================================================
+
+LA COMMANDE DU MAÎTRE (le message du 07/12/2026 au soir) : « je viens de
+lancer le nouveau notebook RL et je me rends compte qu'on aurait dû
+implémenter une sauvegarde drive automatique à chaque pas car si
+l'environnement se déconnecte le bac est recyclé. et vu que chaque pas
+dépasse les 300 secondes… ». LE DIAGNOSTIC : LES DEUX FAUTES DE LA v5,
+nommées par le maître même — (1) le point de reprise TOUS LES 8 PAS
+(SAUVEGARDE_TOUS = 8 au RUN : un recyclage du bac au milieu de
+l'intervalle jette jusqu'à 7 pas vécus — ~75 min au T4 à ~640 s/pas) ;
+(2) le notebook NE MONTE JAMAIS le Drive lui-même (la cellule 4 ne
+faisait que REGARDER si /content/drive/MyDrive existe déjà : sans le
+geste manuel du maître, les sorties vivent ÉPHÉMÈRES à /content et
+TOUT meurt au recyclage). LA PRÉSENTE : l'épreuve du MÉCANISME seul —
+la loi du bac : un autotest n'éprouve que le mécanisme, JAMAIS la
+machine. torch 2.15.0+cpu · peft 0.22.0 · transformers 5.26.0 (les
+versions mêmes du rapport v5 — la pile réinstallée au bac : le bac
+recyclé l'avait emportée, ModuleNotFoundError torch au premier
+lancement de l'épreuve — LE RECYCLAGE DU BAC NOMMÉ PAR LE MAÎTRE VÉCU
+AU LABO MÊME ce jour : /home/z/my-project/ demeure, l'environnement
+python meurt).
+
+LE REMÈDE ÉPROUVÉ (le notebook
+Entrainement-Colab-RL-v1-RECOMPENSE-TYPIEE-corrige-v6.ipynb, 61 353 o,
+sha256 8b37de6d279d3646b34596c130b944a052e395f86b802a0ff7ca8aea23388842,
+23 cellules, bâti par batir_notebook_v6_reprise.py 69 801 o sha256
+23c1288d… — AUCUN chiffre de la loi touché : PAS=240, K=4, lr=2e-5,
+beta=0,1, la graine 20261206, le budget 384, la matière v2.3, le
+backward par échantillon de la v4, la reprise par points, l'allocateur
+élastique, le lavage par pas, le pas rejoué et le cache de référence de
+la v5 INTACTS ; la diff v5 → v6 : SEPT cellules touchées sur 23
+[l'en-tête · la cellule 1 code [V6] · la cellule 4 md+code (LE MONTAGE
+D'OFFICE) · la cellule 8 md+code (LE POINT À CHAQUE PAS) · la cellule
+11 code (l'étiquette)], SEIZE byte-identiques ; LA CADENCE 8 ABOLIE
+PARTOUT — plus aucune cellule ne porte SAUVEGARDE_TOUS = 8) :
+
+  1. LE DRIVE MONTÉ D'OFFICE (cellule 4) : google.colab.drive.mount
+     AVANT le choix du dossier des sorties — le geste manuel d'antan ne
+     se perd plus ; hors Colab (WSL, Linux, Kaggle) ou au montage
+     refusé, le repli d'antan vit tel quel (JAMAIS une exception) ;
+  2. LE POINT À CHAQUE PAS (cellule 8) : SAUVEGARDE_TOUS = 1 — le point
+     de reprise COMPLET (LoRA + optimiseur + RNG + journal + horloge)
+     écrit AU DÈS le pas fini, atomiquement (.tmp puis os.replace) ;
+     ≈120 Mo au T4 [le LoRA ≈10,1 M paramètres à 4 o ≈ 40 Mo + les
+     moments AdamW ×2 ≈ 81 Mo] : 2-3 s d'écriture au Drive,
+     négligeables au pas de ~640 s — UN RECYCLAGE DU BAC NE COÛTE PLUS
+     JAMAIS QU'UN SEUL PAS ;
+  3. LE JOURNAL À CHAQUE PAS (cellule 8) : journal-rl.json suit chaque
+     pas — lisible au Drive sans ouvrir etat.pt ; plus jamais écrit en
+     fin de boucle seule ;
+  4. LES POINTS v5 RELUS TELS QUELS (cellule 8) : la pièce du point est
+     LA MÊME — la v6 écrit « version » 6 et RELIT les points 5 ET 6
+     [assert ch.get("version") in (5, 6)] : LE RUN v5 EN COURS REPREND
+     À LA v6 AU PAS EXACT où il s'arrêta.
+
+  LA PIÈCE JOUÉE (l'épreuve) : un Qwen2 miniature (2 couches, largeur
+  64, vocabulaire 256 — construit au bac, JAMAIS téléchargé) + LoRA
+  r16 α32 DROPOUT 0,5 sur q,k,v,o (le dropout FORT éprouve le replay
+  des masques), un juge joué (la récompense = une fonction
+  DÉTERMINISTE et VARIÉE des ids émis), K=2, PAS=6, LA CADENCE v6 (1 :
+  le point à CHAQUE pas) + LA VOIE CADENCE 3 (la cadence v5 d'antan,
+  pour le témoin de compatibilité), 3 paires jouées VISITÉES DEUX FOIS
+  (le cache de référence s'éprouve au second passage). La boucle est la
+  transposition EXACTE de la cellule 8 v6 (les mêmes noms, les mêmes
+  lignes : etat_rng/poser_rng aux QUATRE états, sauver_point atomique
+  version 6, la recharge aux versions 5 ET 6, journal-rl.json à chaque
+  pas, rng_debut/essai/le try, le cache ref, t_cumule, le lavage). Chaque
+  voie en son PROPRE PROCESSUS (la reprise vit à un processus neuf,
+  comme une session Colab neuve) + LES TROIS TÉMOINS (SAUVES : le pas
+  de CHAQUE écriture du point ; DUMPS : le pas de CHAQUE écriture du
+  journal ; VERSION_LUE : la version du point rechargé).
+
+  ÉPREUVE 1 — LE TÉMOIN DE REPRODUCTIBILITÉ (le run d'un seul tenant,
+  couru DEUX fois)
+    le run A contre le run A2 : 6 pas, les journaux IDENTIQUES BIT POUR
+    BIT (pas, bloc, r-moy, r-max, niveaux, RL, DPO), les poids finaux
+    IDENTIQUES (16 tenseurs LoRA à l'empreinte sha256 de leurs octets),
+    les témoins SAUVES == [1, 2, 3, 4, 5, 6] AUX DEUX runs — SANS CE
+    TÉMOIN, RIEN NE PROUVE RIEN.
+
+  ÉPREUVE 2 — LE POINT À CHAQUE PAS (LE REMÈDE v6 : un recyclage du bac
+  ne coûte plus qu'UN pas)
+    les témoins SAUVES == [1, 2, 3, 4, 5, 6] : le point est écrit AU DÈS
+    CHACUN des 6 pas finis — le point final porte pas_fait == 6 et
+    version == 6 ; au pas le plus long du maître (~640 s au T4), LA
+    PERTE MAXIMALE D'UN RECYCLAGE EST LE PAS EN COURS, jamais 7.
+
+  ÉPREUVE 3 — LA REPRISE EXACTE (la v5 l'éprouva à sa cadence, la v6 à
+  la sienne)
+    la voie A (6 pas d'un seul tenant) contre la voie B (la session 1 :
+    3 pas, le point du pas 3 SAUVÉ ; la session 2 : UN NOUVEAU PROCESSUS
+    qui RECHARGE le point — les poids LoRA, l'optimiseur, les QUATRE
+    RNG, le journal, l'horloge cumulée — et court les pas 4-6) : les
+    pas 4-6 IDENTIQUES BIT POUR BIT, le journal ENTIER identique, les
+    poids finaux IDENTIQUES (16/16 tenseurs LoRA), la session 2
+    sauvegardant à son tour à CHAQUE pas [4, 5, 6].
+
+  ÉPREUVE 4 — LA COMPATIBILITÉ v5 → v6 (le run v5 EN COURS repris à la
+  v6)
+    la voie C : la session 1 écrit ses points À LA v5 (version 5, la
+    cadence 3 d'antan — le point du pas 3, TEL QUEL l'écrit la v5 au
+    /livrables) ; la session 2, UN NOUVEAU PROCESSUS À LA v6, LE RELIT
+    [VERSION_LUE == [5] : l'assert in (5, 6) le prend] et court les pas
+    4-6 : le journal ENTIER IDENTIQUE BIT POUR BIT au run d'un seul
+    tenant, les poids finaux IDENTIQUES — LE RUN v5 DU MAÎTRE, LANÇÉ
+    CE SOIR, REPREND À LA v6 AU PAS EXACT OÙ IL S'ARRÊTA (au dernier
+    multiple de 8 vécu).
+
+  ÉPREUVE 5 — LA CADENCE SANS EFFET (AUCUN chiffre de la loi touché)
+    la voie cadence 1 (la v6) contre la voie cadence 3 (la v5 d'antan :
+    les points aux pas 3 et 6 — SAUVES == [3, 6]) : les journaux et les
+    poids IDENTIQUES BIT POUR BIT — LA CADENCE NE TOUCHE JAMAIS
+    L'ARITHMÉTIQUE : le remède v6 ne change QUE le moment de l'écriture,
+    jamais un chiffre du run.
+
+  ÉPREUVE 6 — LE PAS REJOUÉ (le filet double demeure : le pas rejoué
+  PUIS le point de reprise)
+    un OOM SIMULÉ À LA LETTRE MÊME DU MAÎTRE (« CUDA out of memory.
+    Tried to allocate 654.00 MiB. GPU 0 has a total capacity of
+    14.56 GiB of which 135.81 MiB is free. ») injecté au pas 5, essai 1,
+    APRÈS les générations, au seuil du forward de gradient de la DPO :
+    le pas REJOUÉ, le journal IDENTIQUE BIT POUR BIT au run propre —
+    LES GÉNÉRATIONS ONT RE-TIRÉ LES MÊMES TIRAGES, 1 OOM vu, 1 rejeu.
+
+  ÉPREUVE 7 — LE JOURNAL À CHAQUE PAS + LE FORMAT
+    les témoins DUMPS == [1, 2, 3, 4, 5, 6] : journal-rl.json écrit à
+    CHAQUE pas == le journal final ; les 9 champs v3/v4 + t_cumule
+    présents aux 12 entrées (A + B) ; t_cumule MONOTONE ; la session 2
+    DÉMARRE AU CUMUL SAUVÉ (0,8 s > le t du pas 3 de la session 1).
+
+  ÉPREUVE (LA FUMÉE) — LA CELLULE 4 : LE DRIVE MONTÉ D'OFFICE, AUX
+  TROIS BRANCHES (fumee_drive_v6.py, 5 938 o, sha256 dc0759e2… — le
+  code de la cellule 4 EXTRAIT DU NOTEBOOK v6 LUI-MÊME, jamais
+  retapé ; L'ÉCART DU BAC NOMMÉ : la racine du bac est EN LECTURE
+  SEULE, /content n'y vit jamais — les branches B et C jouent donc au
+  RENVOI DE CHEMINS [/content → un dossier temporaire du bac], le code
+  TEL QUEL, seules les adresses traduites) :
+    A. HORS COLAB (le bac même : aucun google.colab) : le repli
+       d'antan vit [sorties-rl-v1 à côté du dépôt], le message
+       « ÉPHÉMÈRES », JAMAIS une exception — VERT ;
+    B. COLAB QUI MONTE (un google.colab factice dont drive.mount CRÉE
+       le MyDrive) : drive.mount APPELÉ au point /content/drive, les
+       sorties PRISES AU DRIVE [/content/drive/MyDrive/sorties-rl-v1],
+       le message « AU DRIVE MONTÉ D'OFFICE (v6) : les points À CHAQUE
+       PAS SURVIVENT au recyclage du bac » — VERT ;
+    C. COLAB QUI REFUSE (drive.mount LÈVE — l'autorisation refusée) :
+       le repli /content vit (Colab le porte), le message
+       « ÉPHÉMÈRES : … copier le dossier AVANT la fin de la session »,
+       JAMAIS une exception — VERT.
+    — LES QUATRE VERTS (A, B, C + B extra : drive.mount bien APPELÉ).
+
+LA GARDE DE SYNTAXE (la loi née de la pêche de la 557, courue AVANT la
+livraison — LA LOI À VENIR tenue) : les SIX notebooks (v1, v2-corrige,
+v3, v4, v5, v6 + la copie du drive au recoup) re-scanés : 0 PROBLÈME.
+
+LE VERDICT : LES SEPT ÉPREUVES VERTES + LES QUATRE DE LA FUMÉE. LE
+MÉCANISME VIT : le Drive monté d'office, le point à CHAQUE pas, les
+points v5 relus, le journal à chaque pas — la mémoire au T4 et le vrai
+montage Colab sont l'affaire du rerun du maître (la loi du bac), le
+filet est triple désormais : le pas rejoué PUIS le point de reprise À
+CHAQUE PAS PUIS le Drive monté d'office.

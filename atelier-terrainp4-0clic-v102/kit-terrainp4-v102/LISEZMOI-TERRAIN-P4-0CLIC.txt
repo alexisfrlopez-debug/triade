@@ -1,0 +1,81 @@
+LE KIT D'INSTRUMENT TERRAIN P4 (v102) — le démarrage du moteur au vrai poste
+================================================================================
+
+QUOI C'EST
+  Ton geste discrimina : « la fenêtre Loupe ne s'ouvre pas » AUSSI HORS
+  PILOTE (le .bat, le double-clic) — c'est LE DÉMARRAGE DU MOTEUR qui meurt
+  au vrai Windows 10. Le source lu au bac établit : la SEULE sortie muette
+  code 0 de loupe.exe est APRÈS la boucle de messages ; le code de loupe.exe
+  est octet-identique à celui qui VÉCUT au Windows 11 d'antan — LA VARIABLE
+  QUI RESTE EST LE POSTE. Cette v102 n'est plus la pièce seule : c'est LE KIT
+  D'INSTRUMENT — le site de la mort sera nommé par les FAITS, jamais deviné.
+  ET SI la fenêtre vit au terme d'un essai, LA SÉQUENCE K6F COURT SUR ELLE
+  MÊME (End → 24 pages au-delà du curseur → la saisie « 4d » — l'écriture à
+  indice négatif) : la pièce de terrain serait alors SERVIE au même geste.
+
+LE GESTE (une minute, 0 clic après le double-clic)
+  1. dézippe le kit où tu veux (Téléchargements, par exemple) ;
+  2. DOUBLE-CLIQUE TERRAIN-P4-INSTRUMENT.exe — le pilote part SEUL :
+     [1/7] LE CONTRÔLE : une VITRINE DE RÉFÉRENCE (une fenêtre minimale aux
+           PARAMÈTRES MÊMES de loupe-09 : fond NULL, menu (LPCWSTR)5, style
+           0x00EF0000, 640×480, LA MÊME BOUCLE) vit-elle 2 s à ton poste ?
+           — un rectangle gris, deux secondes, puis elle se referme : C'EST
+           VOULU (elle est le contrôle, pas la vitrine) ;
+     [2/7] ESSAI 1 : loupe.exe temoin-rejeu.bin — LA LIGNE DU HARNAIS — la
+           guette à 10 ms sur 10 s (la fenêtre vécut-elle un éclair ? de
+           quel ms à quel ms ? le code de sortie NOMMÉ) — SI la fenêtre
+           vit au terme, LA SÉQUENCE K6F COURT SUR ELLE (géométrie → End →
+           24 pages → « 4d » → observation → double clôture) ;
+     [3/7] ESSAI 2 : loupe.exe SEUL (la vitrine vide — le double-clic nu) ;
+     [4/7] ESSAI 3 : loupe.exe « chemin absolu du témoin » (la ligne du
+           .bat — le chemin QUOTÉ : le parseur de loupe-09 y voit le
+           guillemet ouvrant, l'écart latéral nommé au source) ;
+     [5/7] LA SYNTHÈSE des faits ; [6/7] LE VERDICT D'INSTRUMENT (nommé
+           par les faits) ; [7/7] le zip de retour naît au dossier du kit ;
+  3. au terme le dossier du kit s'ouvre LUI-MÊME :
+     preuves-terrain-p4-v102.zip y vit (le journal intégral + le constat) ;
+  4. DÉPOSE le zip AU /test DU COFFRE Drive.
+
+CE QUE DIRA L'INSTRUMENT (les deux sites, nommés par les faits)
+  - SI LA RÉFÉRENCE MEURT AUSSI (aucun rectangle gris) → LE POSTE EST LE
+    SITE : ton poste refuse le démarrage fenêtré du geste même (sécurité,
+    stratégie, chargeur — le poste seul nommera la voie) ; la pièce demeure
+    TENUE À L'ATTENTE.
+  - SI LA RÉFÉRENCE VIT ET LE MOTEUR MEURT → LE MOTEUR À CE POSTE est le
+    site (son démarrage spécifique : le PE artisanal, les blocs scellés, la
+    boucle héritée) ; les faits datés (fenêtre vue X ms ? code 0 ? −1 ?)
+    diront si la boucle rendit la main à sa première itération.
+  - SI LA FENÊTRE VIT AU TERME DE L'ESSAI 1 → LA SÉQUENCE K6F A COURU : le
+    verdict de pilote (PLANTÉ / FERMÉ PROPRE / SURVIVANT) se lit au journal,
+    LE VERDICT DE TERRAIN T'APPARTIENT (la corruption silencieuse ne se
+    voit pas dehors — la C43 : un écart est un écart, jamais habillé).
+
+LE REPLI (si l'exe refuse : le .bat, tes mains)
+  Double-clique TERRAIN-P4-0CLIC.bat — loupe.exe s'ouvre sur le témoin :
+    1. End (le curseur à la colonne 15) ;
+    2. clique 24 FOIS dans l'ascenseur sous le pouce (chaque clic = une
+       page — la vue glisse AU-DELÀ du curseur) ;
+    3. tape 4d (l'octet 0x4D — l'écriture à indice négatif) ;
+    4. OBSERVE (le plantage ? la corruption ?) puis ferme — le premier
+       Alt+F4 peut être REFUSÉ (écritures non sauvegardées : le protocole
+       MODIFIÉ — Alt+F4 encore).
+  SI LA FENÊTRE NE S'OUVRE PAS AU REPLI NON PLUS : c'est le constat même de
+  l'instrument — double-clique plutôt TERRAIN-P4-INSTRUMENT.exe, il
+  consignera les faits.
+
+LES PIÈCES DU KIT (le MANIFESTE-KIT.txt porte les sha256)
+  TERRAIN-P4-INSTRUMENT.exe  le pilote-instrument v102 (PE32+ GUI, zig cc 0.17.1)
+  VITRINE-REF.exe           la vitrine de référence (le contrôle de l'instrument)
+  loupe.exe                 le moteur, byte-byte du dépôt (127 488 o —
+                            JAMAIS touché : c'est LUI le sujet de la pièce)
+  temoin-rejeu.bin          le témoin, la formule scellée (2 000 octets)
+  TERRAIN-P4-0CLIC.bat      le repli manuel
+  MANIFESTE-KIT.txt         les pièces + les empreintes
+
+LA LIMITATION NOMMÉE (reconduite de la v101, la cause du v100 close)
+  L'exe ne courut pas au bac (pas de Windows au labo) : le CŒUR (sha256 +
+  crc32 + l'assembleur zip du retour) vécut VRAIMENT au bac aux vecteurs
+  canoniques, LA GARDE garde_createprocess.py est VERTE sur la source (le
+  v100 ROUGE attrapé, la PERMANENTE tenue), et les paramètres de la
+  vitrine de référence furent lus À LA NOTATION de loupe-09 même. Tout
+  écart éventuel se nomme au journal du pilote, jamais muet.

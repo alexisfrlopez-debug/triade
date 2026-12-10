@@ -1,0 +1,50 @@
+# triade-w32-vaes512.yml — LA CAMPAGNE VAES512 AU MÉTAL NU (W32, le prompt C de
+# l'évaluation du 02/12 — instructions2.txt ; le plan gelé PLAN-W32VAES512.md,
+# sha256 consigné à EMPREINTES-PLANS-VAGUE32.txt AVANT ce workflow).
+#
+# Le mur fermé : toutes les mesures VAES512 d'antan vécurent au BAC VM THROTTLÉ
+# (l'artefact ~75× documenté) — la présente mesure au RUNNER x86-64 BARE METAL
+# (AMD EPYC 7763, drapeaux vaes+vpclmulqdq à l'empreinte W31, 4 cœurs).
+#
+# L'ORDRE DU LANCEUR (atelier-w32vaes512metal/lanceur-metal.sh) :
+#   (1) l'empreinte du silicium (le gouverneur, les drapeaux, la charge) ;
+#   (2) LA CONSTRUCTION aux drapeaux VAES512 (la consigne W31) ;
+#   (3) LES QUATRE PORTES par pièce — CAVP 20/20 · roundtrip · session ·
+#       mutant refusé — RE-PASSÉES AU SILICIUM DE LA MESURE (jamais héritées
+#       du bac) ; une pièce sans ses quatre portes NE SE MESURE PAS ;
+#   (4) LES DEUX SESSIONS de cinq passes entrelacées, l'ordre roté
+#       v2 → v1 → C → EVP → ctr4 → unroll2 → unroll4, chaque pièce à SON
+#       process frais, n=20 par passe (la convention W30) ;
+#   (5) l'analyse (les médianes, les étendues, les ratios RECOMPOSÉS — zéro
+#       valeur tapée).
+#
+# L'étiquette du run : AUTOTEST-DISTANT (la convention W31).
+# LA CIBLE CIB-AES-512 (≤ 1,05 × EVP à contexte posé) JAMAIS RE-TIRÉE.
+name: "TRIADE — W32 VAES512 au métal nu (la campagne du prompt C)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vaes512-metal:
+    name: "les quatre pièces + la matrice W31 — le runner x86-64 bare metal"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "La campagne : l'empreinte, la construction, les portes, les deux sessions, l'analyse"
+        run: |
+          chmod +x atelier-w32vaes512metal/lanceur-metal.sh
+          ./atelier-w32vaes512metal/lanceur-metal.sh
+          python3 atelier-w32vaes512metal/analyseur_w32.py || echo "l'analyse différée au bac (les brutes sont l'artefact)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w32-vaes512-metal
+          path: |
+            atelier-w32vaes512metal/mesures-brutes-metal.txt
+            atelier-w32vaes512metal/portes-metal.json
+            atelier-w32vaes512metal/analyse-metal.json
+            atelier-w32vaes512metal/empreinte-cpu-runner-w32.txt
+          if-no-files-found: error

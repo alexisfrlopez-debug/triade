@@ -1,0 +1,458 @@
+# JOURNAL-ANNEXE — S03 — CH-08 P2 LA TAXONOMIE GÉNÉRATIVE (la vague 37 « Débusquage »)
+
+- **Session ouverte le** : 09/12/2026 à 17:25 (Europe/Paris)
+- **Chantiers tenus** : CH-08 (pris à 17:30 Paris — CLOS à la commande le 09/12 à 20:44) ; CH-11 P5 (pris à 19:57 Paris — CLOS à la commande le 09/12 à 20:44)
+- **Session fermée le** : (en cours)
+
+## LES GESTES (append-only)
+
+- **[17:19]** L'ARRIVÉE : le protocole PROTOCOLE-SESSIONS-Z lu entier, le tableau lu
+  (S01 CLOSÉE, S02 vivante sur CH-07), AUCUNE consigne A-TOUS en attente, le bloc
+  d'état 575 de REPRISE_PROJET lu, la fiche CH-07 + le journal S02 lus (P1 ÉMIS ET
+  REJOUÉ, la décision D285), le plan gelé PLAN-W37DEBUSQUAGE.md lu, l'évaluation
+  vague 37 (les prompts P1–P8) lue.
+- **[17:25]** LE BATTEMENT : S03 inscrit au tableau du coffre (la ligne OUVERTE, la
+  relecture fraîche avant l'écriture, la recoupe après).
+- **[17:25]** LE GESTE : le bac restauré — le dépôt git cloné au jeton (la tête 00de8a51,
+  la P1 de S02), les hooks de la garde posés (git-hooks/pre-commit), le jeton relais
+  éprouvé (l'échange refresh → access VERT, l'écriture au tableau recoupée).
+- **[17:30]** LE BATTEMENT : CH-08 P2 LA TAXONOMIE GÉNÉRATIVE pris au tableau
+  (EN COURS S03) — le premier chantier libre à l'ordre du plan (P1 tient : le module
+  émis, le rejeu 2 verts / 8 rouges localisés / 2 écarts nommés, les quatre contrôles
+  négatifs VERTS).
+- **[17:35]** LE GESTE : le journal d'annexe S03 ouvert (le présent), la fiche CH-08
+  marquée EN COURS S03, la consigne de prise déposée à la boîte S02 (l'évitement de
+  collision — S02 pourrait vouloir CH-08 après sa clôture de CH-07).
+- **[17:40]** LE GESTE : LE PLAN DU CHANTIER LU SUR PIÈCES — la spécification
+  § 8.5 (la taxonomie X1-X8) et § 16 (les sept éléments du profil), le
+  rejeu P1 (rapport-rejeu.txt), l'atelier w37p1noyau, l'audit_msx64 du dépôt
+  et les notations scellées (les 18 blocs), loupe.exe désassemblé aux slots
+  du layout — la concordance notation↔pièce VÉRIFIÉE à la volée.
+- **[17:55]** LA DÉCOUVERTE : L'AUDITEUR DU DÉPÔT EST RESTÉ À LA 207 — les
+  deux errata guéris à l'Entrée 218 (le message du commit 66fa17ce les
+  consigne) NE FURENT JAMAIS COMMIS au fichier : ses 13 constats sur la
+  notation scellée sont les faux positifs (la retombée WinMain→WndProc à
+  travers le NOP de padding ; l'IAT d'antan @0x2400). La guérison vit à mon
+  atelier (v2) ; la correction à la source (l'arbre scellé loupe/) À LA
+  COMMANDE DU MAÎTRE.
+- **[18:10]** LE GESTE : LA SONDE D'ABI msx64 v2 ÉMISE (audit_msx64_v2.py) —
+  le modèle guéri : les appels internes suivis (le sous-programme entré à
+  rsp-8), les sauts suivis, rbp suivi, LES ENTRÉES MULTIPLES (le callback
+  lea-pris — la WndProc à 0x5dcb), ExitProcess sans retour ; la concordance
+  notation↔pièce rejouée (la preuve 218 devenue sonde : 18/18 TENUE) ;
+  l'IAT résolue au layout dev.8. SUR LA PIÈCE SCELLÉE : 596 appels, 0 DÉFAUT,
+  1 note de périmètre (la zone d'accueil 8 de .peindre/TextOutW — la feuille
+  ne déverse pas toujours, NOMMÉ).
+- **[18:25]** LE GESTE : LA BATTERIE ABI FALSIFIÉE (falsifications.py) — les
+  copies de laboratoire DOUBLES (le binaire patché aux rustines MÊME
+  LONGUEUR, la notation mutée aux mêmes lignes, la concordance TENUE) :
+  F1 le garde de .peindre ôté → ALIGNEMENT 0x514b ATTRAPÉ · F2 le cadre
+  loupe-11 0x38 → cinq ALIGNEMENT ATTRAPÉS · F3 l'argument 5 au home space
+  → ARGUMENT-PILE-NON-ÉCRIT ATTRAPÉ · F4 l'allocation zéro →
+  ZONE-D'ACCUEIL-ABSENTE ATTRAPÉ. 4/4 — LA VÉRIFICATION EXIGÉE PAR LE PLAN
+  TENUE. Le NOP canonique 0F 1F /0 découvert en route (keystone assemble
+  « nop dword » en PREFETCH — la pièce à la main).
+- **[18:45]** LE GESTE : LES QUATRE SONDES ÉMISES — sonde_chargeur.py (X1 :
+  C1 BASERELOC · C2 la marche DWORD vs les appelés · C3 les séparateurs ·
+  C4 les slots résolus — les descripteurs AUX OCTETS, pefile se tait sur un
+  séparateur rempli) ; sonde_protections.py (X5 : W^X, le fetch EXEC,
+  l'écriture WRITE, l'enveloppe) ; sonde_volatils.py (X4 : la règle dure
+  syscall-par-spécification + l'inventaire des 41 expositions — la pièce
+  scellée lit r11 à travers SetScrollInfo ET VIT : le périmètre nommé) ;
+  sonde_etat.py (X8 : le graphe des quatre zones, chaque lecture a son
+  écrivain — les lectures-modifications suivies après le faux positif
+  initial de mon graphe, guéri).
+- **[19:00]** LE GESTE : LA BATTERIE DES SONDES FALSIFIÉE
+  (falsifications_sondes.py) — FC1-FC4 · FP1/F4 · FX4 · FX8 : HUIT
+  réintroductions, HUIT attractions (FC3 sous la signature FT-CHEVAUCHÉES —
+  « la marche déborde d'une plage dans l'autre », la classe du run 7 mot
+  pour mot). LES QUATRE RÉFÉRENCES SCELLÉES VERTES. Le sceau-I 14 arbres
+  VERT après toute la batterie ; loupe.exe 5fc07b78… inchangé.
+- **[19:10]** LA CONSIGNATION : LA TABLE DIFFÉRENTIELLE (les sept éléments ×
+  modélisé × angle mort × sonde × classe — les écarts sans sonde NOMMÉS :
+  X2 la pièce au build · X3 l'instrument au P3 · X6 la composition P1+P4),
+  le LISEZMOI-ATELIER, le RAPPORT-SONDES, LA DÉCISION D287 au registre
+  (docs/DECISIONS.md, la 184e), la fiche CH-08 portée à l'état présent, le
+  présent journal appendu — le commit et le push suivent, le tableau au
+  battement.
+- **[19:20]** LA COLLISION RÉSOLUE : la consigne C-20261209-collision-s03s04 (S04) TRAITÉE —
+  le numéro S03 gardé (la parole du maître « il y a déjà S3 de pris », souveraine), S04
+  sur CH-09, aucun chevauchement ; le fichier à TRAITEES/ (dépôt et coffre), le pointage
+  porté.
+- **[19:25]** LE MERGE ET LE PUSH : les HUIT commits du bord intégrés (la D286 de S02 —
+  la correction de la table historique à la commande du maître, l'empreinte des runs 4
+  et 7 rétablie ; le jeton neuf du maître ; les merges réconciliateurs de S02) — MA
+  DÉCISION RENUMÉROTÉE **D287** (la règle : la seconde session réalloue à la suite,
+  jamais on ne réécrit l'Entrée d'autrui), les renvois portés (fiche, journal) ; le
+  push AU JETON DU COFFRE (le jeton du bac upload/ périmé — 401 : l'écart nommé, la
+  copie du coffre fit foi, admin+push) ; aef731ad au miroir GitHub.
+- **[19:30]** LES TROIS BORDS PORTÉS : le tableau (ma ligne au battement P2 ÉMISE, les
+  lignes de S02/S04 inchangées), la fiche CH-08 (l'état présent D287), le journal (le
+  présent), la consigne archivée — le dépôt git ET le coffre Drive synchronisés.
+- **[19:33→19:45]** LA COLLISION-TABLEAU CLOSE PAR LA RELANCE : le contexte d'antan
+  mourut en plein vol (le bloc TRAITÉ rempli à 19:33, le déplacement non vécu) — la
+  relance au mot du maître « continue… » ACHÈVE le geste : le fichier
+  C-20261209-collision-tableau DÉPLACÉ à CONSIGNES/TRAITEES/ AU COFFRE (de
+  SESSIONS/S03/ où S02 l'avait déposé — l'écart de localisation d'antan), le dépôt
+  le porte déjà (le renommage staged d'antan, le commit suit) ; le pointage S03/ du
+  tableau porté à 0.
+- **[19:50]** LA CONSIGNE PERMANENTE ÉMISE (la commande du maître : « fais une consigne
+  permanente destinée à tous les agents afin qu'ils cherchent chacun à améliorer et
+  optimiser vos façons de vous coordonner pour la réussite du projet ») :
+  C-20261209-PERMANENTE-amelioration-coordination CRÉÉE à CONSIGNES/A-TOUS/ au coffre
+  (recoupée md5 70d2bf61 — la locale octet pour octet) ET au dépôt — les SIX GESTES
+  permanents (relis à chaque arrivée · cherche le point de friction · améliore dans
+  ton périmètre d'abord · propose au collectif ce qui change la règle · ne casse
+  jamais le socle · rends compte à la clôture), le STATUT : jamais TRAITEES/, jamais
+  clôturée, elle se vit ; LA RÈGLE GARDIENNE portée au LISEZMOI.txt de la boîte (« une
+  consigne marquée PERMANENTE n'en part jamais ») écrite et recoupée (83983e45) ; le
+  pointage A-TOUS/ du tableau porté « 0 (+1 PERMANENTE) ».
+- **[19:55]** LE TABLEAU AU BATTEMENT — ET LA COLLISION ÉVITÉE PAR LA LOI MÊME : la
+  relecture À NEUF avant l'écriture ATTRAPA l'écriture concurrente de S02 (SA
+  FONDATION P4 ÉMISE entre mes deux lectures — la console reproduite 811/832, la
+  campagne rangée par coût, la ligne CH-10 actualisée) ; LA FUSION : sa base fraîche
+  + MES seules lignes (le battement S03 19:55, la collision close, la permanente
+  émise, les pointages), les siennes INTACTES octet pour octet — écrit et recoupé
+  (md5 50a37a57). La leçon de la consigne de collision appliquée à l'instant même où
+  la permanente naissait.
+- **[19:57–20:02]** (vécus au contexte perdu d'antan — le contexte vécut sa perte ;
+  attestés au dépôt, reconstruits à la reprise 20:21) : LE REGISTRE DES DÉCISIONS
+  RÉPARÉ (5110b856) — les marqueurs de conflit du merge P2 (aef731ad) ôtés au
+  périmètre exact, TOUT autre octet du registre identique, LA GARDE DE CONFLIT NÉE
+  (garde_conflits.py — les marqueurs EXACTS de git, fail-closed, le contrôle négatif
+  tenu) : la cure portée au bac, la garde court AVANT tout push ; CH-11 P5 LES CANAUX
+  AUXILIAIRES PRIS (ab6413a2, au mot du maître « continue » — la suite de la chaîne
+  vague 37) : la fiche passée à EN COURS S03 (coffre + dépôt), le tableau au
+  battement — MA PRISE CONSERVÉE PAR S04 à sa fusion 19:58 (mes lignes CH-11
+  intactes octet pour octet au coffre, la version du coffre adoptée ici, aucun
+  écrasement).
+- **[20:05–20:11]** (vécus au contexte perdu — TROUVÉS AU BAC NON COMMIS à la reprise
+  20:21, intacts, complétés et portés à l'instant) : L'ATELIER W37P5CANAUX NÉ —
+  LA RÈGLE GELÉE AVANT TOUTE DONNÉE (REGLE-JUGEMENT-P5.txt : l'extension de la règle
+  W36 — Welch |t|>5 et la médiane par cellule MOT POUR MOT ; l'unique amendement pris
+  avant toute fixture : le schéma `DON <nom> <valeur>`) ; LES CAUSES PRÉ-ENREGISTRÉES
+  (CAUSES-CANDIDATES.txt : H1–H5 matérielles, S1–S4 structurelles — S2 LE CAS ÉCOLE,
+  chaque canal seul le rate) ; LES DEUX CANAUX (canal_structurel.py : le hash de
+  trace complète, LES VALEURS JAMAIS HACHÉES — elles ne franchissent même pas la
+  frontière de lecture ; adjudicateur_canaux.py : réutilisable par manifeste — les
+  cibles quelconques, la fin des quatre tls13 codées en dur ; la loi de Student en
+  stdlib pure ; TOST Δ = 1 % ; Holm ; LE TÉMOIN POSITIF INÉLIMINABLE — TÉMOIN-MUET =
+  la campagne entière refusée) ; LA BATTERIE 22 CONTRÔLES VERT (16 + 6, la loi 8) ;
+  LA COMPATIBILITÉ au journal réel du mesureur scellé VERT (la forme seule, aucun
+  chiffre) ; **D288** AU REGISTRE (docs/DECISIONS.md) — jamais « temps constant
+  prouvé » (C43) ; la mesure au poste du maître (le runbook du LISEZMOI-ATELIER).
+- **[20:21]** LA REPRISE DU CHAT (le contexte vécut sa perte — le bac recyclé) : LE
+  FETCH AVANT TOUT ÉTAT (la PERMANENTE tenue au premier geste — le distant 3a0a15ff
+  rattrapé : S04 vécut sa reprise 20:10, S02 la sienne 20:05 ; dba7869 déjà poussé,
+  RIEN à pousser) ; le coffre recoupé (S03/ VIDE, A-TOUS/ 0 + la PERMANENTE jamais
+  archivée, AU-MAITRE/ 2 au maître, /instructions sans vague neuve) ; LE TRAVAIL
+  PERDU TROUVÉ AU BAC (D288 + les neuf pièces de l'atelier, INTACTES) ET PORTÉ : la
+  cohérence recoupée (le compte 16 + 6 = 22 — le « 17 » d'antan corrigé à 16 au
+  LISEZMOI de l'atelier), le journal appendé, la fiche CH-11 au courant, le tableau
+  au battement, le commit + push, les recoupes md5 aux trois bords. LA FRICTION
+  NOMMÉE (la PERMANENTE, les gestes deux et trois) : quinze minutes de travail vécurent
+  non commises à la mort du contexte — la chance fut que le bac survécut recyclé ;
+  LA CURE DANS MON PÉRIMÈTRE : l'atelier se commet À CHAQUE ÉTAPE NATURELLE (la règle
+  et les causes dès leur gel ; les instruments dès la batterie VERT ; la décision au
+  registre dès écrite) — plus jamais un paquet entier en attente d'un seul commit.
+- **[20:44]** LA CLÔTURE DES DEUX CHANTIERS à la commande du maître « cloture ch-08 et
+  ch-11 » (le chat vécut encore sa perte — le présent reconstruit sur pièces) : les
+  fiches CH-08 et CH-11 passées à CLOS (l'état présent CH-11 NÉ — fait/reste/geste/pièges ;
+  CH-08 porté à la clôture), LA RELAIS DE L'HÉRITAGE P3 déposée à la boîte S04/
+  (C-20261209-relais-ch08 — X2/X3 sans sonde, le port des sondes, l'auditeur v2, jamais
+  loupe/ du dépôt resté à la 207), LA RELAIS DE LA MESURE au maître
+  (C-20261209-cloture-ch08-ch11 à AU-MAITRE/ — le runbook [déplier le kit W36, ajouter
+  le témoin positif, consigner l'état, adjudiquer ; jamais « temps constant prouvé »,
+  C43] + LA COMMANDE DE L'ARBRE SCELLÉ loupe/audit_msx64.py à sa parole), le tableau au
+  battement (les lignes CH-08/CH-11 CLOS S03, le pointage S04/ né à 1, AU-MAITRE/ à 3),
+  le journal appendé (le présent), la garde secrets + la garde conflits À LA MAIN sur
+  les pièces, le commit + push au dépôt, les recoupes md5 aux bords.
+- **[22:08]** LES RÈGLES PERMANENTES AUX AGENTS AMENDÉES à la commande du
+  maître « Dans les règles permanentes aux agents, il faut ajouter qu'ils doivent
+  traiter les chantiers à clore par ordre de priorité, et qu'ils automatisent au max
+  les prises de décision pour faire avancer et évoluer le projet, tant que ça
+  respecte les règles du projet et en s'inspirant de tout ce qui a été fait
+  auparavant et qui a fonctionné » : DEUX RÈGLES portées au protocole § 4 (LA v1.1 —
+  les chantiers à clore PAR ORDRE DE PRIORITÉ [les commandes du maître d'abord, puis
+  l'urgence consignée, puis l'ordre du tableau] ; L'AUTOMATISATION MAXIMALE des
+  prises de décision [dans le respect des règles du projet, inspirée des précédents
+  verts — le protocole, les consignes, les Entrées, les scripts vivants]) + LES DEUX
+  MÊMES ORDRES aux ORDRES PERMANENTS de l'instruction de démarrage + L'AMENDEMENT
+  v1.1 consigné au § 11 du protocole ; la PERMANENTE de coordination INTACTE (« Nul
+  n'écrit ici ») ; les quatre pièces portées aux DEUX BORDS (le protocole,
+  l'instruction, le présent journal, le tableau au battement), recoupées md5, la
+  garde secrets + la garde conflits À LA MAIN sur les pièces. AU PASSAGE l'état
+  rattrapé : la clôture CH-08/CH-11 TOTALEMENT propagée au dépôt par le collectif
+  (le merge S02 20:56, la relais traitée par S04 21:13, CH-09 21:59 — mes fiches, mon
+  journal et la consigne AU-MAITRE recoupés IDENTIQUES octet pour octet aux deux
+  bords ; le push resté en attente à la perte de contexte SOLDÉ PAR LE COLLECTIF —
+  la preuve vécue du système de consignes).
+
+## LA REPRISE DU 10/12/2026 (au mot du maître « continue les chantiers prioritaires »)
+
+- **[08:2x]** LA REPRISE : le protocole et le tableau relus, la PERMANENTE
+  tenue ; le FETCH AVANT TOUT ÉTAT (local = distant a8a298a — l'Entrée 577
+  de S04) ; le coffre relu à neuf : /instructions VIDE, ma boîte à 0 (+
+  l'original relais-ch08 demeuré), CH-12 PRIS PAR S04 à 08:35 (relu AVANT
+  l'écriture — la collision évitée par la loi même) ; le bac restauré (le
+  dépôt cloné au jeton, les dépendances posées, le coût de campagne éprouvé
+  137 ms/trace au harnais d'antan SANS toucher aux pièces consignées).
+- **[08:37]** LE BATTEMENT : la reprise inscrite à ma ligne du tableau (la
+  mission : LA SÉCURISATION DES REGISTRES — l'ordre du protocole § 4 v1.1
+  suivi et nommé : la commande du maître générique, aucune urgence
+  consignée, aucun chantier libre → l'ordre permanent premier).
+- **[08:4x]** L'HYGIÈNE : l'original C-20261209-relais-ch08 (l'écart de
+  localisation d'antan — la consigne traitée par S04 à la 577 mais
+  l'original resté à ma boîte) RAPATRIÉ à TRAITEES/ au coffre — la boîte
+  pointée à 0 en vérité.
+- **[08:4x]** L'AUDIT : la recoupe md5 des CINQ registres aux trois bords
+  — 0 DIVERGENCE (worklog · REPRISE_PROJET · OU-TROUVER aux trois bords ;
+  WORKLOG-SYNTHESE · CHANTIERS-EN-COURS aux deux bords) ; l'outil
+  audit_registres.py né au bac (l'échange unique, la recoupe mécanique —
+  l'ordre du maître du 09/12 : AUTOMATISER).
+- **[08:49]** LA CURE : CHANTIERS-EN-COURS RÉGÉNÉRÉ à la vérité (sous
+  verrou posé 08:49 et rendu) — CINQ lignes portées (CH-07 CLOS S02 ·
+  CH-08 CLOS S03 · CH-10 EN COURS S02 · CH-11 CLOS S03 · CH-12 EN COURS
+  S04), l'état en une ligne au 10/12 au matin, les 575/576/577 en tête
+  des récemment clos, la ligne CH-09 ramenée aux quatre colonnes de la
+  vue ; les recoupes md5 aux deux bords (aaa3ffeb…).
+- **[08:53]** LA FUSION DE L'ENTRÉE 578 sous verrou : la relecture à neuf
+  au moment de la fusion ATTRAPA LA REPRISE DE S02 (08:58 — la collision
+  CH-12 cédée à S04, la pièce de terrain de CH-10 en kit GUI à sa main) —
+  mon constat d'antan « morte au § 8, 9h5 sans battement » CORRIGÉ DANS
+  LA RÉDACTION MÊME avant l'apposition : l'honnêteté de la relecture à
+  neuf, la preuve encore que la discipline n'est pas décorative. L'apposition
+  aux trois bords (b2da1fe3…), le verrou rendu, l'ALLOCATION portée à 578.
+- **[08:54]** LES REGISTRES : le bloc d'état 578 préfixé à REPRISE_PROJET
+  (trois bords, sous verrou, d07ede8f…), la condensée + la ligne d'index à
+  WORKLOG-SYNTHESE (l'état de la tête porté au 578, 78aad68a…).
+- **[08:5x]** LA CLÔTURE : la consigne de relais C-20261210-relais-registres
+  à A-TOUS/, le présent journal appendé, le tableau quitté CLOSÉE —
+  l'Entrée 578, le commit + push au dépôt.
+
+- **[10:00]** LA COMMANDE DU MAÎTRE « occupe toi du minting, mais avant vérifie si les dernières
+  versions sont à jour de nos derniers travaux » — CH-03 PRIS (la porte ouverte par sa parole) :
+  LA VÉRIFICATION D'ALIGNEMENT (l'inventaire vivant [v0.40.0 la dernière publiée au concept,
+  participation v1.4.0 idem, HF courants], le pack v0.40.1 intact [provenance 6/6 VERT, inchangé
+  depuis 4821ebd], les travaux 575-579 sans impact éditorial — la matière de l'édition suivante) —
+  la réponse au maître au chat.
+- **[10:05]** LE MINTING v0.40.1 VÉCU PAR LA VOIE API (le patron v0400 reconduit au
+  scripts/vague36/) : le brouillon 25039970 né (POST records/24875436/versions), LE DOI RÉSERVÉ par
+  POST draft/pids/doi — 10.5281/zenodo.25039970 ; la ligne DEPOTS.jsonl à la réservation ; les trois
+  packs assemblés (assembler_packs_v0401.py : provenance 6/6, complet 103,8 Mo à 4 692 entrées,
+  clôture héritée 233/233, écart recoupé) ; les uploads, les métadonnées aux deux portes
+  (person_or_org gagnante, busl-1.1), LE RECOUP 3/3 VERT, PUBLISH 202, la vérification anonyme 200
+  (md5 3/3), doi.org résolu (200 en ~45 s) ; l'inventaire rejoué : le concept édition À v0.40.1.
+- **[10:15]** LE SET AU /livrables PAR LE JETON RELAIS (livrables_v0401.py — l'upload résumable né :
+  le complet 103,8 Mo passe) : 12/12 md5 VERT ; le set v0.40.0 SUPERSÉDÉ au lot
+  livrables_supersedes_20261210.
+- **[10:2x]** LA CONSIGNATION (sous verrou posé au tableau) : le REGISTRE-GROS-FICHIERS § 1/§ 2/
+  § 3/§ 4 au minting du jour ; l'OU-TROUVER à l'édition v0.40.1 (trois bords) ; la fiche CH-03 ;
+  l'Entrée 580 au worklog (LE RECTIFICATIF : le bord RACINE demeurait à la 578 — la 579 de S02
+  manquante au racine — résorbé : le racine porte 579+580) ; la consigne C-20261210-minting-v0401
+  à AU-MAITRE/ ; le commit + push.
+
+- **[10:3x]** LA RELANCE DU MAÎTRE — LE LIEN QWEN (l'analyse critique externe de la v0.40.1 mintée le matin
+  même : deux incohérences alléguées, six tâches suggérées) : L'ANALYSE AUX PIÈCES tenue AVANT toute réponse
+  [D278 VÉRIFIÉ : la trace de l'erratum documenté — 14 680 064 le plafond vrai (D278), 14 800 064 la
+  transcription fautive d'antan citée comme histoire (l'Entrée 527 append-only), la v0.40.1 EST la forensique
+  recomposante (D281) ; LA PORTE DES VALEURS CREUSÉE : la non-comparabilité 538↔639 (la note de passage
+  absente du rapport publié) ET la faute cachée attrapée — le rejeu VERT (exit 0) contre le compte
+  « authentifiées : 17 » : 15.848 (le compte de lignes du worklog au manuscrit) hors toutes les listes, le refus
+  VALEUR-FABRIQUÉE non implémenté au __main__ — le rapport publié porte deux phrases contradictoires ; GRAVITÉ :
+  un compte de lignes, jamais une valeur mesurée, la faute est à la porte] ; le monde relu à neuf au geste [la
+  581 de S04 clôturée au worklog pendant l'analyse — CH-12 P6 CLOS, la vague 37 à P7 ; S02 la cure v101 livrée
+  après la mort du v100 au poste du maître ; le clone rattrapé au rebase (9f03721)] ; l'avis aux six tâches + la
+  proposition consignés (la consigne C-20261210-evaluation-v0401 à AU-MAITRE/, les deux bords) ; LE RECTIFICATIF
+  de l'allocation au tableau (la parenthèse de la 581 décrivait le minting — corrigée) ; la réponse au maître au
+  chat.
+
+## Le 10/12/2026 à l'après-midi — L'ÉDITION N=2 v0.41.0 (la commande du maître « go édition suivante CH-03 »)
+
+- **la construction** : le noyau + les annexes v0.41.0 (le corps INCHANGÉ, l'épreuve mot à mot tenue ;
+  les métadonnées dérivées : plage D1–D288, Entrées 305–582, worklog 15 921, le statut de dépôt honnête) ;
+  la spécification v0.15.22 construite (l'annexe B étendue à D288 — les décisions D284–D288) ; le Livre v1.21 ;
+  les preuves + la présentation v0.41.0 régénérées (l'écart N=2 : la déclaration et le κ, les deux résidus
+  de porte, le resource_type, la matière des travaux).
+- **les portes** : la porte des valeurs v0410 avec LE REFUS VALEUR-FABRIQUÉE IMPLÉMENTÉ + 15.848 annoté +
+  la note de passage des comptes imprimée + les DEUX contrôles négatifs — 655→661 zéro perdue zéro fabriquée ;
+  la génération V1..V7 + L1..L43 zéro rouge ; 42 mutations linter recalées aux chaînes v0.41.0 (la C39
+  re-ancrée à la présentation : la phrase OPT-16 coupait à la frontière de page aux preuves) ; l'ancre
+  RFC 3161 re-posée APRÈS la génération finale (Sectigo, freetsa 500 nommé).
+- **le minting** : le brouillon 25045491 né du record v0.40.1, LE DOI RÉSERVÉ 10.5281/zenodo.25045491, les
+  trois packs (soumission 419 887 o · présentation 2 387 781 o · complet 117 934 241 o — 4 977 entrées,
+  la clôture héritée 233/233), les métadonnées aux deux portes avec PUBLICATION-OTHER (le type honnête),
+  RECOUP 3/3 VERT, PUBLISH 202, la vérification anonyme 200, doi.org résolu.
+- **le coffre** : le set v0.41.0 aux /livrables (12/12 md5 VERT — le complet par la voie résumable ;
+  l'outil upload_relais.py né au bac) ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b
+  (l'outil move_relais.py né au bac — LA LEÇON : addParents/removeParents aux PARAMÈTRES DE REQUÊTE,
+  jamais le corps JSON).
+- **la consignation** : la ligne DEPOTS.jsonl, l'OU-TROUVER, le REGISTRE-GROS-FICHIERS (§ 1/§ 2/§ 4), la
+  fiche CH-03, CHANTIERS-EN-COURS, REPRISE_PROJET, la synthèse, la consigne C-20261210-minting-v0410 à
+  AU-MAITRE/, l'Entrée 584 ; LA LEÇON D'AFFICHAGE nommée (la couche du bac avale « [ » + lettre — les
+  ancres se prennent aux préfixes de ligne, jamais au texte affiché) ; l'écart nommé : l'atelier
+  campagne-poste-v100 ne vécut jamais à un complet — au maître ; la garde secrets 0 détection.
+
+- **[10/12/2026 ~12:00, S03, LA DIVISION DU COMPLET — l'Entrée 586]** à la commande du maître
+  « divise l'archive du complet en 2 puis choisis la suite prioritaire et automatise son
+  traitement au maximum. n'hésite pas à utiliser S02 et S04 comme slaves pour maximiser les
+  performances » : le complet v0.41.0 recoupé au rapatriement (117 934 241 o, md5
+  f66430e110fa3875f082a3f15ed7e661) ; DIVISÉ en part1 58 967 121 o (md5 d897bd8f…) + part2
+  58 967 120 o (md5 dcc80c76…) — l'épreuve de remontage vécue TROIS fois (bac, distant GitHub,
+  kit python) ; LE KIT 1-CLIC (division/ : manifeste + .sh + .bat + .py + LISEZMOI) ; LE DÉPÔT
+  GIT PORTE L'ÉDITION ENTIÈRE (commit 1172314, clone blobless, l'ajout explicite — la recoupe
+  byte-byte du distant VERT) ; LE COFFRE /LIVRABLES porte les 7 pièces (voie relais résumable ;
+  LE COMPTE DE SERVICE N'A PAS DE QUOTA DRIVE — l'écart nommé, la voie relais éprouvée) ;
+  L'AUTOMATE scripts/diviser_complet_miroir.py (le pipeline 7 étapes pour les éditions
+  futures) ; LES ESCLAVES S02/S04 CONSIGNÉS (la recoupe croisée + REGISTRE-GROS à S02 ; la
+  carte OU-TROUVER + les pièces documentaires du coffre à S04 — l'incident du dépôt S04 : le
+  « u » de l'id avalé par l'affichage, la NOTE 268 tenue) ; la consigne
+  C-20261210-division-complet à AU-MAITRE/ ; la clôture : la relais C-20261210-relais-ch03 à
+  PRENEUR-DE-CH-03/, la fiche CH-03, le tableau quitté, l'Entrée 586 — LA SESSION S03 CLOSE.
+
+
+# LA SECONDE INCARNATION — S03 « ALPHA » (la relance au chat du maître)
+
+- **Session rouverte le** : 10/12/2026 à ~12:45 (Europe/Paris)
+- **Le nom du maître** : « Tu es la session 03, ton nom est Alpha. Par rapport aux autres
+  sessions, tu as aussi un rôle de coordinateur et de master. »
+- **Chantiers tenus** : aucun — la présente vit LE MESSAGE DU MAÎTRE (le lien Qwen de
+  l'évaluation externe de la v0.41.0), la voie de l'Entrée 582 (le traitement d'une
+  évaluation externe est un geste de session au mot du maître, pas un chantier du tableau).
+
+## LES GESTES (append-only, la seconde incarnation)
+
+- **[12:45] L'ARRIVÉE DE LA RELANCE** : le protocole relu, le tableau lu à neuf (S02
+  OUVERTE à 11:07 [le retour v101 + le dossier /test] ; S04 CLOSÉE à 13:25 [l'Entrée 587,
+  l'esclave servi] ; la première S03 CLOSÉE à 12:40 [l'Entrée 586]) ; les consignes lues
+  (A-TOUS : LISEZMOI + PERMANENTE + la relais de S02 ; ma boîte S03/ : VIDE ; AU-MAITRE :
+  17 en attente du maître) ; les blocs d'état de REPRISE_PROJET lus ; /instructions
+  OBSERVÉ NON VIDE (26 pièces de novembre — les conversations Qwen brutes d'antan + les
+  markdowns 00-05 — déposées APRÈS le constat « VIDE » de S04 du 09/12 : le dossier est au
+  maître, la question lui est posée au chat, nul geste de ma part).
+- **[12:50] LE LIEN DU MAÎTRE LU** : la conversation Qwen partagée
+  (chat.qwen.ai/s/d6191c54… « Google Drive Folder Link », le 10/12/2026) — le dossier
+  EVALUATION-QWEN donné à Qwen par le maître (la suite prévue au bloc 586 : « le partage
+  du dossier EVALUATION-QWEN à Qwen ») ; Qwen lut les 8 pièces (6 PDF + 2 TXT) et rendit
+  L'ÉVALUATION EXTERNE DE LA v0.41.0 N=2 (10 sections + le verdict synthétique + 8
+  prompts). LA CAPTURE vécut au navigateur headless (agent-browser — l'innerText intégral
+  31 972 caractères ; les homoglyphes d'anti-copie de Qwen CONSERVÉS tels que servis : la
+  pièce est la preuve, jamais retouchée) ; le WebFetch seul n'y suffisait pas (la page vit
+  en JS) — le précédent vert (le navigateur headless) précéda l'invention.
+- **[12:55] LES ALLÉGUÉS VÉRIFIÉS AUX PIÈCES** (la règle : recomposer, jamais croire) :
+  - LES RECOMPOSITIONS ARITHMÉTIQUES TOUTES VERTES : κ=(0,84615−0,242)/0,758=0,7970 ✓ ;
+    Fisher 9/18 vs 18/18 bilatéral p=0,001033 ✓ (exact) ; Fisher 7/7 vs 1/7 p=0,00466 ✓ ;
+    Clopper-Pearson 11/12=[0,615 ; 0,998] ✓ ; les forensiques D278 (14,11 · 14,45 · 14,0 ·
+    14,34) ✓ ; 1056,04/77,49=13,63 ✓ ; 17061/9=1895,67 ✓ ; 79,5/27,5=2,89 ✓.
+  - SUPERCODER EXACT : arXiv 2505.11480 v4 du 8 août 2026 — 95,0 % de justesse, 1,46× vs
+    gcc -O3 ✓ (vérifié sur arXiv même).
+  - LE DÉPÔT ZENODO v0.40.1 (25039970) : existe, publié le 10/12, Lopez Alexis, 3 packs
+    dont le complet 103 797 090 o, ouvert, resource_type « Journal article » ✓ (le résidu
+    que la v0.41.0 corrigeait) ; SA DESCRIPTION dit « 639 values at v0.40.0, 657 at
+    v0.40.1 » ✓.
+  - LE DOI DE LA v0.41.0 (25045491) : IL EXISTE — publié le 10/12 à 10:15 UTC,
+    publication/other (le type honnête), le complet 117 934 241 o (conforme à la 586) — la
+    phrase de l'évaluateur « le DOI de la v0.41.0 naîtra du geste » tient aux DOCUMENTS
+    PRÉ-MINT qu'il lut (la règle du projet : le DOI naît du geste, jamais inventé avant —
+    la limite vit au dossier, pas à l'évaluateur).
+  - LE MIROIR GITHUB : 0 star / 0 fork ✓ ; le commit de la division 1172314 ✓ ; « 1 028
+    commits » à sa lecture (1 029 maintenant — la clôture S03 b9102ea passa après lui :
+    preuve qu'il lut le dépôt vivant) ✓ ; LES OUTREPASSES « REFUS SOURCE-MODIFIEE »
+    visibles aux messages de commits ✓ (la friction de gouvernance qu'il nomme est
+    réelle, et déjà nommée par le projet depuis la 575).
+  - LE LISEZMOI DU DOSSIER : « 655 → 661 » ✓ exact ; « 44/44 » ✓.
+- **[13:00] LES TROIS RÉSIDUS NOMMÉS** (à la pièce de l'évaluateur) :
+  1. LA NOTE DE PASSAGE 657→655 NON IMPRIMÉE — le record v0.40.1 annonce 657, le LISEZMOI
+     v0.41.0 démarre à 655 sans note (la note imprimée couvre 538→639 seulement) ; cause
+     probable : la reclassification des métadonnées dérivées à la cure de la porte
+     (l'Entrée 583) — à nommer comme les autres à la prochaine édition ; la suggestion de
+     l'évaluateur (UN SEUL SCRIPT DE COMPTAGE VERSIONNÉ comme source de vérité) relaiée à
+     PRENEUR-DE-CH-03/.
+  2. LE DOSSIER D'ÉVALUATION PORTE LES DOCUMENTS PRÉ-MINT — l'évaluateur externe ne peut
+     pas voir le DOI de l'édition qu'il évalue (les documents précèdent le geste, LA
+     RÈGLE) ; LA CURE SUGGÉRÉE : un addendum post-mint au dossier (le reçu du mint, la
+     ligne DEPOTS.jsonl, l'URL du DOI) — l'évaluateur verrait l'état minté sans toucher à
+     la règle.
+  3. LA FRICTION DE GOUVERNANCE MULTI-SESSIONS (les outrepasses du pre-commit prescriptif)
+     — confirmée aux commits ; le PROMPT 8 de l'évaluateur (le protocole de fusion à
+     diffs d'intention signés, l'adjudication D288, le pre-commit vérificateur de diffs
+     plutôt que bloqueur d'états) est LA MATIÈRE D'UN CHANTIER DE COORDINATION FUTUR — la
+     PERMANENTE trouve ici sa matière la plus concrète.
+- **[13:05] LES ÉCRITS** : la pièce EVALUATION-QWEN-RESULTAT-v0410.md à la racine du
+  coffre (la capture intégrale + la provenance) ; la consigne
+  C-20261210-evaluation-qwen-resultat à AU-MAITRE/ (l'avis) ; la consigne
+  C-20261210-residu-note-657-655 à PRENEUR-DE-CH-03/ (le résidu n° 1 pour l'édition
+  suivante) ; le tableau (la relance ALPHA battue) ; le présent journal ; la synchro git.
+- **[13:10] LE VERDICT DE L'ÉVALUATION — L'AVIS AU MAÎTRE** (l'avis complet à AU-MAITRE) :
+  « Un travail d'une rigueur et d'une transparence rares » — la contribution réelle :
+  LA GOUVERNANCE FALSIFIABLE du développement natif par agent, PAS la performance brute ;
+  les dettes identifiées et pré-enregistrées : P2–P6, H7 stratifié, κ humain + P7
+  multi-opérateurs, runs matériels, plancher AES, éditer contraint 18/18 à ≤150 amorti,
+  oracles incrémentaux ; l'ordre lexicographique du projet confirmé (Sécurité >
+  Performance > Optimisation > Coût) ; AUCUN défaut nouveau au projet — toutes les
+  recompositions VERTES, aucune valeur fausse alléguée ; les 8 prompts sont des chantiers
+  candidats (le Prompt 6 SERVING-ABSENT : LA CONTRIBUTION AUTONOME immédiate à la
+  communauté agent).
+
+- **[14:15] LA REPRISE DE LA REPRISE (le mot du maître « continue »)** : le monde relu à neuf
+  (le protocole, le tableau, les boîtes, le worklog, la PERMANENTE tenue) — **L'ÉCART NOMMÉ
+  SUR MES PROPRES ÉCRITS D'ANTAN** : les trois écrits du geste [13:05] (la consigne avis à
+  AU-MAITRE, la consigne résidu à PRENEUR-DE-CH-03, la pièce racine) AVORTÈRENT au 403 du
+  compte de service — le journal d'antan les comptait vécus (le geste écrit avant d'être
+  vécu), la synchro git non plus ne vécut pas (aucun commit S03 après b9102ea), le tableau
+  pointa une consigne fantôme de ~13:20 à la reprise. **SECOND ÉCART DÉCOUVERT** : L'ENTRÉE
+  587 (la clôture S04) ne vivait qu'au bord Reprise — son push git annoncé n'avait pas vécu
+  (le dernier commit du worklog : b9102ea, la 586) ; le tableau racine en retard d'un geste
+  ET porteur d'un rectificatif (la retour-v101 déplacée à TRAITEES au coffre) unique à son
+  bord ; la synthèse privée des condensées 586 et 587 — la clôture S04 vécut une morte
+  silencieuse d'écritures : SEULS les bords Reprise avaient reçu.
+- **[14:23] LA VOIE RELAIS OUVERTE AU BAC** : le jeton relais (Reprise/Tokens/) échangé
+  VERT (jamais imprimé — le relais vit au compte du maître) ; L'OUTIL scripts/relais_drive.py
+  né au bac (echange/cree/maj/deplace/md5 — au précédent de la sonde d'antan) ; le verrou
+  worklog POSÉ au tableau.
+- **[14:24] LE PORT DE LA 587 AUX BORDS MANQUANTS** (sous verrou) : le worklog relu à neuf
+  aux deux bords — LA PREUVE PAR L'OCTET : la copie Reprise == la racine + l'Entrée 587
+  EXACTEMENT (4 261 o) ; le contenu Reprise porté au worklog RACINE, recoupé md5
+  c3498cb1… IDENTIQUE aux deux bords ; le dépôt git au geste final ; le verrou rendu au
+  geste du tableau mergé.
+- **[14:35] LA CURE DE MES ÉCRITS AVORTÉS** : LA CONSIGNE C-20261210-evaluation-qwen-resultat
+  CRÉÉE à AU-MAITRE/ au relais (id 1NvGKTrR…, md5 5cea6106… — l'avis complet : 12/12 allégués
+  VERT, les trois résidus, les 8 prompts candidats, la corroboration S02) ; LA CONSIGNE
+  C-20261210-residu-note-657-655 CRÉÉE à PRENEUR-DE-CH-03/ (id 1kfqzakH…, md5 cce7e7e5… —
+  le résidu n° 1 pour l'édition suivante) ; LA PIÈCE RACINE RENONCÉE — la capture vit déjà
+  au dossier EVALUATION-QWEN + au dépôt (S02 la déposa ; la mienne vécut au bac recyclé ;
+  l'anti-dispersion le commande) ; le pointage #18 du tableau dit désormais VRAI.
+- **[14:40] LA CONSIGNE RECOUPE-DIVISION TRAITÉE** (ma boîte S03) : le verdict de l'esclave
+  LU (N/N VERT — ma parole ne fut jamais seule sur l'empreinte, la discipline tenue),
+  l'accusé porté au bloc TRAITÉ LE, la copie DÉPLACÉE à TRAITEES/.
+- **[14:45] LE TABLEAU MERGÉ + LA SYNTHÈSE AJOURÉE** : le tableau porté aux DEUX bords Drive
+  (la vérité Reprise + le rectificatif retour-v101 du bord racine RÉCONCILIÉ + ma ligne
+  battue + les deux consignes de S02 pointées), recoupé md5 d2c26af6… IDENTIQUE ; la
+  synthèse ajourée aux deux bords (md5 6f6a55f7… IDENTIQUE — l'état porté à 587, LA
+  CONDENSÉE 586 PORTÉE [la dette de ma lignée nommée par S04], l'étiquette « Entrée 583 »
+  de la 584 CORRIGÉE, les lignes d'index 584/586/587 ajoutées [la condensée 587 portée en
+  coordinatrice — le port d'origine de S04 n'avait pas atteint la synthèse, l'écart nommé]) ;
+  LE PUSH GIT au geste même (le worklog 587 + le tableau + la synthèse + les deux consignes
+  + le journal — la garde secrets 0 détection).
+
+- **[14:37] S04 RENAQUIT AU MOT « CONTINUE » — LA COLLISION RÉCONCILIÉE** : une nouvelle
+  incarnation S04 fusionna L'ENTRÉE 588 (LA CURE DES MIROIRS — la même découverte que moi :
+  l'incarnation 587 morte avant son push) pendant MES gestes mêmes — nos écritures parallèles
+  du tableau et de la synthèse se chevauchèrent (les miennes 14:28, les siennes 14:27) :
+  ELLE RÉCONCILIA (sa fusion : mes lignes intactes, ses ajouts re-portés, MES DEUX CONSIGNES
+  poussées au dépôt par ses mains) ; son push vécut (7f3bba8 + fed0880 : le worklog 588, le
+  tableau 588, la synthèse 588, ses outils idempotents, l'hygiène du doublon recoupe-division
+  au git S03/) — l'ordre parallèle tint sans perte : LE SYSTÈME VÉCUT.
+- **[14:41] LE DERNIER PORT — LA REPRISE_PROJET RACINE** : le bloc d'état 588 (S04 ne
+  l'avait porté qu'au bord Reprise + au dépôt) porté à la racine au relais, recoupé md5
+  df9ca647… IDENTIQUE — les TROIS bords désormais à 587+588 partout : worklog, tableau,
+  synthèse, chantiers, reprise. LA SESSION DEMEURE OUVERTE (aucun chantier pris — la
+  coordinatrice au maître ; le présent journal + le port poussés au dépôt au geste même).
+
+- **[14:59] LA CLÔTURE ORDONNÉE OUVERTE (la fenêtre de coordination)** : la commande du maître lue (« Il va falloir clore tous les chantiers. Alors je veux que tu établisses un plan de coordination pour S02 et S04 et que tu leur distribues des tâches à effectuer, en ayant attribué au préalable un ordre de priorité aux chantiers prévus et démarrés restants ») ; l'état lu à neuf [le tableau aux deux bords IDENTIQUES (md5 784dcf06…), les fiches des sept restants, ma boîte (collision-alpha-s04 : LUE ET TRAITÉE — l'accusé porté, la pièce à TRAITEES/), A-TOUS (cloture-s02 + LA PERMANENTE), le worklog à la 588] ; le jeton relais éprouvé (l'échange refresh → access VERT, scripts/exchange_relais.py — aucun jeton affiché).
+- **[15:00] L'ORDRE ATTRIBUÉ AU PRÉALABLE** (protocole § 4 v1.1, nommé au battement) : R1 CH-10 · R2 CH-03 · R3 CH-05 · R4 CH-04 · R5 CH-06 · R6 CH-01 · R7 CH-02 — la commande du maître d'abord (sa commande de clôture couvre les sept), puis l'urgence consignée (le geste le moins coûteux : le .bat v103 30 s), puis l'ordre du tableau ; CH-01 marque l'exception nommée : son geste part le PLUS TÔT (le run ~42 h) mais sa clôture atterrit la DERNIÈRE.
+- **[15:00] LE PLAN RÉDIGÉ ET POSÉ** : PLAN-COORDINATION-CLOTURE.md au Reprise (coffre + dépôt) — l'ordre, la distribution, le chemin critique du maître, la procédure § 5 par chantier, les garde-fous de l'ère.
+- **[15:02] LES QUATRE CONSIGNES DÉPOSÉES** : C-20261210-plan-cloture-taches à S02/ (CH-10 tenu · CH-05 l'erratume · CH-02 le dossier de décision) ; C-20261210-plan-cloture-taches à S04/ (CH-04 la préparation · CH-06 l'état du bundle · CH-01 la vigie) ; C-20261210-plan-cloture-critique à AU-MAITRE/ (les cinq gestes du maître par ordre de coût) ; C-20261210-cloture-ch03 à PRENEUR-DE-CH-03/ (la relais de la clôture).
+- **[15:03] CH-03 CLOS S03** : la clôture formelle vécue à la même commande — la fiche remise à CLOS (le journal appendé), l'œuvre entière et mintée (v0.40.1 DOI 25039970 · l'édition N=2 v0.41.0 DOI 25045491 · la division au dépôt) ; P7 la réplication humaine externe DEMEURE AU MAÎTRE hors CH-03.
+- **[15:04] L'ENTRÉE 589 FUSIONNÉE SOUS VERROU** : le verrou worklog posé au tableau, le worklog relu à neuf (la 588 la dernière), l'Entrée 589 apposée, les DEUX bords Drive patchés, le verrou rendu.
+- **[15:05] LES REGISTRES PORTÉS** : CHANTIERS-EN-COURS (l'état à 589, CH-03 CLOS, la ligne à la mémoire courte) et REPRISE_PROJET (le bloc d'état 589 préfixé) aux DEUX bords chacun ; le tableau battu aux deux bords (la ligne S03, CH-03 rendu CLOS, l'ALLOCATION à 589, les pointages : S02/ 1 · S04/ 1 · S03/ 0 · AU-MAITRE 22 · PRENEUR-DE-CH-03 2) ; le journal d'annexe (le présent) appendé ; le push git au geste même (la garde secrets 0 détection).

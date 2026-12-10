@@ -1,0 +1,390 @@
+{
+ "campagne": "W35P3ADD — la faisabilité « ajouter » sous contrainte côté client",
+ "plan": "PLAN-W35P3ADD.md sha256 d5a458768ba0fbb2… (gelé avant toute mesure)",
+ "cible": "≥ 15/18 verts ET coût médian par changement validé ≤ 3000 tokens (pré-enregistrée, jamais re-tirée)",
+ "grille": "la graine 20261124 consignée dans le juge — l'ordre jamais re-tiré",
+ "juge": {
+  "fichier": "scripts/vague19/expandeur_add.py",
+  "sha256": "9fc325e2b8eb40e7cc5c77b92ddfa92e23e6a036bd4ec68f0ec78619903389bd"
+ },
+ "gate": "SERVING-ABSENT (gate-schema.json) — le bras vit au client seul",
+ "faisabilite": "18/18",
+ "cout_median_vertes": 656.0,
+ "cout_median_18": 656.0,
+ "distribution": {
+  "min": 618,
+  "q1": 647.5,
+  "mediane": 656.0,
+  "q3": 659.0,
+  "max": 661
+ },
+ "amorti_echecs_inclus": 651.2777777777778,
+ "total_tokens_tous_appels": 11723,
+ "ic95_amorti": [
+  645.5555555555555,
+  656.0555555555555
+ ],
+ "retokenisation_ecart_max": 0,
+ "graine_bootstrap": 20261206,
+ "tenu": true,
+ "resultats": [
+  {
+   "tache": 1,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "mov eax, CST-001",
+   "cout_total": 657,
+   "completions": 49,
+   "conversions": [],
+   "pointeur": {
+    "op": "mov",
+    "dst": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-001"
+    },
+    "offset": 256
+   }
+  },
+  {
+   "tache": 2,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "add eax, 0x2a",
+   "cout_total": 655,
+   "completions": 45,
+   "conversions": [],
+   "pointeur": {
+    "op": "add",
+    "dst": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "src": {
+     "type": "imm",
+     "valeur": 42
+    },
+    "offset": 260
+   }
+  },
+  {
+   "tache": 3,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "sub ebx, eax",
+   "cout_total": 651,
+   "completions": 45,
+   "conversions": [],
+   "pointeur": {
+    "op": "sub",
+    "dst": {
+     "type": "reg",
+     "valeur": "ebx"
+    },
+    "src": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "offset": 264
+   }
+  },
+  {
+   "tache": 4,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "xor ecx, CST-002",
+   "cout_total": 659,
+   "completions": 50,
+   "conversions": [],
+   "pointeur": {
+    "op": "xor",
+    "dst": {
+     "type": "reg",
+     "valeur": "ecx"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-002"
+    },
+    "offset": 268
+   }
+  },
+  {
+   "tache": 5,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "and edx, 0xff",
+   "cout_total": 657,
+   "completions": 46,
+   "conversions": [],
+   "pointeur": {
+    "op": "and",
+    "dst": {
+     "type": "reg",
+     "valeur": "edx"
+    },
+    "src": {
+     "type": "imm",
+     "valeur": 255
+    },
+    "offset": 272
+   }
+  },
+  {
+   "tache": 6,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "or esi, CST-003",
+   "cout_total": 661,
+   "completions": 51,
+   "conversions": [],
+   "pointeur": {
+    "op": "or",
+    "dst": {
+     "type": "reg",
+     "valeur": "esi"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-003"
+    },
+    "offset": 276
+   }
+  },
+  {
+   "tache": 7,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "cmp edi, 0x7",
+   "cout_total": 655,
+   "completions": 45,
+   "conversions": [],
+   "pointeur": {
+    "op": "cmp",
+    "dst": {
+     "type": "reg",
+     "valeur": "edi"
+    },
+    "src": {
+     "type": "imm",
+     "valeur": 7
+    },
+    "offset": 280
+   }
+  },
+  {
+   "tache": 8,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "test eax, eax",
+   "cout_total": 653,
+   "completions": 46,
+   "conversions": [],
+   "pointeur": {
+    "op": "test",
+    "dst": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "src": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "offset": 284
+   }
+  },
+  {
+   "tache": 9,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "jcc LBL-001",
+   "cout_total": 636,
+   "completions": 33,
+   "conversions": [],
+   "pointeur": {
+    "op": "jcc",
+    "dst": {
+     "type": "lbl",
+     "valeur": "LBL-001"
+    },
+    "offset": 288
+   }
+  },
+  {
+   "tache": 10,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "call CST-004",
+   "cout_total": 637,
+   "completions": 35,
+   "conversions": [],
+   "pointeur": {
+    "op": "call",
+    "src": {
+     "type": "cst",
+     "valeur": "CST-004"
+    },
+    "offset": 292
+   }
+  },
+  {
+   "tache": 11,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "mov [esp+4], eax",
+   "cout_total": 657,
+   "completions": 49,
+   "conversions": [],
+   "pointeur": {
+    "op": "mov",
+    "dst": {
+     "type": "mem",
+     "valeur": "[esp+4]"
+    },
+    "src": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "offset": 296
+   }
+  },
+  {
+   "tache": 12,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "mov r8, CST-005",
+   "cout_total": 661,
+   "completions": 51,
+   "conversions": [],
+   "pointeur": {
+    "op": "mov",
+    "dst": {
+     "type": "reg",
+     "valeur": "r8"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-005"
+    },
+    "offset": 300
+   }
+  },
+  {
+   "tache": 13,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "add r9, 0x1",
+   "cout_total": 657,
+   "completions": 46,
+   "conversions": [],
+   "pointeur": {
+    "op": "add",
+    "dst": {
+     "type": "reg",
+     "valeur": "r9"
+    },
+    "src": {
+     "type": "imm",
+     "valeur": 1
+    },
+    "offset": 304
+   }
+  },
+  {
+   "tache": 14,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "sub r10, r9",
+   "cout_total": 655,
+   "completions": 47,
+   "conversions": [],
+   "pointeur": {
+    "op": "sub",
+    "dst": {
+     "type": "reg",
+     "valeur": "r10"
+    },
+    "src": {
+     "type": "reg",
+     "valeur": "r9"
+    },
+    "offset": 308
+   }
+  },
+  {
+   "tache": 15,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "xor eax, CST-006",
+   "cout_total": 661,
+   "completions": 51,
+   "conversions": [],
+   "pointeur": {
+    "op": "xor",
+    "dst": {
+     "type": "reg",
+     "valeur": "eax"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-006"
+    },
+    "offset": 312
+   }
+  },
+  {
+   "tache": 16,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "mov ebx, CST-007",
+   "cout_total": 659,
+   "completions": 50,
+   "conversions": [],
+   "pointeur": {
+    "op": "mov",
+    "dst": {
+     "type": "reg",
+     "valeur": "ebx"
+    },
+    "src": {
+     "type": "cst",
+     "valeur": "CST-007"
+    },
+    "offset": 316
+   }
+  },
+  {
+   "tache": 17,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "jcc LBL-002",
+   "cout_total": 634,
+   "completions": 32,
+   "conversions": [],
+   "pointeur": {
+    "op": "jcc",
+    "dst": {
+     "type": "lbl",
+     "valeur": "LBL-002"
+    },
+    "offset": 320
+   }
+  },
+  {
+   "tache": 18,
+   "verdict": "VERT",
+   "tours": 1,
+   "texte": "ret",
+   "cout_total": 618,
+   "completions": 14,
+   "conversions": [],
+   "pointeur": {
+    "op": "ret",
+    "offset": 324
+   }
+  }
+ ]
+}

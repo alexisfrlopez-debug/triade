@@ -1,0 +1,97 @@
+ATELIER W31TEMPS CONSTANT — LE RAPPORT DE LA RE-BATTERIE (le prompt 2 de
+l'évaluation du 01/12 : le témoin inéliminable, la porte de contrôle positif,
+le TOST, le Holm, la puissance — le protocole pré-enregistré RECONDUIT)
+======================================================================================
+(les pré-enregistrements AVANT toute donnée : PRE-ENREGISTREMENT-N200.txt
+d'antan RECONDUIT trait pour trait + PRE-ENREGISTREMENT-REBATTERIE.txt du jour
+(la marge TOST ε = 1 % de la médiane A, la famille Holm des 18 tests crypto,
+la porte du contrôle positif) ; la mesure W30 mintée INTACTE au pack v0.35.0 —
+la re-batterie vit au présent atelier ; l'étiquette AUTOTEST-DISTANT)
+
+1. LE TÉMOIN INÉLIMINABLE VIT — LA PORTE DE CONTRÔLE POSITIF AUX TROIS MACHINES
+   (le correctif : l'accumulation volatile + la valeur consommée + le puits
+   publié au flux stderr — la pièce puits-temoin-*.txt par machine) :
+   - LE BAC (VM 2 vCPU) : le témoin VIVANT aux trois N — |t| = 64 · 93 · 177 — LE FIRING PROUVÉ (la porte s'ouvre : la machine est interprétable)
+   - LE RUNNER GitHub x86-64 bare metal : le témoin VIVANT aux trois N — |t| = 23 · 57 · 101 — LE FIRING PROUVÉ (la porte s'ouvre : la machine est interprétable)
+   - LE RUNNER GitHub arm64 bare metal : le témoin VIVANT aux trois N — |t| = 48 · 134 · 313 — LE FIRING PROUVÉ (la porte s'ouvre : la machine est interprétable)
+   LE CONFONDU D'ANTAN NOMMÉ : la vague 30 mesurait |t|<1 au runner x86-64 —
+   l'élimination de code mort à -O2 TUAIT le témoin ((void)acc) ; la fonte
+   d'amplitude du bare metal était LE DCE, pas le silence — le témoin
+   inéliminable l'emporte, la batterie regagne son juge interne.
+
+2. LA QUESTION PRÉ-ENREGISTRÉE — LES PICS N=200 :
+   - LE BAC (VM 2 vCPU) : aes-256-gcm |t|=8.87
+   - LE RUNNER GitHub x86-64 bare metal : AUCUN pic N=200 (toutes les crypto sous |t|≤5)
+   - LE RUNNER GitHub arm64 bare metal : aes-256-gcm |t|=5.53
+   La forme du jour : un pic N=200 au bac VM (dissipé au N=400), AUCUN au
+   runner x86-64, un signal au runner arm64 (aes-256-gcm, dissipé au N=400) —
+   les dépendances d'antan (tls13-02/13 au poste) NE se reproduisent PAS ; la
+   question d'origine demeure : les pics N=200 n'ont PAS de portée générale.
+
+3. LES SIGNAUX PARTAGÉS MULTI-MACHINES (recomposés des pièces) :
+   - aes-256-gcm N=200 : DÉPENDANCE sur 2/3 machines (bac-w31 · runner-arm64-w31) — le bac VM PORTE le pic — un runner l'épargne :
+     la signature H3 COMPLÈTE (toutes les machines au même N, l'écart
+     ne se dissipant pas) N'EST PAS RÉUNIE ; le signal est NOMMÉ, publié
+     tel quel, EN ATTENTE de reproduction (la convention : jamais deux
+     conclusions d'un seul |t| marginal).
+   - hkdf-sha256 N=60 : DÉPENDANCE sur 2/3 machines (runner-x86-64-w31 · runner-arm64-w31) — HORS bac VM — les DEUX siliciums bare metal seuls :
+     la signature H3 COMPLÈTE (toutes les machines au même N, l'écart
+     ne se dissipant pas) N'EST PAS RÉUNIE ; le signal est NOMMÉ, publié
+     tel quel, EN ATTENTE de reproduction (la convention : jamais deux
+     conclusions d'un seul |t| marginal).
+   - hmac-sha256 N=400 : DÉPENDANCE sur 2/3 machines (runner-x86-64-w31 · runner-arm64-w31) — HORS bac VM — les DEUX siliciums bare metal seuls :
+     la signature H3 COMPLÈTE (toutes les machines au même N, l'écart
+     ne se dissipant pas) N'EST PAS RÉUNIE ; le signal est NOMMÉ, publié
+     tel quel, EN ATTENTE de reproduction (la convention : jamais deux
+     conclusions d'un seul |t| marginal).
+
+4. LE TOST D'ÉQUIVALENCE (marge pré-enregistrée ε = 1 % de la médiane A) :
+   - LE BAC (VM 2 vCPU) : 2 équivalences — md5 N=400 · x25519 N=60
+   - LE RUNNER GitHub x86-64 bare metal : 1 équivalences — x25519 N=400
+   - LE RUNNER GitHub arm64 bare metal : 5 équivalences — md5 N=200 · md5 N=400 · x25519 N=60 · x25519 N=200 · x25519 N=400
+   (l'équivalence est une contribution POSITIVE : le primitif déclaré
+   équivalent à la marge près — jamais un habillage du « sous le seuil » ;
+   md5 et x25519 à l'arm64, x25519 N=400 au x86-64, md5 N=400 au bac :
+   les deux familles les plus lentes à diverger portent l'équivalence.)
+
+5. LA RE-VISITE DU SIGNAL MARGINAL ARM64 (sha256 N=400, la vague 30) :
+   la vague 30 : |t|=5.29 → la re-batterie : |t|=2.87 — NON REPRODUIT,
+   publié tel quel : le signal marginal d'antan ne tient pas à la re-mesure
+   (la convention exige la reproduction — une seule occurrence ne conclut
+   jamais ; la prochaine batterie pourra le re-visiter encore).
+
+6. LE VERDICT D'HYPOTHÈSES (les signatures pré-enregistrées N200, recomposé) :
+   - H1 (bruit d'horloge virtuelle) — COMPATIBLE — la forme du jour PARTIELLE : le pic N=200 au bac VM dissipé au N suivant, le runner x86-64 épagne ; le runner arm64 porte SES pics propres éphémères (dissipés au N=400) — la forme stricte n'est pas parfaitement séparée.
+     LA FONTE D'AMPLITUDE D'ANTAN RETIRÉE de l'évidence : le témoin |t|=101
+     au runner x86-64 aujourd'hui — la « fonte au bare metal » était le DCE.
+     L'évidence H1 vivante : les pics éphémères au bac VM (dissipés au N
+     suivant), l'absence de reproduction des pics d'antan, la dispersion.
+   - H2 (interruption cœur partagé) — NON SÉPARÉE DE H1 (les signatures
+     attendues identiques : les pics aux seules machines partagées — la
+     batterie ne les discrimine pas, nommé, aucune fausse discrimination).
+   - H3 (vrai gap de dépendance) — CONTREDIT AU NIVEAU MULTI-MACHINES :
+     aucune primitive ne porte la signature complète (toutes les machines
+     au même N, l'écart persistant à N=400) ; le bras notation d'antan
+     demeure 4/4 VERT (les traces bit-identiques — aucune branche de
+     données au niveau instructions) ; les signaux partagés du §3 sont
+     nommés en attente de reproduction, jamais concluant d'un seul |t|.
+
+7. LES PIÈCES : batterie_tc.c corrigé (le témoin inéliminable, la source
+   atelier-w30tempsconstant/ — la mesure W30 mintée intacte au pack) · le
+   lanceur · stats_tc.py (la porte du contrôle positif, le TOST, le Holm,
+   la puissance, l'agrégateur strict refusant tout run manquant — 92 400
+   lignes par machine, 3/3 complètes) · les trois CSV + les trois empreintes
+   CPU + les puits témoin (la valeur consommée publiée au flux) · le workflow
+   triade-w31-tempsconstant.yml (le run 46549613634 COMPLETED success, les
+   artefacts 15440172005 · 15440048201 rapatriés par l'API au jeton).
+
+LA CLÔTURE DU PROMPT 2 : le témoin inéliminable prouvé aux trois machines
+(la batterie interprétable PARTOUT), la porte de contrôle positif vivante (une
+machine sans témoin eût été NON-INTERPRÉTABLE — aucune ne l'est), le TOST et
+le Holm publiés (|t|, IC, p ajusté, puissance — le tableau complet aux JSON),
+le signal marginal arm64 re-visité NON REPRODUIT (publié tel quel), les
+hypothèses re-tranchées sur les pièces : H1 compatible (la forme partielle, la
+fonte d'antan retirée — le DCE confondu nommé), H2 non séparée, H3 contredite
+au niveau multi-machines, les signaux partagés hmac/hkdf nommés en attente.
+
+(01/12/2026, la re-batterie du prompt 2 — 3 signaux partagés multi-machines, le témoin vivant partout, aucune pièce manquante)

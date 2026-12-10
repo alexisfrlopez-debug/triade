@@ -1,0 +1,29 @@
+**Notes d'auteur :**
+
+1.  **Intention :** Lire une fenêtre de 384 octets depuis un décalage aligné, en appliquant les modifications d'un journal d'édition pour garantir une vue cohérente, le tout sans altérer l'état de l'interface.
+
+2.  **Préconditions (P) & Postconditions (Q) :**
+    *   **P1 :** Session ouverte (cadre valide).
+    *   **P2 :** Décalage (rcx) multiple de 16.
+    *   **P3 :** Décalage < taille du fichier.
+    *   **Q1 :** Le tampon (+568) contient les octets lus [décalage, décalage + remplissage).
+    *   **Q2 :** Les octets du tampon sont recouverts par les entrées du journal d'édition.
+    *   **Q3 :** Retourne 0, la vue et le curseur du cadre ne bougent pas.
+
+3.  **Invariants (I) :**
+    *   **I1 :** La taille du fichier est la seule borne valide.
+    *   **I2 :** L'opération ne modifie que le tampon du cadre.
+    *   **I3 :** La lecture est bornée par la fin du fichier (remplissage ≤ 384 et décalage + remplissage ≤ taille).
+
+4.  **Échecs (E) :**
+    *   **E1 :** Session fermée → `-4 SESSION`.
+    *   **E2 :** Décalage non aligné → `-5 ENTRÉE`.
+    *   **E3 :** Décalage hors-bornes → `-3 HORS-BORNES`.
+    *   **E4 :** Échec système (ReadFile/SetFilePointerEx) → `-6 SYSTÈME`.
+
+5.  **Vecteurs de test (V) :**
+    *   **V1 :** Test différentiel de la lecture brute (Q1, Q3).
+    *   **V2 :** Test différentiel du recouvrement par le journal (Q2).
+    *   **V3 :** Test de rejet des préconditions (E1, E2, E3).
+    *   **V4 :** Test de rejet en cas d'échec système (E4).
+    *   **V5 :** Test de la robustesse face à la falsification du tampon.

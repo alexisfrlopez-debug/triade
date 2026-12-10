@@ -1,0 +1,15 @@
+LES SONDES FINALES DU CRAN — 09/12/2026 23:01:55
+S1 L'ORACLE NEUF : gdtr=(0, 0, 0, 0) ; idtr=(0, 0, 0, 0) ; ldtr=(0, 0, 0, 0) ; tr=(0, 0, 0, 0) ; cr0=0x11 ; cr2=0x0 ; cr3=0x0 ; cr4=0x50200 ; efer=illisible
+S2 MOV FS ×5 (P, 0x202), sélecteurs avant/après chaque passe :
+   #1 : errno=21(EXCEPTION) — fs 0x0→0x0
+   #2 : errno=21(EXCEPTION) — fs 0x0→0x0
+   #3 : errno=aucune — fs 0x0→0x0
+   #4 : errno=aucune — fs 0x0→0x0
+   #5 : errno=aucune — fs 0x0→0x0
+S3 LA MATRICE D'INVALIDATION — après le mov cs fautif, une instruction PROPRE de K octets (son until invalide l'octet CODE+K-1 à SA fin de passe), puis la cible : la cible fautive (10/TBBRUT) = le TB spectral a SURVÉCU à l'invalidation de l'octet CODE+K-1 ; la cible propre = il est MORT :
+   K=1 octets propres (until=CODE+1, invalidation de l'octet CODE+0) : la cible aucune — le TB spectral est MORT
+   K=2 octets propres (until=CODE+2, invalidation de l'octet CODE+1) : la cible aucune — le TB spectral est MORT
+   K=3 octets propres (until=CODE+3, invalidation de l'octet CODE+2) : la cible 10(INSN_INVALID) — le TB spectral A SURVÉCU
+   K=4 octets propres (until=CODE+4, invalidation de l'octet CODE+3) : la cible 10(INSN_INVALID) — le TB spectral A SURVÉCU
+   K=6 octets propres (until=CODE+6, invalidation de l'octet CODE+5) : la cible 10(INSN_INVALID) — le TB spectral A SURVÉCU
+S4 LE RECOUPE [cs, cible×2] : 10(INSN_INVALID) → 10(INSN_INVALID) (@0x400000+2) → aucune (@0x400000+2)

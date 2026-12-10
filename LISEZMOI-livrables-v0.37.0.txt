@@ -1,0 +1,99 @@
+LIVRABLES POUR ÉVALUATION — TRIADE v0.37.0 (l'édition de LA VAGUE 32/33 — la
+baseline trois-bras au tableau plein, le métal nu, la clôture cout, l'oracle
+falsifié, les murs formels à la corroboration inter-prouveurs, le kit de
+réplication publié, 4 décembre 2026)
+====================================================================================
+COURANTS (cette édition)
+- TRIADE_manuscrit_v0.37.0.pdf (LA PIÈCE ORIGINALE du bac de livraison — 36 pages,
+  compilée le 04/12 01:18 au plan gelé PLAN-W33EDITION.md sha256 30441dd2… consigné
+  avant tout geste : LE DÉCALAGE Nommé DEPUIS v0.33.0 CLOS — les quatre apports de
+  la vague 32 au cœur [§3.7 : la baseline trois-bras à la table n=7 ENGENDRÉE PAR
+  SCRIPT de table-trois-bras.json — T 7/7 · C 7/7 · S 1/7, les six échappés nommés +
+  le vert auto-déclaré de loupe-08, D207 aux deux runs, le coût 3,6×·4,6×·4,3×, le
+  Fisher p = 0,0047 puissance 0,935 ; le métal nu — AES MANQUÉE 4,92×/4,90× jamais
+  habillée, SCHED TENUE 1,03×/1,04× par ctr4, llvm-mca confirmé ; la clôture cout —
+  101,7·121,6·121,3 ≤ 150 au compte v3, le refacturé ET la manquée d'antan publiés à
+  côté, les gains décomposés ; l'oracle — 0/128 FALSIFIÉ publié tel quel] ; la table
+  des statuts +3 lignes W32 + l'addendum daté ProVerif à la ligne Tamarin [la ligne
+  stale demeurant — le précédent v0.19.5] ; la note post-édition + la ligne changelog.
+  LE RÉSIDU NOMMÉ : le paragraphe Data availability demeure à l'ère v0.34.0 — la
+  pièce reconduite byte-byte, le résidu nommé au preuves §6, clos à l'édition
+  suivante)
+- Protocole_TRIADE_v0.15.18_Specification.pdf (RECONDUITE byte-byte)
+- Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf (RECONDUIT byte-byte)
+- TRIADE_preuves_et_calculs_v0.37.0.pdf (RÉGÉNÉRÉE : elle lit les rapports de
+  L'ÉCART verbatim — LA VAGUE 32/33 : la campagne trois-bras close à la stop rule
+  D207 puis reprise au complet à la table n=7 [T 7/7 · C 7/7 · S 1/7 — le vert
+  auto-déclaré démasqué, le juge faux-positif], le métal nu [CIB-AES-512 MANQUÉE
+  4,92×/4,90×, CIB-SCHED-NC105 TENUE ctr4 1,03×/1,04×, llvm-mca confirmé], la
+  clôture cout [101,7·121,6·121,3 ≤ 150 au compte v3, la manquée d'antan publiée à
+  côté, les gains 400,1/375,3/370,3 décomposés], l'oracle [0/128, l'hypothèse
+  falsifiée au rejeu], le témoin clos [kit dev v1.4.1 minté 24803703] + LA VAGUE 33
+  aux quatre prompts [C le bras S au complet ; D les murs formels — ProVerif 2.05
+  bâti de la source officielle, les trois requêtes tranchées : q2 VRAIE la
+  corroboration inter-prouveurs · q3 VRAIE · q1 FAUSSE au témoin trivial nommé ;
+  les rejeus identiques ; L1a/L2/le négatif AU MUR nommé à 4 Gio [bac] puis 12,7 Go
+  [Colab, le geste du maître] ; B le kit de réplication publié — le guide anglais,
+  les deux témoins verts, l'erratum c82fa818→c82fa518 nommé ; A la présente édition]
+  + LA REPRISE [les six commits d'antan perdus au recyclage du bac avant le push,
+  les pièces restaurées du coffre aux empreintes recoupées byte-byte, les verdicts
+  Colab intégrés au registre depuis les sorties brutes] ; les statuts dérivés des
+  registres, l'ancre RFC 3161 v0.37.0 posée sur les pièces finales)
+- TRIADE_presentation_v0370.pdf (RÉGÉNÉRÉE : les diapos portant la vague 32/33 — la
+  baseline trois-bras, le métal nu, l'oracle falsifié, la clôture cout, les murs
+  formels, le kit de réplication, le socle demeuré)
+- empreintes_livrables_v0.37.0.txt · rapport_verification_v0.37.0.txt (la porte
+  V1..V7 + L1..L36 ZÉRO ROUGE, 29/29 mutations refusées, LES DEUX CAUSES de la
+  reprise nommées : la correction C26 au linter [au patron C8 — la citation datée
+  du registre au changelog de la spécification admise, l'épreuve ad hoc 3/3, la
+  pièce byte-byte] ; les formes canoniques de la vague de l'audit portées au socle
+  demeuré, chacune à sa ligne)
+- TRIADE_soumission_v0.37.0.zip · TRIADE_presentation_v0370.zip · TRIADE_complet_v0.37.0.zip
+  (MINTÉS le 04/12 au record 24810408, DOI 10.5281/zenodo.24810408 — CONFORMES
+  byte-byte 3/3 : les md5 du bord [1c231c0c… · 1f195f1a… · 262a8d74…] == les md5
+  du lot au dépôt, la lecture par la voie publique [doi.org 200] ; LA VOIE API
+  VÉCUE : brouillon né du record v0.36.0 → le bucket → les métadonnées → PUBLISH,
+  le md5 recoupé au bord AVANT le publish — le concept 10.5281/zenodo.24367343)
+- TRIADE_kit_replication_v1.0.1.zip : PUBLIÉ au /livrables (483 883 o, 228 fichiers,
+  sha256 b07ce9c2… — le kit v1.0.0 corrigé de L'ÉPREUVE DU PASSANT : le passant
+  W30 [session agent neutre, zéro contexte] rendit les DEUX témoins EXACTS [le
+  kit est AUTONOME], ses CINQ écarts corrigés [documentation seule, aucun code
+  touché], sa mesure de juge interrompue au budget COMPLÉTÉE sur l'oracle
+  déterministe [2/8 verts : http-03 · http-06, six rouges aux fautes nommées] ;
+  le set v1.0.0 supersédé au lot livrables_supersedes_20261204 ; le guide
+  pas-à-pas en anglais standard, le PROMPT-AGENT-NEUTRE [un agent Z neuf
+  convient — la réponse à la question du maître], les deux témoins verts,
+  l'erratum c82fa818→c82fa518 nommé — l'annonce aux canaux : le texte LIVRÉ
+  [ANNONCE-KIT-REPLICATION-v1.0.1.md, français + anglais — le geste de poster
+  demeure au maître]
+  · TRIADE_kit_developpement_v1.4.1.zip (MINTÉ le 04/12 au record 24803703, DOI
+  10.5281/zenodo.24803703, concept 24457514 — CONFORME byte-byte, la voie API vécue
+  depuis le bac de record)
+  · TRIADE_participer_v1.3.0.zip : MINTÉ le 01/12 au record 24701284, DOI
+  10.5281/zenodo.24701284 (demeure TELLE QUELLE — aucune v1.3.1 requise)
+  · TRIADE_train_v1.1.0.zip (MINTÉ le 01/12 au record 24701223, DOI
+  10.5281/zenodo.24701223)
+- les modèles publiés : aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 et
+  aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 (HuggingFace, les
+  enregistrements publics)
+
+INDEX DOI (LES CINQ CONCEPTS)
+- protocole v0.37.0 : 10.5281/zenodo.24810408 (minté le 04/12 par la voie API —
+  le concept 10.5281/zenodo.24367343)
+- protocole v0.36.0 : 10.5281/zenodo.24741962 (minté le 02/12 — supersédé par la
+  présente le 04/12, le set au lot livrables_supersedes_20261204)
+- kit développeur v1.4.1 : le concept 10.5281/zenodo.24457514 (record 24803703)
+- train v1.1.0 : 10.5281/zenodo.24701223
+- participation v1.3.0 : 10.5281/zenodo.24701284
+- corpus v2.1 : 10.5281/zenodo.24479882
+
+LE GIT PUBLIC (alexisfrlopez-debug/triade) porte la reprise : la restoration W33
+(les ateliers restaurés du coffre, les registres à l'état 518), la présente
+édition (pack-v370 + scripts/vague33), le linter corrigé (la classe C26 au
+patron C8) — les commits consignés au worklog à l'Entrée 519.
+
+LES GESTES DU MAÎTRE (l'évaluation vague 34, l'Entrée 521) : le kit à la session
+neutre VÉCU [l'épreuve du passant intégrée — M0' exact, le kit v1.0.1 publié] ·
+poster l'annonce aux canaux [le texte LIVRÉ — ANNONCE-KIT-REPLICATION-v1.0.1.md,
+français + anglais] · la machine 25,5 Go pour L1a/L2/le négatif (le mur nommé à
+12,7 Go).

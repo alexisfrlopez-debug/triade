@@ -1,0 +1,66 @@
+RAPPORT DE VÉRIFICATION — LE PACK v0.39.0 (l'édition de la frontière, la vague 35)
+====================================================================================
+La porte de l'éditorial (atelier-w35frontiere/porte_frontiere.py) — V1..V7 :
+  V1 LA COMPILATION : les deux pièces vivent, portent leurs chaînes v0.39.0, le
+     noyau 22 pages (la borne 12–24), la section 3.8 (la frontière) au noyau ;
+  V2 LA PORTE DES VALEURS : 479 valeurs extraites du noyau ∪ annexes v0.38.0 (les
+     pièces scellées 505bec4a… · 2ca68787… recoupées byte-byte), 479 + 28 au noyau ∪
+     annexes v0.39.0 — 0 PERDUE (les 2 exceptions nommées de la partition : les
+     comptes du journal 14,092 → 15,486 et 4,848 → 5,273, MÉTADONNÉES-STATUT
+     dérivées des registres vivants, la règle D.11) · 30 NOUVELLES (la frontière)
+     AUTHENTIFIÉES une à une à leurs pièces consignées [synthese-preuves-colab.json
+     · PREUVES-STATUTS.json · le worklog · le LISEZMOI-W33 · le LISEZMOI du passant
+     — la liste blanche RELIT chaque source, un motif faux REFUSE la porte] ;
+  V3 le linter texte : C14 l'abstract 240 mots ≤ 250 · C1/C4/C5/C8 zéro résidu ;
+  V4 la table trois-bras : le fichier ENGENDRÉ inchangé byte-byte ;
+  V5 le diff des statuts : chaque ligne de la v0.38.0 vit (les addenda portés) ;
+  V6 aucun secret ;
+  V7 LA PARTITION RECOUPÉE : le DOI réservé 10.5281/zenodo.24867638 au noyau · la
+     plage D1–D276 recomposée du journal des décisions · les comptes 15,486/5,273
+     RECOMPTÉS des fichiers mêmes · les chaînes périmées d'antan absentes.
+  LES CONTRÔLES NÉGATIFS 4/4 : la manquée AES 4.92 retirée → PERDUE ; la valeur
+  inventée 12.34 → FABRIQUÉE (hors liste blanche) ; le DOI muté → V7 refuse ; le
+  compte dérivé retiré → V7 refuse.
+
+La porte de génération (scripts/vague35/porte_generation_v0390.py) — V1..V7 +
+L1..L39 :
+  V1 les SIX pièces == le manifeste (6/6) ; V2 les chaînes de version ; V3 le ratio
+  corrigé 3.22 à l'union noyau ∪ annexes (le fautif 3.23 absent) ; V4 la provenance
+  12/12 ; V5 aucun secret ; V6 L'ANCRE RFC 3161 v0.39.0 recoupée [posée sur les
+  pièces finales, freetsa.org, vérifiée hors ligne openssl OK, LE JETON 773336fb…
+  CONSIGNÉ AU MÊME GESTE que l'entrée de journal — le remède reconduit] ; V7 le
+  tableau descendant à diff nul.
+  L1..L39 — le linter v4 aux classes de la vague 35 : C37 STATUT-DÉRIVÉ (la prose
+  de statut du manuscrit se re-dérive du registre des dépôts et du journal des
+  décisions, les chaînes périmées refusées nommément, les citations exemptées), C38
+  TÊTE-DE-LIGNE (toute tête compacte du registre des cibles se recompose de sa
+  ligne intégrale — la règle partagée scripts/vague35/recomposer_tetes.py), C39
+  LECTURE-TRIPLE (toute médiane OPT-16 publiée accolée de sa faisabilité 9/18 et de
+  son amorti 1 896) — ZÉRO ROUGE.
+  LES CORRECTIONS DE L'ASSEMBLAGE NOMMÉES (le linter suit l'édition) : la classe C2
+  DÉRIVE désormais la plage de l'annexe B du journal des décisions (le code en dur
+  D75–D268 clos) ; la classe C9 coupe le narratif à la section des rapports (les
+  plans et LISEZMOI verbatim peuvent citer des sections) ; la classe C15 tolère la
+  coupure de ligne pdftotext ; la classe C37 exempte les CITATIONS (la note D.11
+  cite la prose fautive d'antan entre guillemets).
+  LES CONTRÔLES NÉGATIFS 31/31 : les 27 reconduites aux chaînes v0.39.0 + LES
+  QUATRE DE LA VAGUE 35 [le DOI de l'édition muté → C37 refuse ; la plage D
+  tronquée → C37 refuse ; la tête de CIB-HARNAIS-200 mutée à 95/235 → C38 refuse ;
+  la médiane OPT-16 sans sa faisabilité → C39 refuse].
+
+LA SPÉCIFICATION v0.15.19 (scripts/spec_v190/patcher_spec_v190.py) : l'annexe B
+étendue à D75–D276 (les huit décisions D269–D276 portées, la couverture dite
+exacte) ; l'ordre des blocs 1.24/1.25 réparé (le paragraphe D275 suit son titre) ;
+la section de version v0.15.19 (la frontière + la partition) ; 74 pages.
+
+LE LIVRE DU COFFRE v1.18 (scripts/livre_v21/patcher_livre_v21.py) : la référence
+de spécification portée à v0.15.19 (quatre occurrences), la couverture et les
+métadonnées à v1.18 — AUCUNE règle touchée, aucune cérémonie modifiée, 30 pages.
+
+L'ORPHELIN D'ÉDITION NOMMÉ : le fragment « The two » — reste sans suite du
+paragraphe Data availability d'antan (la v0.34.0 portée) — emporté par le
+remplacement dérivé, l'écart nommé ici.
+
+AUCUN MINTING à cette assemblée sans la porte : la génération est VERTE, les
+mutations refusées 31/31 — le DOI v0.39.0 RÉSERVÉ AVANT COMPILATION
+(10.5281/zenodo.24867638), la publication au geste de la même session.
