@@ -292,3 +292,20 @@
   AU-MAITRE/, l'Entrée 584 ; LA LEÇON D'AFFICHAGE nommée (la couche du bac avale « [ » + lettre — les
   ancres se prennent aux préfixes de ligne, jamais au texte affiché) ; l'écart nommé : l'atelier
   campagne-poste-v100 ne vécut jamais à un complet — au maître ; la garde secrets 0 détection.
+
+- **[10/12/2026 ~12:00, S03, LA DIVISION DU COMPLET — l'Entrée 586]** à la commande du maître
+  « divise l'archive du complet en 2 puis choisis la suite prioritaire et automatise son
+  traitement au maximum. n'hésite pas à utiliser S02 et S04 comme slaves pour maximiser les
+  performances » : le complet v0.41.0 recoupé au rapatriement (117 934 241 o, md5
+  f66430e110fa3875f082a3f15ed7e661) ; DIVISÉ en part1 58 967 121 o (md5 d897bd8f…) + part2
+  58 967 120 o (md5 dcc80c76…) — l'épreuve de remontage vécue TROIS fois (bac, distant GitHub,
+  kit python) ; LE KIT 1-CLIC (division/ : manifeste + .sh + .bat + .py + LISEZMOI) ; LE DÉPÔT
+  GIT PORTE L'ÉDITION ENTIÈRE (commit 1172314, clone blobless, l'ajout explicite — la recoupe
+  byte-byte du distant VERT) ; LE COFFRE /LIVRABLES porte les 7 pièces (voie relais résumable ;
+  LE COMPTE DE SERVICE N'A PAS DE QUOTA DRIVE — l'écart nommé, la voie relais éprouvée) ;
+  L'AUTOMATE scripts/diviser_complet_miroir.py (le pipeline 7 étapes pour les éditions
+  futures) ; LES ESCLAVES S02/S04 CONSIGNÉS (la recoupe croisée + REGISTRE-GROS à S02 ; la
+  carte OU-TROUVER + les pièces documentaires du coffre à S04 — l'incident du dépôt S04 : le
+  « u » de l'id avalé par l'affichage, la NOTE 268 tenue) ; la consigne
+  C-20261210-division-complet à AU-MAITRE/ ; la clôture : la relais C-20261210-relais-ch03 à
+  PRENEUR-DE-CH-03/, la fiche CH-03, le tableau quitté, l'Entrée 586 — LA SESSION S03 CLOSE.

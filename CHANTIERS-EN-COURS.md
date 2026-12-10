@@ -12,7 +12,7 @@
 |---|---|---|---|
 | CH-01 | LE RUN RL AU COMPUTE (v35 p8) | EN ATTENTE DU MAÎTRE | le geste unique puis LANCER LE v14 (MAÎTRE) |
 | CH-02 | LES SIX GESTES MATÉRIELS (v35 p5) | EN ATTENTE DU MAÎTRE | geste 2 : le RV64 fence.i au silicium (MAÎTRE) ; les gestes 1 et 4 DEVENUS GUI 0 CLIC : les kits v110 au /livrables à la 576 (S02) |
-| CH-03 | LE MINTING + LA DÉCLARATION N=2 | EN COURS S03 (L'ÉDITION N=2 v0.41.0 VÉCUE à la commande « go édition suivante CH-03 » — le DOI 10.5281/zenodo.25045491, PUBLISH 202, la déclaration et le κ aux registres, les deux résidus de porte corrigés, le resource_type honnête, la matière des travaux au complet) | LA RÉPLICATION HUMAINE EXTERNE au maître (P7 — les cibles et les deux codeurs ; les kits à son geste) ; la clôture à sa commande |
+| CH-03 | LE MINTING + LA DÉCLARATION N=2 | EN VEILLE S03 (CLOSÉE — l'Entrée 586 : l'édition N=2 v0.41.0 MINTÉE [DOI 10.5281/zenodo.25045491] ; LA DIVISION DU COMPLET en 2 parties vécue [l'écart GitHub des 100 Mo refermé — le dépôt git porte l'édition ENTIÈRE, le kit 1-clic, l'automate] ; la relais à PRENEUR-DE-CH-03/) | LA CLÔTURE FORMELLE au maître ; LA RÉPLICATION HUMAINE EXTERNE au maître (P7 — les cibles et les deux codeurs ; les kits à son geste) |
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | EN VEILLE | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
