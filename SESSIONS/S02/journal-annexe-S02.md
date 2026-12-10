@@ -859,3 +859,37 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   seul le miroir coffre DU PRÉSENT RETOUR attend son tour : la fiche
   CH-10 et le tableau vécurent battus au tour de la livraison v103) ;
   la garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
+
+- **[14:35→14:50]** LA RELANCE DU MAÎTRE (« je l'ai relancé » — la vitrine
+  ouverte qui ne se referme pas, le second retour du même constat) : LA
+  CAUSE CHERCHÉE AUX SOURCES DU DÉPÔT (les pièces du geste lues au clone
+  frais — le sommet distant vécut à 1dbb126d [S03-Alpha la coordination ;
+  S04 la cure des miroirs 13:34→13:40 — MA fiche et MON journal intacts à
+  leur diff, vérifié avant l'écriture] ; ma boîte S02 relevée VIDE) —
+  VITRINE-REF.c : AUCUNE minuterie au binaire (WM_PAINT, WM_CLOSE →
+  DestroyWindow, WM_DESTROY → PostQuitMessage — la fenêtre attend UNE MAIN,
+  aucune fermeture spontanée n'existe) ; TERRAIN-P4-INSTRUMENT.c v102 :
+  L'INSTRUMENT ÉTAIT CETTE MAIN (la ligne `PostMessageW(fref, M_CLOSE, 0, 0)`
+  après la guette de 4 000 ms, le commentaire même « 2 s de vie la fenêtre
+  tenue, puis fermeture » — le journal v102 « vécut 3 860 ms au moins » puis
+  « ferma proprement code 0 » s'explique : L'INSTRUMENT ferma, jamais la
+  vitrine seule) ; LE PILOTE v103 (.bat pur) PERDIT LE GESTE et sa ligne
+  [1/4] promet « elle vit ~2 s puis se referme seule (C'EST VOULU) » — LA
+  FAUTE DE CONSTRUCTION NOMMÉE, MIE : le LISEZMOI du kit, la consigne
+  C-20261210-terrain-p4-v103 (son piège n° 1 : « ne la ferme pas à la main »)
+  ET ma discrimination servie au chat à 14:20 (« le contrôle VITRINE-REF
+  referme seul en ~2 s par construction ») portèrent TOUS la promesse
+  fausse ; LE GESTE CORRECTIF SERVI AU CHAT (referme la vitrine grise à la
+  main — Alt+F4 ou le X → « le contrôle ferma au code 0 » → le pilote
+  continue SEUL les trois essais ~31 ms → LE VERDICT DE LA VOIE imprimé →
+  journal-voie-terrain-p4-v103.txt au /test ; les deux consoles de la
+  relance : chaque vitrine refermée, UNE course suffit) ; LA CONSIGNE
+  RECTIFICATIVE C-20261210-vitrine-fermeture-manuelle-v103 CRÉÉE à
+  AU-MAITRE/ (la faute nommée aux sources, le geste de 10 secondes, la cure
+  d'édition : la ligne [1/4] du pilote ; l'étalon binaire JAMAIS touché —
+  byte-byte le kit v102 à perpétuité ; le kit servi scellé eed9bb37…) ;
+  LA FICHE CH-10 PORTÉE (le RESTE (a) au retour v103 nommé, le prochain
+  geste RECTIFIÉ, le piège n° 5 né, la ligne au journal du chantier) ; le
+  présent battement AU BORD DÉPÔT (le miroir coffre attend le retour du
+  plugin Drive : consigne + fiche + journal) ; la garde secrets à la main :
+  aucune ligne appendée ne porte de jeton.
