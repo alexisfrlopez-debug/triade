@@ -779,3 +779,34 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   le compte de service ne CRÉE pas (storageQuotaExceeded) — la voie relais
   pour toute création (l'outil relais.py né au bac, l'échange
   refresh_token → access_token JAMAIS imprimé).
+
+- **[~13:40→14:05]** LA v103 NÉE (le retour v102 lu, la voie à nommer) : LE
+  PLAN GELÉ (PLAN-TERRAIN-P4-V103.md — la donnée, l'instrument, la table de
+  déchiffrement, les cibles pré-enregistrées) ; LA LECTURE DES SITES (les
+  octets réels recoupés à la notation : l'épilogue d'antan au .fin, le xor
+  ecx,ecx à 0x5d77, le slot GetLastError à l'IAT 0x3148 — le call de loupe-03
+  le vise) ; LA COPIE INSTRUMENTÉE loupe-voie.exe (EXACTEMENT 42 octets
+  diffèrent de la pièce, TOUS aux deux sites nommés — le stub de la voie au
+  .fin de win-03 [le retour de GetMessageW sauvegardé en r10d, GetLastError
+  appelé au même geste, la voie encodée : 0x111 si WM_QUIT, GLE|0x10000 si
+  −1, l'épilogue d'antan intégral] + le mov ecx,eax au site de sortie
+  [ExitProcess(eax) — le code de sortie devient la voie]) ; LA GARDE DU
+  DÉSASSEMBLAGE VÉCUE (EPREUVE-DESASSEMBLAGE.txt : LA PREMIÈRE MOUTURE PORTE
+  DEUX FAUTES — l'encodage « 45 89 c2 » décode mov r10d, r8d PAS mov
+  r10d,eax ; les sauts internes visaient 0x1613/0x1618 alors que les
+  instructions vivaient à 0x1610/0x1615 — le je eût atterri AU MILIEU du mov
+  eax,0x111 au poste du maître : un comportement indéfini LIVRÉ AU TERRAIN
+  sans la garde — les deux fautes attrapées au BAC, la règle de vie née :
+  JAMAIS un stub d'instrument ne quitte le bac sans son désassemblage
+  instruction par instruction recoupé au plan ; une faute de plume de plus :
+  la table des sections à opt+SizeOfOptionalHeader, JAMAIS opt+SizeOfHeaders)
+  ; LE PILOTE .bat ASCII CRLF (le contrôle + les trois essais + la table
+  imprimée + le journal écrit au dossier — si la fenêtre vit, LA SÉQUENCE K6F
+  court au même geste) ; LE KIT ASSEMBLÉ (loupe.exe c1115105… / temoin
+  125282f6… / VITRINE-REF 0ba9bee2… byte-byte du v102 ; le zip 136 418 o
+  sha256 eed9bb37…, testzip SANS erreur, les 7 pièces byte-byte au dépliage)
+  ; LA CONSIGNE C-20261210-terrain-p4-v103 à AU-MAITRE/ (le lien direct du
+  zip, le geste de 30 secondes, la table de déchiffrement) ; LA FICHE ET LE
+  PRÉSENT JOURNAL PORTÉS ; le miroir coffre /livrables au relais au geste
+  même. LA SUITE : LE CODE DE SORTIE AU POSTE DU MAÎTRE — la voie lue, la
+  clôture de CH-10 à sa commande.
