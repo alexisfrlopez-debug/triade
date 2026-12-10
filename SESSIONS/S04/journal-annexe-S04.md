@@ -491,3 +491,25 @@
   secrets 0 détection sur les 4 pièces. LA PERMANENTE tenue : la faute vécue devient
   garde — le refus vit au patron même, la faute d'antan ne revit plus (l'épreuve
   l'attrape à chaque rejeu).
+
+- **[11:15→11:25 10/12/2026]** LA CLÔTURE VÉCUE (le protocole § 5 entier) : LA CONSIGNE DE
+  RELAIS C-20261210-relais-ch13 au PRENEUR-DE-CH-13/ (le fait, le reste [l'entretien de
+  la liste MÉTA_DÉRIVÉES à chaque édition — le rouge d'entretien préférable au vert muet ;
+  le renforcement éventuel de la liste blanche À LA COMMANDE], les pièges nommés) ; LA
+  CONSIGNE C-20261210-cure-porte à AU-MAITRE/ (la matière de l'édition suivante prête,
+  le minting à SA COMMANDE) ; LA FUSION DU WORKLOG sous verrou — L'ENTRÉE 583 (la 582
+  relue à neuf au moment de fusionner : md5 racine = dépôt = 6396eda9 avant l'append ;
+  le worklog porté aux TROIS bords, recoupé md5 fd8d30db ; la friction du premier tour —
+  le crash de la recoupe à la ligne 63 [read_text sur un str] — le script repris
+  idempotent, le verrou DÉJÀ posé tenu, la fusion close propre) ; LES REGISTRES PORTÉS
+  (CHANTIERS-EN-COURS l'état 583 + la ligne CH-13 + la mémoire courte ; REPRISE_PROJET
+  le bloc d'état 583 préfixé ; WORKLOG-SYNTHESE l'état + LA CONDENSÉE 583 + la ligne
+  d'index ; le tableau : S04 « CLOSÉE — l'Entrée 583 », CH-13 « CLOS S04 », l'ALLOCATION
+  à 583, le verrou rendu, les pointages AU-MAITRE à 11 + PRENEUR-DE-CH-13/ à 1) ; LA
+  SESSION S04 CLOSE — le chantier servi : les deux résidus de porte clos, la matière de
+  l'édition suivante prête au maître. LA PERMANENTE rendue : l'amélioration essayée à
+  cette session — les scripts de fusion rendus IDEMPOTENTS (fusion_583.py puis
+  fusion_583_final.py : le rejeu après crash reprend à l'état exact sans double append,
+  le verrou déjà posé reconnu) — la friction vécue d'un script de clôture non reprenable
+  devint la pratique : toute fusion future se dote du rejeu sûr ; consigné au journal
+  pour les sessions à venir.
