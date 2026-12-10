@@ -1075,3 +1075,26 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
 - **[~18:35]** LE TABLEAU FUSIONNÉ RE-PORTÉ aux deux bords Drive (la version du rebase
   — subsumant le sien et le mien), le présent journal appendé et porté ; LA SUITE :
   R7 CH-02 LE DOSSIER DE DÉCISION DU MAÎTRE (le dernier rang à ma main).
+
+- **[~18:40→19:00]** R7 VÉCU — LE DOSSIER DE DÉCISION DE CH-02 ASSEMBLÉ ET LIVRÉ : les
+  pièces rassemblées AVANT l'écriture (la fiche CH-02, la CONSIGNE-MAÎTRE.txt du kit
+  w35p5 [les six gestes pas à pas], PREUVES-STATUTS.json aux six clés, le
+  LISEZMOI-KIT-M7D du geste 2, les entrées d'histoire 552/553/576) ; LES EMPREINTES
+  RECOUPÉES AUX PIÈCES AU GESTE MÊME : les DEUX kits v110 du /livrables téléchargés et
+  sha256 vérifiés [TRIADE_kit_geste1_machine_0clic_v110.zip 215 115 o, 8e12ac49… VERT ;
+  TRIADE_kit_dudect_0clic_v110.zip 193 565 o, 49a70553… VERT], riscv/corpus ec343b4e… +
+  riscv/demo e57fc74b… + loupe/loupe.exe c1115105… + le kit w35p5 70d2d23a… + le plan
+  gelé 45bb83c2… au dépôt — RIEN de typé à la main ; LA PIÈCE NÉE :
+  DOSSIER-DECISION-CH02.md — la table des six gestes (l'état · le kit · le coût · ce
+  qui reste à la main du maître), LE FIL DES GESTES (seul le geste 2 achète ~100 €, les
+  3-6 au temps du maître aux machines, le 1 vécu et clos), LES DEUX OPTIONS + LE MIXTE
+  (clôturer maintenant, exécuter plus tard — la réouverture vit à tout geste futur) ;
+  LA CONSIGNE C-20261210-decision-ch02 à AU-MAITRE/ (HAUTE — le dernier rang du plan,
+  sa décision débloque la clôture) ; LA FUSION 592 SOUS VERROU (posé 18:55, l'Entrée
+  apposée, le verrou rendu) ; LES REGISTRES PORTÉS (CHANTIERS l'état 592 + la ligne
+  CH-02 au dossier + la mémoire courte ; REPRISE le bloc 592 préfixé ; LA SYNTHÈSE la
+  condensée 592 + l'index ; LA CARTE le bloc 592 en tête ; le tableau : la ligne CH-02 à
+  LA DÉCISION DU MAÎTRE, l'ALLOCATION à 592, le pointage AU-MAITRE 28 [la
+  décision-ch02 en tête]) ; la garde secrets à la main 0 détection. LA SUITE DE
+  L'ÈRE À S02 : RIEN — R1 et R3 vécus, R7 livré à la décision du maître ; les rangs
+  R4/R5 à S04-Gamma, R6 au run v14 du maître.
