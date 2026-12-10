@@ -1,7 +1,0 @@
-LE JOURNAL DE LA VOIE v103 - TRIADE TERRAIN P4 - CH-10
-==================================================
-le poste :
-
-Microsoft Windows [version 10.0.19045.6466]
-
-le controle VITRINE-REF : code 0 (0 attendu

@@ -1,3 +1,0 @@
-=== RUN negatif-T1 DEBUT 2026-12-05T14:39:37Z duree_s=1802.212 exit=TIMEOUT ulimit_v_kio=85983232 ===
-
---- TIMEOUT ---

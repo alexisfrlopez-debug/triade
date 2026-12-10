@@ -1,6 +1,0 @@
-EMPREINTES DES LIVRABLES v0.38.0 (le noyau compact — le prompt D de la vague 34, générées le 04/12/2026)
-
-505bec4a608d100c40bac29230e80edfda612cefc95b3935480aa401fdf41a3b  TRIADE_manuscrit_noyau_v0.38.0.pdf
-2ca6878b3f1f4851e78d7c382fe08c2ffe60f8654b66a14e2e270033bd751982  TRIADE_annexes_v0.38.0.pdf
-
-(21 pages chacune · la porte des valeurs : 479 valeurs de la v0.37.0, 0 perdue, 0 fabriquée · NON MINTÉ — le geste au maître)

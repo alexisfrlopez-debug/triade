@@ -1,1 +1,0 @@
- check --config=MEEi_FalsifiePiege.cfg --length=1 --no-deadlock CF3EquivEtendu.tla

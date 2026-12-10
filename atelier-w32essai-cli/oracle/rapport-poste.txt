@@ -1,7 +1,0 @@
-POSTE : AUCUN GPU — REFUS : la campagne open-weights vit au T4.
-TRIADE — LE RAPPORT DU POSTE — la campagne oracle W32 (prompt A) — famille qwen1.5b — MODE CLI DEPUIT LA SANDBOX
-le bord : POSTE : AUCUN GPU · RAM 4.1 Gio · disque 4.4 Gio
-le GGUF visé : ModelScope Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF (source de l'essai — HF 429 au bac)/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf (Q4_K_M)
-L'ÉCART NOMMÉ : GPU-ABSENT — l'essai mécanique continue AU CPU (le serving llama.cpp vit sans -ngl ; la MESURE CONFORME EXIGE le T4)
-L'ÉCART NOMMÉ : RAM 4.1 Gio < 10 Gio — la famille épinglée qwen14b IMPOSSIBLE au bac (le GGUF Q4_K_M ~9 Gio) ; l'essai vit au 1.5B
-le run ouvert à 2026-12-02T11:51:34.727222+00:00

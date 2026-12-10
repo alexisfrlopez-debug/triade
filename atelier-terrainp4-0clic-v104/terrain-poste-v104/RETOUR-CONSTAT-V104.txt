@@ -1,0 +1,100 @@
+LE RETOUR DE TERRAIN v104 — LE CODICILLE VÉCU (CH-10 clos — le codicille nomme sans lier)
+- le maître servit la console AU CHAT le 10/12/2026 au soir — l'option C43
+  « (ou copie son contenu au chat) » EXERCÉE ; le journal
+  journal-entree-terrain-p4-v104.txt vécut à son poste, LIGNE À LIGNE (la
+  faute v103 du bloc tronqué curée) — le /test NE FUT PAS DÉPOSITÉ : son
+  choix, la C43 le lui donne.
+- le poste : Microsoft Windows [version 10.0.19045.6466]
+- l'instrument : loupe-entree.exe (la copie instrumentée, sha256 546fc681…,
+  onze octets à l'entrée même) ; l'étalon VITRINE-REF.exe (0ba9bee2…) ;
+  LA PIÈCE loupe.exe JAMAIS TOUCHÉE (c1115105…, byte-byte au kit).
+
+=== LA CONSOLE TELLE QUE SERVIE AU CHAT (le maître, tel quel) ===
+
+==================================================================
+ TRIADE - L ENTREE v104 (CH-10, P4 les chemins non exerces)
+ v103 NOMMA LA VOIE : le code 0, la mort AVANT la boucle
+ v104 NOMME L ENTREE : le point d entree courut-il jamais ?
+ (la copie INSTRUMENTEE de loupe.exe - jamais la piece)
+==================================================================
+
+ [CONSTAT] le poste :
+
+Microsoft Windows [version 10.0.19045.6466]
+
+ LA TABLE DE DECHIFFREMENT des codes :
+   1472       = L ENTREE VECUT - l image demarra au poste,
+                l instrument rendit la main a sa PREMIERE instruction
+   0          = L ENTREE NE VECUT JAMAIS - LA MORT AVANT L ENTREE :
+                le processus vecut mais sa premiere instruction ne
+                courut jamais - la main du chargeur, pas la piece
+   autre      = un fait nouveau, nomme tel quel
+
+ [1/4] LE CONTROLE - VITRINE-REF.exe : l etalon de l instrument.
+       Elle vit et NE SE REFERME PAS SEULE : REFERME-LA A LA MAIN
+       (Alt+F4 ou le X - c est VOULU, l etalon n a pas de minuterie).
+       le controle ferma au code 0 - 0 attendu
+
+ [2/4] ESSAI 1 - loupe-entree.exe SEUL (la ligne nue)
+       le code de sortie : 0
+
+ [3/4] ESSAI 2 - loupe-entree.exe temoin-rejeu.bin (la ligne du harnais)
+       le code de sortie : 0
+
+==================================================================
+ LE VERDICT DE L ENTREE :
+  ESSAI 1 : L ENTREE NE VECUT JAMAIS - LA MORT AVANT L ENTREE - un fait nouveau, nomme tel quel.
+  ESSAI 2 : L ENTREE NE VECUT JAMAIS - LA MORT AVANT L ENTREE - un fait nouveau, nomme tel quel.
+
+ LE JOURNAL ECRIT : journal-entree-terrain-p4-v104.txt au dossier
+ (ligne a ligne - la faute v103 du journal tronque est curee).
+
+ LE RETOUR : depose le journal au /test du coffre Drive
+ (ou copie son contenu au chat) - le verdict de terrain
+ T APPARTIENT (la C43).
+
+ AUCUNE FENETRE NE PEUT VIVRE de l instrument v104 - sa sortie est
+ a sa premiere instruction. SI UNE FENETRE VIVAIT QUAND MEME :
+ un fait nouveau - consigne-le au chat tel quel.
+
+Appuyez sur une touche pour continuer...
+
+=== LA LECTURE (S02 — la table de déchiffrement de l'instrument même) ===
+
+1. [1/4] LE CONTRÔLE : l'étalon VITRINE-REF refermé À LA MAIN DU MAÎTRE au code 0 —
+   L'ATTENDU (l'étalon n'a pas de minuterie ; la faute d'antan « se referme seule »
+   curée depuis la rectificative v103). L'INSTRUMENT EST VERT : la mesure du code
+   de sortie vaut.
+2. [2/4] ESSAI 1 — loupe-entree.exe SEUL (la ligne nue) : CODE 0.
+3. [3/4] ESSAI 2 — loupe-entree.exe temoin-rejeu.bin (la ligne du harnais) : CODE 0.
+   Les deux chemins s'accordent — l'argument ne change rien (le précédent v103
+   reconduit : le harnais ne changea rien à la mort).
+4. LE VERDICT DE L'ENTRÉE : L'ENTRÉE NE VÉCUT JAMAIS — LA MORT AVANT L'ENTRÉE.
+   Le processus vécut mais SA PREMIÈRE INSTRUCTION NE COURUT JAMAIS : les onze
+   octets de la sonde (mov ecx, 0x5c0 + call [rip-0x2afb] vers kernel32!ExitProcess
+   au slot 0x3110) NE COURURENT PAS — le 1472 (0x5c0) ne vécut pas. LE CODE 0 EST
+   LA MAIN DU CHARGEUR, PAS LA PIÈCE.
+5. LE PARADOXE DE LA CLÔTURE (l'Entrée 590) CLOS : dans WinMain cartographié le code
+   0 n'existe qu'au retour de la boucle ; la v103 prouva LA BOUCLE JAMAIS ENTRÉE,
+   la v104 prouve L'ENTRÉE JAMAIS COURUE : la sortie 0 ne vint JAMAIS du flux de la
+   pièce. TOUT LE CODE DE LA PIÈCE EST NON EXERCÉ AU POSTE, du premier au dernier
+   octet — le nom du chantier vécut jusqu'à son extrême : P4 LES CHEMINS NON
+   EXERCÉS, AUCUN excepté.
+6. LA FENÊTRE : AUCUNE ne vécut — L'ATTENDU (la sortie de l'instrument est à sa
+   première instruction) ; le maître n'en nomma aucune : PAS DE FAIT NOUVEAU.
+7. LA PIÈCE K6F : SANS VERDICT SUR L'OBSERVABLE — LA C43 TENUE (un écart est un
+   écart, jamais habillé). Son observable (l'écriture à indice négatif) ne courut
+   jamais : le verdict dit LE POSTE, jamais la pièce. À ce poste, le processus de
+   la pièce meurt AVANT sa première instruction — la main qui le tue est ANTÉRIEURE
+   AU CODE : le chargeur (le loader), ou une main externe opérant avant l'entrée.
+8. LA QUESTION QUI DEMEURE (au preneur futur, si le maître commande la relance) :
+   QUELLE main tue avant l'entrée ? Les candidats énumérables, jamais habillés en
+   verdict : les TLS callbacks de l'image, les DllMain des imports statiques, une
+   main externe au processus (un antivirus, un sentinel du poste). Un nouvel
+   instrument seul la nommerait — À LA COMMANDE DU MAÎTRE ; le chantier DEMEURE
+   CLOS, le codicille nomme sans lier.
+
+LA PRÉSENTE CONSIGNATION : atelier-terrainp4-0clic-v104/terrain-poste-v104/ ; la
+fiche CH-10 appendée (le codicille — elle demeure CLOS) ; la relais preneur close
+(la question de l'entrée répondue) ; le journal d'annexe S02 appendé ; le tableau
+battu (la ligne S02 + la cellule CH-10).

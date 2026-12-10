@@ -1,9 +1,0 @@
-LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.40.0 (l'édition de la requalification : le prompt P1 de la vague 35 la suite + les verdicts neufs, 6 décembre 2026)
-(chaque empreinte RECALCULÉE du fichier même — le manuscrit PORTÉ À v0.40.0 EN DEUX FICHIERS [le noyau + sa pièce compagne, la section 3.8 REQUALIFIÉE, la note D.12], LA SPÉCIFICATION v0.15.20 [la section de la requalification, l'annexe B à D278], le Livre v1.19 (la référence de spécification portée à v0.15.20), la preuves et la présentation RÉGÉNÉRÉES : elles portent L'ÉCART INTÉGRAL DEPUIS v0.39.0 — la vague 35 la suite)
-
-495d1fa7dac95d7400236f8dbf3db0256f708f9e77443d39a6dddfbee4bb5e95  TRIADE_manuscrit_noyau_v0.40.0.pdf
-be26fb7544d2b2b6fbd84c37bcb16f7b2c36429bebd4a78fdeb4dc2b2dfeeddc  TRIADE_annexes_v0.40.0.pdf
-1ac0f9e98c527be34c11cc52389b521edbe5287644d09b80d03212b43f7aa322  Protocole_TRIADE_v0.15.20_Specification.pdf
-14e6a5f88d5eff39dae0a0b327869d5199edf1e9a81ebeab1aab63dc6c316563  Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf
-e2a04584cd6a1e9334bb4546a659901f4de2f6d9bdefd22fe8eeadd1277d7a1a  TRIADE_preuves_et_calculs_v0.40.0.pdf
-ad76a1c77eed59853f7414cbe1f2423844d93256e58d2a50cfa856b13b6e358a  TRIADE_presentation_v0400.pdf

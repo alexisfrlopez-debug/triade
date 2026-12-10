@@ -1,1 +1,0 @@
-$ gcc -O2 -std=c11 -Wall -Wextra -c /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/source/loupe-13.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/source/piece.o -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-13-recherche/shim

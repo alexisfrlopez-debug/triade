@@ -1,8 +1,0 @@
-V1 (doré) : ROUGE : Échec sur la ligne dorée
-V1 (incomplet) : ROUGE : Échec sur la ligne incomplète
-V2 : ROUGE : Différence détectée à l'itération 0
-V3 (rejet) : VERT
-V4 (falsification) : ROUGE : La falsification (décalage de format) n'a pas été générée ou détectée
-TOUS-LES-VECTEURS-VERTS
-
-[code retour : 0]

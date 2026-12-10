@@ -1,8 +1,0 @@
-LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.37.0 (l'édition de la vague 32/33 : la baseline trois-bras, le métal nu, la clôture cout, l'oracle falsifié, les murs formels, 4 décembre 2026)
-(chaque empreinte RECALCULÉE du fichier même — le manuscrit PORTÉ À v0.37.0 (la pièce originale du bac de livraison, 36 pages — le décalage nommé depuis v0.33.0 clos), la spécification et le Livre reconduits byte-byte, la preuves et la présentation régénérées : elles portent L'ÉCART INTÉGRAL DEPUIS v0.36.0 — la vague 32/33)
-
-0855feba54e8741436c0d985440c84961a98670428dbcca9a4768d9189188d84  TRIADE_manuscrit_v0.37.0.pdf
-49eb38dcde1b7b143fc171c9d2b11c28fe9a2230429091caca093017aed17707  Protocole_TRIADE_v0.15.18_Specification.pdf
-396574e435797aedbb6f0cfadc5d3d4f33c0883dcaba2ea2554829154a8a5ccd  Livre_du_Coffre_TRIADE_CF1-CF3_v1.17.pdf
-91e16a6e9f7a15ca09f8a594e6e381f7c04464d78b699fbcda36c98ffb227e7a  TRIADE_preuves_et_calculs_v0.37.0.pdf
-11415f5c2a27f052b957a2a56b69facf82be3134a068b43e073fe9a42c7c5bae  TRIADE_presentation_v0370.pdf

@@ -1,3 +1,0 @@
-=== RUN paire-45 DEBUT 2026-12-06T15:47:00Z duree_s=600.63 exit=TIMEOUT budget_s=600 ulimit_v_kio=23040092 ===
-
---- TIMEOUT ---

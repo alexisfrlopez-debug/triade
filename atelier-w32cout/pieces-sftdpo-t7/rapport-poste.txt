@@ -1,3 +1,0 @@
-TRIADE — LE RAPPORT DU POSTE — la campagne cout W32 (prompt D, jambe e) — famille sftdpo
-le bord : GPU Tesla T4 (14.6 Gio) · RAM 12.7 Gio · disque 97.9 Gio
-le GGUF épinglé : bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/Qwen2.5-Coder-7B-Instruct-Q6_K.gguf + LA PIÈCE LORA adapter-rlvr-v2-lora.gguf (sha256 659a673e604d1623…)

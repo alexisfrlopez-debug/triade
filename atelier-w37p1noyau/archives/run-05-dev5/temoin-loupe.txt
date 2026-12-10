@@ -1,9 +1,0 @@
-=== LE TERRAIN M10-(e) : LE RUN DE LOUPE (loupe.exe 0.1.0-dev.5) ===
-[env] Windows 11 · Python 64 bits · AMD64
-[T0] LE TÉMOIN — l'artefact relu avant tout geste
-[T0] loupe.exe : 127488 o, sha256 6f830f9c738265df… — L'EMPREINTE ASSERTÉE (la carte génération 13 prouve CES octets)
-[T0] l'image cartographiée DONT_RESOLVE @ 0x7ff646600000 — le scénario est LE CHARGEUR, aucun point d'entrée exécuté
-[T0] les adresses scellées CONSTATÉES : la minilibc M1 @0x1100/0x1180/0x13C0 · la boucle démo @0x15C0 · la famille sha M9 @0xC000+ (H0[0] 0x6A09E667 posé par le scellé) · LA TABLE K[64] @0x2F00 (FIPS) · le qword version 0x00010004 · le CADRE né LE MIROIR DU CADRE_VIERGE (la poignée INVALIDE @+528, le .data entier relu — l'Entrée 206) · LE BASERELOC minimal déclaré dirs[5] (0x2E90, 12 o — la leçon de l'Entrée 204)
-[T0] l'IAT RÉSOLUE par le scénario-chargeur : 37 feuilles posées aux slots du plan (kernel32 10 · user32 18 · gdi32 6 · la double entrée démo 3 — VirtualProtect le temps de la pose)
-[T1] LA SESSION — loupe-01 à son adresse scellée 0x4080
-ÉCHEC NOMMÉ [SESSION] : loupe-01 a rendu 0xfffffff9 (le fichier pourtant relu à l'instant)

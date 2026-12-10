@@ -1,2 +1,0 @@
-# EMPREINTES-PLANS-VAGUE33 — la table des plans gelés (la vague 33, les quatre prompts d'instructions3.txt) — sha256 AVANT toute donnée, le commit d'abord
-30441dd2  PLAN-W33EDITION.md (les 8 premiers hex de la empreinte consignée — la empreinte intégrale vécut au bac de la session de l'Entrée 518 et au commit perdu a5a0f8b ; la présente consigne la valeur nommée au worklog)

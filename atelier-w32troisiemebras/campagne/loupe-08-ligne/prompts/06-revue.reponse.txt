@@ -1,5 +1,0 @@
-I1 : AUCUNE entrée IAT, AUCUN site syscall, AUCUN état détenu (les arguments seuls) — tenu, la fonction est pure.
-I2 : AUCUN débordement : la composition écrit EXACTEMENT les 77 o de P3 — tenu, `pos` atteint 77 et s'arrête.
-I3 : la source est LUE SEULE (jamais modifiée) — tenu, le pointeur `source` est en lecture seule.
-I4 : les chiffres hexa : la table « 0123456789ABCDEF » du plan — tenu, la table `HEXA` est correcte.
-REvue : CONFORME

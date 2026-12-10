@@ -948,3 +948,22 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   miroir coffre attend le retour du plugin Drive — le précédent reconduit) ; la
   garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
 
+- **[16:15→16:30]** LE CODICILLE VÉCU — LE RETOUR v104 DU MAÎTRE LU (la console
+  servie au chat, l'option C43 « copie au chat » exercée ; le journal vécut à son
+  poste, ligne à ligne — le /test non déposité, son choix) : l'étalon refermé À SA
+  MAIN au code 0 (l'attendu — l'instrument vert) ; les DEUX essais loupe-entree.exe
+  CODE 0 — **LA MORT AVANT L'ENTRÉE** (le fait prénommé par la table : les onze
+  octets ne coururent jamais, le 1472 ne vécut pas — LA MAIN DU CHARGEUR, PAS LA
+  PIÈCE) ; LE PARADOXE DE LA CLÔTURE CLOS (la v103 prouva la boucle jamais entrée,
+  la v104 prouve l'entrée jamais courue : la sortie 0 ne vint jamais du flux —
+  TOUT le code de la pièce non exercé au poste, le nom du chantier vécut jusqu'à
+  son extrême) ; AUCUNE fenêtre ne vécut (l'attendu, pas de fait nouveau) ; LA
+  PIÈCE K6F SANS VERDICT SUR L'OBSERVABLE — LA C43 TENUE (le verdict dit le
+  poste, jamais la pièce ; la main qui tue est antérieure au code) ; LE RETOUR
+  CONSIGNED à terrain-poste-v104/ (RETOUR-CONSTAT-V104.txt, sha256 ec25f05b… —
+  la console telle que servie + la lecture) ; LA FICHE appendée (le codicille,
+  CLOS demeure) ; LA RELAIS PRENEUR close (l'addendum : la question de l'entrée
+  répondue, la question du preneur devient QUELLE main tue avant l'entrée) ; LA
+  CONSIGNE v104 TRAITÉ LE rempli ; le tableau battu (la ligne S02 + la cellule
+  CH-10) ; le bord dépôt au geste même (le miroir coffre au drive_sync du maître) ;
+  la garde secrets à la main : la ligne appendée ne porte AUCUN jeton.

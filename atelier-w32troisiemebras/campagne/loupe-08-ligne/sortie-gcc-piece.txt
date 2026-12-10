@@ -1,8 +1,0 @@
-$ gcc -O2 -std=c11 -Wall -Wextra -c /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/source/loupe-08.c -o /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/source/piece.o -I /home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/shim
-/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/source/loupe-08.c: In function ‘composer_ligne’:
-/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/source/loupe-08.c:37:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
-   37 |         if (i < longueur) {
-      |               ^
-/home/z/my-project/work/triade-repo/atelier-w32troisiemebras/campagne/loupe-08-ligne/source/loupe-08.c:52:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
-   52 |         if (i < longueur) {
-      |               ^

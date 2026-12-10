@@ -1,5 +1,0 @@
-REÇU D'ARCHIVAGE — instructions2.txt (la vague de l'audit du 01/12)
-Origine : le /instructions du coffre du maître (1 pièce, 24 725 o, mod 2026-12-01T00:12:06Z, id Drive 18RJJhglBGN9zxHiniJ8sQIEyHRsrV0Km).
-Présent archivage : copie byte-byte au dépôt (ARCHIVE/instructions_vague31_20261201/), l'original porté à l'ARCHIVE du coffre, le /instructions laissé vide (la convention des vagues précédentes).
-Contenu : l'analyse TRIADE v0.35.0 — vague 30 close aux six axes (5 documents) : le résumé, les points forts, l'audit numérique indépendant (les sept résidus), la pertinence, la rigueur, la neutralité, la transparence, le novateur vs déjà fait, les suggestions (les priorités 1-5) et les sept prompts.
-Consommation : l'Entrée 487 du worklog (les corrections aux sources, le linter étendu, la porte verte, l'édition v0.36.0 générée).

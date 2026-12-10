@@ -1,3 +1,0 @@
-total_cas : 6156
-empreinte : c82fa518152c9e59
-graine    : 20261201 · volume : reduit

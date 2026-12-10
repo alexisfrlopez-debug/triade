@@ -1,5 +1,0 @@
-gcc (Debian 14.2.0-19) 14.2.0
-Python 3.12.16
-  "model": "glm-4-plus",
-x86_64
-LA REPRISE (le prompt C de la vague 33) courue le 04/12/2026 : LA MÊME EMPRISE vérifiée (gcc 14.2.0-19 · Python 3.12.16 · x86_64 · glm-4-plus au CLI z-ai) — le bac de record recyclé, la rig L6 intacte

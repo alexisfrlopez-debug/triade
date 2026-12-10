@@ -1,9 +1,0 @@
-LE MANIFESTE DES EMPREINTES — le pack TRIADE v0.39.0 (l'édition de la frontière : la voie 3 + le prompt 1 de la vague 35, 6 décembre 2026)
-(chaque empreinte RECALCULÉE du fichier même — le manuscrit PORTÉ À v0.39.0 EN DEUX FICHIERS [le noyau + sa pièce compagne, la section 3.8 NOUVELLE, la partition D.11], LA SPÉCIFICATION v0.15.19 [l'annexe B à D276, l'ordre réparé], le Livre RECONDUIT de la vague 35, la preuves et la présentation RÉGÉNÉRÉES : elles portent L'ÉCART INTÉGRAL DEPUIS v0.38.0 — la vague 35)
-
-d5454f2b327f8f819f8b4c0191f611c25178f8bdac6ea0351f4fb696b12b502e  TRIADE_manuscrit_noyau_v0.39.0.pdf
-bd6e4ac75d2cc2fd28cd95c7f21f71fbc494a5b74bbea22cd0c364e62eba5e1c  TRIADE_annexes_v0.39.0.pdf
-293f96338cdd120ed1026e3b9a08de1610e7da891ba23a759ad843c7540feb74  Protocole_TRIADE_v0.15.19_Specification.pdf
-feec87367c75270d2fd42f46879f7c526063d74ae10b86afe03d07dfa99ed281  Livre_du_Coffre_TRIADE_CF1-CF3_v1.18.pdf
-c339e86d100067460518fd9a23d78b59b8ab8e4e0569137145d6e2fbbb63b61d  TRIADE_preuves_et_calculs_v0.39.0.pdf
-c382365437166b80c11e15c5934fc91ef99590ac806dc957000a7519d999cd0b  TRIADE_presentation_v0390.pdf
