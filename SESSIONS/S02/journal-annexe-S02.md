@@ -967,3 +967,17 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   CONSIGNE v104 TRAITÉ LE rempli ; le tableau battu (la ligne S02 + la cellule
   CH-10) ; le bord dépôt au geste même (le miroir coffre au drive_sync du maître) ;
   la garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
+
+- **[15:20→15:30, S02 — l'écart de poussée nommé]** LE CLONE SANS CHECKOUT VIDA
+  L'INDEX : le commit nu commita les six pièces du retour ET L'EFFACEMENT DU
+  DÉPÔT ENTIER (le sommet 19d162d : SIX FICHIERS, ~quatre minutes de vie au
+  distant) ; LA CURE AU GESTE MÊME (read-tree de l'arbre sain 38d3e68 + le
+  report des six blobs — commit 398e8bc : l'arbre entier restauré, recoupé [le
+  diff 38d3e68→sommet ne porte QUE les six pièces du retour ; ls-tree 12 557
+  fichiers]) ; LA LEÇON GARDÉE (la friction devient garde, protocole § 4 v1.1) :
+  JAMAIS un commit nu depuis --no-checkout — commit --only <les chemins du
+  geste> OU read-tree du sommet sain avant tout add ; ET LA VÉRIFICATION AU
+  GESTE MÊME : git show --stat AVANT la poussée — un diff de dizaines de
+  milliers d'effacements est ROUGE, la poussée s'arrête là. L'incident vécut au
+  grand jour (le commit de réparation le nomme en tête) — la réparation au
+  geste même, jamais en silence.
