@@ -459,3 +459,35 @@
   commande, CH-01/02/06 SES gestes, CH-10 SON verdict de terrain) — la matière
   préparée rend l'édition suivante immédiate à sa commande ; l'heure vraie
   Paris (10:31 — l'écart d'horloge d'antan tenu : le bac vit UTC).
+
+- **[10:31→11:05 10/12/2026]** LE GESTE CH-13 LIVRÉ (la cure de la porte des valeurs —
+  les deux résidus de l'Entrée 582) : LE REJEU DE LA FAUTE à neuf (la porte d'antan
+  exit 0, « authentifiées : 17 » sur 18 imprimé contre « + 15.848 ← — », le [VERT] ZÉRO
+  FABRICATION inconditionnel — la faute DÉMONTRÉE, jamais contée ; la lecture au code :
+  `refus` rempli des seules PERDUE, le sys.exit(0) tombait inconditionnel) ; LA CURE
+  `porte_valeurs_v0401_v2.py` : (1) LE REFUS VALEUR-FABRIQUÉE IMPLÉMENTÉ (toute
+  fabrication → refus → exit 2 — le VERT ne tombe plus jamais sur une fabrication) ;
+  (2) « 15.848 » CLASSÉE à MÉTA_DÉRIVÉES (le compte de lignes du worklog au manuscrit —
+  l'instantané daté D.11, le worklog avança de 15 826 à 15 848 entre les éditions) ;
+  (3) LA NOTE DE PASSAGE PORTÉE — la porte REJOUE la méthode d'antan à chaque passage ;
+  LES ÉPREUVES `epreuve_cure_porte.py` 3/3 (la v2 saine VERT honnête [17 nouvelles :
+  16 authentifiées + 1 éditoriale, les comptes SÉPARÉS — jamais le compte ambigu d'antan
+  qui mêlait l'éditoriale] ; MUTATION A [la classification de 15.848 ôtée sur copie de
+  labo] → ROUGE exit 2 — LA FAUTE D'ANTAN ATTRAPÉE, le scénario publié d'antan désormais
+  refusé ; MUTATION B [l'authentification du κ ôtée] → ROUGE exit 2 — le rejeton du
+  premier constat de l'épreuve : les copies de labo durent vivre au MÊME niveau que la
+  v2 [parents[1] résout au REPO] — la friction vécue au premier tour, corrigée au
+  périmètre de l'épreuve) ; LA RECOMPOSITION DE LA NOTE prouvée au rejeu : le « 538 »
+  du rapport v0.40.0 = LA MÉTHODE D'ANTAN (noyau ∪ annexes, quatre genres n/f/c/r, le
+  nettoyage d'antan — porte_frontiere_v400 lue à la pièce) REPRODUIT exactement ; 464
+  (la méthode neuve sur le même corpus — la tokenisation unifiée + les exclusions) ;
+  639 (la méthode neuve aux six pièces) REPRODUIT (+175 aux quatre pièces
+  supplémentaires) — les TROIS effets nommés : la tokenisation, les exclusions, le
+  corpus ; LE RAPPORT `RAPPORT-CURE-PORTE-v0401.txt` rédigé par `rapport_cure_porte.py`
+  (la loi 4 : tout recomposé des sorties brutes — l'antan, la v2 et les épreuves
+  REJOUÉES à la rédaction même) ; LA CONSIGNE C-20261210-cure-porte à AU-MAITRE/ (la
+  matière de l'édition suivante prête : la déclaration N=2 + le κ + la porte curée
+  comme patron + le resource_type honnête — le minting à SA COMMANDE) ; la garde
+  secrets 0 détection sur les 4 pièces. LA PERMANENTE tenue : la faute vécue devient
+  garde — le refus vit au patron même, la faute d'antan ne revit plus (l'épreuve
+  l'attrape à chaque rejeu).
