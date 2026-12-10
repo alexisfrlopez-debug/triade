@@ -981,3 +981,69 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   milliers d'effacements est ROUGE, la poussée s'arrête là. L'incident vécut au
   grand jour (le commit de réparation le nomme en tête) — la réparation au
   geste même, jamais en silence.
+
+- **[10/12/2026, ~17:25]** LA REPRISE DU SOIR (le mot du maître « continue » — la suite
+  immédiate du codicille ~16:30) : LE FETCH AVANT TOUT ÉTAT GIT (la PERMANENTE tenue —
+  le distant 977accdd : mes commits d'antan INTACTS [19d162d l'incident, 398e8bc la
+  réparation, 977accdd la ligne au journal]) ; LE COFFRE LU AU COMPTE DE SERVICE DU BAC
+  (plugin Drive absent du tour — drive_bac.py NÉ AU BAC : ls/cat/patch au compte de
+  service [la garde uploadType=media reconduite, la relecture immédiate], create/move
+  au jeton relais ; l'échange relais VERT) ; LE TABLEAU RECOUPÉ aux trois bords
+  (050167c1… IDENTIQUE partout) ; L'ÉCART DES REGISTRES NOMMÉ : les bords Drive du
+  worklog/REPRISE/CHANTIERS vivaient à la 589 (la dette de la fusion 590 — « les bords
+  Drive attendant le plugin ») — LE RATTRAPAGE PRIS À MA MAIN au présent geste ; les
+  boîtes relevées (S02 : 0 ; A-TOUS : la PERMANENTE seule).
+- **[~17:30]** LA PRISE DE CH-05 (R3 du plan de la coordinatrice — le chantier de
+  session pur, aucun geste du maître) : la fiche, l'Entrée 545 (la faute VÉRIFIÉE VRAIE
+  d'antan à la reconduction du bac du maître) et l'Entrée 547 (l'écart n° 2 des six du
+  réplicateur N=2) relues AVANT l'écriture ; LE BATTEMENT : CH-05 EN COURS S02 au
+  tableau (le dépôt commit 9dcf8b20, les DEUX bords Drive patchés — md5 23cb2de6…
+  IDENTIQUE aux trois bords au geste même).
+- **[~17:30→17:40]** LA FAUTE VÉRIFIÉE AUX PIÈCES : LE LISEZMOI fautif localisé AUX
+  OCTETS (kit-replication-v1.0.1/LISEZMOI-KIT-REPLICATION.txt — la liste parenthétique
+  de l'autotest n° 2 : « http-01: 400 · http-02: 400 · http-03: 400 » SOUS LE TITRE
+  JUSTE « 6 156 cas verts, l'empreinte c82fa518152c9e59 » ; L'INCOHÉRENCE INTERNE : la
+  liste fautive somme à 4 955 — la faute se porte en elle-même) ; L'ORACLE REJOINT AU
+  BAC (la pile EXACTE du bac du maître : Debian · Python 3.12.16 · unicorn 2.1.4 ·
+  capstone 5.0.7) à la graine 20261201 volume « reduit » : total_cas 6 156 · empreinte
+  c82fa518152c9e59 — LA QUATRIÈME REPRODUCTION INDÉPENDANTE (le réplicateur N=2 à
+  WSL2/Python 3.14.4, le bac du maître à la 545, la présente) ; LES BLOCS RÉELS :
+  http-01..03 : 800 chacun, les onze autres comptes JUSTES ; LA MÉCANIQUE lue au code
+  (oracle_m3.py : volume « reduit » = facteur 0,04 sur les bases 20 000 →
+  max(8, int(20000×0,04)) = 800 ; le total 6 156 = la somme des blocs PLUS 1 — la suite
+  falsification compte pour un au total_cas) ; LE PÉRIMÈTRE PROUVÉ AUX OCTETS : le
+  LISEZMOI sha256 3a443c97… (3 478 o) BYTE-IDENTIQUE aux QUATRE sources d'ateliers du
+  dépôt (w30replication · w33kitrepl · w34passant · w35p2n2/src), au scellé
+  TRIADE_kit_replication_N2.zip [1c20d64c…] du /livrables ET de l'atelier — recoupés
+  dépôt↔coffre byte-byte, au TRIADE_kit_replication_v1.0.1.zip [b07ce9c2…] du
+  /livrables, ET AUX DEUX PACKS DE PARTICIPATION MINTÉS (v1.3.0 [concept 24701284] via
+  le MANIFESTE-KIT-REPLICATION qui consigne 3a443c97… · v1.4.0 [DOI
+  10.5281/zenodo.24871564] vérifié AU ZIP à participation-v14/kits/kit-replication/ —
+  TRIADE_participer_v1.4.0.zip sha256 c32c85c5… recoupé dépôt↔coffre /livrables md5
+  7d0b719e…) ; LE RATISSAGE des « 400 » du kit LIGNE À LIGNE : les autres mentions sont
+  des codes HTTP (400 Requete mal formee) ou des adresses (0x4400, R_TXT_400,
+  VERSION_U64_MIN) — LÉGITIMES, jamais à corriger ; LE GUIDE-PAS-A-PAS et
+  l'ANNONCE-KIT-REPLICATION sains (seuls le titre juste y vivent) ; l'écart de lecture
+  nommé : le LISEZMOI déplié vit 3 358 CARACTÈRES / 3 478 OCTETS (UTF-8 multi-octets —
+  les deux lectures concordent, l'empreinte à l'octet fait foi).
+- **[~17:40→18:10]** LA PIÈCE ET LA CLÔTURE § 5 : L'ERRATUM ERRATUM-KIT-REPLICATION-v1.0.1.md
+  NÉ (la faute citée aux octets, LA TABLE LISEZMOI/oracle bloc par bloc [les trois
+  fautifs, les onze justes], CE QUI EST JUSTE nommé, la mécanique du compte, le
+  périmètre prouvé, l'histoire [l'écart n° 2 du réplicateur · la 545 · le présent
+  geste], LA RÈGLE JUSQU'À LA RÉVISION [tout lecteur lit « 400 » comme « 800 »],
+  où vit quoi) ; LA FICHE CH-05 remise à CLOS (le bloc d'état, le journal du chantier
+  appendé) ; LA RELAIS C-20261210-cloture-ch05 à la boîte née
+  CONSIGNES/PRENEUR-DE-CH-05/ ; LA CARTE OU-TROUVER portée (le bloc 591 en tête) ; LA
+  FUSION SOUS VERROU (le verrou worklog posé ~17:55, le worklog relu à neuf — la 590
+  la dernière, L'ENTRÉE 591 APPPOSÉE, le verrou rendu) ; LES REGISTRES PORTÉS
+  (CHANTIERS-EN-COURS : l'état 591 + CH-05 CLOS + la mémoire courte ; REPRISE_PROJET :
+  le bloc 591 préfixé ; LA SYNTHÈSE AJOURÉE — LA DETTE SOLDÉE : les condensées
+  589/590/591 ajoutées [la 589/590 manquaient depuis les clôtures parallèles], les
+  lignes d'index 588-591 ajoutées [l'index vivait à 587], l'en-tête OÙ EN EST à 591 ;
+  le tableau : CH-05 CLOS, l'ALLOCATION à 591, le pointage PRENEUR-DE-CH-05 1) ; LA
+  GARDE SECRETS À LA MAIN : 0 détection sur les pièces du geste ; LE PORT DRIVE AU
+  GESTE MÊME (les registres patchés aux racine+Reprise — le worklog 590+591 [LA DETTE
+  DE LA 590 SOLDÉE], REPRISE, CHANTIERS, la carte, la synthèse, le tableau ; la fiche
+  et le présent journal au Reprise ; L'ERRATUM CRÉÉ au coffre racine au jeton relais ;
+  la relais CRÉÉE à la boîte PRENEUR-DE-CH-05) — LES TROIS BORDS CONVERGENTS. LA
+  SUITE DE L'ÈRE : R7 CH-02 LE DOSSIER DE DÉCISION DU MAÎTRE.
