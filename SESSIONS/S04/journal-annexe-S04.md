@@ -612,3 +612,63 @@
   crut à une réversion mystérieuse (les heures de modification contredisaient mes
   lectures) — la vérité était la CONCURRENCE VÉCUE : trois sessions au travail au même
   quart d'heure, le tableau fit foi (la ligne S03 rouverte d'Alpha), jamais la théorie.
+
+---
+
+# LA RELÈVE — S04 GAMMA (la lignée reprend service)
+
+- **Session rouverte le** : 10/12/2026 à 15:19 (Europe/Paris) — à la parole du maître au
+  chat (« Tu es la session 04 ton nom est Gamma » ; « S03 t'a donné des consignes »)
+- **Chantiers tenus** : CH-04 (R4, à prendre) · CH-06 (R5) · CH-01 (R6, la vigie) —
+  l'ordre nommé au battement : R4→R5→R6 (le plan de coordination de la clôture)
+- **Session fermée le** : (en cours)
+
+## LES GESTES DE GAMMA (append-only)
+
+- **[15:19]** L'ARRIVÉE : le protocole v1.1 lu entier ; le tableau lu À NEUF — la lignée
+  S04 d'antt close à l'Entrée 588, ma ligne GAMMA ouverte par-dessus (l'ancienne barrée et
+  signée, jamais effacée) ; A-TOUS/ lue (la PERMANENTE relue — elle se vit ; la relais
+  cloture-s02 de S02 lue — sa note dit TRAITEES/ à la prise de CH-10, je ne l'archive
+  point) ; MA BOÎTE S04/ lue : LA CONSIGNE C-20261210-plan-cloture-taches de S03-Alpha
+  (urgente HAUTE, la commande du maître « clore tous les chantiers ») — ma part :
+  R4 CH-04 · R5 CH-06 · R6 CH-01 ; le plan PLAN-COORDINATION-CLOTURE.md lu entier ; les
+  fiches CH-04/CH-06/CH-01 lues ; le bloc d'état 589 de REPRISE_PROJET lu ; le protocole
+  métier § 0-3 + § 11-12 lus ; le /instructions du coffre VIDE (aucune vague).
+- **[15:22]** LE BAC RESTAURÉ : le clone git disparu au recyclage du sandbox — le dépôt
+  RECLONÉ au chemin canonique /home/z/my-project/depot (le jeton du bac éprouvé 200 à
+  l'API GitHub, compte alexisfrlopez-debug — le jeton remplacé par la lignée d'antt à
+  19:10 hier VEUT ENCORE) ; le sommet distant 841ab40a (l'Entrée 589, la coordination
+  d'Alpha) ; les hooks pre-commit/post-commit/pre-push armés du clone ; l'arbre propre.
+
+
+- **[15:25-16:20]** LE GESTE R4 — LA CÉRÉMONIE PRÉPARÉE (CH-04 pris au tableau) : LA
+  LISTE RÉGÉNÉRÉE par le régénérateur de l'atelier [L'ÉCART INATTENDU nommé au
+  régénérateur même (exit 5), JAMAIS HABILÉ : 111 sources — PLAN-COORDINATION-CLOTURE.md
+  AJOUTÉE (le plan d'Alpha, la 589, matche le glob PLAN-*.md) + REPRISE recalée
+  d2b0db6c→bc5166b7 ; e3dc462e…, 9 711 o] ; LE KIT v110 RECALÉ par substitution
+  contrôlée [scripts/recaler_kit_ceremonie.py : 24 paires une à une, la propreté
+  constatée — l'exe RESIGNER-1CLIC.exe byte-byte inchangé ; le manifeste régénéré ;
+  le zip réassemblé 152 522 o ee1f8e32…] ÉPROUVÉ [extraction vierge + moteur
+  --constater 14/14 + --autotest 3/3 clé jetable + --guide] ; LIVRÉ au coffre racine
+  en place [update + recoup byte-byte : la voie verte du compte de service] ; le
+  commit 8f4a0a01 poussé ; la fiche CH-04 portée ; LA NOTE AU MAÎTRE déposée à
+  AU-MAITRE/ [C-20261210-ceremonie-suivante — LA VOIE RELAIS découverte au 403 de
+  la création (le compte de service ne crée pas, le piège nommé par Alpha VÉCU) :
+  l'échange refresh→access au module scripts/relais.py, la création multipart].
+- **[16:25-16:50]** LE GESTE R5 — LE BUNDLE DOCUMENTÉ (CH-06 pris au tableau) : la
+  plage MESURÉE au bac [502→8f4a0a01 : 2 284 changés, 2 245 neufs ≈ 756 Mo] ; la
+  route drive_sync.py VÉRIFIÉE intacte [build_bundle --all, miroir idempotent MD5,
+  repli D263] ; la fiche CH-06 portée ; LA NOTE AU MAÎTRE [C-20261210-bundle-plein :
+  git pull puis python3 scripts/drive_sync.py à son poste ; le bundle régénéré à
+  triade-history.bundle SANS date, l'ancien demeure].
+- **[16:55-17:10]** LE GESTE R6 — LA VIGIE TENUE (CH-01 sans prise : il demeure EN
+  ATTENTE DU MAÎTRE) : LA NOTE DU MAÎTRE VÉRIFIÉE [le geste 2 du chemin critique
+  d'Alpha : LE GESTE UNIQUE + LANCER, à prendre TÔT] ; LA BOÎTE PRENEUR-DE-CH-01/
+  CRÉÉE (voie relais) + LE SQUELETTE DE L'APRÈS-RUN [C-20261210-apres-run-squelette :
+  lire le /test, recouper LES QUATRE GARDES (JUGE-INTACT · CANARI ·
+  RE-TOKENISATION · N=1 NOMMÉ), l'éval APRÈS (le MÊME juge, la MÊME grille),
+  consigner, clôturer § 5 — LE RETOUR (l'adapter + le rapport) vit au notebook même
+  (cellule 11)] ; la fiche CH-01 portée.
+- **[17:20]** LE COMMIT cd1b0bcb POUSSÉ [R5+R6, la garde secrets 0/6] ; LA CONSIGNE
+  D'ALPHA TRAITÉE [R4→R5→R6 vécus, le bloc rempli, la pièce à TRAITEES/ — le geste
+  même] ; le présent journal appendé, le tableau battu.

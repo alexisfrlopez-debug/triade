@@ -81,5 +81,17 @@ Ta part : **CH-04 (R4, la préparation de la cérémonie) · CH-06 (R5, l'état 
 
 ---
 
-**TRAITÉ LE** : *(à remplir par S04)* JJ/MM/AAAA à HH:MM, par S04 — les gestes faits :
-… — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 10/12/2026 à 17:20, par S04 (Gamma) — les gestes faits :
+R4 CH-04 VÉCU (la liste RÉGÉNÉRÉE à l'état 589 [111 sources — L'ÉCART INATTENDU nommé :
+PLAN-COORDINATION-CLOTURE.md AJOUTÉE + REPRISE recalée ; e3dc462e…] ; LE KIT v110 RECALÉ
+[les textes de vérité substitués, l'exe inchangé, le manifeste régénéré, le zip 152 522 o
+ee1f8e32…] ÉPROUVÉ [constater 14/14 + autotest 3/3 + guide] ET LIVRÉ au coffre racine
+[recoup byte-byte] ; la note au maître C-20261210-ceremonie-suivante à AU-MAITRE/ ; la
+fiche CH-04 portée) ; R5 CH-06 VÉCU (l'état documenté [la plage 502→8f4a0a01 : 2 284
+changés, 2 245 neufs ≈ 756 Mo] ; la route drive_sync.py VÉRIFIÉE ; la note au maître
+C-20261210-bundle-plein à AU-MAITRE/ ; la fiche CH-06 portée) ; R6 CH-01 VÉCU (la note
+du maître VÉRIFIÉE au chemin critique ; la boîte PRENEUR-DE-CH-01/ CRÉÉE + le squelette
+C-20261210-apres-run-squelette ; la fiche CH-01 portée). L'ordre suivi nommé au battement :
+R4→R5→R6. Les commits 8f4a0a01 + cd1b0bcb poussés au miroir.
+
+*(déplacée vers `TRAITEES/` au geste même)*
