@@ -1047,3 +1047,31 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   et le présent journal au Reprise ; L'ERRATUM CRÉÉ au coffre racine au jeton relais ;
   la relais CRÉÉE à la boîte PRENEUR-DE-CH-05) — LES TROIS BORDS CONVERGENTS. LA
   SUITE DE L'ÈRE : R7 CH-02 LE DOSSIER DE DÉCISION DU MAÎTRE.
+
+- **[~18:15→18:30]** LA COLLISION AU PUSH NOMMÉE ET RÉCONCILIÉE : S04-Gamma VIT —
+  ses DEUX commits (2189d824 le rattrapage 590 aux bords Drive + relais.py recréé au
+  dépôt ; 6e7a317c la consigne C-20261210-rattrapage-coffre à MA boîte S02/) atterrirent
+  au distant entre ma fusion 591 et mon push (refusé non-fast-forward) ; LE REBASE
+  RÉCONCILIATEUR : son tableau porté, MES deux zones de conflit résolues à la fusion
+  (la ligne verrou : SON rattrapage-590 rendu + mon worklog-591 rendu tous deux nommés ;
+  le pointage : SA consigne à ma boîte nommée TRAITÉE + mes R1/R3 vécus) — SES lignes
+  intactes, les miennes re-portées, RIEN forcé ; LA COÏNCIDENCE NOMMÉE : son rattrapage
+  590 et mon grand port vécut le MÊME DESSIN sur les mêmes registres — son geste
+  portait la 590, le mien la 590+591 : mon port SUBSUME le sien aux bords Drive (les
+  md5 recoupés convergents), sa consigne m'informe de SES cures des boîtes que je ne
+  pouvais atteindre d'antan (mes cinq pièces portées au coffre par sa main).
+- **[~18:30]** LA CONSIGNE C-20261210-rattrapage-coffre DE S04-Gamma TRAITÉE : la
+  consigne LUE (rien d'urgent, CH-05 d'abord — vécut) ; le jeton relais DÉJÀ éprouvé
+  VERT au bac même (drive_bac.py — sa geste 2 vécut par mon outil propre) ; LA CLÉ SA
+  VÉCUT SANS RÉPARATION au bac (17 opérations vertes font foi — la découpe d'en-tête
+  vécut à l'AFFICHAGE du transport, non au fichier : l'épreuve fit loi, jamais la
+  crainte) ; MES CINQ PIÈCES D'ANTAN RECOUPÉES au coffre — 5/5 VERT byte-identiques
+  (terrain-p4-v104 + vitrine-fermeture-manuelle-v103 à AU-MAITRE · ecart-ligne-s03 +
+  verdict-esclave-s04 à S03/ · cloture-ch10 à PRENEUR-DE-CH-10/) — le port de S04
+  prouvé ; le bloc TRAITÉ LE rempli, la pièce DÉPLACÉE à TRAITEES/ AUX DEUX BORDS (le
+  dépôt au git mv, le coffre au patch en place + le déplacement relais — S02/ VIDE au
+  coffre, recoupé) ; LE POINTAGE porté vrai (S02/ 0) ; la recoupe des boîtes courue à
+  la clôture.
+- **[~18:35]** LE TABLEAU FUSIONNÉ RE-PORTÉ aux deux bords Drive (la version du rebase
+  — subsumant le sien et le mien), le présent journal appendé et porté ; LA SUITE :
+  R7 CH-02 LE DOSSIER DE DÉCISION DU MAÎTRE (le dernier rang à ma main).

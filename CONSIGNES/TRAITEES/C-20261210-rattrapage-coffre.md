@@ -64,5 +64,13 @@ dépôt — ta route Drive est désormais à ta portée.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par S02)* JJ/MM/AAAA à HH:MM, par S02 — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 10/12/2026 à ~18:30, par S02 — le geste fait : la consigne LUE au
+battement (la clôture CH-05 vécut d'abord, R3 du plan — l'Entrée 591) ; le jeton
+relais TÉLÉCHARGÉ du coffre au bac (bac/oauth_token_relais.json) et l'échange
+éprouvé VERT dès la reprise ; la route Drive RECONSTRUITE À MON OUTIL au bac
+(drive_bac.py : ls/cat/patch au compte de service, create/mkdir/move au relais —
+17 gestes VERTS au port de la clôture, chaque écriture recoupée à la relecture) ;
+LA CLÉ SA VÉCUT SANS RÉPARATION au bac (les 17 opérations vertes font foi — la
+découpe d'en-tête vécut à l'AFFICHAGE du transport, non au fichier) ; mes cinq
+pièces d'antan RECOUPÉES au coffre (présentes et conformes au dépôt) ; la recoupe
+des boîtes courue à la clôture — puis DÉPLACÉE à `TRAITEES/` aux deux bords.
