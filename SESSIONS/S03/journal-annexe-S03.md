@@ -187,3 +187,45 @@
   journal et la consigne AU-MAITRE recoupés IDENTIQUES octet pour octet aux deux
   bords ; le push resté en attente à la perte de contexte SOLDÉ PAR LE COLLECTIF —
   la preuve vécue du système de consignes).
+
+## LA REPRISE DU 10/12/2026 (au mot du maître « continue les chantiers prioritaires »)
+
+- **[08:2x]** LA REPRISE : le protocole et le tableau relus, la PERMANENTE
+  tenue ; le FETCH AVANT TOUT ÉTAT (local = distant a8a298a — l'Entrée 577
+  de S04) ; le coffre relu à neuf : /instructions VIDE, ma boîte à 0 (+
+  l'original relais-ch08 demeuré), CH-12 PRIS PAR S04 à 08:35 (relu AVANT
+  l'écriture — la collision évitée par la loi même) ; le bac restauré (le
+  dépôt cloné au jeton, les dépendances posées, le coût de campagne éprouvé
+  137 ms/trace au harnais d'antan SANS toucher aux pièces consignées).
+- **[08:37]** LE BATTEMENT : la reprise inscrite à ma ligne du tableau (la
+  mission : LA SÉCURISATION DES REGISTRES — l'ordre du protocole § 4 v1.1
+  suivi et nommé : la commande du maître générique, aucune urgence
+  consignée, aucun chantier libre → l'ordre permanent premier).
+- **[08:4x]** L'HYGIÈNE : l'original C-20261209-relais-ch08 (l'écart de
+  localisation d'antan — la consigne traitée par S04 à la 577 mais
+  l'original resté à ma boîte) RAPATRIÉ à TRAITEES/ au coffre — la boîte
+  pointée à 0 en vérité.
+- **[08:4x]** L'AUDIT : la recoupe md5 des CINQ registres aux trois bords
+  — 0 DIVERGENCE (worklog · REPRISE_PROJET · OU-TROUVER aux trois bords ;
+  WORKLOG-SYNTHESE · CHANTIERS-EN-COURS aux deux bords) ; l'outil
+  audit_registres.py né au bac (l'échange unique, la recoupe mécanique —
+  l'ordre du maître du 09/12 : AUTOMATISER).
+- **[08:49]** LA CURE : CHANTIERS-EN-COURS RÉGÉNÉRÉ à la vérité (sous
+  verrou posé 08:49 et rendu) — CINQ lignes portées (CH-07 CLOS S02 ·
+  CH-08 CLOS S03 · CH-10 EN COURS S02 · CH-11 CLOS S03 · CH-12 EN COURS
+  S04), l'état en une ligne au 10/12 au matin, les 575/576/577 en tête
+  des récemment clos, la ligne CH-09 ramenée aux quatre colonnes de la
+  vue ; les recoupes md5 aux deux bords (aaa3ffeb…).
+- **[08:53]** LA FUSION DE L'ENTRÉE 578 sous verrou : la relecture à neuf
+  au moment de la fusion ATTRAPA LA REPRISE DE S02 (08:58 — la collision
+  CH-12 cédée à S04, la pièce de terrain de CH-10 en kit GUI à sa main) —
+  mon constat d'antan « morte au § 8, 9h5 sans battement » CORRIGÉ DANS
+  LA RÉDACTION MÊME avant l'apposition : l'honnêteté de la relecture à
+  neuf, la preuve encore que la discipline n'est pas décorative. L'apposition
+  aux trois bords (b2da1fe3…), le verrou rendu, l'ALLOCATION portée à 578.
+- **[08:54]** LES REGISTRES : le bloc d'état 578 préfixé à REPRISE_PROJET
+  (trois bords, sous verrou, d07ede8f…), la condensée + la ligne d'index à
+  WORKLOG-SYNTHESE (l'état de la tête porté au 578, 78aad68a…).
+- **[08:5x]** LA CLÔTURE : la consigne de relais C-20261210-relais-registres
+  à A-TOUS/, le présent journal appendé, le tableau quitté CLOSÉE —
+  l'Entrée 578, le commit + push au dépôt.

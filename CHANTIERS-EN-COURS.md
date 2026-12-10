@@ -1,6 +1,6 @@
 # LES CHANTIERS EN COURS — TRIADE (la vue de synthèse)
 
-*(le fichier de reprise rapide : les chantiers OUVERTS, leur statut, le prochain geste ; né à l'Entrée 551, REMANIÉ à l'Entrée 575 pour l'ère multi-sessions : le DÉTAIL vit désormais aux FICHES Reprise/CHANTIERS/CH-<nn>-*.md, la coordination au Reprise/TABLEAU-DE-BORD.md, la constitution au Reprise/PROTOCOLE-SESSIONS-Z.md ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque clôture de session, JAMAIS une source)*
+*(le fichier de reprise rapide : les chantiers OUVERTS, leur statut, le prochain geste ; né à l'Entrée 551, REMANIÉ à l'Entrée 575 pour l'ère multi-sessions, RÉGÉNÉRÉ à l'Entrée 578 (S03, la reprise du 10/12 — la dette des clôtures 576/577 soldée : la vue remise à la vérité des fiches et du tableau) : le DÉTAIL vit désormais aux FICHES Reprise/CHANTIERS/CH-<nn>-*.md, la coordination au Reprise/TABLEAU-DE-BORD.md, la constitution au Reprise/PROTOCOLE-SESSIONS-Z.md ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque clôture de session, JAMAIS une source)*
 
 ## L'ÉTAT EN UNE LIGNE (au 09/12/2026 à la nuit — l'Entrée 575)
 
@@ -16,12 +16,12 @@
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | EN VEILLE | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
-| CH-07 | P1 LE NOYAU TRANSFÉRABLE (v37) | LIBRE | la boucle d'evidence, le rejeu aux douze runs Loupe (SESSION) |
-| CH-08 | P2 LA TAXONOMIE GÉNÉRATIVE (v37) | LIBRE (après P1) | la taxonomie X1–X8 (SESSION) |
-| CH-09 | P3 — LE LIFTER (vague 37) | CLOS S04 (clôturé à la commande du maître « cran ouvert puis clôture », le 09/12/2026 à 23:17 Paris — le geste P3, la décomposition, le port des sondes + X2/X3, la microscopie, LE CRAN OUVERT TU [le triple mécanisme] ; la relais au PRENEUR-DE-CH-09) | S04 | — (les portes ouvertes vivent à la consigne C-20261209-relais-ch09 : P7 au maître, les canaux des tls13, la cure de l'oracle) |
-| CH-10 | P4 LES CHEMINS NON EXERCÉS (v37) | LIBRE | la requalification sécurité (SESSION) |
-| CH-11 | P5 LES CANAUX AUXILIAIRES (v37) | LIBRE | les canaux auxiliaires (SESSION) |
-| CH-12 | P6 LA CONFORMANCE GÉNÉRATIVE (v37) | LIBRE | la conformance aux 660 écarts (SESSION) |
+| CH-07 | P1 LE NOYAU TRANSFÉRABLE (v37) | CLOS S02 (clôturé à la commande du maître le 09/12 à 19:11 Paris — le noyau émis et rejoué D285, la table corrigée D286 ; la relais à TRAITEES/) | — (le socle P1 livré : la boucle d'evidence autonome aux cinq éléments + les quatre contrôles négatifs) |
+| CH-08 | P2 LA TAXONOMIE GÉNÉRATIVE (v37) | CLOS S03 (clôturé à la commande du maître « cloture ch-08 et ch-11 », le 09/12 à 20:44 Paris — D287 : la table différentielle, les cinq sondes, la batterie falsifiée 12/12 ; l'héritage P3 porté à S04 par la relais) | — (les écarts sans sonde X2/X3/X6 nommés : la frontière de recherche ; la correction de l'arbre scellé loupe/audit_msx64.py à la commande du maître — la consigne à AU-MAITRE/) |
+| CH-09 | P3 — LE LIFTER (vague 37) | CLOS S04 (clôturé à la commande du maître « cran ouvert puis clôture », le 09/12/2026 à 23:17 Paris — le geste P3, la décomposition, le port des sondes + X2/X3, la microscopie, LE CRAN OUVERT TU [le triple mécanisme] ; la relais au PRENEUR-DE-CH-09) | — (les portes ouvertes vivent à la consigne C-20261209-relais-ch09 : P7 au maître, les canaux des tls13, la cure de l'oracle) |
+| CH-10 | P4 LES CHEMINS NON EXERCÉS (v37) | EN COURS S02 (la re-émise vécue le 09/12 à 21:35 : 814/832 tués — 18 vivants nommés, 38 V→T, 0 revivant — la commande « la campagne re-émise sur la base corrigée » exécutée en une passe) | la clôture du chantier à sa commande ; la pièce de terrain de l'écriture à indice négatif demeure au maître (la consigne ecarts-campagne-p4 à AU-MAITRE/) (S02) |
+| CH-11 | P5 LES CANAUX AUXILIAIRES (v37) | CLOS S03 (clôturé à la commande du maître « cloture ch-08 et ch-11 », le 09/12 à 20:44 Paris — D288 : le canal structurel + l'adjudicateur réutilisable + le témoin positif inéliminable + la batterie 22 contrôles) | la mesure au poste du maître (≥ 2 machines — le runbook à la relais AU-MAITRE/ : déplier le kit W36, ajouter le témoin positif, consigner l'état, adjudiquer) (MAÎTRE) |
+| CH-12 | P6 LA CONFORMANCE GÉNÉRATIVE (v37) | EN COURS S04 (pris le 10/12/2026 à 08:35 Paris — la reprise au mot du maître « continue les chantiers prioritaires ») | l'instrument généralisé + les 660 historiques reproduits + la classification (S04) |
 
 ## LES RAPPELS PAR CHANTIER (un extrait — la vérité aux fiches)
 
@@ -40,6 +40,9 @@
 
 ## LES CHANTIERS RÉCEMMENT CLOS (mémoire courte — le détail au worklog)
 
+- **577 (09/12 à 23:19)** — S04 close : CH-09 P3 LE LIFTER clos — LE CRAN OUVERT TU (le triple mécanisme aux entrailles d'Unicorn : le spectre au cache TB, le compteur de double faute, la sentinelle piégée par la vacuité) ; la relais au PRENEUR-DE-CH-09.
+- **576 (09/12 à 23:05)** — S02 : LES TROIS EXE GUI 0 CLIC des tests windows livrés au /livrables (le geste machine, le dudect, les murs formels — les trois zips recoupés byte-byte, les SMOKE au bac).
+- **575 (09/12)** — S01 close : L'INSTALLATION DU SYSTÈME MULTI-SESSIONS (le protocole, le tableau, les consignes, les douze chantiers fichés, l'instruction de démarrage).
 - **574 (09/12 au soir très tard)** — la vague 37 « Débusquage » ouverte : P8 C43 CLAIM-SECURITY au linter à 43 classes (la porte VERTE L1..L43, les mutations 42/42), la v0.40.1 remontée à la C43, D284 ; P1–P7 pré-enregistrés.
 - **573 (09/12 au soir)** — la vague 36 : l'évaluation v0.40.0 traitée, P1 exécuté à l'édition corrective v0.40.1 (les six résidus corrigés), les plans P2–P6 pré-enregistrés, les deux kits au maître.
 - **566-572 (07-09/12)** — les décès du run RL v10→v13 lus et remédiés jusqu'au v14 (le seuil d'admission + la quarantaine).
