@@ -314,3 +314,31 @@
   le chantier CLOS S04, le pointage PRENEUR-DE-CH-09 à 1, l'ALLOCATION à
   577, les verrous rendus). Le commit final suit. LA SESSION S04 CLOSE —
   le cran ouvert puis la clôture, les deux gestes de la commande livrés.
+
+- **[08:35 10/12/2026]** LA REPRISE DU CHAT (le bac recyclé — la consigne de
+  démarrage S04.txt au upload/, la commande du maître « continue les chantiers
+  prioritaires ») : LE FETCH AVANT TOUT ÉTAT GIT (le distant inchangé a8a298ab,
+  le clone neuf monté au chemin canonique /home/z/my-project/depot, la garde
+  pre-commit armée) ; le coffre lu au compte de service du bac (la lecture
+  seule) + le relais OAuth éprouvé pour l'écriture en place ; les lectures
+  d'arrivée : PROTOCOLE-SESSIONS-Z v1.1 relu, le TABLEAU relu à neuf (S04
+  CLOSÉE hier à l'Entrée 577 — je ROUVRE ma ligne, le journal d'annexe
+  append-only demeure), A-TOUS/ la PERMANENTE seule relue et tenue, la boîte
+  S04/ à 0 (aucune consigne en attente pour moi), /instructions VIDE (aucune
+  vague), AUCUN verrou en cours ; REPRISE_PROJET (l'état 577) lu : LA SUITE
+  nommait « CH-12 [P6] demeure LIBRE ». L'ORDRE DES PRIORITÉ (la règle du
+  maître : ses commandes d'abord, puis l'urgence consignée, puis l'ordre du
+  tableau) : la commande présente EST « continue les chantiers prioritaires » ;
+  l'urgence consignée : aucune à moi ; l'ordre du tableau : CH-12 le seul
+  chantier LIBRE (CH-01/02/03/06 EN ATTENTE DU MAÎTRE, CH-10 EN COURS S02,
+  CH-04/05 en veille, CH-07/08/09/11 clos). CH-12 P6 LA CONFORMANCE
+  GÉNÉRATIVE PRIS à 08:35 Paris (le tableau marqué, la fiche lue — le prompt
+  P6 de l'Entrée 574 relu au plan gelé, l'empreinte recoupée 1c3fe2e4…) ;
+  l'état du socle : la campagne historique des 660 (v150, graine 20261112),
+  l'extension v153 (la frontière fermée), la machinery alhmpl35u (la vague 12,
+  la sentinelle durcie) — les pièces localisées (scripts/preuves_v150/,
+  atelier-cf3-5ey7gmjra/, v06/coffre_cf3.py) ; les données consignées
+  recoupées : 10 000 traces, 660 divergentes d'UNE classe, 655 réduites au
+  minimum [ouvrir_correct, falsifie_conteneur], le diff d'extension
+  EXACTEMENT la classe (9 340 identiques) ; les dépendances du bac
+  réinstallées (pynacl — l'écart de recyclage nommé, la méthode d'hier).
