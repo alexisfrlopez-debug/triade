@@ -699,3 +699,14 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   (ma ligne appendée) ; LE REGISTRE CHANTIERS-EN-COURS porté ; la garde secrets À
   LA MAIN sur les pièces du geste. LA SUITE : la discrimination au
   maître, le zip AU /test, la clôture de CH-10 à sa commande.
+- **[~11:25]** LE RETOUR ARRIVA PENDANT LE GESTE MÊME : le maître déposa
+  `Test/kit-terrainp4-v101/` à la racine du coffre (le kit entier :
+  l'exe pilote, loupe.exe, le temoin, le .bat, le LISEZMOI, le manifeste
+  — ET `preuves-terrain-p4/` au lieu du zip) ; LE JOURNAL INTÉGRAL
+  RAMENÉ au compte de service et consigné à l'atelier
+  (terrain-poste-v101/preuves-terrain-p4/journal-terrain-p4.txt — 682 o,
+  sha256 b97d2858…) — LE RECOUP : IDENTIQUE aux lignes transcrits du
+  message du maître, RIEN au-delà de l'abort nommé (aucun constat-terrain
+  séparé, aucun zip) — la consignation d'après-midi vécut EXACTE ;
+  l'arrivée portée à la fiche (le RESTE (a)), le présent journal, au
+  coffre et au dépôt.
