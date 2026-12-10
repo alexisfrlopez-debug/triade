@@ -639,7 +639,9 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   dernière déposée (recoupé md5 au coffre d51578c3…) ; la garde secrets
   0 détection sur les pièces du geste. LA SUITE : LE VERDICT DE TERRAIN
   AU MAÎTRE (le kit v101 ou le repli .bat), la clôture de CH-10 à sa
-  commande, la fusion de la reprise : l'Entrée 581. ; LE RECTIFICATIF nommé : le
+  commande, la fusion de la reprise À SA CLÔTURE (l'allocation au
+  moment même — LA 581 VÉCUT À LA CLÔTURE DE S04 entre-temps : sa ligne
+  close au coffre, ses verrous rendus ; la mienne suivra à ma clôture). ; LE RECTIFICATIF nommé : le
   bord DÉPÔT du présent journal demeurait à l'Entrée 576 (la clôture 579
   porta le journal au coffre, pas au dépôt) — RÉSORBÉ au présent geste :
   les DEUX bords portent désormais le journal complet (les entrées du
