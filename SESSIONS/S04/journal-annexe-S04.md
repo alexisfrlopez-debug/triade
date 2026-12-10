@@ -437,3 +437,25 @@
   monotone, l'écart nommé ici) ; la proposition au collectif demeurera au
   choix du maître : une consigne A-TOUS ne se dépose pas pour une heure —
   la friction est mince, la cure locale suffit.
+
+- **[10:31 10/12/2026]** LA REPRISE DU 10/12 À MIDI — le mot du maître « choisis
+  ce sur quoi tu veux continuer » : le fetch avant tout état git (le distant
+  7988d7bb de S03 rattrapé — SON ÉVALUATION EXTERNE v0.40.1 : l'Entrée 582 vécut
+  entre mes sessions ; LA FAUTE À LA PORTE nommée à sa consigne
+  C-20261210-evaluation-v0401 à AU-MAITRE/) ; le coffre recoupé À NEUF
+  (/instructions VIDE — aucune vague en vie, la boîte S04/ à 0, la PERMANENTE
+  relue et tenue, AUCUN verrou en cours au tableau) ; LE CHOIX pris à l'ordre du
+  protocole § 4 v1.1 : aucune commande spécifique du maître hors « choisis »,
+  aucune urgence consignée à MA boîte — l'urgence consignée la plus fraîche vit
+  à AU-MAITRE/ (l'Entrée 582) : **LA FAUTE CACHÉE À LA PORTE DES VALEURS
+  v0.40.1** — le rejeu VERT (exit 0) contre le compte « authentifiées : 17 »
+  sur 18, LE REFUS VALEUR-FABRIQUÉE NON IMPLÉMENTÉ au __main__ (refus rempli des
+  seules PERDUES), le VERT final imprimé INCONDITIONNELLEMENT — le rapport
+  publié porte DEUX PHRASES CONTRADICTOIRES ; la gravité nommée par S03 : la
+  faute est à la porte (le refus à implémenter, la liste d'exclusion à
+  maintenir), 15.848 est un COMPTE DE LIGNES, jamais une valeur mesurée ;
+  CH-13 LA CURE DE LA PORTE DES VALEURS PRIS (le seul chantier utile sans geste
+  souverain du maître : P7 exige SA sélection des cibles, l'édition N=2 SA
+  commande, CH-01/02/06 SES gestes, CH-10 SON verdict de terrain) — la matière
+  préparée rend l'édition suivante immédiate à sa commande ; l'heure vraie
+  Paris (10:31 — l'écart d'horloge d'antan tenu : le bac vit UTC).
