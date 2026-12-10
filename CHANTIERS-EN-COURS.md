@@ -2,7 +2,7 @@
 
 *(le fichier de reprise rapide : les chantiers OUVERTS, leur statut, le prochain geste ; né à l'Entrée 551, REMANIÉ à l'Entrée 575 pour l'ère multi-sessions, RÉGÉNÉRÉ à l'Entrée 578 (S03, la reprise du 10/12 — la dette des clôtures 576/577 soldée : la vue remise à la vérité des fiches et du tableau) : le DÉTAIL vit désormais aux FICHES Reprise/CHANTIERS/CH-<nn>-*.md, la coordination au Reprise/TABLEAU-DE-BORD.md, la constitution au Reprise/PROTOCOLE-SESSIONS-Z.md ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque clôture de session, JAMAIS une source)*
 
-## L'ÉTAT EN UNE LIGNE (au 10/12/2026 au soir — l'Entrée 588)
+## L'ÉTAT EN UNE LIGNE (au 10/12/2026 au soir — l'Entrée 589)
 
 **LA VAGUE 37 À P7 : P1-P6 TOUS CLOS (P1 CLOS S02 · P2 CLOS S03 · P3 CLOS S04 · P4 EN COURS S02 [la pièce de terrain au kit GUI 0-clic attend le verdict du maître, la cure v101 au dépôt] · P5 CLOS S03 · P6 CLOS S04) ; P7 LE PILOTE EXTERNE AU MAÎTRE (la sélection des cibles et des deux codeurs) ; l'édition v0.40.1 MINTÉE (le DOI 10.5281/zenodo.25039970) ; l'évaluation externe de la v0.40.1 reçue (l'Entrée 582) ; CH-13 LA CURE DE LA PORTE DES VALEURS CLOS S04 à la 583 — LES DEUX RÉSIDUS DE PORTE CLOS (le refus VALEUR-FABRIQUÉE implémenté, la note de passage 538↔639 reproduite aux pièces) : LA MATIÈRE DE L'ÉDITION SUIVANTE PRÊTE (la déclaration N=2 + le κ + la porte curée comme patron + le resource_type honnête, à la commande du maître — la consigne C-20261210-cure-porte à AU-MAITRE/) ; les exe GUI 0 clic au /livrables ; le run RL v14 AU MAÎTRE ; AUCUN chantier LIBRE au tableau — la prochaine prise attend la commande du maître (P7 ou l'édition N=2) ; LE DOSSIER D'ÉVALUATION POUR QWEN LIVRÉ au coffre racine (l'Entrée 585 — S04 : les six PDF de l'édition v0.41.0 recoupés byte-byte 8/8 VERT, le partage à Qwen au geste du maître) ; LA DIVISION DU COMPLET vécue (la 586 — le dépôt git porte l'édition entière, le kit 1-clic, l'automate) ; L'ESCLAVE S04 SERVI (la 587) ; LA CURE DES MIROIRS (l'Entrée 588 — l'Incarnation de la 587 mourut avant son push : tout rapatrié aux bords manquants, le kit v102 mirroré, le doublon purgé ; les 20 consignes à AU-MAITRE/ aux DEUX bords)**
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | CH-01 | LE RUN RL AU COMPUTE (v35 p8) | EN ATTENTE DU MAÎTRE | le geste unique puis LANCER LE v14 (MAÎTRE) |
 | CH-02 | LES SIX GESTES MATÉRIELS (v35 p5) | EN ATTENTE DU MAÎTRE | geste 2 : le RV64 fence.i au silicium (MAÎTRE) ; les gestes 1 et 4 DEVENUS GUI 0 CLIC : les kits v110 au /livrables à la 576 (S02) |
-| CH-03 | LE MINTING + LA DÉCLARATION N=2 | EN VEILLE S03 (CLOSÉE — l'Entrée 586 : l'édition N=2 v0.41.0 MINTÉE [DOI 10.5281/zenodo.25045491] ; LA DIVISION DU COMPLET en 2 parties vécue [l'écart GitHub des 100 Mo refermé — le dépôt git porte l'édition ENTIÈRE, le kit 1-clic, l'automate] ; la relais à PRENEUR-DE-CH-03/) | LA CLÔTURE FORMELLE au maître ; LA RÉPLICATION HUMAINE EXTERNE au maître (P7 — les cibles et les deux codeurs ; les kits à son geste) |
+| CH-03 | LE MINTING + LA DÉCLARATION N=2 | CLOS S03 (clôturé à la commande du maître « clore tous les chantiers » le 10/12 au soir — l'œuvre entière et mintée : v0.40.1 [DOI 10.5281/zenodo.25039970] + l'édition N=2 v0.41.0 [DOI 10.5281/zenodo.25045491] + LA DIVISION DU COMPLET au dépôt [commit 1172314, le kit 1-clic, l'automate] ; la relais à PRENEUR-DE-CH-03/) | — (P7 la réplication humaine externe DEMEURE AU MAÎTRE hors CH-03 ; l'entretien MÉTA_DÉRIVÉES nommé à la relais) |
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | EN VEILLE | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
@@ -40,6 +40,8 @@
 - LE RÉPLICATEUR N=3 ÉVENTUEL — aucune règle ne le commande (N=2 déclaré, l'acceptance D189 remplie).
 
 ## LES CHANTIERS RÉCEMMENT CLOS (mémoire courte — le détail au worklog)
+
+- **589 (10/12 au soir ~15:00)** — S03 : LA CLÔTURE ORDONNÉE à la commande du maître « clore tous les chantiers » — le plan de coordination posé au Reprise (l'ordre R1→R7 attribué et nommé), les tâches distribuées à S02/S04 (les consignes plan-cloture-taches), CH-03 CLOS (la clôture formelle — l'œuvre mintée), le chemin critique du maître consigné à AU-MAITRE/ (ses cinq gestes par ordre de coût).
 
 - **582 (10/12 à ~10:15)** — S03 : l'évaluation externe de la v0.40.1 reçue au lien du maître — les allégués vérifiés aux pièces, LES DEUX RÉSIDUS DE PORTE NOMMÉS (la note de passage 538↔639 ; le refus VALEUR-FABRIQUÉE non implémenté — 15.848), l'avis à AU-MAITRE.
 - **583 (10/12 à ~11:20)** — S04 close : CH-13 LA CURE DE LA PORTE DES VALEURS clos — la faute démontrée au rejeu, LA CURE en trois gestes (le refus implémenté, 15.848 classée, la note rejouée), LES ÉPREUVES 3/3 (les mutations A et B attrapées), la note de passage reproduite (538/464/639, les trois effets nommés) — LA MATIÈRE DE L'ÉDITION SUIVANTE prête au maître (la consigne C-20261210-cure-porte à AU-MAITRE/).
