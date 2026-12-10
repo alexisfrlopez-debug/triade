@@ -251,3 +251,18 @@
   l'Entrée 580 au worklog (LE RECTIFICATIF : le bord RACINE demeurait à la 578 — la 579 de S02
   manquante au racine — résorbé : le racine porte 579+580) ; la consigne C-20261210-minting-v0401
   à AU-MAITRE/ ; le commit + push.
+
+- **[10:3x]** LA RELANCE DU MAÎTRE — LE LIEN QWEN (l'analyse critique externe de la v0.40.1 mintée le matin
+  même : deux incohérences alléguées, six tâches suggérées) : L'ANALYSE AUX PIÈCES tenue AVANT toute réponse
+  [D278 VÉRIFIÉ : la trace de l'erratum documenté — 14 680 064 le plafond vrai (D278), 14 800 064 la
+  transcription fautive d'antan citée comme histoire (l'Entrée 527 append-only), la v0.40.1 EST la forensique
+  recomposante (D281) ; LA PORTE DES VALEURS CREUSÉE : la non-comparabilité 538↔639 (la note de passage
+  absente du rapport publié) ET la faute cachée attrapée — le rejeu VERT (exit 0) contre le compte
+  « authentifiées : 17 » : 15.848 (le compte de lignes du worklog au manuscrit) hors toutes les listes, le refus
+  VALEUR-FABRIQUÉE non implémenté au __main__ — le rapport publié porte deux phrases contradictoires ; GRAVITÉ :
+  un compte de lignes, jamais une valeur mesurée, la faute est à la porte] ; le monde relu à neuf au geste [la
+  581 de S04 clôturée au worklog pendant l'analyse — CH-12 P6 CLOS, la vague 37 à P7 ; S02 la cure v101 livrée
+  après la mort du v100 au poste du maître ; le clone rattrapé au rebase (9f03721)] ; l'avis aux six tâches + la
+  proposition consignés (la consigne C-20261210-evaluation-v0401 à AU-MAITRE/, les deux bords) ; LE RECTIFICATIF
+  de l'allocation au tableau (la parenthèse de la 581 décrivait le minting — corrigée) ; la réponse au maître au
+  chat.
