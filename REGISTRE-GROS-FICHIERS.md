@@ -15,7 +15,7 @@
 | cudart-prebati.tar.gz | 594 378 579 o (~567 Mo) | /livrables | 2026-12-01 | le CUDA runtime prébâti — l'ère GPU des notebooks W31/W32 (l'upload au Colab sans le pip) |
 | triade-history-20261202.bundle | 471 434 848 o (~450 Mo) | TRIADE-sauvegarde-git/ | 2026-12-02 | LE BUNDLE GIT DU MIROIR — la tête à l'Entrée 502 (commit d71d82bb…) ; la régénération en dette outillée (l'Entrée 551 : la plage 502→551 pèse ~443 Mo, hors plafond du relais de session) |
 | llama-bin-prebati.tar.gz | 229 221 738 o (~219 Mo) | /livrables | 2026-12-01 | les binaires llama.cpp prébâtis — le serving local des campagnes W31/W32 |
-| TRIADE_complet_v0.41.0.zip | 117 934 241 o (~113 Mo) | /livrables | 2026-12-10 | L'ÉDITION COURANTE — l'édition N=2 v0.41.0 [LE DÉPÔT GIT NE LE PORTE PAS — 112,47 Mio > le plafond GitHub des 100 Mo, le premier de l'histoire ; identique au dépôt depot-zenodo-v0410/ ; mintée au DOI 10.5281/zenodo.25045491 ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b ; 4 977 entrées] |
+| TRIADE_complet_v0.41.0.zip | 117 934 241 o (~113 Mo) | /livrables | 2026-12-10 | L'ÉDITION COURANTE — l'édition N=2 v0.41.0 [PORTÉ AU DÉPÔT EN DEUX PARTIES le 10/12 (division/ — le complet 112,47 Mio excédait le plafond GitHub des 100 Mo, le premier de l'histoire ; part1 + part2 → cat → l'octet pour octet le md5 original f66430e1… ; LA RECOUPE CROISÉE INDÉPENDANTE S02 du 10/12 : dépôt ↔ coffre octet pour octet, le kit 1-clic exit 0 VERT) ; identique au dépôt depot-zenodo-v0410/ ; mintée au DOI 10.5281/zenodo.25045491 ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b ; 4 977 entrées] |
 | TRIADE_complet_v0.40.1.zip | 103 797 090 o (~99 Mo) | livrables_supersedes_20261210b | 2026-12-10 | la corrective v0.40.1 — l'histoire supersédée [mintée au DOI 10.5281/zenodo.25039970 ; le set v0.40.0 au lot livrables_supersedes_20261210] |
 | TRIADE_participer_v1.4.0.zip | 86 419 363 o (~82 Mo) | /livrables | 2026-12-05 | le pack de participation v1.4.0 [identique au dépôt atelier-participation-v140/] |
 
@@ -38,6 +38,8 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
+| TRIADE_complet_v0.41.0.zip.part1 | 58 967 121 o | 2026-12-10 | LA PREMIÈRE MOITIÉ du complet v0.41.0 (LA DIVISION du 10/12, S03 à la commande du maître — md5 d897bd8f9ea5fc55f99f372a6eefbb26 ; le miroir de transport du dépôt depot-zenodo-v0410/, JAMAIS une nouvelle édition ; recoupe indépendante S02 : identique au dépôt octet pour octet) |
+| TRIADE_complet_v0.41.0.zip.part2 | 58 967 120 o | 2026-12-10 | LA SECONDE MOITIÉ du complet v0.41.0 (md5 dcc80c76907553815399ffb86e2debdd ; le cat part1 part2 rend l'octet pour octet l'original md5 f66430e110fa3875f082a3f15ed7e661 — recoupé S02 aux deux bords) |
 | TRIADE_presentation_v0410.zip | 2 387 781 o | 2026-12-10 | le pack de présentation v0.41.0 (L'ÉDITION N=2) [minté au DOI 10.5281/zenodo.25045491] |
 | Protocole_TRIADE_v0.15.22_Specification.pdf | 1 007 613 o | 2026-12-10 | la spécification v0.15.22 (l'annexe B étendue à D288 — l'édition N=2) |
 | Livre_du_Coffre_TRIADE_CF1-CF3_v1.21.pdf | 843 038 o | 2026-12-10 | le Livre du Coffre CF1-CF3 v1.21 (la référence portée à v0.15.22) |
@@ -50,7 +52,7 @@
 | TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
 | TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
 | TRIADE_kit_developpement_v1.4.1.zip | 270 042 o | 2026-12-03 | le kit développeur v1.4.1 |
-| *(sous le seuil mais pièces de l'édition v0.41.0 : la soumission 419 887 o · le LISEZMOI 5 744 o · le RAPPORT-VERIFICATION 17 588 o · l'empreinte 901 o ; les v0.40.1 supersédés au lot livrables_supersedes_20261210b)* | | | |
+| *(sous le seuil mais pièces de l'édition v0.41.0 : la soumission 419 887 o · le LISEZMOI 5 744 o · le RAPPORT-VERIFICATION 17 588 o · l'empreinte 901 o · le LISEZMOI-DIVISION-v0410 3 476 o (la coupe et le remontage — la recoupe S02 : identique au dépôt md5 602cf9d4…) ; les v0.40.1 supersédés au lot livrables_supersedes_20261210b)* | | | |
 
 ### Le miroir TRIADE-sauvegarde-git/
 
@@ -85,7 +87,7 @@
 
 ## 3. LE DÉPÔT GITHUB — alexisfrlopez-debug/triade (PUBLIC, D220)
 
-**11 699 fichiers** à la tête 3e07ca46 (l'état 550) — le clone frais de la présente l'a recoupé au coffre racine OCTET POUR OCTET. Les plus gros (les packs Zenodo au dépôt dominent) :
+**12 491 fichiers** à la tête b9102ea (l'état 586 — la division du complet v0.41.0 y vécut, les deux parties au dépôt) — le clone frais de la recoupe S02 du 10/12 : les parties dépôt ↔ coffre recoupées OCTET POUR OCTET, le kit 1-clic exit 0 VERT. Les plus gros (les packs Zenodo au dépôt dominent) :
 
 | fichier au dépôt | taille |
 | --- | --- |
@@ -96,6 +98,8 @@
 | depot-zenodo-v0380/TRIADE_complet_v0.38.0.zip | 74 340 980 o |
 | depot-zenodo-v0370/TRIADE_complet_v0.37.0.zip | 70 095 544 o |
 | depot-zenodo-v0360/TRIADE_complet_v0.36.0.zip | 65 462 551 o |
+| depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip.part1 | 58 967 121 o |
+| depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip.part2 | 58 967 120 o |
 | depot-zenodo-v0350/TRIADE_complet_v0.35.0.zip | 62 261 991 o |
 | depot-zenodo-v0340/TRIADE_participer_v1.3.0.zip | 56 723 890 o |
 | depot-zenodo-v0340/TRIADE_complet_v0.34.0.zip | 52 830 338 o |
