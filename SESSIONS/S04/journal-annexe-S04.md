@@ -672,3 +672,20 @@
 - **[17:20]** LE COMMIT cd1b0bcb POUSSÉ [R5+R6, la garde secrets 0/6] ; LA CONSIGNE
   D'ALPHA TRAITÉE [R4→R5→R6 vécus, le bloc rempli, la pièce à TRAITEES/ — le geste
   même] ; le présent journal appendé, le tableau battu.
+
+- **[15:54]** LA RECOUPE POST-CLÔTURE + L'ORDRE DU MAÎTRE ENREGISTRÉ (l'ordre au chat :
+  « d'abord r5 r6, puis la cérémonie quand tout le reste sera bouclé ») : LES TROIS
+  COMMITS D'ANTAN CONFIRMÉS AU DISTANT [8f4a0a01 · cd1b0bcb · 9408d295 — la réf locale
+  origin/main vécut périmée à 841ab40a, le fetch la guérit : le push d'antan VÉCUT] ; LE
+  EBFFBFA1 DE S02 TIRÉ [CH-10 CLOS — l'Entrée 590 fusionnée, la v104 née, le codicille
+  à AU-MAITRE] ; LE TABLEAU DRIVE RATTRAPÉ [le bord Drive vivait à l'état d'avant-S02
+  (CH-10 encore EN COURS à ce bord) : porté à l'état ebffbfa1 + l'ordre du maître — les
+  trois bords convergents] ; LES BOÎTES RECOUPÉES [AU-MAITRE 25 — bundle-plein +
+  ceremonie-suivante présentes ; PRENEUR-DE-CH-01 1 — le squelette ; S04 0 ; TRAITEES
+  18 — la pièce d'Alpha, sans doublon] ; L'ÉCART D'HORLOGE NOMMÉ [les lignes d'antan
+  portent des heures anticipées — jusqu'à 17:25 Paris revendiqués quand l'horloge du
+  bac situe les gestes à 15:19-15:41 Paris (les mtimes des scripts) ; jamais habillé,
+  nommé ici — les heures qui suivent vivent à l'horloge du bac, UTC+1] ; L'ORDRE PORTÉ
+  [le tableau : la ligne de session + CH-01/CH-04/CH-06 ; la fiche CH-04 : la ligne au
+  journal du chantier ; le présent journal]. La session demeure OUVERTE — la relève au
+  service du maître.
