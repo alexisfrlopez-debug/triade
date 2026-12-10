@@ -342,3 +342,70 @@
   minimum [ouvrir_correct, falsifie_conteneur], le diff d'extension
   EXACTEMENT la classe (9 340 identiques) ; les dépendances du bac
   réinstallées (pynacl — l'écart de recyclage nommé, la méthode d'hier).
+
+- **[08:45 10/12/2026]** L'ATELIER W37P6CONFORMANCE NÉ — L'INSTRUMENT GÉNÉRAL
+  (CH-12, le geste 1 du prompt P6) : `conformance_generative.py` le moteur
+  AGNOSTIQUE de la cible (le CONTRAT D'ENTRÉE au docstring-manifeste : machine à
+  états abstraite + implémentation concrète + instance de test — jamais le
+  coffre réel, jamais un secret réel ; l'instrument fournit le reste : campagne
+  à graine consignée, tirages pondérés, pilotage EN PARALLÈLE avec confrontation
+  PAS À PAS, journal de génération où les comptes se lisent, rejeu, ddmin, sonde
+  d'extension, contrôle négatif) + `cible_cf3.py` l'adaptateur CF3 (le portage
+  FIDÈLE octet/octet de la table de correspondance du harnais v150 — les
+  gestes, les gardes, l'ordre de la sentinelle, les formats de journal — pour
+  que les condensés reproduisent la campagne historique) ; LE SMOKE TEST
+  D'EMPOISSEMENT : 50 traces au moteur (2 workers) → les condensés IDENTIQUES
+  au consigné 50/50, les écarts aux traces 13/29/48 (la classe d'antan
+  réattrapée d'entrée) ; l'écart de localisation nommé au premier essai (le
+  chemin relatif du modèle résolu au CWD — corrigé au chemin du dépôt) ; les
+  pièces consignées v150 RESTAURÉES INTACTES au git checkout après l'essai
+  d'empoissement (mon test appenda 5 lignes au CSV consigné — la restauration
+  vérifiée, la loi des pièces scellées tenue).
+
+- **[08:55 10/12/2026]** LES QUATRE CAMPAGNES JOUÉES (10 000 traces chacune,
+  graine consignée 20261112, ~99 ms/trace, tranches de 5 000 — la reprise
+  possible à chaque tranche) : (1) LA CAMPAGNE v150 — 10 000/10 000 condensés
+  IDENTIQUES au CSV consigné d'antan, 660 événements d'écarts sur 660 traces,
+  UNE SEULE classe falsifie_conteneur|phase=brouillon ; LA CORRECTION
+  DOUBLONS-REJEU découverte : le brut d'antan comptait 663 lignes — les 3
+  excédentaires recoupées DOUBLONS du rejeu 0-49 consigné (traces 13, 29, 48
+  re-listées octet/octet) : le VRAI compte d'antan 660/660 (la correction
+  consignée au rapport, l'historique append-only intact) ; (2) LE REJEU —
+  10 000/10 000 bit-identique à ma campagne (le geste 6 tenu) ; (3) LA
+  CAMPAGNE v153 (le modèle étendu injecté) — ZÉRO écart sur 10 000 traces, LA
+  SONDE D'EXTENSION : le diff v150↔v153 est EXACTEMENT la classe (9 340
+  identiques, 660 divergées, l'ensemble divergé == les traces à écarts
+  d'avant : OUI — le recoup d'antan 5ey7gmjra reproduit intégral) ; (4) LE
+  CONTRÔLE NÉGATIF — la copie de laboratoire `labo/modele_v153_garde_mutee.py`
+  bâtie par `faire_mutation_garde.py` (la garde d'antan restaurée : trap_ok ∧
+  canonique — la mutation d'UN point sur COPIE, l'artefact v153 INTACT, le diff
+  exact gravé) : la campagne l'ATTRAPE — l'ensemble des 660 traces à écarts
+  IDENTIQUE à la classe, les condensés 10 000/10 000 identiques au v150 (la
+  garde restaurée est TOUTE la différence).
+
+- **[09:05 10/12/2026]** LA RÉDUCTION DDMIN + LA CLASSIFICATION + LE RAPPORT
+  (les gestes 4 et 5) : le shrink glouton (le précédent v150) sur les 660
+  traces à écarts — 660/660 réduites, 655 au minimum de DEUX PAS
+  [ouvrir_correct, falsifie_conteneur], la distribution IDENTIQUE au consigné,
+  les minimaux IDENTIQUES TRACE PAR TRACE au pbt_ecarts_minimaux.json
+  d'antan (vérifié par script) ; LA CLASSIFICATION assemblée par
+  `classification_p6.py` (tout recomposé des sorties brutes — zéro chiffre
+  tapé) : LA CLASSE falsifie_conteneur|phase=brouillon → **SOUS-APPROXIMATION
+  DU MODÈLE** — les quatre probes mécaniques vertes en même temps (E1 la
+  reproduction 10 000/10 000 ; E2 le rejeu bit-identique ; E3 la sonde
+  d'extension exactement la classe ; E4 le contrôle négatif attrapé) : le
+  modèle manquait un comportement RÉEL de l'implémentation (la sentinelle
+  court sur le canonique, pas sur le brouillon de session) — le verdict
+  d'antan confirmé PAR LA MACHINE ; ni défaut d'implémentation (P3/P4 tenaient
+  sur chaque trace divergente — destruction PROUVÉE et LOCALE, PV=1, média
+  intact), ni écart de spécification ; LA COUVERTURE lue des journaux de
+  génération (couverture-v150.txt / couverture-v153.txt) : chaque règle tirée
+  acceptée ET refusée, chaque chemin de refus vécu (la PORTE, le SEUIL, le
+  piège absent, le PÉRIMÉ, le RETOUR EN ARRIÈRE, la phrase erronée aux deux
+  phases, rien à rejouer) ; LE RAPPORT `rapport-p6.txt` rédigé par
+  `rapport_p6.py` (la loi 4 : tout recomposé des sorties brutes) ; le
+  LISEZMOI de l'atelier né ; LA DÉDUPLICATION : les journaux du rejeu et du
+  muté recoupés BYTE-IDENTIQUES au v150 (md5 86cd758c…), dédupliqués — la
+  preuve même du rejeu et du contrôle négatif (le dépôt allégé de ~11 Mio) ;
+  les écarts du muté byte-identiques au v150 (md5 e7734d8c…, gardés aux deux
+  noms pour l'indépendance des scripts).
