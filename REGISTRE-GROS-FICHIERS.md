@@ -15,7 +15,7 @@
 | cudart-prebati.tar.gz | 594 378 579 o (~567 Mo) | /livrables | 2026-12-01 | le CUDA runtime prébâti — l'ère GPU des notebooks W31/W32 (l'upload au Colab sans le pip) |
 | triade-history-20261202.bundle | 471 434 848 o (~450 Mo) | TRIADE-sauvegarde-git/ | 2026-12-02 | LE BUNDLE GIT DU MIROIR — la tête à l'Entrée 502 (commit d71d82bb…) ; la régénération en dette outillée (l'Entrée 551 : la plage 502→551 pèse ~443 Mo, hors plafond du relais de session) |
 | llama-bin-prebati.tar.gz | 229 221 738 o (~219 Mo) | /livrables | 2026-12-01 | les binaires llama.cpp prébâtis — le serving local des campagnes W31/W32 |
-| TRIADE_complet_v0.40.0.zip | 93 101 326 o (~89 Mo) | /livrables | 2026-12-05 | L'ÉDITION COURANTE — la requalification D278 [identique au dépôt depot-zenodo-v0400/] |
+| TRIADE_complet_v0.40.1.zip | 103 797 090 o (~99 Mo) | /livrables | 2026-12-10 | L'ÉDITION COURANTE — la corrective v0.40.1 [identique au dépôt depot-zenodo-v0401/ ; mintée au DOI 10.5281/zenodo.25039970 ; le set v0.40.0 supersédé au lot livrables_supersedes_20261210] |
 | TRIADE_participer_v1.4.0.zip | 86 419 363 o (~82 Mo) | /livrables | 2026-12-05 | le pack de participation v1.4.0 [identique au dépôt atelier-participation-v140/] |
 
 ## 2. LE COFFRE PAR EMPLACEMENT (100 Ko → 10 Mo)
@@ -37,19 +37,19 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
-| TRIADE_presentation_v0400.zip | 2 344 924 o | 2026-12-05 | le pack de présentation v0.40.0 |
-| Protocole_TRIADE_v0.15.20_Specification.pdf | 1 003 640 o | 2026-12-05 | la spécification (pièce de l'édition) |
-| Livre_du_Coffre_TRIADE_CF1-CF3_v1.19.pdf | 845 509 o | 2026-12-05 | le Livre du Coffre CF1-CF3 |
+| TRIADE_presentation_v0401.zip | 3 148 114 o | 2026-12-10 | le pack de présentation v0.40.1 [minté au DOI 10.5281/zenodo.25039970] |
+| Protocole_TRIADE_v0.15.21_Specification.pdf | 1 006 467 o | 2026-12-10 | la spécification v0.15.21 (pièce de l'édition corrective) |
+| Livre_du_Coffre_TRIADE_CF1-CF3_v1.20.pdf | 845 816 o | 2026-12-10 | le Livre du Coffre CF1-CF3 v1.20 (la référence portée à v0.15.21) |
 | TRIADE_manuscrit_v0.33.0.pdf | 297 160 o | 2026-11-26 | l'édition v0.33.0 au format pièce |
-| TRIADE_manuscrit_noyau_v0.40.0.pdf | 235 938 o | 2026-12-05 | le manuscrit noyau v0.40.0 |
-| TRIADE_annexes_v0.40.0.pdf | 174 995 o | 2026-12-05 | les annexes v0.40.0 |
-| TRIADE_preuves_et_calculs_v0.40.0.pdf | 120 242 o | 2026-12-05 | les preuves et calculs v0.40.0 |
+| TRIADE_manuscrit_noyau_v0.40.1.pdf | 236 089 o | 2026-12-10 | le manuscrit noyau v0.40.1 (le corps INCHANGÉ — l'épreuve mot à mot) |
+| TRIADE_annexes_v0.40.1.pdf | 177 634 o | 2026-12-10 | les annexes v0.40.1 (les six résidus corrigés) |
+| TRIADE_preuves_et_calculs_v0.40.1.pdf | 145 191 o | 2026-12-10 | les preuves et calculs v0.40.1 (l'écart intégral depuis v0.40.0) |
 | TRIADE_kit_geste1_machine_0clic_v100.zip | 210 011 o | 2026-12-06 | LE KIT DU GESTE MACHINE 0 CLIC (l'Entrée 552) : GESTE1-0CLIC.exe + le moteur autonome — les dix paires puis la composition, la chaîne se bâtit seule |
 | TRIADE_kit_replication_v1.0.1.zip | 483 883 o | 2026-12-04 | le kit de réplication v1.0.1 (la version corrigée du v1.0.0) |
 | TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
 | TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
 | TRIADE_kit_developpement_v1.4.1.zip | 270 042 o | 2026-12-03 | le kit développeur v1.4.1 |
-| *(sous le seuil mais pièces du chantier RL : le notebook v3 44 731 o · le kit paires-à-jouer 16 181 o · le kit gestes matériels 76 845 o)* | | | |
+| *(sous le seuil mais pièces de l'édition v0.40.1 : la soumission 415 293 o · le LISEZMOI 4 356 o · le RAPPORT-VERIFICATION 14 128 o · l'empreinte 897 o ; les v0.40.0 supersédés au lot livrables_supersedes_20261210)* | | | |
 
 ### Le miroir TRIADE-sauvegarde-git/
 
@@ -88,6 +88,7 @@
 
 | fichier au dépôt | taille |
 | --- | --- |
+| depot-zenodo-v0401/TRIADE_complet_v0.40.1.zip | 103 797 090 o |
 | depot-zenodo-v0400/TRIADE_complet_v0.40.0.zip | 93 101 326 o |
 | atelier-participation-v140/TRIADE_participer_v1.4.0.zip | 86 419 363 o |
 | depot-zenodo-v0390/TRIADE_complet_v0.39.0.zip | 83 524 451 o |
@@ -99,12 +100,13 @@
 | depot-zenodo-v0340/TRIADE_complet_v0.34.0.zip | 52 830 338 o |
 | depot-zenodo-v0331/TRIADE_complet_v0.33.1.zip | 43 951 257 o |
 
-## 4. ZENODO — LES DÉPÔTS PUBLIÉS (recoupé VIVANT le 10/12/2026 au matin par S03 — l'outil inventaire_mintings.py au bac ; le registre consigné de DEPOTS.jsonl demeure la source)
+## 4. ZENODO — LES DÉPÔTS PUBLIÉS (le 10/12/2026 : LE MINTING v0.40.1 VÉCU par S03 à la commande du maître « occupe toi du minting » ; le registre consigné de DEPOTS.jsonl demeure la source)
 
-**LE RECOUP VIVANT RÉUSSI au bac** [l'API records répond — HTTP 200 le 10/12/2026, le 403-IP d'antan LEVÉ] : la tête consignée du DEPOTS.jsonl = LA DERNIÈRE PUBLIÉE au concept édition [**v0.40.0** · 10.5281/zenodo.24875436 · le 06/12 · statut published] ; la participation [**v1.4.0** · 10.5281/zenodo.24871564 · le 06/12] la dernière à son concept — **AUCUN minting neuf depuis le 06/12** (la v0.40.1 attend la commande du maître, CH-03). La vérification vivante de la session 551 avait BUTÉ [zenodo.org injoignable du bac d'antan — timeout ; la page concept résout à un cache v0.36.0] : la voie du bac est REVENUE, la commande du maître demeure LA CLÉ du minting. L'état ci-dessous demeure le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 542].
+**LE MINTING v0.40.1 VÉCU le 10/12 par S03 à la commande du maître** [la vérification d'alignement faite avant — v0.40.0 la dernière publiée, le pack v0.40.1 intact ; le brouillon 25039970 né du record v0.40.0, LE DOI RÉSERVÉ au geste : **10.5281/zenodo.25039970** ; PUBLISH 202, la vérification anonyme 200 (md5 3/3), doi.org résolu ; le concept édition À **v0.40.1** la dernière publiée] ; la participation [**v1.4.0** · 10.5281/zenodo.24871564 · le 06/12] la dernière à son concept — vérifié vivant au bord anonyme. L'état ci-dessous demeure le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 580].
 
 | version | DOI | date | note |
 | --- | --- | --- | --- |
+| v0.40.1 | 10.5281/zenodo.25039970 | 2026-12-10 | l'édition corrective de la vague 36 (les six résidus de l'évaluation) + la classe C43 — le DOI réservé au geste (la commande du maître) — concept 10.5281/zenodo.24367343 |
 | v0.40.0 | 10.5281/zenodo.24875436 | 2026-12-06 | l'édition de la requalification (D278) — concept 10.5281/zenodo.24367343 |
 | participation v1.4.0 | 10.5281/zenodo.24871564 | 2026-12-06 | le prompt 7 + l'INDEX-DOI porté aux versions courantes |
 | v0.39.0 | 10.5281/zenodo.24867638 | 2026-12-06 | la frontière publiée (la voie 3, la courbe du mur à quatre tailles) |

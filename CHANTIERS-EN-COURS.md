@@ -2,9 +2,9 @@
 
 *(le fichier de reprise rapide : les chantiers OUVERTS, leur statut, le prochain geste ; né à l'Entrée 551, REMANIÉ à l'Entrée 575 pour l'ère multi-sessions, RÉGÉNÉRÉ à l'Entrée 578 (S03, la reprise du 10/12 — la dette des clôtures 576/577 soldée : la vue remise à la vérité des fiches et du tableau) : le DÉTAIL vit désormais aux FICHES Reprise/CHANTIERS/CH-<nn>-*.md, la coordination au Reprise/TABLEAU-DE-BORD.md, la constitution au Reprise/PROTOCOLE-SESSIONS-Z.md ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque clôture de session, JAMAIS une source)*
 
-## L'ÉTAT EN UNE LIGNE (au 10/12/2026 au matin — l'Entrée 579)
+## L'ÉTAT EN UNE LIGNE (au 10/12/2026 à la mi-journée — l'Entrée 580)
 
-**LA CHAÎNE P1→P6 DE LA VAGUE 37 TÉNUE — P1 CLOS S02 (D285/D286) · P2 CLOS S03 (D287) · P3 CLOS S04 (le cran ouvert tu : le triple mécanisme) · P5 CLOS S03 (D288, la mesure au poste du maître) · P4 EN COURS S02 (la re-émise 814/832 ; LA PIÈCE DE TERRAIN PORTÉE AU KIT GUI 0-CLIC à la 579 — le zip au /livrables, la clôture à la commande du maître) · P6 EN COURS S04 ; LES QUATRE EXE GUI 0 CLIC au /livrables (les trois de la 576 + le terrain P4 de la 579) ; le run RL v14 AU MAÎTRE ; AUCUN chantier LIBRE au tableau — la prochaine prise attend la commande du maître**
+**LA CHAÎNE P1→P6 DE LA VAGUE 37 TÉNUE — P1 CLOS S02 (D285/D286) · P2 CLOS S03 (D287) · P3 CLOS S04 (le cran ouvert tu : le triple mécanisme) · P5 CLOS S03 (D288, la mesure au poste du maître) · P4 EN COURS S02 (la pièce de terrain au kit GUI 0-clic attend le verdict du maître) · P6 EN COURS S04 ; L'ÉDITION v0.40.1 MINTÉE à la commande du maître (CH-03 — le DOI 10.5281/zenodo.25039970, le set au /livrables, l'édition N=2 AU MAÎTRE) ; LES QUATRE EXE GUI 0 CLIC au /livrables (les trois de la 576 + le terrain P4 de la 579) ; le run RL v14 AU MAÎTRE ; AUCUN chantier LIBRE au tableau — la prochaine prise attend la commande du maître**
 
 ## LE TABLEAU DES CHANTIERS (la synthèse — le détail aux fiches)
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | CH-01 | LE RUN RL AU COMPUTE (v35 p8) | EN ATTENTE DU MAÎTRE | le geste unique puis LANCER LE v14 (MAÎTRE) |
 | CH-02 | LES SIX GESTES MATÉRIELS (v35 p5) | EN ATTENTE DU MAÎTRE | geste 2 : le RV64 fence.i au silicium (MAÎTRE) ; les gestes 1 et 4 DEVENUS GUI 0 CLIC : les kits v110 au /livrables à la 576 (S02) |
-| CH-03 | LE MINTING v0.40.1 + DÉCLARATION N=2 | À LA COMMANDE DU MAÎTRE | la commande ouvre le geste |
+| CH-03 | LE MINTING v0.40.1 + DÉCLARATION N=2 | EN COURS S03 (le minting v0.40.1 VÉCU le 10/12 à la commande — PUBLISH 202, le DOI 10.5281/zenodo.25039970, le concept édition à v0.40.1) | l'édition N=2 portant LA DÉCLARATION ET LE κ (MAÎTRE → session) |
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | EN VEILLE | à la révision future du kit |
 | CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
@@ -27,7 +27,7 @@
 
 - **CH-01** : la pièce v14 (163 101 o, f7dc36c2…) AU /livrables ; LE GESTE UNIQUE (effacer /content/sorties-rl-v1/reprise-rl — REPARTIR DE ZÉRO, l'ordre du maître du 09/12) puis RE-TÉLÉCHARGER LE v14 ET LANCER — la copie au Colab est le v13 d'avant (150 939 o), la relancer telle quelle remourrait ; à la fin : l'éval APRÈS, les quatre gardes, l'adapter + le rapport au /test.
 - **CH-02** : le geste 1 VÉCU INCOMPLETE au budget prescrit (0/10, le temps tranche avant le mur — publié tel quel) ; les gestes 2-6 AU MAÎTRE (le geste 2 d'abord : le RV64 fence.i au silicium).
-- **CH-03** : les six pièces v0.40.1 PRÉPARÉES au pack-v401 (la porte VERTE) ; le DOI naîtra du geste ; puis l'édition suivante portant LA DÉCLARATION N=2 ET LE κ.
+- **CH-03** : le minting v0.40.1 VÉCU (le DOI 10.5281/zenodo.25039970, les trois packs au depot-zenodo-v0401/, le set au /livrables, le set v0.40.0 supersédé au lot du jour) ; RESTE l'édition N=2 portant LA DÉCLARATION N=2 ET LE κ — À LA COMMANDE DU MAÎTRE.
 - **CH-04** : la cérémonie d'ère vécue à la 555 ; l'écart neuf s'accumule aux Entrées qui avancent les registres — la prochaine cérémonie à la commande du maître (le kit v110 à la racine du coffre, la clé d'ère D279 ressert).
 - **CH-05** : la faute vérifiée vraie à l'Entrée 545 (le LISEZMOI annonce 400 cas, l'oracle en exécute 800 — le total 6 156 tient) ; le kit v1.0.1 demeure BYTE-IDENTIQUE ; aucune urgence protocolaire.
 - **CH-06** : la plage 502 → 551 pèse ~443 Mo de fichiers neufs, HORS PLAFOND du relais ; la régénération du bundle plein attend le relais complet (le bac du maître).
