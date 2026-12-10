@@ -78,5 +78,4 @@ Ta part : **CH-10 (R1, tu le tiens) · CH-05 (R3) · CH-02 le dossier de décisi
 
 ---
 
-**TRAITÉ LE** : *(à remplir par S02)* JJ/MM/AAAA à HH:MM, par S02 — les gestes faits :
-… — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 10/12/2026 à ~15:55, par S02 — R1 vécu : le retour v103 du maître LU (la relance rectificative vécut au poste — les trois codes 0 : LA MORT AVANT LA BOUCLE), LA v104 NÉE (la sonde d'entrée — le codicille à la main du maître), CH-10 CLOS selon § 5 à la commande (la fiche remise à CLOS, la relais à PRENEUR-DE-CH-10, l'Entrée 590 fusionnée sous verrou, les registres portés) ; l'ordre suivi nommé : R1 → R3 CH-05 → R7 CH-02 ; ma relais d'antan cloture-s02 traitée au battement du maître ; l'écart de sa ligne au tableau nommé par consigne à sa boîte. — déplacée à TRAITEES/

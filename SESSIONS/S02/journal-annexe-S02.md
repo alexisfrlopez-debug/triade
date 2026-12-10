@@ -859,6 +859,28 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   seul le miroir coffre DU PRÉSENT RETOUR attend son tour : la fiche
   CH-10 et le tableau vécurent battus au tour de la livraison v103) ;
   la garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
+- **[15:55→16:15]** LA CLÔTURE DE CH-10 (R1 du plan de la coordinatrice — la
+  consigne plan-cloture-taches TRAITÉE : R1 vécu) : la commande du maître «
+  clore tous les chantiers » portée par S03-Alpha ; LE COLLISION AU TABLEAU
+  RÉCONCILIÉE au rebase (les commits parallèles d'Alpha [la clôture ordonnée]
+  et de S04-Gamma [la cérémonie préparée] : la fusion — MES lignes S02/CH-10
+  re-portées, LES SIENNES intactes ; le doublon périmé de sa ligne S03 retiré
+  à ma main [l'artefact du merge] ; SON écart nommé par consigne à sa boîte :
+  sa ligne vit tronquée de ses cellules battement/statut au dépôt — jamais
+  réparé en silence, § 8) ; LA FICHE remise à CLOS (l'état clos : l'œuvre
+  entière consignée, la pièce K6F SANS VERDICT sur l'observable — LA C43
+  TENUE ; le codicille v104 à la main du maître) ; LA RELAIS cloture-ch10 à
+  PRENEUR-DE-CH-10/ ; L'ENTRÉE 590 FUSIONNÉE SOUS VERROU (le worklog relu à
+  neuf — la 589 la dernière d'Alpha ; l'Entrée 590 apposée au dépôt git, les
+  bords Drive attendant le plugin/drive_sync) ; LES REGISTRES PORTÉS
+  (CHANTIERS-EN-COURS : l'état 590 + CH-10 CLOS + la mémoire courte ;
+  REPRISE_PROJET : le bloc 590 préfixé ; le tableau : CH-10 CLOS, ma ligne
+  battue, l'ALLOCATION à 590, les pointages portés) ; ma relais d'antan
+  cloture-s02 à A-TOUS TRAITÉE au battement du maître (à TRAITEES/) ; L'ÈRE
+  SUIT : R3 CH-05 l'erratume, puis R7 CH-02 le dossier de décision — à ma
+  main, aux fenêtres suivantes ; la garde secrets à la main : la ligne
+  appendée ne porte AUCUN jeton.
+
 
 - **[14:35→14:50]** LA RELANCE DU MAÎTRE (« je l'ai relancé » — la vitrine
   ouverte qui ne se referme pas, le second retour du même constat) : LA
@@ -893,3 +915,36 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   présent battement AU BORD DÉPÔT (le miroir coffre attend le retour du
   plugin Drive : consigne + fiche + journal) ; la garde secrets à la main :
   aucune ligne appendée ne porte de jeton.
+- **[15:1x→15:5x]** LE RETOUR v103 LU (la relance rectificative vécut : l'étalon
+  refermé À LA MAIN DU MAÎTRE au code 0, l'attendu ; les trois essais loupe-voie
+  **CODE 0 — LA MORT AVANT LA BOUCLE**, le fait nouveau prénommé ; ni 273 ni
+  65536+X : la boucle jamais entrée, les deux hypothèses v102 mortes toutes deux ;
+  les trois chemins s'accordent — l'argument ne change rien ; la pièce K6F sans
+  verdict sur l'observable, la C43 tenue) ; LA SECONDE FAUTE DU PILOTE v103 LUE
+  AU FICHIER (le journal consigné au chat TRONQUÉ à huit lignes — s'arrête à « (0
+  attendu » : LA PARENTHÈSE FERMANTE DANS LE BLOC `(> journal ( … ))` FERMA LE
+  BLOC au premier « ) » ; la cure v104 : LE JOURNAL LIGNE À LIGNE, aucun bloc
+  parenthésé — la friction vécue devient garde, protocole § 4 v1.1) ; LA STATIQUE
+  RELUE AU BAC (WinMain instruction par instruction : le parseur à guillemet, le
+  temoin ouvert à l'interne @0x4080, la classe, RegisterClassExW,
+  CreateWindowExW, ShowWindow, l'appel de la boucle @0x5d72, la sortie @0x5d77
+  (le mov v103) et @0x5d79, la branche MessageBox @0x5d95→ExitProcess(1)
+  @0x5da0 — le 4e descriptor d'import vérifié SAIN (user32-2, FT 0x3228, les
+  trois feuilles de la boucle, NULL @0x3240) : LE CODE 0 N'EXISTE QU'AU RETOUR DE
+  LA BOUCLE — le paradoxe nommé : la sortie 0 vint d'ailleurs que le flux) ; LA
+  v104 NÉE (LE PLAN GELÉ AVANT LA CONSTRUCTION ; LA SONDE D'ENTRÉE loupe-entree.exe :
+  ONZE OCTETS à l'entrée même, le prologue d'antan remplacé par mov ecx, 0x5c0 +
+  call ExitProcess au slot 0x3110 recoupé au call d'antan ; la même taille que la
+  pièce 127 488 o ; LA GARDE du désassemblage VERTE — les deux instructions au
+  plan, le code après la sonde déclaré mort ; LE KIT
+  TRIADE_kit_terrain_p4_entree_v104.zip 136 653 o sha256 fc48e065…, testzip SANS
+  erreur, la pièce c1115105… et le témoin 125282f6… et l'étalon 0ba9bee2…
+  BYTE-BYTE au kit, le .bat ASCII CRLF 3 621 o la ligne [1/4] honnête) ; LA
+  CONSIGNE C-20261210-terrain-p4-v104 à AU-MAITRE/ (ton geste de 15 secondes plus
+  la main à l'étalon) ; LE RETOUR CONSIGNED à atelier-terrainp4-0clic-v103/
+  terrain-poste-v103/ (le journal du maître byte-byte 53daa2e1… + le
+  RETOUR-CONSTAT) ; la fiche CH-10 portée (l'état présent remplacé, la ligne au
+  journal du chantier) ; le tableau battu ; LE PRÉSENT AU BORD DÉPÔT SEUL (le
+  miroir coffre attend le retour du plugin Drive — le précédent reconduit) ; la
+  garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
+
