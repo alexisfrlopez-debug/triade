@@ -728,3 +728,15 @@
   TRAITEES 20 · S03 2 · PRENEUR-* convergents] ; le tableau battu au
   rattrapage [17:28] puis au final [17:52 : le verrou RENDU, le pointage
   porté vrai], porté aux trois bords, recoupé md5.
+
+- **[17:55-18:05]** LA COLLISION AU PUSH + LA CONSIGNE À S02 : mon premier push
+  REFUSÉ (non-fast-forward) — S02-Beta VIT : sa prise de CH-05 (R3 du plan,
+  battement 17:30 : l'erratume documentaire en chantier — la faute vérifiée aux
+  pièces [le LISEZMOI 400 vs l'oracle 800], le kit v1.0.1 byte-identique)
+  vécut au dépôt entre mes deux gestes ; LA FUSION RÉCONCILIATRICE par rebase
+  [le précédent de la 588] : SA ligne de session + SA ligne CH-05 INTACTES,
+  mes lignes re-portées — le tableau fusionné [2189d824] poussé, RE-PORTÉ aux
+  deux bords Drive, recoupé md5 CONVERGENT ; LA CONSIGNE C-20261210-rattrapage-
+  coffre DEPOSÉE à sa boîte S02/ [git + coffre voie relais] : ses cinq pièces
+  d'antan au coffre, la voie relais au dépôt, le jeton relais vivant à
+  Reprise/Tokens/ — le pointage S02/ 1.
