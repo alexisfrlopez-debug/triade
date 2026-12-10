@@ -7,11 +7,11 @@
 # ============================================================================
 set -euo pipefail
 cd "$(dirname "$0")"
-ATTENDU=4322ffca16cd67eb9eb6b896aacfd59419b6279daaeb1f4883881dc296122c36
+ATTENDU=e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060
 
 echo "================================================================================"
 echo " TRIADE — LA RE-SIGNATURE HORS-LIGNE DE LA LISTE PRESCRIPTIVE"
-echo " la liste régénérée (l'état 552) signée à LA MÊME clé d'ère que la 550"
+echo " la liste régénérée (l'état 589) signée à LA MÊME clé d'ère que la 550"
 echo "================================================================================"
 echo
 
@@ -25,7 +25,7 @@ if [ "$EMP" != "$ATTENDU" ]; then
     echo "        la liste fut modifiée en route ; l'écart sera nommé au retour."
     exit 5
 fi
-echo "     [VERT] l'empreinte recoupée — c'est la liste régénérée de l'état 552."
+echo "     [VERT] l'empreinte recoupée — c'est la liste régénérée de l'état 589."
 echo
 
 if [ ! -f triade-cle-ere-ed25519.pem ]; then

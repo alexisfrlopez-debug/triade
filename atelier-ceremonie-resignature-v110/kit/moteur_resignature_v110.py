@@ -8,10 +8,11 @@ LA COMMANDE DU MAÎTRE (le 06/12/2026 au soir) : « d'abord la re-signature ».
 LA CÉRÉMONIE D'ÈRE ED25519 EST VÉCUE (l'Entrée 550, l'entrée D279) : la
 liste prescriptive est signée à la clé d'ère hors ligne du maître. LA
 RÈGLE 4 SUIVIT SON COURS : les fichiers prescrits avancèrent (REPRISE aux
-Entrées 543-552) tandis que la liste signée gèle les empreintes à l'état
-542 — l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis. LA RE-SIGNATURE : la
-liste RÉGÉNÉRÉE aux empreintes courantes [110 sources, SEULE REPRISE
-change — l'acte délibéré D262 reconduit, le recoup à la consignation], le
+Entrées 554-589, UNE SOURCE AJOUTÉE — le plan de coordination de la
+clôture) tandis que la liste signée gèle les empreintes à l'état
+552 — l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis. LA RE-SIGNATURE : la
+liste RÉGÉNÉRÉE aux empreintes courantes [111 sources, REPRISE + UNE AJOUTÉE
+changent — l'acte délibéré D262 reconduit, le recoup à la consignation], le
 maître la signe À LA MÊME CLÉ D'ÈRE (la clé consignée D279 — UNE CLÉ NEUVE
 NE SIGNE JAMAIS la lignée, le moteur la refusera nommément), seuls .sig et
 .pub.pem reviennent, LE COMMIT PORTERA LISTE + SIGNATURE ENSEMBLE.
@@ -53,10 +54,12 @@ PUB_RETOUR = ICI / "SOURCES-PRESCRIPTIVES.pub.retour.pem"   # la pièce rapport�
 MANIFESTE = ICI / "MANIFESTE-KIT.txt"
 
 # L'empreinte attendue du fichier à signer — la liste RÉGÉNÉRÉE aux empreintes
-# de l'état 552 (l'acte délibéré D262 reconduit : 110 sources, SEULE REPRISE
-# change — d6fafd2d… [l'état gelé à la 542] → d2b0db6c… [l'état 552]).
-EMPREINTE_ATTENDUE = "4322ffca16cd67eb9eb6b896aacfd59419b6279daaeb1f4883881dc296122c36"
-EMPREINTE_ANCIENNE = "30322dffe8d6b42ed4f4edb30d67150a6b3d467f69dae26940d2ecfec864da97"   # la liste signée à la 550
+# de l'état 589 (l'acte délibéré D262 reconduit : 111 sources, REPRISE + UNE
+# AJOUTÉE changent — d2b0db6c… [l'état gelé à la 552] → bc5166b7… [l'état
+# 589] ; PLAN-COORDINATION-CLOTURE.md s'ajoute — l'écart INATTENDU nommé au
+# régénérateur, jamais habillé).
+EMPREINTE_ATTENDUE = "e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060"
+EMPREINTE_ANCIENNE = "4322ffca16cd67eb9eb6b896aacfd59419b6279daaeb1f4883881dc296122c36"   # la liste signée à la 555
 # LA CLÉ D'ÈRE — l'empreinte de la clé publique consignée à l'entrée D279
 # (la cérémonie de la 550) : LA MÊME CLÉ ressert, jamais une neuve.
 CLE_ERE_ATTENDUE = "ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee"
@@ -142,9 +145,9 @@ def cmd_constater() -> int:
     print(f"  SOURCES-PRESCRIPTIVES.txt — {fr(LISTE.stat().st_size)} octets — sha256 {h}")
     if h == EMPREINTE_ATTENDUE:
         print(f"  [VERT] l'empreinte == celle attendue ({court(EMPREINTE_ATTENDUE)}) :")
-        print("         la liste RÉGÉNÉRÉE aux empreintes de l'état 552 du dépôt —")
-        print("         110 sources, SEULE REPRISE_PROJET.md recalée (l'écart nommé")
-        print("         depuis la 542 : la liste signée à la 550 gelait l'état 542).")
+        print("         la liste RÉGÉNÉRÉE aux empreintes de l'état 589 du dépôt —")
+        print("         111 sources, REPRISE recalée ET UNE SOURCE AJOUTÉE (l'écart")
+        print("         nommé depuis la 555 : la liste signée à la 555 gelait l'état 552).")
     else:
         print(f"  [ÉCART NOMMÉ] l'empreinte diverge de l'attendue ({court(EMPREINTE_ATTENDUE)}) :")
         print("                la liste fut modifiée après l'assemblage du kit.")
@@ -252,16 +255,19 @@ def composer_pv(date_lisible: str, h_liste: str, h_pub: str, h_sig: str, verif: 
 Vécu le : {date_lisible} (composé par le moteur du kit v110 au retour des pièces)
 Le geste : le maître signe LA LISTE PRESCRIPTIVE RÉGÉNÉRÉE à SA CLÉ D'ÈRE
 Ed25519 tenue hors ligne — LA MÊME clé que la cérémonie de la 550 (l'entrée
-D279) ; l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 542 (la liste
-signée gelait les empreintes à l'état 542, les fichiers avancèrent aux
-Entrées 543-552) est SOLDÉ au commit qui portera liste + signature ENSEMBLE.
+D279) ; l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 555 (la liste
+signée gelait les empreintes à l'état 552, les fichiers avancèrent aux
+Entrées 554-589) est SOLDÉ au commit qui portera liste + signature ENSEMBLE.
 
 LE FICHIER SIGNÉ
   SOURCES-PRESCRIPTIVES.txt — {n_liste} octets — sha256 {h_liste}
-  (la liste RÉGÉNÉRÉE aux empreintes de l'état 552 — l'acte délibéré D262
-   reconduit : 110 sources, SEULE REPRISE_PROJET.md recalée, de d6fafd2d…
-   [l'état 542 gelé] à d2b0db6c… [l'état 552] ; l'empreinte attendue au kit :
-   {court(EMPREINTE_ATTENDUE, 16)} ; la liste signée à la 550 portait
+  (la liste RÉGÉNÉRÉE aux empreintes de l'état 589 — l'acte délibéré D262
+   reconduit : 111 sources, REPRISE_PROJET.md recalée de d2b0db6c…
+   [l'état 552 gelé] à bc5166b7… [l'état 589], ET UNE SOURCE AJOUTÉE :
+   PLAN-COORDINATION-CLOTURE.md [la 589 — le plan de coordination de la
+   clôture, l'écart INATTENDU nommé au régénérateur, jamais habillé] ;
+   l'empreinte attendue au kit :
+   {court(EMPREINTE_ATTENDUE, 16)} ; la liste signée à la 555 portait
    {court(EMPREINTE_ANCIENNE, 16)})
 
 LA CLÉ PUBLIQUE D'ÈRE (LA LIGNÉE)
@@ -292,12 +298,12 @@ LA DISPOSITION (après le dépôt de ce zip au /archive/test du coffre)
 LE BLOC PRÊT-À-COLLER (l'entrée du registre des décisions — le numéro à la
 suite de la numérotation en vigueur)
   D2xx — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE VÉCUE (le {date_lisible.split(" à ")[0]}) : la liste
-  prescriptive RÉGÉNÉRÉE aux empreintes de l'état 552 (sha256 {h_liste} —
-  110 sources, seule REPRISE recalée) signée à LA MÊME clé d'ère Ed25519
+  prescriptive RÉGÉNÉRÉE aux empreintes de l'état 589 (sha256 {h_liste} —
+  111 sources, REPRISE recalée + UNE AJOUTÉE) signée à LA MÊME clé d'ère Ed25519
   tenue hors ligne que la cérémonie de la 550 (clé publique sha256 {h_pub},
   l'entrée D279) — la signature vérifiée à la commande exacte de la garde ;
-  l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 542 est soldé (la liste
-  signée gelait l'état 542) ; seuls .sig et .pub.pem ont quitté la machine
+  l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 555 est soldé (la liste
+  signée gelait l'état 552) ; seuls .sig et .pub.pem ont quitté la machine
   du maître, la clé privée demeure hors ligne (D87/D183 : le laboratoire ne
   signe jamais).
 
@@ -445,8 +451,8 @@ def cmd_guide() -> int:
     print(f"""
   1 · CONSTATER — le kit intact, le fichier à signer DÉJÀ DEDANS :
       SOURCES-PRESCRIPTIVES.txt, sha256 {court(EMPREINTE_ATTENDUE, 16)} (la liste
-      RÉGÉNÉRÉE aux empreintes de l'état 552 : 110 sources, SEULE REPRISE
-      recalée — l'écart nommé depuis la 542 que la re-signature solde).
+      RÉGÉNÉRÉE aux empreintes de l'état 589 : 111 sources, REPRISE recalée
+      + UNE AJOUTÉE — l'écart nommé depuis la 555 que la re-signature solde).
 
   2 · EMPORTER — copier a-emporter/ vers la machine HORS LIGNE (clef USB,
       papier). LA CLÉ D'ÈRE DE LA 550 y ressert — retrouvée à sa sauvegarde ;
@@ -539,7 +545,7 @@ def cmd_gui() -> int:
     entete = tk.Label(
         cadre, justify="left", anchor="w", font=("TkDefaultFont", 9, "bold"),
         text=("Le fichier à signer est DÉJÀ DEDANS : SOURCES-PRESCRIPTIVES.txt\n"
-              f"sha256 {court(EMPREINTE_ATTENDUE, 16)} (la liste RÉGÉNÉRÉE, l'état 552 — seule REPRISE recalée).\n"
+              f"sha256 {court(EMPREINTE_ATTENDUE, 16)} (la liste RÉGÉNÉRÉE, l'état 589 — REPRISE recalée + UNE AJOUTÉE).\n"
               "Le geste du maître : a-emporter/ → hors ligne → LA MÊME clé d'ère que la 550 →\n"
               "seuls .sig et .pub.pem reviennent."),
     )

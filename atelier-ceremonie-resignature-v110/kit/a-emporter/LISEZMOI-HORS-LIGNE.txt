@@ -10,8 +10,8 @@ transite jamais par le bac, le dépôt Git, le coffre Drive ni Zenodo).
 
 LES PIÈCES EMPORTÉES
   SOURCES-PRESCRIPTIVES.txt     LE FICHIER À SIGNER (la liste RÉGÉNÉRÉE
-                                aux empreintes de l'état 552 — 110 sources,
-                                sha256 4322ffca… — la copie byte-byte de la
+                                aux empreintes de l'état 589 — 111 sources,
+                                sha256 e3dc462e… — la copie byte-byte de la
                                 pièce racine du kit)
   CEREMONIE-ERE-ED25519.md      les règles gravées + le geste exact (la
                                 spécification de l'atelier-w35p7garde,
@@ -26,7 +26,7 @@ AVANT DE SIGNER — RECOUPEZ LA LISTE (le sceau honnête)
 --------------------------------------------------------------------------------
   Windows :  certutil -hashfile SOURCES-PRESCRIPTIVES.txt SHA256
   Linux :    sha256sum SOURCES-PRESCRIPTIVES.txt
-  attendu :  4322ffca16cd67eb9eb6b896aacfd59419b6279daaeb1f4883881dc296122c36
+  attendu :  e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060
   si l'empreinte DIVERGE : NE SIGNEZ PAS — la liste fut modifiée en route ;
   l'écart sera nommé au retour, jamais habillé.
 
