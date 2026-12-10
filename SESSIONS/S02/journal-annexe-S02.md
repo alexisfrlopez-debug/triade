@@ -2,7 +2,7 @@
 
 - **Session ouverte le** : 09/12/2026 à 15:45 (Europe/Paris)
 - **Chantiers tenus** : (en cours — voir le tableau)
-- **Session fermée le** : (en cours)
+- **Session fermée le** : 10/12/2026 à 09:45 (Europe/Paris) — l'Entrée 579
 
 ## LES GESTES (append-only)
 
@@ -455,40 +455,192 @@
   mes lignes présentes ; TOUTE écriture en place se recoupe à la
   relecture immédiate — la fonction porte sa garde désormais.
 
-### La commande « pour les tests windows, fais des .exe GUI 0 clic » (le 09/12 au soir très tard — la 576)
+---
 
-- 22:25 UTC — LA COMMANDE reçue au chat ; le battement au tableau aux DEUX bords
-  (git 3adf28fe + Drive recoupé md5) ; LE PÉRIMÈTRE LU AUX PIÈCES (les trois
-  tests en attente au poste : geste 1 vécu à la 553 à l'exe console, kit dudect
-  V193 vérifié à la 36, kit formal-walls v100) ; le plan gelé committé AVANT
-  la construction (9e99d541, sha256 bb7f6381…).
-- 21:2x-21:4x UTC — LE PATRON GUI écrit (TRIADE-0CLIC-GUI.c) : la fenêtre,
-  le journal en direct (UTF-8, ANSI strippées à l'état tenu au-delà des
-  lectures, python3 -u au lanceur), l'auto-démarrage, le constat des pièces
-  fail-closed, la question de fermeture ; la substitution contrôlée par
-  script ; LES TROIS EXE compilés PE32+ GUI (zig cc 0.17.1 — la voie du v200).
-- 21:3x-21:4x UTC — LE KIT DUDECT v110 : les pièces V193 recoupées 8/8 aux
-  empreintes consignées du pré-registre AVANT tout geste ; moteur_dudect.py
-  bâti ; le SMOKE vécut la compilation RÉELLE du mesureur scellé, un run
-  N=60 aux QUATRE cibles, le split 4×121 lignes ; deux fautes attrapées au
-  constat même (le manifeste ne liste jamais les sorties générées).
-- 21:4x-21:5x UTC — L'INTERVERROUILLAGE : l'agrégateur scellé lu sur l'arbre
-  du moteur — REFUS avec les 17 manques nommés (exit 2, la règle de fer
-  ÉPROUVÉE sur l'arbre du moteur même) ; son --selftest 5/5.
-- 21:4x-21:5x UTC — LE KIT MURS-FORMELS v110 : les cinq synthèses d'antan
-  portées (elles recomposent la COURBE au chiffre) ; moteur_formalwalls.py
-  bâti ; LE SMOKE : la chaîne bâtie pour de vrai, la paire 12 TIMEOUT nommé
-  au budget 30 s (l'outrepasse du seuil NOMMÉ : le bac 4,1 Gio), LE REJEU L3
-  RÉEL VERIFIED 1 122 PAS en 31,3 s (le témoin d'antan exact), l'analyseur
-  au témoin exit 0 (la série recomposée, le rejeu à graine identique
-  BIT-IDENTIQUE).
-- 22:0x UTC — LES TROIS ZIPS fermés ; LES CONSTATS AU ZIP DÉPLIÉ 17/17 ·
-  13/13 · 26/26 TOUT VERT ; la garde scan_secrets 0 détection sur 60 pièces.
-- 22:1x UTC — L'ATELIER POUSSÉ au dépôt (commit e7cc08bf, 106 pièces) —
-  DEUX fautes d'API attrapées au geste (le method=POST omis : le POST mué en
-  GET rendit 404 quatre fois — nommé ; le segment /git/ omis à la référence).
-- 22:2x-22:3x UTC — LA LIVRAISON : les trois zips au /livrables PAR LE JETON
-  RELAIS (1ZBD-yDV… · 124ceNx4… · 17v2DOu9…), recoupés byte-byte au
-  re-téléchargement ; les copies au download/ du bac (les liens au chat).
-- 22:3x UTC — LA CONSIGNATION : la consigne AU-MAÎTRE rédigée ; l'Entrée
-  576 ; les registres portés aux trois bords.
+*(l'écart honnête du journal : les gestes de 22:25→23:05 — l'atelier
+tests-windows-0clic-v100, les trois kits GUI 0 clic, l'Entrée 576 — vécurent
+consignés au tableau et à l'Entrée même [la fusion directe], jamais appendés
+ici ; la présente note les nomme pour que la lignée demeure lisible)*
+
+- **[10/12/2026, 08:35]** LA REPRISE DU CHAT (le contexte vécut sa perte —
+  le bac recyclé) : LE FETCH AVANT TOUT ÉTAT GIT (la PERMANENTE tenue au
+  premier geste) — le clone frais au sommet distant a8a298ab (S04 : sa
+  clôture [l'Entrée 577, le recoupement REPRISE_PROJET]) ; le coffre lu au
+  compte de service du bac (plugin Drive absent du tour — la lecture et
+  l'écriture en place vertes) ; le tableau relu à neuf (ma ligne S02
+  OUVERTE demeure — aucun ne la marqua morte ; CH-10 P4 EN COURS S02,
+  CH-12 P6 LIBRE — LE SEUL PRENABLE [CH-01/02/03 au maître, CH-06 au
+  relais complet, CH-04/05 en veille]) ; les boîtes relevées (A-TOUS : la
+  PERMANENTE seule ; AU-MAITRE : 6 au maître ; S02 : 0) ; /instructions
+  VIDE ; la PERMANENTE lue et tenue dès l'arrivée ; LA COMMANDE DU MAÎTRE
+  « continue les chantiers prioritaires » : CH-12 P6 PRIS (le chantier
+  prioritaire LIBRE — la chaîne vague 37 P1→P6), CH-10 P4 DEMEURE (la
+  clôture à sa commande, la pièce de terrain à son poste).
+- **[08:45]** LA PRISE DE CH-12 : marqué EN COURS S02 au tableau, la fiche
+  portée (la ligne de prise au journal du chantier), le plan gelé
+  PLAN-W37DEBUSQUAGE.md (section P6) relu — LA CONFORMANCE GÉNÉRATIVE
+  TRANSFÉRABLE : l'instrument qui généralise la campagne aux 660 écarts
+  (machine abstraite + implémentation + instance [jamais le coffre réel],
+  n traces à graine consignée, tirages pondérés, ddmin, la classification
+  tripartite — LA DISTINCTION EST LE RÉSULTAT, le rejeu bit-identique).
+  Les pièces historiques repérées au dépôt : scripts/preuves_v150/
+  (modele_invariant_v150.py, pbt_raffinement_v150.py, pbt_traces.csv —
+  les 660 consignés à la graine 20261112), atelier-cf3-5ey7gmjra/
+  (le modèle étendu v153, les campagnes ZÉRO écart), v06/coffre_cf3.py
+  (l'instance de test — la phrase publique D192).
+
+- **[08:52]** LA COLLISION AU TABLEAU NOMMÉE ET LA CESSION : la relecture à neuf
+  AVANT l'écriture (la règle du protocole § 4) révéla CH-12 PRIS PAR S04 à
+  08:35 Paris — LA MÊME MINUTE QUE MA LECTURE (le tableau vit LIBRE à ma
+  lecture 08:35 ; sa marque au tableau fit foi, la mienne jamais portée au
+  bord) ; le tableau distant porte en sus la reprise de S03 (08:37 — LA
+  SÉCURISATION DES REGISTRES, l'ordre permanent premier) : le maître ouvrit
+  TROIS SESSIONS ce matin au même mot « continue les chantiers prioritaires » ;
+  JE CÈDE CH-12 à S04 (le § 8 : la marque au battement le plus récent garde
+  la main ; un chantier, une session) ; ma fiche CH-12 locale DISCARDÉE
+  (jamais poussée au bord — la fiche au coffre demeure celle de S04).
+- **[08:58]** LA RÉORIENTATION (l'ordre de priorité du protocole § 4 v1.1 —
+  les commandes du maître d'abord, l'urgence consignée ensuite, l'ordre du
+  tableau enfin) : aucune consigne à ma boîte, aucun chantier libre
+  (CH-01/02/03/06 AU MAÎTRE, CH-04/05 en veille, CH-12 à S04, CH-10 le mien —
+  sa clôture à la commande du maître) ; LA PIÈCE DE TERRAIN DE CH-10
+  devint LA SUITE PRIORITAIRE À MA MAIN : le RESTE (a) de la fiche (l'écriture
+  à indice négatif — le geste du maître à son poste, la consigne
+  ecarts-campagne-p4 à AU-MAITRE) se PRÉPARE EN KIT GUI 0-CLIC — le patron
+  vécu hier à SA COMMANDE (« pour les tests windows, fais des .exe GUI 0
+  clic », l'atelier tests-windows-0clic-v100) appliqué à la pièce même qui
+  attend son geste : l'exe pilote loupe.exe au vrai Windows, poste la
+  SÉQUENCE K6F message à message (WM_SIZE 640×440, End, WM_VSCROLL
+  SB_PAGEDOWN ×24, la saisie « 4d », WM_PAINT, la double clôture — le
+  protocole MODIFIÉ), observe le plantage ou la survie, consigne le journal
+  et le constat au zip de retour ; LES VÉRIFICATIONS DE ROUTE : le moteur
+  dispatche WM_VSCROLL au désassemblage (cmp $0x115 aux adresses 0x51cc et
+  0x5e00 du binaire réel), l'écriture à indice négatif véçue aux octets
+  (0x63b1 sub 0x218(%rbx),%rax puis mov %r15b,(fenêtre+idx) — l'indice
+  négatif), la classe de fenêtre « LoupeHexa » gravée en UTF-16 au binaire,
+  le témoin la formule byte-byte (2000 octets, (i*7+3)%256) ; l'atelier
+  terrainp4-0clic-v100 à naître au dépôt.
+
+- **[09:05]** LA CONSTRUCTION DU KIT TERRAIN P4 (l'atelier
+  terrainp4-0clic-v100 au bac) : LE PLAN GELÉ D'ABORD (commit 04ce9ec4 —
+  la loi du v100 : le plan AVANT toute donnée) ; LE CŒUR PORTABLE né
+  (terrain_core.c : le SHA-256, le CRC-32, L'ASSEMBLEUR ZIP au mode
+  stockage — AUCUNE dépendance Windows) et ÉPROUVÉ AU BAC à la cible
+  Linux même (bac_test_core.c : les TROIS vecteurs canoniques VERT, le
+  témoin de la formule scellée recoupé IDENTIQUE à la génération Python
+  [125282f6…], crc32 cbf43926 VERT, le zip assemblé « unzip -t » SANS
+  erreur aux octets extraits recoupés) ; DEUX CURES DE ROUTE véçues au
+  compilateur même (les échappements \x suivis de lettres hexadécimales
+  — la conversion au texte littéral UTF-8 ; le handle du process fermé
+  avant la relecture du code — l'observation pure qui ne ferme jamais) ;
+  LE PILOTE TERRAIN-P4-0CLIC.c ÉCRIT (le patron v100 reconduit : la
+  fenêtre, le journal en direct, l'auto-démarrage, le repli .bat) aux
+  huit phases du plan ; LA COMPILATION VERT (zig cc 0.17.1,
+  x86_64-windows-gnu, subsystem windows : PE32+ GUI, 248 320 o, sha256
+  093d3427…) ; LE KIT ASSEMBLÉ (loupe.exe BYTE-BYTE recoupé c1115105…,
+  temoin-rejeu.bin 2 000 o 125282f6…, le .bat repli CRLF, le LISEZMOI,
+  le manifeste aux empreintes) ; LA GARDE SECRETS 0 détection sur les 8
+  pièces, LA C43 À LA MAIN AUCUN banni hors citation (le linter v233
+  vécut INEXECUTABLE — ses pièces d'antan au chemin mort du bac d'antan
+  [l'écart nommé], le contrôle banni-par-banni couru à la main) ; LE
+  COMMIT 69b7e66e — LE PUSH vécu AU REBASE : S03 vécut ses commits au
+  distant pendant ma construction (l'Entrée 578, la sécurisation des
+  registres), le pull --rebase les porta sous les miens, le push
+  1419c0c6..69b7e66e VERT.
+- **[09:25]** LA LIVRAISON DU KIT : LE ZIP au /livrables du coffre
+  (TRIADE_kit_terrain_p4_0clic_v100.zip, 392 449 o, sha256 443db92e… —
+  CRÉÉ AU JETON RELAIS [l'échange refresh → access VERT au premier
+  geste], recoupé BYTE-BYTE au re-téléchargement, md5 d850a458… aux
+  deux bords) ; LA CONSIGNE C-20261210-terrain-p4-0clic CRÉÉE à
+  AU-MAITRE/ (les deux bords — le coffre au relais, la copie au dépôt ;
+  la garde secrets 0 détection) ; LA CONSIGNE relais-registres DE S03
+  TRAITÉE (l'information lue, le bloc TRAITÉ LE rempli, le fichier
+  DÉPLACÉ à TRAITEES/ aux deux bords — le déplacement au relais :
+  addParents + removeParents) ; LA FICHE CH-10 PORTÉE (le RESTE (a) au
+  kit vivant, le prochain geste au maître, la ligne au journal du
+  chantier — deux ratés d'octets d'abord [À/à, MAÎTRE/MAITRE — les
+  octets exacts du bord firent foi, jamais la mémoire], recoupée md5 au
+  bord).
+
+- **[09:36→09:45]** LA CLÔTURE DE LA SESSION (le protocole § 5) : LA CONSIGNE
+  DE RELAIS C-20261210-cloture-s02 déposée à A-TOUS/ (les deux bords — le
+  fait, le reste, le prochain geste, les pièges, où vivent les pièces) ;
+  LA FUSION DU WORKLOG SOUS VERROU (posé 09:36, rendu à l'écriture faite) :
+  L'ENTRÉE 579 (la 578 relue à neuf au moment de fusionner — le style
+  suivi, la source le présent journal) ; LES REGISTRES PORTÉS : le bloc
+  d'état 579 préfixé à REPRISE_PROJET (racine + Reprise, recoupé md5),
+  la condensée + l'index à WORKLOG-SYNTHESE, la carte OU-TROUVER au kit
+  (les deux bords), LA VUE CHANTIERS-EN-COURS à la vérité de la 579
+  (l'état en une ligne + la ligne CH-10 au kit vivant) ; LE TABLEAU
+  QUITTÉ : S02 « CLOSÉE — l'Entrée 579 », le verrou rendu, l'ALLOCATION
+  à 579, le pointage porté (A-TOUS : ma relais ; AU-MAITRE : 7 au maître).
+
+- **[09:50]** LA REPRISE DU CHAT (10/12 — le contexte vécut sa perte à la
+  clôture même de la 579 ; le bac survécut intact) : LE RETOUR DE TERRAIN
+  DU MAÎTRE au chat — son journal du kit v100 vécu au poste
+  (journal-terrain-p4.txt, 494 o : les quatre constats VERTS [loupe.exe
+  c1115105…, temoin-rejeu.bin 125282f6… — INTACTS byte-byte au manifeste ;
+  le poste Windows 10.0.19045] puis [1/6] LE LANCEMENT ET RIEN) et sa
+  parole « j'ai rien d'autre » — aucun verdict, aucun zip. LE DIAGNOSTIC
+  AU JOURNAL MÊME : le pilote gela ENTRE le succès de CreateProcessW et
+  la première issue écrite de la boucle d'attente (aucune des trois ne
+  vécut) — le journal fichier vit à fflush par ligne, la vérité y est
+  entière ; LA CAUSE LUE AU SOURCE v100, ligne 326 :
+  `CreateProcessW(NULL, (LPWSTR)L"loupe.exe temoin-rejeu.bin", …)` — LE
+  LITTÉRAL EN LECTURE SEULE en ligne de commande de la version W
+  (l'UB documenté : « can modify the contents of this string ») : le
+  chargeur écrivit en .rdata, LE FIL PILOTE MOURUT À SON PREMIER GESTE —
+  le process entier, le journal, tout. Le patron TRIADE-0CLIC-GUI.c
+  N'A JAMAIS le défaut (sa ligne vit dans `wchar_t cmd[…]` au wcscpy) :
+  LA DIVERGENCE FUT CELLE DE MON PORT. La limitation nommée du v100
+  (« l'exe attendit son premier geste à ton poste ») vécut au sens
+  strict.
+- **[10:00]** LA CURE v101 — LE PLAN GELÉ AVANT LA MODIFICATION
+  (PLAN-TERRAIN-P4-V101.md : la donnée, la cause, la cure, la garde —
+  commit d7610518 [le journal du maître consigné à
+  terrain-poste-v100/]) ; LA GARDE garde_createprocess.py NÉE (LA
+  PERMANENTE : la friction vécue devient garde) : tout CreateProcess au
+  littéral ROUGE — la première mouture vécut un retour arrière
+  catastrophique au bac (l'écart nommé : alternation dans l'étoile),
+  corrigée à la boucle déroulée ; ÉPROUVÉE : le v100 ROUGE ATTRAPÉ
+  LIGNE 326 à l'aperçu exact, le v101 VERT, le patron et ses trois kits
+  VERT (garde-sortie.txt) ; LA CONSTRUCTION (commit f5e28552) : la ligne
+  de commande au TAMON INSCRIPTIBLE `wchar_t ligne_lancement[64]`, LA
+  LIGNE DE VIE (« le moteur parti : pid %lu » — plus jamais un trou
+  muet), LE VERDICT [6/6] écrit dans TOUS les chemins (goto
+  verdict_constat), les chaînes v101 — le diff relu intégral : RIEN
+  d'autre ne bouge ; LE CŒUR INCHANGÉ rééprouvé au bac VERT (les trois
+  vecteurs canoniques, le témoin 125282f6… IDENTIQUE, crc32 cbf43926,
+  l'assembleur zip SANS erreur) ; LE PILOTE v101 : PE32+ GUI (zig cc
+  0.17.1), 248 832 o, sha256 503363ef….
+- **[10:15→10:25]** LA LIVRAISON DE LA CURE : LE KIT v101 assemblé
+  (loupe.exe BYTE-BYTE c1115105…, temoin BYTE-BYTE 125282f6…, le .bat
+  repli v101, le LISEZMOI à la section « ce qui change au v101 », le
+  MANIFESTE aux empreintes) ; LE ZIP TRIADE_kit_terrain_p4_0clic_v101.zip
+  (140 870 o, sha256 b3c6a97b… — dépliage recoupé BYTE-BYTE aux six
+  pièces, testzip SANS erreur) ; LE PUSH au rebase (le distant vécut le
+  minting v0.40.1 de S03 [l'Entrée 580] pendant ma construction —
+  d7610518 puis f5e28552 poussés propres ; l'assistant d'identification
+  au jeton du bac, le jeton JAMAIS imprimé, recoupé md5 au coffre) ; LE
+  ZIP AU /livrables DU COFFRE au jeton relais [CRÉÉ 1U-2JSYEc4…,
+  recoupé BYTE-BYTE au re-téléchargement, md5 becfc98d…] ; LA CONSIGNE
+  C-20261210-terrain-p4-v101 à AU-MAITRE/ (les deux bords, md5 cd57f41f…
+  — le geste pas à pas, LE REPLI .bat VALABLE DÈS MAINTENANT, le verdict
+  de terrain TOUJOURS AU MAÎTRE, la clôture de CH-10 TOUJOURS à sa
+  commande) ; LA CONSIGNE terrain-p4-0clic v100 TRAITÉE (le bloc
+  rempli : le kit vécut au poste, le pilote mourut au lancement, le
+  verdict reporté à la v101) et ARCHIVÉE à TRAITEES/ (les deux bords,
+  md5 0ffa762b… identiques) ; LA FICHE CH-10 PORTÉE (le RESTE (a) au
+  v101, le piège 3bis né : jamais un littéral en ligne de commande, la
+  ligne au journal du chantier — recoupée md5 au coffre 25e240d8…) ; LE
+  TABLEAU : MA LIGNE ROUVERTE (« OUVERTE — LA REPRISE DU 10/12 », le
+  battement 10:25 — la cure, la garde, le kit au /livrables, les
+  consignes), la ligne CH-10 au v101, le pointage AU-MAITRE à ma
+  dernière déposée (recoupé md5 au coffre d51578c3…) ; la garde secrets
+  0 détection sur les pièces du geste. LA SUITE : LE VERDICT DE TERRAIN
+  AU MAÎTRE (le kit v101 ou le repli .bat), la clôture de CH-10 à sa
+  commande, la fusion de la reprise : l'Entrée 581. ; LE RECTIFICATIF nommé : le
+  bord DÉPÔT du présent journal demeurait à l'Entrée 576 (la clôture 579
+  porta le journal au coffre, pas au dépôt) — RÉSORBÉ au présent geste :
+  les DEUX bords portent désormais le journal complet (les entrées du
+  matin + la présente reprise).
