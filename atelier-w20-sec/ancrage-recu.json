@@ -1,13 +1,13 @@
 {
  "tsa": "http://timestamp.sectigo.com",
- "tsr": "temoin-epoch-v0.40.1.tsr",
- "tsr_sha256": "eaaf4429a8380779170b60c1a1f00207275f4fef91cd9caa1c3744636669ed6e",
- "tsq": "temoin-epoch-v0.40.1.tsq",
- "temoin": "temoin-epoch-v0.40.1.json",
- "temoin_sha256": "94e95b24d42937d1fdbe410e1fc526dbd7d92492a28b8419e1ceb14dab3bcb64",
- "edition": "v0.40.1",
- "verifie_le": "2026-12-09T13:30:12Z",
+ "tsr": "temoin-epoch-v0.41.0.tsr",
+ "tsr_sha256": "42f5eaaaaa41f09c333b1ada50fa0d08208cee5165060432339c20de0e1ce924",
+ "tsq": "temoin-epoch-v0.41.0.tsq",
+ "temoin": "temoin-epoch-v0.41.0.json",
+ "temoin_sha256": "71b8c033612c15af2ba0f9e995befba2120147eeb7196686239756581e936e84",
+ "edition": "v0.41.0",
+ "verifie_le": "2026-12-10T10:02:15Z",
  "verification": "openssl ts -verify : OK (CA ca-certificates.crt)",
- "imprint_sha256": "94e95b24d42937d1fdbe410e1fc526dbd7d92492a28b8419e1ceb14dab3bcb64",
- "note_vague36": "freetsa.org INJOIGNABLE au geste (HTTP 500, deux tentatives) \u2014 le jeton pos\u00e9 aupr\u00e8s de Sectigo (RFC 3161), la CA du re\u00e7u v\u00e9rifi\u00e9e hors ligne (ca-certificates.crt) ; l'autorit\u00e9 CONSIGN\u00c9E, jamais cach\u00e9e (D267 : l'horodatage qualifi\u00e9 est la r\u00e8gle, l'autorit\u00e9 n'est pas prescrite)"
+ "imprint_sha256": "71b8c033612c15af2ba0f9e995befba2120147eeb7196686239756581e936e84",
+ "note_editionn2": "l'ancre de l'\u00e9dition N=2 pos\u00e9e sur les six pi\u00e8ces v0.41.0 (la d\u00e9claration N=2 et le \u03ba aux registres) \u2014 l'autorit\u00e9 joignable au geste CONSIGN\u00c9E (D267 : l'horodatage qualifi\u00e9 est la r\u00e8gle, l'autorit\u00e9 n'est pas prescrite) ; la v\u00e9rification hors ligne (ca-certificates.crt), les fichiers jetons consign\u00e9s au m\u00eame geste que le journal"
 }

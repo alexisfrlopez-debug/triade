@@ -1,0 +1,9 @@
+EMPREINTES DES LIVRABLES — L'ÉDITION v0.41.0 (L'ÉDITION N=2 : LA DÉCLARATION ET LE κ AUX REGISTRES ; la génération au bac, 10 décembre 2026)
+(chaque empreinte RECALCULÉE du fichier même — le manifeste de l'édition ; le DOI naîtra du geste du maître, jamais inventé avant)
+
+52e2fd76237b2e6158c63133332acbae79379ca6ef6433c09d6ffe31323fda3e  TRIADE_manuscrit_noyau_v0.41.0.pdf
+10a5267646f7132067775ca2bc5ba39c9daca54778219a763aabece8c2f9e6b3  TRIADE_annexes_v0.41.0.pdf
+56f48ab0e9c3138826c0283db4bca4720f9d66bf9af422739b5c76981fe28934  Protocole_TRIADE_v0.15.22_Specification.pdf
+9638b058e4485efa953a121982cbc6f12e00b6a4ae0c6630929f200909908270  Livre_du_Coffre_TRIADE_CF1-CF3_v1.21.pdf
+2f5c7a1bd879a71e828cc015eca7f0737cffedc89522cee936c6274113908ffb  TRIADE_preuves_et_calculs_v0.41.0.pdf
+2b183e51864372aa48582b5157114983a8af4680ff3e3b2de7f90844e99d116f  TRIADE_presentation_v0410.pdf

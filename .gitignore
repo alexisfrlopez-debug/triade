@@ -98,3 +98,6 @@ lab/
 # fichier suivi n'y vivait, le git add -A aveugle ne pourra plus l'avaler)
 work/
 node_modules/
+
+# Le complet v0.41.0 dépasse le plafond GitHub (100 Mo) — il vit au coffre et à Zenodo
+depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip

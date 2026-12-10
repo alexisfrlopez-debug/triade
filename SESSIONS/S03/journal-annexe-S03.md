@@ -266,3 +266,29 @@
   proposition consignés (la consigne C-20261210-evaluation-v0401 à AU-MAITRE/, les deux bords) ; LE RECTIFICATIF
   de l'allocation au tableau (la parenthèse de la 581 décrivait le minting — corrigée) ; la réponse au maître au
   chat.
+
+## Le 10/12/2026 à l'après-midi — L'ÉDITION N=2 v0.41.0 (la commande du maître « go édition suivante CH-03 »)
+
+- **la construction** : le noyau + les annexes v0.41.0 (le corps INCHANGÉ, l'épreuve mot à mot tenue ;
+  les métadonnées dérivées : plage D1–D288, Entrées 305–582, worklog 15 921, le statut de dépôt honnête) ;
+  la spécification v0.15.22 construite (l'annexe B étendue à D288 — les décisions D284–D288) ; le Livre v1.21 ;
+  les preuves + la présentation v0.41.0 régénérées (l'écart N=2 : la déclaration et le κ, les deux résidus
+  de porte, le resource_type, la matière des travaux).
+- **les portes** : la porte des valeurs v0410 avec LE REFUS VALEUR-FABRIQUÉE IMPLÉMENTÉ + 15.848 annoté +
+  la note de passage des comptes imprimée + les DEUX contrôles négatifs — 655→661 zéro perdue zéro fabriquée ;
+  la génération V1..V7 + L1..L43 zéro rouge ; 42 mutations linter recalées aux chaînes v0.41.0 (la C39
+  re-ancrée à la présentation : la phrase OPT-16 coupait à la frontière de page aux preuves) ; l'ancre
+  RFC 3161 re-posée APRÈS la génération finale (Sectigo, freetsa 500 nommé).
+- **le minting** : le brouillon 25045491 né du record v0.40.1, LE DOI RÉSERVÉ 10.5281/zenodo.25045491, les
+  trois packs (soumission 419 887 o · présentation 2 387 781 o · complet 117 934 241 o — 4 977 entrées,
+  la clôture héritée 233/233), les métadonnées aux deux portes avec PUBLICATION-OTHER (le type honnête),
+  RECOUP 3/3 VERT, PUBLISH 202, la vérification anonyme 200, doi.org résolu.
+- **le coffre** : le set v0.41.0 aux /livrables (12/12 md5 VERT — le complet par la voie résumable ;
+  l'outil upload_relais.py né au bac) ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b
+  (l'outil move_relais.py né au bac — LA LEÇON : addParents/removeParents aux PARAMÈTRES DE REQUÊTE,
+  jamais le corps JSON).
+- **la consignation** : la ligne DEPOTS.jsonl, l'OU-TROUVER, le REGISTRE-GROS-FICHIERS (§ 1/§ 2/§ 4), la
+  fiche CH-03, CHANTIERS-EN-COURS, REPRISE_PROJET, la synthèse, la consigne C-20261210-minting-v0410 à
+  AU-MAITRE/, l'Entrée 584 ; LA LEÇON D'AFFICHAGE nommée (la couche du bac avale « [ » + lettre — les
+  ancres se prennent aux préfixes de ligne, jamais au texte affiché) ; l'écart nommé : l'atelier
+  campagne-poste-v100 ne vécut jamais à un complet — au maître ; la garde secrets 0 détection.
