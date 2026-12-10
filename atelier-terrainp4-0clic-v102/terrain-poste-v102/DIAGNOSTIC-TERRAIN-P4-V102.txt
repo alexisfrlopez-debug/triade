@@ -1,0 +1,58 @@
+LE DIAGNOSTIC TENU AU RETOUR v102 (10/12/2026 à ~13:10 Paris, S02 — la pièce LUE, jamais touchée)
+====================================================================================================
+
+LA DONNÉE (le retour du maître au /test, 11:55 Paris — preuves-terrain-p4-v102.zip
+4 019 o sha256 263b2311… ; le journal et le constat EXTRAITS INTÉGRALEMENT, sans
+recomposition — l'assembleur zip du pilote y vécut, aucune épreuve au bac nécessaire
+pour la LECTURE : les pièces vivent brutes à côté).
+
+LES FAITS DU POSTE (Windows 10.0.19045 — les lignes du journal même) :
+  [1/7] LE CONTRÔLE VITRINE-REF.exe : VIVANT — la fenêtre de référence vécut
+        (classe "TRIADERefV102", ≥ 3 860 ms), ferma proprement code 0 :
+        L'INSTRUMENT EST CALIBRÉ au poste — le démarrage fenêtré du geste
+        vit, les paramètres mêmes de loupe-09 y vivent.
+  [2/7] ESSAI 1 (loupe.exe temoin-rejeu.bin — LA LIGNE DU HARNAIS) :
+        le moteur partit (pid 15424), MOURUT À +31 ms — code 0 (fermé propre),
+        AUCUNE fenêtre à la guette de 10 ms.
+  [3/7] ESSAI 2 (loupe.exe SEUL — la vitrine vide) : pid 8496, MOURUT À
+        +31 ms — code 0, aucune fenêtre.
+  [4/7] ESSAI 3 (loupe.exe « chemin absolu quoté » — la ligne du .bat) :
+        pid 2304, MOURUT À +31 ms — code 0, aucune fenêtre.
+  [5/7] LA SYNTHÈSE : le contrôle VIVANT, la séquence K6F NE COURUT PAS,
+        les essais loupe 3/3 morts avant le terme, 0/3 où une fenêtre vécut
+        un éclair à la guette de 10 ms.
+  [6/7] LE VERDICT D'INSTRUMENT (le poste le nomma lui-même) : LE DÉMARRAGE
+        DU MOTEUR MEURT AU POSTE — le site est LE MOTEUR À CE POSTE (son
+        démarrage spécifique — le PE artisanal, les blocs scellés, la boucle
+        héritée).
+
+CE QUE LE RETOUR DISCRIMINA (ce que le v102 fut construit pour nommer) :
+  - Le pilotage : EXONÉRÉ DÉFINITIVEMENT (le contrôle au même gesture vécut).
+  - Le poste : PAS le site du refus fenêtré général (la vitrine de référence
+    vécut avec les paramètres mêmes de loupe-09 — fond NULL, menu (LPCWSTR)5,
+    style 0x00EF0000, 640×480, la même boucle GetMessageW).
+  - Le site : LOUPE-SPECIFIQUE AU POSTE — le MOTEUR même (l'image artisanale
+    dev.257, octet-identique en code à dev.8 qui VÉCUT au Windows 11 d'antan).
+  - LA PIÈCE K6F DEMEURE SANS VERDICT SUR L'OBSERVABLE (la C43 tenue — la
+    séquence ne courut pas, ni plantage ni corruption observés, l'observable
+    ne fut pas servi).
+
+LA MORT CODE 0 RELUE À LA STATIQUE (le resserrement v102 confirmé au retour) :
+  WinMain n'a que DEUX sorties — la vitrine impossible E1/E2 (MessageBoxW +
+  code 1 : AUCUNE n'apparut au poste, la guette eût vu toute fenêtre visible
+  du pid) et ExitProcess(0) APRÈS win-03. Le code 0 à +31 ms trois fois
+  exactement = LA BOUCLE RENDIT LA MAIN à sa première itération — le retour
+  de GetMessageW fut ≤ 0 : WM_QUIT DÉJÀ DANS LA FILE, ou GetMessageW
+  RENDANT −1. La statique ne peut pas trancher laquelle (le rapport v102 le
+  nomma) : la v103 la nommera au poste même (le patch instrumental de la
+  copie de laboratoire : le retour de GetMessageW conservé dans le code de
+  sortie, GetLastError capté au même geste).
+
+L'ÉCART NOMMÉ AU RETOUR même : la guette à 10 ms la passe — une fenêtre morte
+avant 10 ms peut lui échapper (l'écart imprimé au journal par l'instrument
+même, l'honnêteté de l'outil).
+
+LA SUITE : LA v103 — LA COPIE INSTRUMENTÉE (jamais la pièce : une copie de
+laboratoire, les arbres signés intacts) dont le CODE DE SORTIE NOMME LA VOIE :
+0x111 = WM_QUIT déjà dans la file ; 0x1000X = GetMessageW rendit −1 avec
+GetLastError = X. La clôture de CH-10 DEMEURE À LA COMMANDE DU MAÎTRE.

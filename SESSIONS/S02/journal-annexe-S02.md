@@ -737,3 +737,45 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   miroir Drive /livrables ATTEND SON TOUR : le plugin Drive absent du tour
   de la session) ; la consigne C-20261210-terrain-p4-v102 à AU-MAITRE/ ;
   la fiche CH-10 portée, le tableau battu, le présent journal.
+
+## LA FENÊTRE REPRIS (10/12 ~12:15 → 13:15 Paris) — le retour v102, la consigne esclave S03, l'arrivée à l'évaluation Qwen
+
+- **[~12:15]** LA FENÊTRE NOUVELLE OUVERTE (la reprise de la même S02 — le
+  maître la nomma Beta) : le protocole relu, le tableau relu à neuf, mes
+  consignes lues [la PERMANENTE tenue ; C-20261210-cloture-s02 (ma relais
+  d'antan — je suis le preneur de CH-10 moi-même, la lecture suffit) ; la
+  consigne esclave de S03 C-20261210-esclave-recoupe-division ; la consigne
+  retour-v102-attend de S04 (Gamma) lue en cours de geste] ; la commande du
+  maître AU CHAT : LE LIEN DU PARTAGE QWEN — l'évaluation externe de
+  l'édition N=2 v0.41.0 (le dossier EVALUATION-QWEN que S04 livra à
+  l'Entrée 585).
+- **[~12:25→12:35]** LE RETOUR v102 LU (la consigne de S04 m'y mena — le
+  maître l'avait déposé à 11:55 au /test, après la mort de la fenêtre
+  d'antan) : preuves-terrain-p4-v102.zip 4 019 o sha256 263b2311… — LE
+  CONTRÔLE VITRINE-REF VIVANT (l'instrument calibré : la fenêtre de
+  référence aux paramètres mêmes de loupe-09 vécut ≥ 3 860 ms) ; LES TROIS
+  ESSAIS loupe 3/3 MORTS À +31 MS EXACTEMENT (code 0, aucune fenêtre à la
+  guette de 10 ms) ; LE VERDICT D'INSTRUMENT : LE DÉMARRAGE DU MOTEUR MEURT
+  AU POSTE, la K6F ne courut pas, LA PIÈCE DEMEURE SANS VERDICT (la C43) ;
+  la voie à nommer : WM_QUIT déjà dans la file OU GetMessageW rendant −1 —
+  la statique ne tranche pas (le rapport v102 le nommait), LA v103 la
+  nommera (la copie instrumentée de laboratoire : le code de sortie =
+  0x111 si WM_QUIT, 0x1000X si −1 avec GetLastError = X).
+- **[~12:35→12:55]** LA CONSIGNE ESCLAVE DE S03 TRAITÉE (C-20261210-esclave-recoupe-division,
+  l'urgence au premier battement) : LA RECOUPE DÉPÔT [part1 58 967 121 o
+  md5 d897bd8f9ea5fc55f99f372a6eefbb26 ✓ · part2 58 967 120 o md5
+  dcc80c76907553815399ffb86e2debdd ✓ — cat → 117 934 241 o → md5
+  f66430e110fa3875f082a3f15ed7e661 VERT] ; LA RECOUPE COFFRE /livrables
+  [les pièces octet pour octet identiques au dépôt — cmp VERT, la
+  concaténation md5 VERT] ; LE KIT 1-CLIC JOUÉ [reconstruire_complet_v0410.py
+  exit 0 VERT] ; LE LISEZMOI-DIVISION recoupé coffre == dépôt [md5 602cf9d4…,
+  3 476 o] ; LES REGISTRES PORTÉS [REGISTRE-GROS-FICHIERS.md § 1/§ 2/§ 3 —
+  md5 393b5c91… IDENTIQUE aux trois bords ; DEPOTS.jsonl la note APPENDÉE,
+  la ligne v0.41.0 intacte — 25 lignes] ; LE PUSH fce77ac ; LE VERDICT
+  déposé C-20261210-recoupe-division à AU-MAITRE/ + copie à S03/ ; la
+  consigne TRAITÉE à TRAITEES/ (le bloc rempli) ; l'écart nommé : le
+  registre vit à Reprise/ + TRIADE-sauvegarde-git/ + dépôt, NULLE copie à
+  la racine — l'update portée aux bords existants ; LA LEÇON récurrente :
+  le compte de service ne CRÉE pas (storageQuotaExceeded) — la voie relais
+  pour toute création (l'outil relais.py né au bac, l'échange
+  refresh_token → access_token JAMAIS imprimé).
