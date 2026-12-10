@@ -86,6 +86,11 @@ demeure à ta commande — le kit PRÉPARE ton geste, il ne le remplace pas.
 
 ---
 
-**TRAITÉ LE** : *(à la main du maître)* JJ/MM/AAAA à HH:MM — le kit vécu au
-poste : le verdict de terrain (PLANTÉ / FERMÉ PROPRE / SURVIVANT) et le zip
-de retour au /test : …
+**TRAITÉ LE** : 10/12/2026 à ~10:10 (S02, au journal de terrain du maître au
+chat) — le kit v100 vécut au poste (Windows 10.0.19045) : le journal du
+pilote s'arrêta à [1/6] LE LANCEMENT, aucun verdict, aucun zip — LE PILOTE
+LUI-MÊME MOURUT AU LANCEMENT (la cause nommée : la ligne de commande
+CreateProcessW tendue en LITTÉRAL EN LECTURE SEULE, l'UB documenté) ;
+LA CURE v101 ÉMISE (le zip au /livrables, la garde au bac) — LE VERDICT DE
+TERRAIN EST REPORTÉ À LA CONSIGNE C-20261210-terrain-p4-v101 ; le journal de
+terrain consigné à l'atelier (terrain-poste-v100/, sha256 89bfb387…).
