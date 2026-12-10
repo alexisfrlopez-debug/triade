@@ -434,3 +434,17 @@
   coordinatrice — le port d'origine de S04 n'avait pas atteint la synthèse, l'écart nommé]) ;
   LE PUSH GIT au geste même (le worklog 587 + le tableau + la synthèse + les deux consignes
   + le journal — la garde secrets 0 détection).
+
+- **[14:37] S04 RENAQUIT AU MOT « CONTINUE » — LA COLLISION RÉCONCILIÉE** : une nouvelle
+  incarnation S04 fusionna L'ENTRÉE 588 (LA CURE DES MIROIRS — la même découverte que moi :
+  l'incarnation 587 morte avant son push) pendant MES gestes mêmes — nos écritures parallèles
+  du tableau et de la synthèse se chevauchèrent (les miennes 14:28, les siennes 14:27) :
+  ELLE RÉCONCILIA (sa fusion : mes lignes intactes, ses ajouts re-portés, MES DEUX CONSIGNES
+  poussées au dépôt par ses mains) ; son push vécut (7f3bba8 + fed0880 : le worklog 588, le
+  tableau 588, la synthèse 588, ses outils idempotents, l'hygiène du doublon recoupe-division
+  au git S03/) — l'ordre parallèle tint sans perte : LE SYSTÈME VÉCUT.
+- **[14:41] LE DERNIER PORT — LA REPRISE_PROJET RACINE** : le bloc d'état 588 (S04 ne
+  l'avait porté qu'au bord Reprise + au dépôt) porté à la racine au relais, recoupé md5
+  df9ca647… IDENTIQUE — les TROIS bords désormais à 587+588 partout : worklog, tableau,
+  synthèse, chantiers, reprise. LA SESSION DEMEURE OUVERTE (aucun chantier pris — la
+  coordinatrice au maître ; le présent journal + le port poussés au dépôt au geste même).
