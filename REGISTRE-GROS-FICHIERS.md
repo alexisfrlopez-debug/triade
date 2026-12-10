@@ -99,9 +99,9 @@
 | depot-zenodo-v0340/TRIADE_complet_v0.34.0.zip | 52 830 338 o |
 | depot-zenodo-v0331/TRIADE_complet_v0.33.1.zip | 43 951 257 o |
 
-## 4. ZENODO — LES DÉPÔTS PUBLIÉS (recoupé de DEPOTS.jsonl, l'état consigné)
+## 4. ZENODO — LES DÉPÔTS PUBLIÉS (recoupé VIVANT le 10/12/2026 au matin par S03 — l'outil inventaire_mintings.py au bac ; le registre consigné de DEPOTS.jsonl demeure la source)
 
-**La vérification vivante de la session 551 a BUTÉ** [zenodo.org injoignable du bac de session — timeout ; la page concept résout à un cache v0.36.0] : l'état ci-dessous est le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 542] ; le recoup vivant demeure au geste du maître.
+**LE RECOUP VIVANT RÉUSSI au bac** [l'API records répond — HTTP 200 le 10/12/2026, le 403-IP d'antan LEVÉ] : la tête consignée du DEPOTS.jsonl = LA DERNIÈRE PUBLIÉE au concept édition [**v0.40.0** · 10.5281/zenodo.24875436 · le 06/12 · statut published] ; la participation [**v1.4.0** · 10.5281/zenodo.24871564 · le 06/12] la dernière à son concept — **AUCUN minting neuf depuis le 06/12** (la v0.40.1 attend la commande du maître, CH-03). La vérification vivante de la session 551 avait BUTÉ [zenodo.org injoignable du bac d'antan — timeout ; la page concept résout à un cache v0.36.0] : la voie du bac est REVENUE, la commande du maître demeure LA CLÉ du minting. L'état ci-dessous demeure le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 542].
 
 | version | DOI | date | note |
 | --- | --- | --- | --- |
@@ -130,12 +130,12 @@
 | kit dev v1.0.0 | 10.5281/zenodo.24457515 | 2026-11-23 | concept 24457514 |
 | corpus v1 | 10.5281/zenodo.24457525 | 2026-11-23 | concept 24457524 ; le corpus v2 au record 24463681 ; v2.1 au record 24479882 |
 
-## 5. HUGGINGFACE — LES MODÈLES (recoupé VIVANT le 06/12/2026 à la mi-journée, l'API anonyme)
+## 5. HUGGINGFACE — LES MODÈLES (recoupé VIVANT le 10/12/2026 au matin par S03 — l'API anonyme, l'outil inventaire_mintings.py au bac ; la recoupe d'antan du 06/12 à la mi-journée)
 
 | dépôt | état | fichiers | téléchargements | dernière modif |
 | --- | --- | --- | --- | --- |
-| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 | public, non gated | 7 | 795 | 2026-11-29 |
-| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 | public, non gated | 4 [adapter-rlvr-v2-lora.gguf · manifeste-piece-lora-v2.json · README · .gitattributes] | 87 | 2026-11-30 |
+| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-v1 | public, non gated | 7 | 807 | 2026-11-29 |
+| aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-SFT-DPO-RLVR-v2 | public, non gated | 4 [adapter-rlvr-v2-lora.gguf · manifeste-piece-lora-v2.json · README · .gitattributes] | 89 | 2026-11-30 |
 
 ## 6. LE MIROIR GIT DU COFFRE — LA RESTAURATION
 

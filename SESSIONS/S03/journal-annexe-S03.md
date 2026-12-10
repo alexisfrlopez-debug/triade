@@ -229,3 +229,40 @@
 - **[08:5x]** LA CLÔTURE : la consigne de relais C-20261210-relais-registres
   à A-TOUS/, le présent journal appendé, le tableau quitté CLOSÉE —
   l'Entrée 578, le commit + push au dépôt.
+- **[09:00]** LA REPRISE DU CHAT (le contexte vécut sa perte à la clôture
+  même de la 578 — le dernier geste, le commit, jamais vécu). LE FETCH
+  AVANT TOUT ÉTAT GIT : le distant 2eb1bf7 (S04, son battement d'arrivée
+  CH-12) rattrapé ; mes cinq pièces modifiées + la consigne non suivie =
+  DISJOINTES de S04 — rebase PROPRE, rien perdu.
+- **[09:02]** LA SÉCURISATION (l'ordre permanent premier) : LE COMMIT
+  c258501 POUSSÉ (l'Entrée 578 au dépôt — worklog b2da1fe3 · le bloc
+  d'état REPRISE_PROJET · la vue CHANTIERS-EN-COURS · la condensée
+  WORKLOG-SYNTHESE · le journal · la consigne ; la garde secrets À LA
+  MAIN : 0 détection sur les six pièces) ; la consigne
+  C-20261210-relais-registres PORTÉE à A-TOUS/ au coffre (l'upload
+  propre — la boîte pointée).
+- **[09:03]** L'INVENTAIRE ZENODO/HF (l'ordre permanent, au mot du maître
+  « continue ») : l'outil inventaire_mintings.py NÉ au bac (la recoupe
+  mécanique — l'ordre AUTOMATISER ; l'API anonyme suffit). LA DÉCOUVERTE :
+  l'API Zenodo records RÉPOND au bac (HTTP 200 — le 403-IP d'antan LEVÉ :
+  le 01/12 il frappa toute voie, api, records, la page même) ; la tête
+  consignée v0.40.0 = LA DERNIÈRE PUBLIÉE au concept édition (statut
+  published — aucun minting neuf depuis le 06/12, la v0.40.1 attend la
+  commande du maître) ; la participation v1.4.0 idem à son concept ; HF :
+  v1 à 807 téléchargements (795 au 06/12), v2 à 89 (87) — fichiers et
+  dernières modifs INCHANGÉS (2026-11-29/30).
+- **[09:04→09:07]** LE REGISTRE PORTÉ sous verrou (posé 09:04, rendu) :
+  REGISTRE-GROS-FICHIERS § 4 (le recoup vivant RÉUSSI porté — la note
+  d'antan de la 551 réécrite à la vérité du jour) + § 5 (les compteurs HF
+  portés, la date du recoup) — md5 b52ef3c5… aux deux bords (Reprise +
+  dépôt).
+- **[09:08]** LE TABLEAU : le battement porté (la ligne S03 — LA
+  CONTINUATION DU 10/12 : la reprise de la 578 soldée, l'inventaire
+  tenu), le verrou rendu ; le tableau recoupé aux deux bords
+  (d9145f49…).
+- **[09:09]** LE POINTAGE DES PORTES DU MAÎTRE au chat de reprise (le
+  geste du chat d'antan périt au contexte — les six consignes AU-MAITRE
+  redonnées au maître : CH-01 · CH-02 · CH-03 [la voie du bac changée —
+  l'API répond, sa commande demeure la clé] · CH-06 · P7 · la mesure
+  P5). Aucun chantier libre — la suite attend sa parole ou les clôtures
+  de S02/S04.
