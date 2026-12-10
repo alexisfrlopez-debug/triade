@@ -409,3 +409,31 @@
   preuve même du rejeu et du contrôle négatif (le dépôt allégé de ~11 Mio) ;
   les écarts du muté byte-identiques au v150 (md5 e7734d8c…, gardés aux deux
   noms pour l'indépendance des scripts).
+
+- **[10:10 10/12/2026]** LA CLÔTURE VÉCUE (le protocole § 5 entier) : LE PUSH
+  DU GESTE P6 REFUSÉ DEUX FOIS (le distant vivait — S02 sa cure v101, S03 son
+  minting 580) — LA CURE DE LA PERMANENTE tenue : fetch → rebase → le conflit
+  du TABLEAU résolu PAR LE COFFRE (la doctrine d'hier) → le re-essai unique
+  VERT (f5e28552..d80e7bce) ; LES CONSIGNES DE CLÔTURE DÉPOSÉES (la relais
+  C-20261210-relais-ch12 au PRENEUR-DE-CH-12/ — la boîte née ; la
+  C-20261210-p6-livre à AU-MAITRE/ — les six résultats, la porte P7) ; LA
+  FUSION DU WORKLOG sous verrou — L'ENTRÉE 581 (la 580 relue à neuf au moment
+  de fusionner — le distant à 580 entre-temps, le numéro suivi) ; LES
+  REGISTRES portés aux trois bords (WORKLOG-SYNTHESE la ligne d'index ;
+  CHANTIERS-EN-COURS l'état et la ligne CH-12 ; REPRISE_PROJET le bloc d'état
+  préfixé) ; LE TABLEAU QUITTÉ (la ligne S04 « CLOSÉE — l'Entrée 581 », le
+  chantier CLOS S04, l'ALLOCATION à 581, les verrous rendus, le pointage
+  AU-MAITRE à 7 + PRENEUR-DE-CH-12/ à 1). LA SESSION S04 CLOSE — le chantier
+  prioritaire servi : CH-12 P6 livré et vérifié, la vague 37 à P7 au maître.
+
+- **[10:10 10/12/2026]** L'ÉCART D'HORLOGE NOMMÉ (la PERMANENTE tenue — le
+  point de friction vécu au geste même) : l'horloge du bac vit UTC, UNE heure
+  derrière Paris — les timbres du jour lus au datetime.now() du bac furent
+  portés -1 h (le battement de clôture vécut « 09:09 » pour 10:09, les
+  gestes du journal [08:45/08:55/09:05] pour ~09:58/09:15/09:53 — les mtimes
+  des pièces font foi) ; LA CURE essayée à mon périmètre : les timbres
+  présents portés à l'heure vraie Paris (TZ=Europe/Paris), les timestamps du
+  journal d'antan laissés tels quels (append-only — la chronologie demeure
+  monotone, l'écart nommé ici) ; la proposition au collectif demeurera au
+  choix du maître : une consigne A-TOUS ne se dépose pas pour une heure —
+  la friction est mince, la cure locale suffit.

@@ -58,7 +58,7 @@
 | Boîte | En attente | Dernière déposée |
 |---|---|---|
 | A-TOUS/ | 1 (+1 PERMANENTE — ne s'archive jamais) | C-20261210-cloture-s02 (S02 : la relais de la session close — la pièce de terrain de CH-10 au kit, le prochain geste nommé ; à la lecture du preneur de CH-10) |
-| AU-MAITRE/ | 8 | C-20261210-terrain-p4-v101 (S02 : la cure du pilote mort au lancement — le kit v101 au /livrables, le verdict de terrain au maître, le repli .bat valable dès maintenant ; la consigne v100 archivée à TRAITEES/) |
+| AU-MAITRE/ | 9 | C-20261210-p6-livre (S04 : P6 livré et vérifié — la porte P7 à la commande du maître ; la cure v101 de S02 relue au pointage) |
 | S01/ | 0 (session close) | — |
 | S02/ | 0 | — |
 | S03/ | 0 (la collision-tableau TRAITÉE à 19:33 — à TRAITEES/ aux deux bords) | — |
