@@ -831,3 +831,31 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   tranche de la lecture qu'il en veut] ; l'OU-TROUVER attend son tour (les
   pièces nouvelles y sont nommées aux REGISTRES et aux consignes ; la carte
   se porte à la clôture ou au prochain tour).
+
+- **[14:20]** LE RETOUR DE TERRAIN v103 AU CHAT : « j'ai lancé la v103, la
+  vitrine s'est ouverte mais ne se referme pas » — LA BRANCHE PRÉVUE (le
+  piège n°1 du LISEZMOI : « si une fenêtre Loupe VIVAIT enfin : le .bat
+  attendra ta main ») : la fenêtre vivante qui ne se referme pas seule
+  N'EST PAS UNE PANNE, le .bat l'attend PAR CONSTRUCTION ; SI elle est LA
+  FENÊTRE LOUPE : SA PREMIÈRE VIE AU POSTE (v100 le pilote mort au
+  lancement, v101 le moteur mort avant sa fenêtre, v102 les trois essais
+  morts à +31 ms sans fenêtre — l'étalon VITRINE-REF seul vécut d'antan) ;
+  LA SÉQUENCE K6F SERVIE AU CHAT pas à pas (End → les 24 clics dans
+  l'ascenseur sous le pouce → « 4d » [L'ÉCRITURE À INDICE NÉGATIF,
+  l'observable : le plantage ou la corruption] → l'observation ~2 s →
+  Alt+F4 PEUT-ÊTRE DEUX FOIS [le premier refus EST LE PROTOCOLE MODIFIÉ :
+  écritures non sauvegardées]) ; LA TABLE DE LECTURE servie au cas « la
+  fenêtre a vécu » (273 = la clôture saine APRÈS une vie — non la
+  pathologie v102 du WM_QUIT avant la première itération ; 3221225477 =
+  0xC0000005 l'accès invalide, la pièce servie ; 3221225772 = 0xC0000374
+  le tas corrompu ; la survie au double Alt+F4 = SURVIVANT → la fin de
+  tâche au Gestionnaire) ; LA DISCRIMINATION DEMANDÉE (la dernière ligne
+  de la console : [1/4] = le contrôle VITRINE-REF, qui referme seul en ~2 s
+  par construction [un fait nouveau s'il ne referme pas] ; [2/4]-[4/4] =
+  la fenêtre Loupe, qui attend la main) ; le retour attendu : la ligne,
+  les codes imprimés, journal-voie-terrain-p4-v103.txt au chat ou AU /test
+  (la lecture /test vit au compte de service au prochain geste). LE
+  PRÉSENT BATTEMENT AU BORD DÉPÔT SEUL (le plugin Drive absent du tour —
+  seul le miroir coffre DU PRÉSENT RETOUR attend son tour : la fiche
+  CH-10 et le tableau vécurent battus au tour de la livraison v103) ;
+  la garde secrets à la main : la ligne appendée ne porte AUCUN jeton.
