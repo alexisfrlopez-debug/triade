@@ -716,3 +716,12 @@
   l'originale AU-MAITRE retirée, les registres, le présent journal — la garde scan_secrets
   passée sur chaque pièce : 0 détection]. La session demeure OUVERTE — la relève au service
   du maître.
+
+## LE 11/12 À L'APRÈS-MIDI — LA POST-EXÉCUTION ET LA CURE (le retour du run du kit)
+
+- 12:50 Paris, LE RETOUR DU RUN reçu au chat : « je viens de relancer le bat de cloture, encore eu la boucle git portatif que j'ai dû stopper moi-même » — LE COFFRE VÉRIFIÉ AUX PIÈCES : LA CLÔTURE CH-02 EXÉCUTÉE (la fiche apposée, l'Entrée 593 fusionnée, la ligne du tableau remplacée — le run mourut ensuite à [7/7] dans la boucle ; le rapport au /test et le miroir/bundle ne vécurent pas).
+- LA BOUCLE REPRODUITE ET NOMMÉE AU BAC : le harnais [7/7] du v100 pend au bac quand git est absent (preuve : la fonction Get-Git + la sonde « & git --version 2>$null » — témoin : Get-Git2 sain) — LA CAUSE : le v100 sondait git EN L'INVOQUANT à l'aveugle ; à la machine du maître (PS 5.1) l'invocation d'un git absent vouait le moteur à la boucle « git portatif deja installe au kit » (817 lignes au run 12:17, reproduite au run ~12:50).
+- LE KIT v101 BÂTI ET PROUVÉ : les DEUX sondes curees par Get-Command (jamais d'invocation à l'aveugle — Get-Git ligne 229 + la répétition ligne 496), la regex de l'estampille ranimée (TRAIT. LE — la règle 2 vit : 5 estampées détectées), le reste byte-byte le moteur de S03 ; PREUVES au bac : parse 0 erreur, le harnais qui pendait TERMINE et VERT, la répétition lecture-seule VERT de bout en bout (le coffre lu : le manifeste v3, 0 clôture préparée, le worklog à 593), le zip scellé au /livrables [sha256 12ac55ae…] et le retour recoupé byte-byte VERT 6/6 pièces.
+- LE MANIFESTE PORTÉ À v20261211-3 : la clôture exécutée, les chantiers préparés VIDÉS (une re-exécution aurait dupliqué l'Entrée — désamorcée) ; le module miroir demeure allumé : le geste CH-06 vit au prochain run du kit v101.
+- L'ÉCART QUOTA NOMMÉ : le compte de service ne crée plus de pièces au coffre (403 usageLimits « Service Accounts do not have storage quota ») — LA ROUTE RELAIS (le jeton-upload du kit, refresh -> access) le remplace aux créations : le v101 y fut scellé, le maître demeure propriétaire.
+- Les registres portés aux bords racine + Reprise (worklog 593, tableau, CHANTIERS-EN-COURS, REPRISE_PROJET, OU-TROUVER) ; la consigne C-20261211-kit-cloture-v101 à S03/ (coffre + dépôt) ; le dépôt git poussé au geste même. La session demeure OUVERTE — la relève au service du maître.
