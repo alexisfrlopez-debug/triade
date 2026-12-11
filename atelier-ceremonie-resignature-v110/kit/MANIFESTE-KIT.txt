@@ -1,18 +1,19 @@
 LE MANIFESTE DU KIT — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE (v110)
 # (chaque empreinte = l'octet réellement livré ; le recoup au --constater du moteur)
-# (recalé le 10/12/2026 par S04-Gamma pour la cérémonie du cycle suivant : la liste
-#  e3dc462e…, l'état 589 — 111 sources, l'écart INATTENDU nommé)
+# (recalé le 11/12/2026 par S04-Gamma pour la cérémonie du cycle suivant : la liste
+#  32c76413…, l'état 594 — 111 sources, l'écart INATTENDU demeure [le
+#  plan posé à la 589 ; SEULE REPRISE a recalé depuis, 589 → 594])
 844b7cc5b03767c84c6a59844de684d5d59027ab36f6f3367f1c13bbf3b8dec1  3528  CEREMONIE-ERE-ED25519.md
-9da6b4bf57516691322b49a4f5ef1aecce20f26366fc5e94b2ef74632a3091a0  9819  LISEZMOI-CEREMONIE-RESIGNATURE.txt
+1be83ef08c048997a0686b9e39807a024cf6b0762a6829e5c262f6d3f42bca75  9819  LISEZMOI-CEREMONIE-RESIGNATURE.txt
 858f07a6587573b584e55b535e2e3e16dba42baf19de511b24dda71d6c82365c  1014  RESIGNER-1CLIC.bat
 977533d03169a8078ae537d036ae439ba9d88536fca599c47a74fd582a266e50  222208  RESIGNER-1CLIC.exe
 a79da22a0afe1142dc4f3c8d1c6c3cbfba27d7f46e517d74df02ad8ed46c6ce7  391  RESIGNER-1CLIC.sh
 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee  116  SOURCES-PRESCRIPTIVES.pub.pem
-e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060  9711  SOURCES-PRESCRIPTIVES.txt
+32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4  9711  SOURCES-PRESCRIPTIVES.txt
 844b7cc5b03767c84c6a59844de684d5d59027ab36f6f3367f1c13bbf3b8dec1  3528  a-emporter/CEREMONIE-ERE-ED25519.md
-32101bdbd4f4e19f1118b3dbdfd5f5430af5f126c2e2cc57bbae961982d2ccf8  4895  a-emporter/LISEZMOI-HORS-LIGNE.txt
-e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060  9711  a-emporter/SOURCES-PRESCRIPTIVES.txt
-aa396b8eed3e2d2af4bcb153c10538e7855fc1a3869f583564bffbc517d0bf9f  4709  a-emporter/signer-ere.bat
-1b6280b014f5ef44937ba4d3fc449af0dc28a016be1b9c9d2fee73d0ec2c7112  3430  a-emporter/signer-ere.sh
+ae64d4863b0043487c82af07d9f88ae7b88534a5e5947f96ac45e599aafafd12  4895  a-emporter/LISEZMOI-HORS-LIGNE.txt
+32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4  9711  a-emporter/SOURCES-PRESCRIPTIVES.txt
+6b68cbf7a9a52f237eda347378765ca2359985472c3b981bd933dbfac734fa71  4709  a-emporter/signer-ere.bat
+cce1df2a7d09ca576757980c3e750be9e3ed297d383a903455bd166d0f43ab9c  3430  a-emporter/signer-ere.sh
 6843415de4bfcb231a8cdd9a5d772e9f0ed9583ee2bcca612d0627f3bcb7324c  2568  epreuve_adhoc_ed25519.sh
-ca5d459a95a2e2b57d6c16533d703abdc67f4ccf39cb35b8f8ab7718ad520398  30158  moteur_resignature_v110.py
+5fd46eebba05b80014f6b672ae081b4c0911fe361338f5b9bad2a2909e6deeae  30158  moteur_resignature_v110.py
