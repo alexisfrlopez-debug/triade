@@ -729,3 +729,36 @@
 - LE 308 NOMMÉ ET CURÉ (le run du kit v101, 13:40, machine PORTABLE) : TOUT vécut — l'archivage des 5 consignes à TRAITEES/, la synchro miroir git 5 pièces VERT, la livraison 3 pièces au /test — SAUF l'upload du bundle : «(308) Resume Incomplete» à la PREMIÈRE tranche. LA CAUSE : GetResponse() jette sur tout non-2xx, or le protocole resumable répond 308 à chaque tranche intermédiaire — le test du v101 était injoignable. LA CURE : le kit v102 [le 308 lu dans le WebException + Range accusant les octets du serveur, le réseau repris au PUT vide bytes */taille, le 401 rejoué refresh->access, 7 tentatives puis l'échec nommé, le bundle daté du run, le zip de livraison amaigri (le run 13:40 livra 1,02 Go au /test)] — scellé au /livrables [sha256 b8e26332…] et livré au chat.
 - LA DETTE CH-06 PAYÉE DEPUIS LA SESSION (~14h10) : le clone frais [507,58 Mo en 48 s, tête 58d456409f] → le bundle plein triade-history-20261211-140719.bundle [531 689 486 o, md5 20c08e55e3…] → l'upload RESUMABLE par la route relais (507 Mo en 19 s, 26,2 Mo/s — les 308+Range accusés tranche après tranche : la preuve vivante au VRAI Drive du protocole que la v102 implémente) → recoupe md5 VERT aux DEUX canaux (réponse finale + metadata directe, id 1Dke3XqQow5kA-47lKjSOYlyJCvu85XKt).
 - LE MANIFESTE v20261211-4 : la cause et la cure nommées, le geste documenté, le module miroir ÉTEINT (le prochain run du kit ne re-téléverse pas de doublon) ; l'OU-TROUVER porte la ligne v102 ; le registre des gros fichiers porte la ligne du bundle ; les bords portés (coffre + dépôt).
+
+
+## LE 11/12 AU SOIR — LE CONSTAT DU RUN v102 ET LA CLÔTURE DE CH-06 PRÉPARÉE
+
+- **[~14:37-15:00]** LE RETOUR DU RUN v102 REÇU AU CHAT (le maître y livra le lien du rapport
+  [TRIADE-cloture-PORTABLE-20261211-141845.zip, 2 678 o, md5 7e75331e…]) — LE COFFRE RECoupÉ AUX
+  PIÈCES : LE RUN PROPRE [0 échec nommé ; la règle 1 vécut : les 3 pièces du run 13:40 au lot
+  ARCHIVE/runs-recus-20261211-141845, recoupes md5 VERT — EMPREINTES.txt df8615c89c… ·
+  RAPPORT-CLOTURE.txt 23b3e430a5… · le zip 134043 f703964a74… (1 063 383 695 o) ; le rapport
+  livré au /test AMAIGRI (2 678 o — la v102 ne ravale plus le miroir ni le bundle dans le zip) ;
+  le module miroir éteint v4 : aucun geste ; le jeton git lu : rien à pousser] ; LE BUNDLE
+  RECOUPÉ À NEUF au retour [triade-history-20261211-140719.bundle au TRIADE-sauvegarde-git/ :
+  531 689 486 o, md5 20c08e55e38c… — VERT à la metadata directe] ; le kit v102 recoupé au
+  /livrables [19 770 o, sha256 b8e26332…] ; le worklog relu [la dernière Entrée : 593].
+- **[~15:00]** L'ÉCART DU DOUBLON NOMMÉ : le run 13:40 livra le gros zip DEUX fois au /test
+  (13:54 et 14:04 Paris — deux pièces Drive au même nom et au même md5 f703964a74…) ; la règle 1
+  du v102 n'en vit qu'une (sa liste dédoublonne au nom) et l'archiva — L'ORPHELIN DE 1,02 GO
+  DEMEURE AU /TEST, byte-identique à l'archivée du lot ; le prochain run le mènera à son lot
+  (append-only) ; LA CONSOLIDATION AU MAÎTRE (à sa commande : rassembler au lot 141845 ou
+  corbeille — le kit ne supprime jamais, les sessions non plus sans sa parole).
+- **[~15:00]** LA CLÔTURE DE CH-06 PRÉPARÉE au MANIFEST-CLOTURE.json v20261211-5 (émis par
+  S04-Gamma) : l'entrée de clôture CH-06 [la fiche (la ligne au journal du chantier), la fusion
+  du worklog (l'Entrée [594], le numéro pris à la fusion), la ligne du tableau] — LE PROCHAIN RUN
+  DU KIT DU MAÎTRE L'EXÉCUTE 0 CLIC ; LA RELAIS C-20261211-cloture-ch06 à la boîte
+  PRENEUR-DE-CH-06/ (CRÉÉE — le fait, le reste, les pièges nommés [le 308 EST LE PROTOCOLE],
+  où vivent les pièces) ; LE LISEZMOI-BUNDLE PORTÉ À L'ÉTAT NEUF
+  [LISEZMOI-BUNDLE-20261211.txt au miroir TRIADE-sauvegarde-git/ — le courant se lit au nom] ;
+  LE BLOC D'ÉTAT de la fiche porté à la clôture préparée au geste même ; LES REGISTRES PORTÉS
+  aux bords racine + Reprise [CHANTIERS-EN-COURS : l'état en une ligne + la ligne CH-06 ;
+  REPRISE_PROJET : le bloc d'état préfixé ; OU-TROUVER : la mise à jour + le manifeste v5 +
+  la relais + le LISEZMOI à la carte] ; LE TABLEAU battu sous verrou [la ligne S04, l'ALLOCATION
+  en attente de fusion, le verrou rendu] ; le dépôt git poussé (la garde scan_secrets passée sur
+  chaque pièce : 0 détection). La session demeure OUVERTE — la relève au service du maître.
