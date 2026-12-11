@@ -77,5 +77,4 @@ manquant de loupe-16 : au vrai terrain, la corruption du tas).
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par le maître — le geste
-fait : …
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : les écarts nommés, la campagne close (CH-10 CLOS à la commande). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

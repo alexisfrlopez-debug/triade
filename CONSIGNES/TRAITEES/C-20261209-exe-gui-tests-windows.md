@@ -85,3 +85,7 @@ LES REPLIS ÉPROUVÉS** (le moteur porte tout le poids, la fenêtre suit).
 
 - (à la main du maître : la consigne vit AU-MAITRE/ jusqu'à son geste — les
   trois kits pris et vécus ; elle passera à TRAITEES/ à la clôture du cycle)
+
+---
+
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : les trois exe GUI 0-clic livrés au /livrables (l’Entrée 576, zips recoupés byte-byte). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

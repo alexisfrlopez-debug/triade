@@ -113,5 +113,4 @@ choix consignés.)*
 
 ---
 
-**TRAITÉ LE** : 10/12/2026 à ~13:35 Paris — S02 (la capture, la vérification, la
-synthèse — les pièces au dépôt et au coffre ; aucune décision prise sans toi).
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : le dossier livré à Qwen, l’évaluation reçue et traitée en corroboration. Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

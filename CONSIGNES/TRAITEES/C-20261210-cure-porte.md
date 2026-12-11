@@ -63,5 +63,4 @@ mutations) — **la matière de l'édition suivante est prête à votre commande
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par … — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la cure de la porte des valeurs vécue (l’Entrée 583, CH-13 CLOS, épreuves 3/3). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

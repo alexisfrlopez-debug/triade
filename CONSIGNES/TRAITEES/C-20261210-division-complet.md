@@ -55,3 +55,7 @@ la consigne de S02 du 11:07), la clôture formelle de CH-03 à votre commande.
 
 *(la réponse complète au chat ; les pièces : depot-zenodo-v0410/ au dépôt [commit
 1172314], /livrables au coffre [7 pièces], scripts/diviser_complet_miroir.py)*
+
+---
+
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la division du complet vécue (l’Entrée 586, commit 1172314). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

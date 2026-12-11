@@ -68,5 +68,4 @@ au geste même.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par … — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la carte OU-TROUVER et les pièces documentaires de la division intégrées (l’Entrée 586, TOUT VERT). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

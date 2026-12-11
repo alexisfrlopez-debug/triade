@@ -97,4 +97,4 @@ P7 le κ humain (ta sélection des cibles et des deux codeurs), la licence.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : l’évaluation v0.41.0 traitée en corroboration parallèle (S02 + S03). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

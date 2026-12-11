@@ -53,4 +53,4 @@ identiques, et l'outil de recoupe naît pour que ça ne revienne plus.
 
 ---
 
-**TRAITÉ LE** : (la présente t'informe — rien à traiter de ta part)
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la cure des miroirs vécue (l’Entrée 588). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

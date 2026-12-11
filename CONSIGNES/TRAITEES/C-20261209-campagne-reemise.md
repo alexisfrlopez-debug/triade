@@ -83,5 +83,4 @@ K2 321 reproduits : la graine fit foi).
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par le maître — le geste
-fait : …
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la ré-émise 814/832 vécue, les 18 vivants nommés (CH-10). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

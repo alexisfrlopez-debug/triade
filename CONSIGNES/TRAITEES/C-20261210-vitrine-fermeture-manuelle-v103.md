@@ -76,4 +76,4 @@ servie au même geste. La discrimination se lit à la dernière ligne de la cons
 
 ---
 
-**TRAITÉ LE** : *(à la main du maître)* JJ/MM/AAAA à HH:MM — la vitrine refermée à la main : oui/non — le code du contrôle : … — les trois codes de la voie : … / … / … — le journal au /test (ou au chat) : …
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : la vitrine refermée à ta main, la campagne v103 menée à son terme (CH-10 CLOS, la voie nommée aux trois codes 0). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

@@ -25,4 +25,4 @@ maître tranche si besoin.
 
 ---
 
-**TRAITÉ LE** : *(à la main de S03-Alpha)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : l’écart GUÉRI : la ligne S03 complète aux trois bords (6 627 o, les cinq cellules — tableau md5 d2ec808364 identique local/Drive/dépôt, vérifié au geste même du 11/12). Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

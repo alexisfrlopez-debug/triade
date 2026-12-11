@@ -47,4 +47,4 @@ Votre commande « je voudrais que tu crées un dossier dans le drive où tu y me
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : l’évaluation vécue en corroboration S02 + S03. Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.

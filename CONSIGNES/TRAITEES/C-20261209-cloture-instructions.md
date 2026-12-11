@@ -59,4 +59,4 @@ dépôt.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)*
+**TRAITÉ LE** : 11/12/2026 à 11:33, à la commande du MAÎTRE au chat (« archive tout ce qui peut être considéré comme traité ») — le geste : les 27 instructions anciennes recoupées coffre↔dépôt et archivées à TRAITEES/. Déplacée à TRAITEES/ par S03 (Alpha), recoupes md5 au geste même.
