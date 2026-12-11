@@ -76,5 +76,10 @@ neuve (l'état 594).
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le maître ou la session à ton geste)* JJ/MM/AAAA à HH:MM —
-la cérémonie vécue (ou la renonciation décidée) : …
+**TRAITÉ LE** : 11/12/2026 à ~20h10 Paris (S04-Gamma, à la parole du maître au chat
+« fichier signé dans /test du drive ») — la cérémonie vécue : la liste 594 signée à la
+clé d'ère (les deux pièces rapportées au /Test, vérifiées « Signature Verified
+Successfully » à la commande exacte de la garde — la lignée D279 ressert) ; l'Entrée 595
+au worklog, D289 au registre des décisions, le commit LISTE + SIGNATURE ENSEMBLE
+d7b19d78 ; la preuve : PV-RESIGNATURE-ED25519.txt + preuves-resignature-ed25519-
+20261211T185851Z.zip au /Test du coffre + dépliés à l'atelier du dépôt.
