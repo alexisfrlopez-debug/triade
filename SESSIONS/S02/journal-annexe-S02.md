@@ -1166,3 +1166,33 @@ LA RELANCE DU MAÎTRE (le 12/12, au chat) : « l'exécution du notebook RL s'arr
   seul décès SANS traceback : le noyau ou la fenêtre), redémarrer le runtime (JAMAIS
   « supprimer ») et rejouer les cellules 0→8 — le point v7 reprend au dernier pas
   achevé, /content survit au redémarrage, il meurt à la suppression de la fenêtre.
+
+LA RELANCE DU MAÎTRE (le 11/12 au soir ~23h05 Paris — au chat) : « comment je peux
+  débloquer le run RL qui plante à la reprise ? » — LE CODE REVÉRIFIÉ (le v14 du
+  dépôt tiré au sommet, la cellule 8 entière relue aux lignes mêmes) : AUCUN décès
+  muet au code (les décès OOM impriment « [RL/décès] » en cours de pas, lignes
+  336/381/397), SAUVEGARDE_TOUS = 1 (LE POINT À CHAQUE PAS, poussé au miroir Drive
+  À CHAQUE PAS, asynchrone — jamais sur le chemin critique), la ligne « REPARTIR DE
+  ZÉRO : effacer … » = la queue du print standard de la reprise (ligne 218).
+  LE POSTE D'ÉCOUTE NÉ (scripts/poste_ecoute.py — le miroir « sorties-rl-v1 » au
+  compte du JETON RELAIS lu à l'échange refresh→access, la voie du notebook même
+  [quota physichong] ; porté au dépôt scripts/) : LA LECTURE FRAÎCHE (~23h10 Paris)
+  — le point v7 du pas 136 SÛR au Drive [reprise-rl/etat.pt 121 Mo, 12/10 14:56Z]
+  ; les pièces d'éval de ce soir bien poussées [juge-empreintes-avant.json +
+  plan-headline-gele.json, 12/11 19:13Z = 20:13 Paris — les cellules 0→7 vécues]
+  ; MAIS journal-rl.json au miroir TOUJOURS À 12/10 14:56Z — AUCUN pas achevé
+  depuis la reprise : la fenêtre du soir MOURUT peu après les six lignes, avant la
+  fin du pas 137 (~858 s) — le décès muet du NOYAU/la fenêtre, hors Python (le seul
+  qui n'imprime rien — Colab recyclé, quota GPU, ou fenêtre fermée : le miroir ne
+  dit pas lequel, aucun ne perd rien). LA CURE RENDUE AU MAÎTRE AU CHAT :
+  Redémarrer la session (JAMAIS « Supprimer »), rejouer les cellules 0→8 dans
+  l'ordre (le rapatriement à la cellule 4 — « [jeton] RAPATRIÉ du Drive au jeton »
+  [etat.pt cherché PAR NOM au Drive ENTIER si le dossier manque]), le point
+  recharge au pas 136/240 et le run REPREND au pas 137 ; LAISSER la fenêtre ouverte
+  le plus possible (les 104 pas ≈ ~25 h ≈ 3-4 fenêtres ; une fenêtre morte coûte
+  AU PLUS UN pas — jamais 32 h) ; les interdits renouvelés (REPARTIR DE ZÉRO =
+  print standard, l'exécuter jette 136 pas ; Supprimer le runtime tue /content) ;
+  le miroir lisible À DEMANDE AU BAC (« le run vit-il ? » — l'heure du journal au
+  miroir qui avance = le run vit). LE JOURNAL APPENDÉ (la voie heredoc vécut muette
+  — l'Edit y pourvut), le script porté au dépôt, le commit 84ef533 poussé au
+  distant.
