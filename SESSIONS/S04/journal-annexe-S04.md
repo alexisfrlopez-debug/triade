@@ -762,3 +762,28 @@
   la relais + le LISEZMOI à la carte] ; LE TABLEAU battu sous verrou [la ligne S04, l'ALLOCATION
   en attente de fusion, le verrou rendu] ; le dépôt git poussé (la garde scan_secrets passée sur
   chaque pièce : 0 détection). La session demeure OUVERTE — la relève au service du maître.
+
+- **[11/12/2026, ~18h15-18h21 Paris, S04-Gamma]** LE RETOUR DU MAÎTRE AU CHAT : « supprime
+  les doublons puis ch04 » — LA CONSOLIDATION DU /TEST VÉCUE à sa commande : les DEUX
+  orphelins [le gros TRIADE-cloture-PORTABLE-20261211-134043.zip, 1 063 383 695 o,
+  f703964a7499… ; le petit TRIADE-cloture-PORTABLE-20261211-141845.zip, 2 678 o,
+  7e75331e6ed2…] recoupés VERT à la MÉTADONNÉE DIRECTE (md5Checksum Drive) contre leurs
+  jumeaux aux lots d'archive [141845 pour le gros, 163006 pour le petit — byte-byte] PUIS
+  menés À LA CORBEILLE par la route relais [le compte de service refusé nommément : 403
+  permissions — la route relais vécut, le jeton échangé en mémoire, jamais affiché ; le
+  geste RÉVERSIBLE, le maître demeure propriétaire] ; le /test ne porte plus que le
+  rapport du run 16:30 [2 590 o] — l'écart nommé à la 594 SOLDÉ à la commande du maître.
+- **[11/12/2026, ~18h22-18h31 Paris, S04-Gamma]** CH-04 PRIS À LA COMMANDE (« puis ch04 »)
+  — LA MISE AU FRAIS : la liste RÉGÉNÉRÉE à l'état 594 [111 sources, 9 711 o, sha256
+  32c76413… ; SEULE REPRISE recalée depuis la 589 (bc5166b7… → 39085d3a…) ; l'écart
+  INATTENDU demeure — le PLAN de la 589] ; LE KIT v110 RECALÉ [l'outil
+  scripts/recaler_kit_ceremonie_594.py né au dépôt, la voie du précédent vert : 26
+  substitutions contrôlées une à une — deux REFUS d'abord (le mot « habillé » mal
+  transcrit, puis le guillemet brut au rf-string), les deux nommés et curés ; le
+  manifeste 14 pièces régénéré ; le zip 152 582 o sha256 6a89f121…] ÉPROUVÉ [constater
+  14/14 + l'empreinte VERT + LA LIGNÉE ac6be798… VERT + autotest 3/3 + guide] ; LIVRÉ au
+  coffre racine EN PLACE du 10/12 [route relais, recoup byte-byte au re-téléchargement] ;
+  la consigne du geste du maître C-20261210-ceremonie-suivante PORTÉE à l'état 594 ; les
+  registres portés [fiche, tableau ×2, CEC ×2, REPRISE ×2, OU-TROUVER ×2, journal] ; le
+  dépôt git poussé (la garde scan_secrets sur chaque pièce). Le chantier rendu à SA
+  VEILLE — la cérémonie vit à la commande du maître (la dernière des portes).
