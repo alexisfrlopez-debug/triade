@@ -1,4 +1,10 @@
-*Mise à jour : 11/12/2026 à l'après-midi (la clôture de CH-02 préparée à l'option mixte [S04-Gamma, R7] : la décision du maître au chat « pour ch-02 : mixte »)*
+*Mise à jour : 11/12/2026 à l'après-midi, LA POST-EXÉCUTION (la clôture de CH-02 EXÉCUTÉE au run du kit du maître ~12:50 [l'Entrée 593] ; la boucle du v100 nommée à la cause, LE KIT v101 SCELLÉ au /livrables la cure ; le manifeste vit à v20261211-3)*
+
+- **LE KIT DE CLÔTURE v101 (LA CURE DE LA BOUCLE)** — LA PIÈCE : `TRIADE_kit_cloture_archivage_0clic_v101.zip` au /livrables du coffre [17 711 o, sha256 12ac55ae8a198914…, md5 recoupé VERT au retour] — les deux sondes de git curees (Get-Command, jamais d'invocation à l'aveugle : la boucle « git portatif deja installe au kit » des deux runs du 11/12 meurt), la regex de l'estampille ranimée (TRAIT. LE — la règle 2 d'archivage vit : 5 estampées détectées à la répétition), le LISEZMOI porte la note de cure ; À RE-DÉZIPPER DANS UN DOSSIER NEUF au prochain run du maître (on peut copier git-portable du kit d'antan pour épargner les ~55 Mo).
+
+- **LE MANIFESTE DE CLÔTURE v20261211-3 (post-exécution)** — LA PIÈCE : `MANIFEST-CLOTURE.json` à la racine du coffre ET du dépôt git — la clôture CH-02 (v2) FUT EXÉCUTÉE au run du 11/12 ~12:50 (l'Entrée 593) ; les chantiers préparés VIDÉS (la re-exécution désamorcée) ; le module miroir demeure allumé (le geste CH-06 vit au prochain run du kit v101).
+
+- **LA CONSIGNE À S03 (la cure rend compte)** — LA PIÈCE : `CONSIGNES/S03/C-20261211-kit-cloture-v101.md` (au coffre + au dépôt) — la boucle du v100 nommée à la cause (la sonde aveugle, preuve et témoin au bac), la cure v101 livrée et prouvée, l'écart n3 (la portée du push git) demeure à son jugement, l'écart quota (le compte de service ne crée plus : la route relais le remplace).
 
 - **LE MANIFESTE DE CLÔTURE v20261211-2 (la machine à clôturer)** — LA PIÈCE : `MANIFEST-CLOTURE.json` à la racine du coffre Drive ET à la racine du dépôt git — LA PREMIÈRE CLÔTURE PRÉPARÉE (CH-02, l'option mixte du maître) : le kit CLOTURE-0CLIC v100 du maître l'exécute 0 clic à son prochain run (la fiche, l'Entrée du worklog, la ligne du tableau).
 
