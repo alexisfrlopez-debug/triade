@@ -1137,3 +1137,32 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   LE BATTEMENT : ma ligne au tableau battue (le rapport du maître consigné au présent
   geste) ; le présent journal appendé et porté au coffre (Reprise/SESSIONS/S02/) et au
   dépôt git (commit + push au jeton).
+
+LA RELANCE DU MAÎTRE (le 12/12, au chat) : « l'exécution du notebook RL s'arrête à la
+  cellule 8 et je n'ai rien d'autre comme sortie ni traceback, juste ça » — LES SIX
+  LIGNES DU DÉMARRAGE SAIN, RELUES AU CODE MÊME de la cellule 18 (v14) : après « LE
+  POINT RECHARGÉ — le run REPRIS », LA BOUCLE entre en pas 137/240 et N'IMPRIME RIEN
+  jusqu'au pas achevé — LE SILENCE EST LA LOI DU CODE (un print par pas achevé ; seuls
+  les décès OOM impriment en cours de pas, et aucun décès ne fut muet). LA CADENCE
+  LUE : 116 657 s ÷ 136 pas = 858 s/pas → la ligne « [RL] pas 137/240 … » ne vivra
+  qu'après ~14 MINUTES de silence, puis « le point SAUVÉ », puis encore ~14 min —
+  LA CELLULE N'EST PAS MOURANTE, ELLE S'ENTRAÎNE ; les 104 pas restants ≈ ~25 h de
+  fenêtres Colab.
+  LES PREUVES DE VIE remises au maître (dans le bac même) : (1) le marqueur [*] de la
+  cellule 8 ; (2) journal-rl.json à /content/sorties-rl-v1/ RECOUPE À CHAQUE PAS
+  (json.dump par pas — l'heure de modification doit avancer toutes les ~14 min) ;
+  (3) !nvidia-smi — le GPU au travail ; (4) la ligne « [RL] pas 137/240 » attendue à
+  ~14 min.
+  LA MISE EN GARDE RENOUVELÉE : « REPARTIR DE ZÉRO : effacer
+  /content/sorties-rl-v1/reprise-rl » = LE PRINT STANDARD de la cellule (vérifié au
+  code) — JAMAIS un ordre en attente, JAMAIS un décès ; l'exécuter hors volonté
+  délibérée jette 136 pas (~32 h vécues). LE POINT DU MAÎTRE VIT AU LOCAL /content
+  (la sauvegarde de l'ère du crash au /livrables du coffre = version 5, pas 8 —
+  l'antique, près vaine) ; si la ligne [sorties] du démarrage dit « ÉPHÉMÈRES » :
+  SAUVEGARDER — monter le Drive d'une cellule libre et copier le dossier AVANT la fin
+  de fenêtre (le miroir sorties-rl-v1 vit au compte du jeton ou n'est pas monté —
+  invisible au compte de service du bac, vérifié au présent geste).
+  LA CLÔTURE DU DIAGNOSTIC : si après ~20 min rien ne vit ET le marqueur disparu (le
+  seul décès SANS traceback : le noyau ou la fenêtre), redémarrer le runtime (JAMAIS
+  « supprimer ») et rejouer les cellules 0→8 — le point v7 reprend au dernier pas
+  achevé, /content survit au redémarrage, il meurt à la suppression de la fenêtre.
