@@ -1098,3 +1098,42 @@ ici ; la présente note les nomme pour que la lignée demeure lisible)*
   décision-ch02 en tête]) ; la garde secrets à la main 0 détection. LA SUITE DE
   L'ÈRE À S02 : RIEN — R1 et R3 vécus, R7 livré à la décision du maître ; les rangs
   R4/R5 à S04-Gamma, R6 au run v14 du maître.
+
+- **[11/12/2026, ~20:30 Paris (le timbre du bac, l'avance connue)]** LE RAPPORT DU MAÎTRE
+  AU CHAT — LE RUN v14 VIVANT AU PAS 136/240 : les six lignes du boot de la fenêtre
+  reçues (LA MATIÈRE RÉPARÉE v2.3 PROUVÉE au juge — 44 discriminations pleines,
+  fail-closed, la pièce au dépôt du bac : atelier-reparer-v61-q7f3mz8wk/dataset-v2.3 ;
+  44 paires DPO complètes [ajouter-v3, ajouter-v4, ajouter-v6, ajouter-v6.1] ; la garde
+  2/run VERT — le canari et les contrats TEST absents des textes du run ; LE SEUIL au
+  tokenizer du run : 31 ADMISSIBLES / 13 EN QUARANTAINE NOMMÉE [l8 9 034 tok · l12
+  11 397 · l13-l15 7 708-7 709 · l16-l19 8 118-8 122 · l20-l23 11 255-11 256 tok] ;
+  la quarantaine du point v7 RELUE — 13 exclues, 31 admissibles ; LE POINT DU PAS
+  136/240 RECHARGÉ — LE RUN REPRIS, l'horloge cumulée 116 657 s ; le rappel « REPARTIR
+  DE ZÉRO : effacer /content/sorties-rl-v1/reprise-rl » = LE PRINT STANDARD de la
+  cellule 18 v14 [vérifié au code même] — l'indication d'un retour volontaire au zéro,
+  JAMAIS un décès).
+  LA RECOUPE AUX PIÈCES (le bac recyclé entre-temps : google-api-python-client
+  réinstallé, scripts/drive_bac.py RECRÉÉ [la voie ls/cat/patch au compte de service,
+  la garde uploadType=media + la relecture immédiate reconduites]) : les 13 comptes de
+  la quarantaine IDENTIQUES à l'épreuve locale v14 (rapport-epreuve-v14.txt : 31/13,
+  la tueuse du pas 9 [l8] EXCLUE, la pire admise 5 346 tok) ; le point local (la
+  sauvegarde du drive de l'ère du crash — etat.pt) lu AU PICKLE même (torch absent du
+  bac recyclé, lire_point.py né) : VERSION 5, PAS FAIT 8, la quarantaine ABSENTE —
+  l'ère où CHAQUE reprise mourait au pas 9 ; LE RUN DU MAÎTRE VIT AU POINT v7 AU PAS
+  136 : 128 PAS VÉCUS SOUS v14 depuis le lancement — LA MALADIE MORTE (aucune paire ne
+  tua le run depuis le seuil).
+  L'HORLOGE LUE : 116 657 s / 136 pas ≈ 858 s/pas — les 104 pas restants ≈ 89 200 s ≈
+  ~25 h de run (le plan nommait ~42 h au total ; le vécu projette ~57 h), ~3-4 fenêtres
+  au rythme du maître.
+  L'ÉTAT DES LIEUX AVANT LE BATTEMENT : le worklog du coffre relu à neuf (2 385 025
+  octets, 15 951 lignes — les Entrées 593/594/595 vécues par S04-Gamma le 11/12 : CH-02
+  CLOS à l'option MIXTE à la parole du maître « pour ch-02 : mixte » ; CH-06 CLOS [le
+  bundle régénéré, livré, recoupé VERT] ; LA CÉRÉMONIE CH-04 VÉCUE [la liste 594
+  signée à la clé d'ère]) — CH-01 LE SEUL CHANTIER RESTANT AU MONDE ; AUCUN verrou en
+  cours au tableau ; ma boîte S02/ VIDE ; A-TOUS/ la PERMANENTE seule ; la relais de
+  l'après-run (C-20261210-apres-run-squelette) à sa boîte PRENEUR-DE-CH-01 — QUAND LE
+  RUN SERA ACHEVÉ : lire le /test, recouper les quatre gardes, l'éval APRÈS, consigner,
+  clôturer § 5.
+  LE BATTEMENT : ma ligne au tableau battue (le rapport du maître consigné au présent
+  geste) ; le présent journal appendé et porté au coffre (Reprise/SESSIONS/S02/) et au
+  dépôt git (commit + push au jeton).
