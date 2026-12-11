@@ -690,53 +690,29 @@
   journal du chantier ; le présent journal]. La session demeure OUVERTE — la relève au
   service du maître.
 
-- **[17:05-17:23]** LA REPRISE (le mot du maître « continue », 17:23 à l'horloge du
-  bac) : LE BAC RECYCLÉ entre-temps — le dépôt RECLONÉ au chemin canonique
-  /home/z/my-project/depot [le jeton git du bac éprouvé 200 à l'API — le sommet
-  distant 977accdd, rien de neuf depuis 15:25 : les S02/S03 sans geste depuis] ;
-  LA VOIE SA RÉTABLIE [.gdrive/sa-physichong.json — la clé privée reconstruite
-  (la première ligne redécutée au transport), le jeton VERT, le coffre racine
-  listé 53 pièces] ; LE JETON RELAIS RÉCUPÉRÉ DU COFFRE [Reprise/Tokens/
-  oauth_token_relais.json → .gdrive/ — l'échange refresh→access VERT, 3599 s] ;
-  LE MODULE scripts/relais.py RECRÉÉ [l'original vécut au bac seul, JAMAIS
-  committé d'antan — le recyclage le tua : le présent geste le commette au
-  dépôt, la voie survivra aux recyclages] ; l'état recoupé : S04/ 0, A-TOUS
-  [PERMANENTE relue], /instructions VIDE, aucun verrou en cours, les pièces du
-  maître en place [le kit v110 au coffre racine, le v14 au /livrables, aucun
-  .sig neuf à la Cérémonie/, aucun bundle au racine — SES GESTES ATTENDENT
-  encore : le lancement v14, le bac drive_sync, la cérémonie].
-- **[17:28-17:52]** LE RATTRAPAGE 590 AUX BORDS DRIVE (sous verrou posé au
-  tableau — l'écart nommé d'entrée : les bords racine+Reprise vivaient à
-  l'état 589 [le dépôt à 590] — le verrou d'ANTAN : « les bords Drive
-  attendant le plugin Drive / le drive_sync de S04 ») : WORKLOG [l'Entrée 590
-  portée, append-only vérifié — le drive un préfixe strict du git],
-  REPRISE_PROJET [le bloc d'état 590 préfixé], CHANTIERS-EN-COURS [la vue
-  590] — les SIX recoupes md5 CONVERGENTES ; LA RECOUPE AUTOMATIQUE courue
-  [recoupe_consignes_bords.py] : LES ÉCARTS NOMMÉS — (a) LES CINQ PIÈCES
-  D'ANTAN AU DÉPÔT SEUL [terrain-p4-v104 + vitrine-fermeture-manuelle-v103 à
-  AU-MAITRE · ecart-ligne-s03 + verdict-esclave-s04 à S03/ · cloture-ch10 à
-  une boîte PRENEUR-DE-CH-10 absente — S02 sans route Drive au soir d'antan],
-  (b) LES DEUX PIÈCES TRAITÉES À TRAITEES aux contenus d'antan [les blocs
-  TRAITÉ LE remplis vivaient au dépôt seul] ; LA CURE : les cinq pièces
-  CRÉÉES au coffre par la voie relais [la boîte PRENEUR-DE-CH-10 créée
-  1YXKSN7z…], les deux copies RATTRAPÉES par la voie SA, les deux pièces
-  d'entrée [cloture-s02 depuis A-TOUS, plan-cloture-taches-S02 depuis S02/]
-  DÉPLACÉES à TRAITEES au coffre [voie relais : copie + corbeille], LE
-  DOUBLON git collision-alpha-s04 PURGÉ de S03/ [la pièce traitée vit à
-  TRAITEES aux deux bords — le geste d'Alpha d'antan complété] ; LA RECOUPE
-  FINALE : 14/14 BOÎTES IDENTIQUES bord à bord [A-TOUS 2 · AU-MAITRE 27 ·
-  TRAITEES 20 · S03 2 · PRENEUR-* convergents] ; le tableau battu au
-  rattrapage [17:28] puis au final [17:52 : le verrou RENDU, le pointage
-  porté vrai], porté aux trois bords, recoupé md5.
+## LE 11/12/2026 — R7 CH-02 : LA DÉCISION DU MAÎTRE (LE MIXTE), LA CLÔTURE PRÉPARÉE
 
-- **[17:55-18:05]** LA COLLISION AU PUSH + LA CONSIGNE À S02 : mon premier push
-  REFUSÉ (non-fast-forward) — S02-Beta VIT : sa prise de CH-05 (R3 du plan,
-  battement 17:30 : l'erratume documentaire en chantier — la faute vérifiée aux
-  pièces [le LISEZMOI 400 vs l'oracle 800], le kit v1.0.1 byte-identique)
-  vécut au dépôt entre mes deux gestes ; LA FUSION RÉCONCILIATRICE par rebase
-  [le précédent de la 588] : SA ligne de session + SA ligne CH-05 INTACTES,
-  mes lignes re-portées — le tableau fusionné [2189d824] poussé, RE-PORTÉ aux
-  deux bords Drive, recoupé md5 CONVERGENT ; LA CONSIGNE C-20261210-rattrapage-
-  coffre DEPOSÉE à sa boîte S02/ [git + coffre voie relais] : ses cinq pièces
-  d'antan au coffre, la voie relais au dépôt, le jeton relais vivant à
-  Reprise/Tokens/ — le pointage S02/ 1.
+- **[12:34]** LA PAROLE DU MAÎTRE REÇUE AU CHAT : « pour ch-02 : mixte » (le journal du run
+  de son kit CLOTURE-0CLIC joint au chat : le manifeste lu [v20261211-1, 0 clôture préparée],
+  le /test propre, l'AU-MAITRE pointé — ET LA BOUCLE DU JOURNAL NOMMÉE : « git portatif deja
+  installe au kit » × 817 [12:18:38 → 12:19:09, le journal coupé là] ; la cause
+  indéterminable à distance — le moteur livré n'appelle Get-Git qu'une fois, la recoupe du
+  kit VERT [b69d3f74…] — TROIS ÉCARTS DU KIT v100 NOMMÉS [la boucle ; LA REGEX DE
+  L'ESTAMPPE : « TRAIT.E LE » exige un caractère de trop, l'estamppe « TRAITÉ LE » ne peut
+  JAMAIS matcher — la règle 2 morte, fail-closed ; LA PORTÉE DU PUSH GIT : la consigne
+  annonce les registres poussés, le moteur ne pousse que les consignes déplacées] → la
+  consigne C-20261211-kit-cloture-v100-ecarts à S03/ posée).
+- **[12:35]** LA CLÔTURE DE CH-02 PRÉPARÉE AU MANIFESTE (v20261211-2, émis par S04-Gamma)
+  [l'entrée de clôture : la fiche ligne au journal du chantier, l'Entrée au worklog avec
+  [NUM] pris à la fusion par le kit, la ligne du tableau — LE PROCHAIN RUN DU KIT DU MAÎTRE
+  L'EXÉCUTE 0 CLIC ; la fiche bloc d'état portée à la clôture préparée] ; LA RELAIS
+  C-20261211-cloture-ch02 à la boîte PRENEUR-DE-CH-02/ CRÉÉE (le preneur de toute
+  réouverture) ; LA CONSIGNE decision-ch02 ESTAMPÉE TRAITÉE (la décision reçue au chat) et
+  DÉPLACÉE à TRAITEES/ au geste même ; LES REGISTRES PORTÉS aux bords racine + Reprise
+  [CHANTIERS-EN-COURS, REPRISE_PROJET (bloc préfixé), OU-TROUVER (la carte : le manifeste +
+  la boîte PRENEUR-DE-CH-02 + les écarts à S03), le tableau (la ligne S04 battue, CH-02
+  pris, le verrou posé puis rendu, le pointage porté)] ; LE DÉPÔT GIT POUSSÉ [le manifeste
+  né au bord racine, la fiche, la relais, les écarts, la stamped decision-ch02 à TRAITEES +
+  l'originale AU-MAITRE retirée, les registres, le présent journal — la garde scan_secrets
+  passée sur chaque pièce : 0 détection]. La session demeure OUVERTE — la relève au service
+  du maître.
