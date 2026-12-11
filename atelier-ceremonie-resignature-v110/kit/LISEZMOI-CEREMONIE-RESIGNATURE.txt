@@ -6,10 +6,10 @@ LA COMMANDE DU MAÎTRE (le 06/12/2026 au soir) : « d'abord la re-signature ».
 LE KIT : le second geste de la cérémonie d'ère Ed25519 — LA RÈGLE 4 VÉCUE :
 « toute mise à jour future de la liste exige la clé ». La liste signée à la
 555 gèle les empreintes prescrites à l'état 552 [REPRISE d2b0db6c…] tandis
-que les fichiers avancèrent aux Entrées 554-589 — l'écart
+que les fichiers avancèrent aux Entrées 554-594 — l'écart
 SOURCE-NON-PRESCRIPTIVE nommé depuis. LE KIT PORTE : la liste RÉGÉNÉRÉE aux
 empreintes courantes [l'acte délibéré D262 reconduit : 111 sources, REPRISE
-recalée d2b0db6c… → bc5166b7… ET UNE SOURCE AJOUTÉE — le plan de
+recalée d2b0db6c… → 39085d3a… ET UNE SOURCE AJOUTÉE — le plan de
 coordination de la clôture (la 589), le recoup à la consignation], le
 batch 1-clic + l'exe, le moteur qui vérifie à LA COMMANDE EXACTE DE LA
 GARDE et RECOUPE LA LIGNÉE de la clé, et a-emporter/ DÉJÀ ASSEMBLÉ pour la
@@ -26,7 +26,7 @@ machine hors ligne.
   menu ne font que les appeler) :
 
     --constater    l'intégrité du kit (le MANIFESTE recoupé pièce à pièce)
-                   + l'empreinte du fichier à signer (e3dc462e… attendue)
+                   + l'empreinte du fichier à signer (32c76413… attendue)
                    + LA LIGNÉE : la clé publique au kit == la clé d'ère
                    consignée D279 (ac6be798…)
     --verifier     LA COMMANDE EXACTE DE LA GARDE :
@@ -51,8 +51,8 @@ machine hors ligne.
 --------------------------------------------------------------------------------
 
   SOURCES-PRESCRIPTIVES.txt — 9711 octets — sha256
-  e3dc462eb4db5d2f35b89f15280dde419dbe36f38e6385bd698b9288c1b30060
-  (la liste RÉGÉNÉRÉE aux empreintes de l'état 589 : 111 sources —
+  32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4
+  (la liste RÉGÉNÉRÉE aux empreintes de l'état 594 : 111 sources —
   REPRISE_PROJET.md recalée ET PLAN-COORDINATION-CLOTURE.md ajoutée, l'écart
   nommé depuis la 555 ; les 109 autres sources intactes, le recoup vécu au
   régénérateur de l'atelier). La copie
@@ -76,7 +76,7 @@ machine hors ligne.
   2. à la machine hors ligne, RECOUPER la liste (le sceau honnête) :
        certutil -hashfile SOURCES-PRESCRIPTIVES.txt SHA256    (Windows)
        sha256sum SOURCES-PRESCRIPTIVES.txt                    (Linux/mac)
-     attendu : e3dc462e… — si l'empreinte diverge, NE PAS SIGNER ;
+     attendu : 32c76413… — si l'empreinte diverge, NE PAS SIGNER ;
   3. SIGNER À LA MÊME CLÉ D'ÈRE que la cérémonie de la 550 (openssl 3.x ;
      l'aide interactive signer-ere.bat / signer-ere.sh vit au dossier
      emporté — la clé triade-cle-ere-ed25519.pem RESSERT, elle est NÉE à la
@@ -140,8 +140,8 @@ machine hors ligne.
   RESIGNER-1CLIC.sh           le clic du laboratoire (Linux/mac)
   moteur_resignature_v110.py  LE MOTEUR (constater · vérifier · consigner ·
                               autotest · guide — la GUI et le menu l'appellent)
-  SOURCES-PRESCRIPTIVES.txt   LE FICHIER À SIGNER (9 711 o, e3dc462e… —
-                              la liste RÉGÉNÉRÉE de l'état 589)
+  SOURCES-PRESCRIPTIVES.txt   LE FICHIER À SIGNER (9 711 o, 32c76413… —
+                              la liste RÉGÉNÉRÉE de l'état 594)
   SOURCES-PRESCRIPTIVES.pub.pem  LA CLÉ D'ÈRE PUBLIQUE (la lignée D279 —
                               le recoup de lignée du moteur l'exige)
   CEREMONIE-ERE-ED25519.md    la spécification d'origine (byte-byte de
