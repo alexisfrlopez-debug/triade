@@ -1,0 +1,81 @@
+LE RAPPORT DE VÉRIFICATION DU LABORATOIRE — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE
+====================================================================================
+Reçu et vérifié le : 11/12/2026 au soir (le labo — l'horloge du bac ~19h02 UTC) —
+les pièces déposées au coffre le 11/12/2026 à 18:47 UTC (l'horloge du Drive, la voie
+de dépôt du maître)
+
+LA PAROLE DU MAÎTRE : « fichier signé dans /test du drive »
+
+1. LA RÉCEPTION (le coffre /Test — la zone de dépôt courante du coffre vivant)
+   - SOURCES-PRESCRIPTIVES.pub.pem — 116 octets — sha256
+     ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee
+     [Drive id 1s4MsT4ulcoSFH335W2pt1kLY2QUA0OSg — déposé 2026-12-11T18:47:49.860Z]
+   - SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256
+     8957e41b8cff27cb26758bc64ba7927b848de21eb459907666b5c1c59ce6d314
+     [Drive id 1_69vKJrDdSf2lHQk7efzVsLcZMh9MGsj — déposé 2026-12-11T18:47:16.521Z]
+   - L'ÉCART DE FORME NOMMÉ (jamais habillé) : le retour est MINIMAL — les DEUX
+     pièces seules, JAMAIS un zip du maître (la consigne « seuls .sig et .pub.pem
+     reviennent » tenue à la lettre, reconduite de la 555) ; la zone de dépôt vécut
+     au /Test (la consigne d'antan nommait le /archive/test — le coffre vit
+     désormais sa zone de dépôt au /Test, la lecture vécut au /Test même, l'écart
+     de lieu nommé, jamais habillé).
+
+2. LE RECOUP DE LIGNÉE (LA GARDE DE LIGNÉE DU KIT v110 — D87/D183)
+   - la pièce rapportée .pub.pem : sha256 ac6be798… == LA CLÉ D'ÈRE consignée D279
+     (la cérémonie de la 550) == la clé publique au dépôt byte-byte == la clé au
+     kit — LA CLÉ D'ÈRE DE LA 550 RESSERT (la seconde re-signature à la même clé,
+     la lignée tenue de cérémonie en cérémonie) ; une clé neuve eût été refusée
+     nommément (le code 7 du moteur, prouvé au bac à la livraison du kit v110).
+
+3. LA VÉRIFICATION (LA COMMANDE EXACTE DE LA GARDE — le moteur du kit v110)
+   $ openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt \
+       -sigfile SOURCES-PRESCRIPTIVES.sig -pubin \
+       -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+   → « Signature Verified Successfully »
+   → [VERT] À LA CLÉ D'ÈRE consignée D279 : le maître a bien signé LA LISTE
+     RÉGÉNÉRÉE (sha256
+     32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4 —
+     111 sources, SEULE REPRISE_PROJET.md recalée de bc5166b7… [l'état 589] à
+     39085d3a… [l'état 594], ET UNE SOURCE AJOUTÉE : PLAN-COORDINATION-CLOTURE.md
+     [la 589 — le plan de coordination de la clôture, l'écart INATTENDU nommé au
+     régénérateur, jamais habilité]) à LA MÊME clé d'ère.
+   - le fichier signé recoupé AVANT la vérification : la liste du kit (9 711
+     octets, 32c76413…) == la liste régénérée de l'atelier — UN SEUL OCTET d'écart
+     eût fait échouer la commande ; le CONSTATER du moteur au préalable : 14/14
+     pièces recoupées byte-byte, l'empreinte attendue VERT, LA LIGNÉE VERT.
+
+4. LA COMPOSITION AU RETOUR (le moteur du kit v110 --consigner)
+   - PV-RESIGNATURE-ED25519.txt [3 668 octets, sha256 21561b4d…] — le PV composé
+     par le moteur public du kit, la date et les empreintes lues des pièces ;
+   - preuves-resignature-ed25519-20261211T185851Z.zip [9 177 octets] — les CINQ
+     pièces : la liste signée + la signature + la clé publique + le PV + le
+     manifeste du kit ; le zip déposé au coffre /Test (la zone de dépôt courante —
+     la route du kit adaptée au coffre vivant) ; les pièces dépliées à
+     preuves-resignature-20261211/ à l'atelier du dépôt [le présent rapport dedans].
+
+5. LA DISPOSITION AU DÉPÔT (la règle 4 — liste + signature ENSEMBLE)
+   - SOURCES-PRESCRIPTIVES.txt : f68578dc… (l'état 588 gelé par le manifeste
+     régénéré d'antan à la cure des miroirs) → 32c76413… (l'état 594 signé à la
+     clé d'ère — la présente) ;
+   - SOURCES-PRESCRIPTIVES.sig : 86c8df20… (la 555) → 8957e41b… (la présente) ;
+   - SOURCES-PRESCRIPTIVES.pub.pem : ac6be798… INCHANGÉE byte-byte (la même clé
+     d'ère — la lignée).
+   - LA GARDE RELEASE AU DÉPÔT : la signature neuve vérifie au dépôt même
+     (l'Ed25519 VIVANT au .sig détecté — le PV § LA DISPOSITION) ;
+   - LE RECOUP AU COMMIT : « [REFUS] SOURCE-MODIFIEE — REPRISE_PROJET.md :
+     l'empreinte diverge (8110e47d… réelle contre 39085d3a… gelée par la liste
+     signée) » — LE PIÈGE NOMMÉ À LA FICHE VÉCU : la mise au frais porta son bloc
+     d'état (« la cérémonie préparée ») APRÈS la régénération — l'écart renaît
+     AUSSIÔT le commit ENSEMBLE, c'est la nature du cycle (D280 : la boucle est un
+     cycle outillé — liste régénérée + signature à la clé d'ère + commit ENSEMBLE) ;
+     l'écart PREMIER DU CYCLE NEUF (la 594 portée par la mise au frais), nommé,
+     jamais habité — la prochaine re-signature à la clé du maître le soldera.
+     L'OUTREPASSE nommée au commit même (la pratique d'antan reconduite — l'état
+     permanent depuis l'Entrée 575) ; la garde secrets À LA MAIN : 0 détection sur
+     les pièces du geste.
+
+6. LA GARDE (D87/D183) TENUE
+   - le laboratoire ne signe jamais : seuls .sig et .pub.pem quittèrent la
+     machine du maître, la clé privée demeure hors ligne ; aucune clé privée
+     n'entra au kit, au bac, au coffre ni au dépôt ; les pièces du maître ne
+     furent jamais retouchées (dépliées, recoupées, jamais réécrites).

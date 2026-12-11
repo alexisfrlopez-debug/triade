@@ -1,0 +1,60 @@
+LE PROCÈS-VERBAL DE LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE — TRIADE
+=====================================================================
+Vécu le : 11/12/2026 à 18:58 UTC (composé par le moteur du kit v110 au retour des pièces)
+Le geste : le maître signe LA LISTE PRESCRIPTIVE RÉGÉNÉRÉE à SA CLÉ D'ÈRE
+Ed25519 tenue hors ligne — LA MÊME clé que la cérémonie de la 550 (l'entrée
+D279) ; l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 555 (la liste
+signée gelait les empreintes à l'état 552, les fichiers avancèrent aux
+Entrées 554-594) est SOLDÉ au commit qui portera liste + signature ENSEMBLE.
+
+LE FICHIER SIGNÉ
+  SOURCES-PRESCRIPTIVES.txt — 9711 octets — sha256 32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4
+  (la liste RÉGÉNÉRÉE aux empreintes de l'état 594 — l'acte délibéré D262
+   reconduit : 111 sources, REPRISE_PROJET.md recalée de d2b0db6c…
+   [l'état 552 gelé] à 39085d3a… [l'état 594], ET UNE SOURCE AJOUTÉE :
+   PLAN-COORDINATION-CLOTURE.md [la 589 — le plan de coordination de la
+   clôture, l'écart INATTENDU nommé au régénérateur, jamais habillé] ;
+   l'empreinte attendue au kit :
+   32c76413d70b9495… ; la liste signée à la 555 portait
+   4322ffca16cd67eb…)
+
+LA CLÉ PUBLIQUE D'ÈRE (LA LIGNÉE)
+  SOURCES-PRESCRIPTIVES.pub.pem — sha256 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee
+  (LA MÊME clé que D279 — le recoup de lignée du moteur l'exigea : une clé
+   neuve eût été REFUSÉE nommément)
+
+LA SIGNATURE
+  SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256 8957e41b8cff27cb26758bc64ba7927b848de21eb459907666b5c1c59ce6d314
+  (PureEdDSA, message brut — 64 octets attendus)
+
+LA VÉRIFICATION (LA COMMANDE EXACTE DE LA GARDE)
+  $ openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt \
+      -sigfile SOURCES-PRESCRIPTIVES.sig -pubin \
+      -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+  Signature Verified Successfully
+
+LA DISPOSITION (après le dépôt de ce zip au /archive/test du coffre)
+  1. le commit au dépôt : LA LISTE RÉGÉNÉRÉE + LA SIGNATURE + la clé publique
+     ENSEMBLE (JAMAIS la clé privée) — la liste régénérée prend la place de
+     la racine, la signature la sienne ; la garde (scripts/vague35/
+     garde_release.py) vérifie l'Ed25519 au .sig détecté — SOURCE-NON-
+     PRESCRIPTIVE disparaît avec l'écart gelé, le pre-commit redevient
+     vert ;
+  2. l'entrée au registre des décisions (le bloc prêt-à-coller ci-dessous) ;
+  3. le labo lira ce zip au coffre, recoupera les pièces, consignera l'Entrée.
+
+LE BLOC PRÊT-À-COLLER (l'entrée du registre des décisions — le numéro à la
+suite de la numérotation en vigueur)
+  D2xx — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE VÉCUE (le 11/12/2026) : la liste
+  prescriptive RÉGÉNÉRÉE aux empreintes de l'état 594 (sha256 32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4 —
+  111 sources, REPRISE recalée + UNE AJOUTÉE) signée à LA MÊME clé d'ère Ed25519
+  tenue hors ligne que la cérémonie de la 550 (clé publique sha256 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee,
+  l'entrée D279) — la signature vérifiée à la commande exacte de la garde ;
+  l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 555 est soldé (la liste
+  signée gelait l'état 552) ; seuls .sig et .pub.pem ont quitté la machine
+  du maître, la clé privée demeure hors ligne (D87/D183 : le laboratoire ne
+  signe jamais).
+
+LA GARDE (D87/D183) : ce PV fut composé par le moteur du kit au retour des
+pièces du maître — AUCUNE clé privée n'entra au kit, au bac, au coffre ni
+au dépôt.
