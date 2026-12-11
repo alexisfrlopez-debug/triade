@@ -1,3 +1,11 @@
+*Mise à jour : 11/12/2026 à l'après-midi (la clôture de CH-02 préparée à l'option mixte [S04-Gamma, R7] : la décision du maître au chat « pour ch-02 : mixte »)*
+
+- **LE MANIFESTE DE CLÔTURE v20261211-2 (la machine à clôturer)** — LA PIÈCE : `MANIFEST-CLOTURE.json` à la racine du coffre Drive ET à la racine du dépôt git — LA PREMIÈRE CLÔTURE PRÉPARÉE (CH-02, l'option mixte du maître) : le kit CLOTURE-0CLIC v100 du maître l'exécute 0 clic à son prochain run (la fiche, l'Entrée du worklog, la ligne du tableau).
+
+- **LA RELAIS DE CH-02 (le preneur de toute réouverture)** — LA PIÈCE : `CONSIGNES/PRENEUR-DE-CH-02/C-20261211-cloture-ch02.md` (au coffre + au dépôt) — le fait, le reste, le prochain geste, les pièges nommés ; la boîte PRENEUR-DE-CH-02/ CRÉÉE par S04-Gamma le 11/12.
+
+- **LES TROIS ÉCARTS DU KIT DE CLÔTURE v100 (à S03)** — LA PIÈCE : `CONSIGNES/S03/C-20261211-kit-cloture-v100-ecarts.md` (au coffre + au dépôt) — la boucle du journal du premier run réel (817×), la regex de l'estamppe « TRAITÉ LE », la portée du push git.
+
 *Mise à jour : 10/12/2026 au soir (Entrée 592 — LE DOSSIER DE DÉCISION DE CH-02 LIVRÉ [R7 du plan de coordination, S02] : DOSSIER-DECISION-CH02.md à la racine du dépôt git ET à la racine du coffre Drive — la table des six gestes matériels [l'état · le kit · le coût · ce qui reste à la main du maître], les options A/B/mixte, toutes les empreintes recoupées aux pièces ; la consigne C-20261210-decision-ch02 à AU-MAITRE/ [les deux bords] ; la clôture n'exécute qu'à la décision consignée du maître)*
 
 - **LE DOSSIER DE DÉCISION DE CH-02 (la 592, R7)** — LA PIÈCE : `DOSSIER-DECISION-CH02.md` aux racines (dépôt git + coffre Drive) ; les kits nommés recoupés : TRIADE_kit_geste1_machine_0clic_v110.zip [215 115 o, 8e12ac49…] + TRIADE_kit_dudect_0clic_v110.zip [193 565 o, 49a70553…] au /livrables · le kit w35p5 [70d2d23a…] + la CONSIGNE-MAÎTRE.txt à atelier-w35p5murs/ · riscv/ [corpus ec343b4e… + demo e57fc74b…] · loupe/ [la pièce c1115105…] au dépôt ; les statuts vivants à PREUVES-STATUTS.json [fence_i · nv · metal · dudect].
