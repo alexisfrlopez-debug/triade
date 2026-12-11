@@ -1,3 +1,21 @@
+## L'ÉTAT EN UNE LIGNE (au 11/12/2026 au soir — LA DETTE CH-06 SOLDÉE : le bundle recoupé VERT ; LE RUN v102 CONSTATÉ PROPRE ; la clôture CH-06 PRÉPARÉE au manifeste v20261211-5)
+
+**LA DETTE DE LA 551 EST SOLDÉE : le run v101 du 11/12 13:40 mourut au «(308) Resume Incomplete»
+de la première tranche de l'upload du bundle (LA CAUSE nommée : GetResponse jette sur tout
+non-2xx, or Drive répond 308 à CHAQUE tranche intermédiaire du protocole resumable — le test du
+v101 injoignable ; LA CURE : le kit v102 [19 770 o, sha256 b8e26332…] au /livrables — le 308 lu
+dans l'exception, le Range accusant l'offset, le PUT vide, le 401 rejoué) ; LA SESSION régénéra
+le bundle [triade-history-20261211-140719.bundle, 531 689 486 o, tête 58d456409f, md5
+20c08e55e38c…] et le livra à TRIADE-sauvegarde-git/ par la route relais [~14h10, recoupes md5
+VERT aux deux canaux] ; LE RUN v102 du maître [14:18] vécut PROPRE : 0 échec, la règle 1 vécut
+[3 pièces au lot runs-recus-20261211-141845], le rapport amaigri [2 678 o] ; la clôture CH-06
+PRÉPARÉE au MANIFEST-CLOTURE.json v20261211-5 par S04 (Gamma) — le prochain run du kit
+l'exécute 0 clic ; le module miroir demeure éteint (il se rallume à la volonté du maître) ;
+L'ÉCART NOMMÉ : le doublon du /test [l'orphelin de 1,02 Go, byte-identique à l'archivée — la
+consolidation au maître] ; l'ère tient : CH-01 au run v14 [~42 h, à prendre tôt — AU MAÎTRE] ·
+CH-04 à sa cérémonie ou à sa décision · CH-02 clos à l'option mixte [la réouverture à tout
+geste matériel futur, append-only]**
+
 # LES CHANTIERS EN COURS — TRIADE (la vue de synthèse)
 
 *(le fichier de reprise rapide : les chantiers OUVERTS, leur statut, le prochain geste ; né à l'Entrée 551, REMANIÉ à l'Entrée 575 pour l'ère multi-sessions, RÉGÉNÉRÉ à l'Entrée 578 (S03, la reprise du 10/12 — la dette des clôtures 576/577 soldée : la vue remise à la vérité des fiches et du tableau) : le DÉTAIL vit désormais aux FICHES Reprise/CHANTIERS/CH-<nn>-*.md, la coordination au Reprise/TABLEAU-DE-BORD.md, la constitution au Reprise/PROTOCOLE-SESSIONS-Z.md ; le worklog.md demeure LA SOURCE DE VÉRITÉ, REPRISE_PROJET.md porte l'état présent, OU-TROUVER-LES-LIVRABLES.md la carte des pièces, WORKLOG-SYNTHESE.md l'index — le présent fichier est un dérivé : à régénérer à chaque clôture de session, JAMAIS une source)*
@@ -19,7 +37,7 @@
 | CH-03 | LE MINTING + LA DÉCLARATION N=2 | CLOS S03 (clôturé à la commande du maître « clore tous les chantiers » le 10/12 au soir — l'œuvre entière et mintée : v0.40.1 [DOI 10.5281/zenodo.25039970] + l'édition N=2 v0.41.0 [DOI 10.5281/zenodo.25045491] + LA DIVISION DU COMPLET au dépôt [commit 1172314, le kit 1-clic, l'automate] ; la relais à PRENEUR-DE-CH-03/) | — (P7 la réplication humaine externe DEMEURE AU MAÎTRE hors CH-03 ; l'entretien MÉTA_DÉRIVÉES nommé à la relais) |
 | CH-04 | LE CYCLE DE RE-SIGNATURE | EN VEILLE AU CYCLE | la cérémonie à la commande du maître |
 | CH-05 | L'ERRATUM DU KIT N2 | CLOS S02 (le 10/12 au soir, R3 du plan — l'erratume documentaire VÉCU : la faute du LISEZMOI [http-01..03 : « 400 » contre l'oracle 800 chacun] nommée, vérifiée à l'oracle [la quatrième reproduction indépendante], le périmètre prouvé [les ateliers + les zips + les deux packs mintés] ; ERRATUM-KIT-REPLICATION-v1.0.1.md aux racines dépôt+coffre ; la relais à PRENEUR-DE-CH-05/) | — (la révision future du kit AU MAÎTRE, à sa commande — le LISEZMOI corrigé remplace le fautif, l'erratume demeure la trace historique) |
-| CH-06 | LE BUNDLE GIT DU MIROIR | EN ATTENTE DU RELAIS COMPLET | le bac du maître (scripts/drive_sync.py) |
+| CH-06 | LE BUNDLE GIT DU MIROIR | LA CLÔTURE PRÉPARÉE (manifeste v20261211-5 — la dette soldée : le bundle triade-history-20261211-140719.bundle [531 689 486 o, md5 20c08e55e38c…] livré et recoupé VERT) | le prochain run du kit l'exécute 0 clic ; la relais à PRENEUR-DE-CH-06/ ; le LISEZMOI-BUNDLE-20261211 au miroir |
 | CH-07 | P1 LE NOYAU TRANSFÉRABLE (v37) | CLOS S02 (clôturé à la commande du maître le 09/12 à 19:11 Paris — le noyau émis et rejoué D285, la table corrigée D286 ; la relais à TRAITEES/) | — (le socle P1 livré : la boucle d'evidence autonome aux cinq éléments + les quatre contrôles négatifs) |
 | CH-08 | P2 LA TAXONOMIE GÉNÉRATIVE (v37) | CLOS S03 (clôturé à la commande du maître « cloture ch-08 et ch-11 », le 09/12 à 20:44 Paris — D287 : la table différentielle, les cinq sondes, la batterie falsifiée 12/12 ; l'héritage P3 porté à S04 par la relais) | — (les écarts sans sonde X2/X3/X6 nommés : la frontière de recherche ; la correction de l'arbre scellé loupe/audit_msx64.py à la commande du maître — la consigne à AU-MAITRE/) |
 | CH-09 | P3 — LE LIFTER (vague 37) | CLOS S04 (clôturé à la commande du maître « cran ouvert puis clôture », le 09/12/2026 à 23:17 Paris — le geste P3, la décomposition, le port des sondes + X2/X3, la microscopie, LE CRAN OUVERT TU [le triple mécanisme] ; la relais au PRENEUR-DE-CH-09) | — (les portes ouvertes vivent à la consigne C-20261209-relais-ch09 : P7 au maître, les canaux des tls13, la cure de l'oracle) |
