@@ -1,14 +1,14 @@
 {
   "_note": "LE MANIFESTE DE CLOTURE du coffre - la machine a cloturer des sessions vers la main du maitre. Les sessions y preparent chaque cloture (fiche, tableau, worklog, relais) SOUS VERROU au tableau ; le kit CLOTURE-0CLIC du maitre execute 0 clic ce qui est prepare - JAMAIS il ne decide (la C43 et la souverainete demeurent). Version par version, append-only.",
-  "version": "20261211-3",
-  "emis_par": "S04 (Gamma), le 11/12/2026 à ~13h20 Paris - POST-EXÉCUTION : la clôture CH-02 (v20261211-2) FUT EXÉCUTÉE au run du kit du maître (~12:50 Paris, machine PORTABLE) : la fiche apposée, l'Entrée 593 fusionnée au worklog, la ligne du tableau remplacée - les trois écritures vérifiées au coffre. Le run mourut à [7/7] dans la boucle « git portatif deja installe au kit » (PS 5.1 sur le moteur v100 mangle - la consigne C-20261211-kit-cloture-v101) : le miroir/bundle et la livraison au /test ne vécurent pas. La présente v3 VIDE les chantiers préparés - le prochain run NE RE-EXÉCUTE PAS (une re-exécution dupliquerait la fiche et l'Entrée) ; le module miroir demeure allumé (le geste CH-06 vit au prochain run du kit v101).",
+  "version": "20261211-4",
+  "emis_par": "S04 (Gamma), le 11/12/2026 à ~14h25 Paris - POST-308 : le run du kit v101 (13:40, machine PORTABLE) vécut l'archivage (5 consignes → TRAITEES/), la synchro miroir git (5 pièces VERT) et la livraison au /test (3 pièces) — puis MOURUT à la PREMIÈRE tranche de l'upload du bundle : «(308) Resume Incomplete» (LA CAUSE : GetResponse() jette un WebException sur tout statut non-2xx ; or Drive répond 308 Resume Incomplete à CHAQUE tranche intermédiaire — le test «$code -ne 308» du v101 était injoignable ; LA CURE : le kit v102 scellé au /livrables et livré au chat). LA DETTE CH-06 PAYÉE PAR LA SESSION (~14h10) : triade-history-20261211-140719.bundle [531 689 486 o, tête 58d456409f, md5 20c08e55e38c…] livré à TRIADE-sauvegarde-git/ par la route relais — recoupe md5 VERT aux deux canaux (réponse finale + metadata directe). Le présent v4 ÉTEINT le module miroir (le geste vécu ; le prochain run du kit ne re-téléverse pas de doublon — une re-exécution créerait une seconde pièce au coffre) ; la prochaine clôture le rallume à la volonté du maître. NOTE au prochain run : le zip livré au /test au run 13:40 pèse 1,02 Go (il avala le miroir + le bundle — l'écart nommé, la v102 amaigrit le zip) ; la règle 1 l'archivera.",
   "regles": {
     "archive_test": true,
     "archive_consignes_traitees": true
   },
   "modules": {
-    "sauvegarde_miroir": true,
-    "_note_miroir": "le module livre triade-history.bundle (git bundle create --all) a TRIADE-sauvegarde-git/ - LE GESTE DE CH-06 ; la session recoupe au retour et clt le chantier selon sa fiche (le kit n eclt pas CH-06 lui-meme : la maison recoupe avant de clore)."
+    "sauvegarde_miroir": false,
+    "_note_miroir": "le module vit ÉTEINT à la v4 — le geste CH-06 VÉCU le 11/12 ~14h10 (la session régénéra le bundle triade-history-20261211-140719.bundle et le téléversa par la route relais : recoupe md5 VERT ; le kit mourut au 308 de la première tranche — la cure v102) ; la prochaine clôture le rallume à la volonté du maître."
   },
   "deplacements": [],
   "chantiers": [],
@@ -21,6 +21,7 @@
   "_versions": [
     "20261211-1 (S03-Alpha) : la naissance - les regles posees, le module miroir allume, aucune cloture preparee",
     "20261211-2 (S04-Gamma) : la premiere cloture preparee - CH-02 a l'option mixte du maitre (sa parole au chat)",
-    "20261211-3 (S04-Gamma) : post-exécution - la clôture CH-02 (v2) exécutée au run ~12:50 ; les chantiers préparés vidés (la re-exécution désamorcée) ; le module miroir demeure allumé (CH-06 au prochain run v101)."
+    "20261211-3 (S04-Gamma) : post-exécution - la clôture CH-02 (v2) exécutée au run ~12:50 ; les chantiers préparés vidés (la re-exécution désamorcée) ; le module miroir demeure allumé (CH-06 au prochain run v101).",
+    "20261211-4 (S04-Gamma) : post-308 — la cause nommée (GetResponse jette sur le 308 normal du protocole resumable), la cure v102 livrée (le 308 lu dans le WebException + Range, le réseau repris au PUT vide, le 401 rejoué, le bundle daté du run, le zip de livraison amaigri), la dette CH-06 payée depuis la session (bundle 140719 recoupé VERT) ; le module miroir éteint (le geste vécu)."
   ]
 }
