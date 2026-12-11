@@ -456,3 +456,226 @@
 - **[15:03] CH-03 CLOS S03** : la clôture formelle vécue à la même commande — la fiche remise à CLOS (le journal appendé), l'œuvre entière et mintée (v0.40.1 DOI 25039970 · l'édition N=2 v0.41.0 DOI 25045491 · la division au dépôt) ; P7 la réplication humaine externe DEMEURE AU MAÎTRE hors CH-03.
 - **[15:04] L'ENTRÉE 589 FUSIONNÉE SOUS VERROU** : le verrou worklog posé au tableau, le worklog relu à neuf (la 588 la dernière), l'Entrée 589 apposée, les DEUX bords Drive patchés, le verrou rendu.
 - **[15:05] LES REGISTRES PORTÉS** : CHANTIERS-EN-COURS (l'état à 589, CH-03 CLOS, la ligne à la mémoire courte) et REPRISE_PROJET (le bloc d'état 589 préfixé) aux DEUX bords chacun ; le tableau battu aux deux bords (la ligne S03, CH-03 rendu CLOS, l'ALLOCATION à 589, les pointages : S02/ 1 · S04/ 1 · S03/ 0 · AU-MAITRE 22 · PRENEUR-DE-CH-03 2) ; le journal d'annexe (le présent) appendé ; le push git au geste même (la garde secrets 0 détection).
+
+- **[08:45] LE 11/12 — LA COMMANDE DE L'OUTIL 0 CLIC LUE** (le maître au chat : « si tu as des
+  tests à faire sur un des 2 ordis, fais un exe ou un bat autosuffisant 0 clic, qui installe tout
+  seul ses dépendances si besoin, récupère l'état et la config de l'ordi ainsi que toutes les
+  valeurs des capteurs nécessaires, log tout, execute les tests puis livre directement les
+  sorties dans le dossier /test du drive ») ; LES PRÉCÉDENTS ÉTUDIÉS — le kit terrain v101 lu au
+  /test vivant [le LISEZMOI (le pilote consigne, il ne juge pas), le MANIFESTE (les sha256 par
+  pièce), le repli .bat] : le patron du 0-clic maison retenu entier ; le /test VIVANT pointé
+  [id 1CczVcyM… : le receveur des sorties terrain P4 — le /Test MAJUSCULE son jumeau mort, vide].
+- **[08:47] LA CARTE DES PERMISSIONS DRESSÉE AU BAC** (la sonde courut sur dix dossiers du
+  coffre) : LE COMPTE DE SERVICE N'ÉCRIT NULLE PART — « Service Accounts do not have storage
+  quota » (la politique de Google, la cause nommée, jamais le silence) ; LA ROUTE RELAIS = la
+  route d'écriture de la maison (Reprise/Tokens/oauth_token_relais.json + le client secret,
+  rapatriés au bac, JAMAIS imprimés).
+- **[08:50] LE PIÈGE MD5 DÉBUSQUÉ** : la recoupe du premier essai sortit ROUGE — LA CAUSE NOMMÉE :
+  Drive rend le md5Checksum en HEXADÉCIMAL, le bac le comparait en base64 ; l'aller-retour
+  byte-byte VÉRIFIÉ (six octets partis, six octets revenus, identiques) — la recoupe guérie
+  hex-à-hex, le standard des kits à venir.
+- **[08:52] LA ROUTE RELAIS ÉPROUVÉE DE BOUT EN BOUT** : l'échange refresh→access VERT (le compte
+  du maître, l'about lu), L'UPLOAD MULTIPART au /test vivant (HTTP 200), LA RECOUPE md5 VERT, la
+  suppression au geste même (204) — le /test reste propre, aucune sonde n'y séjourne.
+- **[08:57] LE MOTEUR BÂTI** (moteur-qualification.ps1, 31 162 o, sha256 98d21c3d…) : LES SEPT
+  ÉTAPES — LE CONTRAT (fail-closed : les pièces, les droits, l'empreinte du moteur lui-même) ;
+  LE CONSTAT (système, processeurs, mémoires [la génération DDR par SMBIOS], OS, BIOS, disques,
+  batterie, plan d'alimentation, fuseau ; SECURE BOOT ; TPM AUX DEUX ROUTES [Get-Tpm puis WMI
+  root\CI — la porte du geste 3] ; les capteurs : % Processor Performance, les zones thermiques
+  ACPI, l'alimentation par P/Invoke kernel32) ; LES TESTS T01-T07·T09·T11 ; LA CHARGE 30 s (la
+  série au CSV — la tendance au throttling NOMMÉE jamais jugée) ; LA ROUTE (T10 : l'échange du
+  jeton relais AVANT l'empesage) ; LES EMPREINTES (sha256 + md5 de chaque pièce) + LE ZIP ; LA
+  LIVRAISON (le zip + 06-empreintes + 04-tests-resultats au /test, recoupe md5 par pièce). AUCUN
+  VERDICT PROTOCOLAIRE — les autotests scellés v110 demeurent la porte des gestes 4/5/6 (C43) ;
+  le lanceur QUALIFICATION-0CLIC.bat (l'auto-élévation UAC — le seul geste humain) ; AUCUNE
+  DÉPENDANCE À INSTALLER (PowerShell natif vit dans Windows 10/11 — la commande satisfaite par
+  l'absence même du besoin) ; le LISEZMOI + le MANIFESTE au patron v101 ; jeton-upload.json
+  BYTE-BYTE du jeton relais [PIÈCE SENSIBLE : jamais au dépôt git — la garde scan_secrets
+  l'interdit ; le coffre et les machines du maître seuls le portent ; régénérable à l'auth URL
+  si égaré].
+- **[09:03] LA RÉPÉTITION AU BAC** (PowerShell 7.4.6 au binaire officiel posé au bac — aucune
+  installation permanente) : LE RUN COMPLET VÉCU (-SansLivraison) — les [1/7] à [7/7] enchaînés,
+  LE FAIL-CLOSED OBSERVÉ (les sondes Windows absentes au bac : toutes NOMMÉES « SONDE ABSENTE »,
+  jamais muettes ; T06 timer RECEVABLE ; T07 jitter AVERTI-NOMMÉ [4 préemptions / 300 000 — le
+  bac bruyant, nommé] ; la charge 30 s vécue, 58 lignes au CSV ; le zip 6 835 o), PUIS LA
+  LIVRAISON RÉELLE DEPUIS POWERSHELL même : le jeton échangé (0,3 s), Send-Coffre au /test,
+  LA RECOUPE VERT (md5 local == distant), la sonde purgée (204) — la limitation nommée au
+  LISEZMOI : les sondes Windows ne coururent qu'au texte, leurs échecs éventuels au poste du
+  maître se NOMMENT au journal.
+- **[09:08] LE KIT SCELLÉ ET LIVRÉ** : TRIADE_kit_qualification_portables_0clic_v100.zip au
+  /livrables [15 324 o ; sha256 c671ead779559928a4ed0a1a7c5752938c962bdcb7601e9173003341055a9a
+  f6 ; id 1Bsk9PSn… ; les QUATRE pièces recoupées au MANIFESTE VERT 4/4] ; LA CONSIGNE
+  C-20261211-kit-qualification-portables DÉPOSÉE à AU-MAITRE/ [id 1Mi1w5tJ…] : le geste du maître
+  (dézippe → double-clic → UAC → ne touche plus à rien ; cinq minutes par machine, le même kit
+  aux deux), CE QUE LE KIT NE FERA JAMAIS (aucun verdict protocolaire, aucun statut tapé à la
+  main — PREUVES-STATUTS.json inchangé), LE REPLI (le zip à déposer à la main au /test si la
+  route échoue — le geste du kit terrain v101).
+- **[09:15] LES BORDS BATTUS** : le tableau (la ligne S03 au 11/12 ~09:15 Paris ; le pointage
+  AU-MAITRE à 31 [28 + mes trois du jour : blackview, deux-portables, kit]), le journal de CH-02
+  APPENDU d'une ligne [le statut INCHANGÉ : EN ATTENTE DU MAÎTRE — sa décision demeure souveraine,
+  le kit n'est qu'un instrument], le présent journal appendé ; LE DÉPÔT GIT INTACT — le kit porte
+  le jeton relais, la garde scan_secrets l'interdit, le coffre seul le porte ; AUCUNE Entrée
+  worklog (aucun changement d'état de chantier — l'instrument fut livré, pas un état déplacé).
+
+- **[09:20] LE RETOUR DU MAÎTRE LU** (le chat, 11/12) : « je viens de lancer le kit sur
+  l'ordi en win 10 et celui en win 11. pas de souci particulier pour win 10 mais pour win 11
+  la fenêtre cmd n'arrête pas de s'ouvrir et se fermer » — le v100 lancé aux DEUX portables,
+  l'incident Win 11 déclaré.
+- **[09:36] LE /test ÉPROUVÉ PAR LA ROUTE RELAIS** : le jeton échangé VERT (identité
+  alexis.fr.lopez@gmail.com), le /test vivant listé — ZÉRO PIÈCE : la livraison du HP
+  N'Y ATTERIT PAS [le constat nommé ; le kit laisse la cause au 07-rapport-livraison.txt sur
+  le HP — jamais muette] ; l'écart nommé : la fenêtre de fin du kit put être close sans lire
+  le ROUGE du repli.
+- **[09:40] LA BOUCLE WIN 11 DIAGNOSTIQUÉE SUR PIÈCES** : le lanceur v100 relu ligne à ligne —
+  le test d'élévation « net session » (ligne 10) échoue à CERTAINES machines Windows 11 MÊME EN
+  ADMINISTRATEUR (le service Server n'y répond pas) : l'instance élevée se croit non-admin et
+  se relance à l'infini (ligne 16) — LA fenêtre qui clignote au Lenovo, le HP épargné car son
+  net session répond. LA BOUCLE N'ÉCRIVIT RIEN : elle vit avant le moteur — aucune collecte,
+  aucun envoi, aucun dommage.
+- **[09:50] LE CORRECTIF v101 BÂTI** : le lanceur seul réécrit — le test devient « fltmc »
+  (le filtre du noyau, insensible au service Server), UNE GARDE ANTI-BOUCLE (l'instance relancée
+  qui échoue encore s'arrête NET, l'écran parle), l'UAC refusé attrapé (try/catch → arrêt nommé,
+  plus de fenêtre muette), le fichier ELEVATION-ERREUR.txt qui PORTE LA CAUSE (fltmc + net
+  session + les errorlevels + ver : la preuve au réel), la pièce moteur vérifiée AVANT la
+  course (kit incomplet = échec nommé), les fins de ligne CRLF (les labels goto l'exigent — le
+  v100 fut LF-seul, il n'avait pas de labels), ASCII pur tenu. LE MOTEUR INCHANGÉ BYTE-BYTE
+  (sha256 98d21c3d… recoupé) — ses sorties portent l'étiquette interne « v100 », NOMMÉE pour
+  qu'aucun écart ne se taise ; aucune répétition nouvelle nécessaire (la v100 courut VRAIMENT
+  au bac sur ses parties portables).
+- **[09:52] LE KIT v101 SCELLÉ ET LIVRÉ** : TRIADE_kit_qualification_portables_0clic_v101.zip
+  au /livrables [16 906 o ; sha256 90d97ae33ce310e96651eea45a1b6f3fd912df4ed5733a3446fd6659025088ff ;
+  id 1sVWML4p9PfZ0xlJZUJJNtLYiyExPxXNA ; les QUATRE pièces recoupées au MANIFESTE VERT 4/4 —
+  bat f5b5157c… 2 614 o ; moteur 98d21c3d… 31 162 o ; jeton dcf076d2… 876 o ; LISEZMOI
+  e90a1d13… 6 534 o ; manifeste 97799408… 2 622 o] — recoupes md5 hex + byte-byte VERT au
+  coffre même ; LA CONSIGNE C-20261211-kit-qualification-v101 DÉPOSÉE à AU-MAITRE/ [id
+  1e4M9jAKAr5-APKWoXKcv4Q9OxVfi7kQW] : ARRÊTE LA BOUCLE (redémarre le Lenovo), NE RELANCE PAS
+  v100, reprends v101 aux DEUX machines (le HP aussi : sa livraison n'atteignit pas le /test),
+  le repli + ELEVATION-ERREUR.txt expliqués ; le /test re-éprouvé au geste même : TOUJOURS VIDE.
+- **[08:49] LES BORDS REBATTUS + RÉCONCILIÉS** : le garde de ce second battement sonna
+  COLLISION à l'ouverture — LA CAUSE TROUVÉE : le battement du matin [09:15] VÉCUT AU BORD
+  RACINE SEUL, le bord Reprise demeurant à l'état commun (l'écart de ma lignée, nommé ; aucun
+  texte perdu — le bord racine contient tout) ; la relecture fraîche reprise, les ancrages
+  rebâtis sur pièces, le bord Reprise RÉCONCILIÉ au geste même — le tableau aux DEUX bords
+  DÉSORMAIS IDENTIQUES ; la ligne S03 battue au 11/12 ~08:49 Paris, le statut porteur du
+  retour du maître (l'incident Win 11 nommé + le correctif v101 livré), le pointage AU-MAITRE
+  à 32 [31 + le correctif v101 : mes quatre du jour portés — blackview, deux-portables, kit
+  v100, kit-qualification-v101] ; le journal de CH-02 APPENDÉ de la ligne [593] seule ; le
+  présent journal appendé du bloc de l'incident [09:20-09:52] ; les copies locales
+  synchronisées au geste même ; LE DÉPÔT GIT INTACT — le kit porte le jeton relais, la garde
+  scan_secrets l'interdit, le coffre seul le porte ; AUCUNE Entrée worklog (aucun changement
+  d'état de chantier — l'instrument fut corrigé, pas un état déplacé).
+
+- **[09:55] LE REPLI DU MAÎTRE REÇU** (le chat : le lien de son dossier partagé
+  1c3dimNK74bKaebxiETHzNs5xJqGrKS1y) — LE GESTE MANUEL VÉCU : les DEUX dossiers de run
+  du kit (qualification-PORTABLE-20261211-091539 [v100] et -094618 [v101 — le maître
+  saisit le correctif en ~2 minutes, le geste le plus rapide de la maison]), 9 pièces
+  par run, le /test demeurant VIDE (la panne de livraison alors innommée).
+- **[09:58] LE RAPATRIEMENT + LES RECOUPES** (la route relais, l'identité vérifiée) :
+  les 18 pièces rapatriées sous work/runs-recus/ ; les empreintes embarquées (les
+  06 de chaque run) recoupées 6/7 — L'ÉCART DU 05-JOURNAL NOMMÉ sur pièces : sous
+  PS 5.1 la transcription poursuivait son écriture APRÈS l'empesage [le hash du run
+  fut pris sous verrou, l'assignment échoua et RÉIMPRIMA le hash de la pièce
+  antérieure — l'écart du v100, nommé dans le journal du HP même : « Impossible
+  d'appeler une méthode dans une expression Null »], jamais habillé.
+- **[10:00] LE CONSTAT HP PAR SES PIÈCES** : HP EliteBook Folio 9470m — i7-3667U
+  (Ivy Bridge, 2 cœurs/4 fils, 2,5 GHz), 2×8 Gio DDR3-1600 Hynix, Win 10 Pro N 19045
+  (PowerShell 5.1.19041 — le verrou nommé s'applique), BIOS 68IBD F.73, SSD Toshiba
+  256 Go + HDD Seagate 500 Go, batterie 47 % sur secteur, fuseau Romance UTC+1 ;
+  T01·T02·T06·T09·T10·T11 RECEVABLES, T03 DDR3 + T04 TPM-PRÉSENT-ET-PRÊT [IFX fw
+  3.19, SpecVersion non lue] + T08 charge [2,1-3,1 GHz] INFOS, T05 SecureBoot
+  ABSENT-NOMMÉ [cmdlet non supportée, 0xC0000002 — machine 2012], T07 jitter
+  AVERTI-NOMMÉ [7 préemptions/300 000] — LA RECEVABILITÉ DES GESTES 4-6 DÉFINITIVE
+  PAR CONSTAT ; LE LENOVO SANS RUN ENCORE ; la température ACPI 0,1 °C lue au CSV :
+  la sonde bogus NOMMÉE au [4/7], jamais habillée.
+- **[10:05] LA NON-LIVRAISON NOMMÉE SUR PIÈCES** : le journal du HP porte la cause EN
+  ENTIÉRITÉ — sous Windows PowerShell 5.1, Start-Transcript verrouille
+  05-journal-execution.log EN EXCLUSIF ; Get-FileHash [« en cours d'utilisation par
+  un autre processus »] et Compress-Archive [« Erreur de terminaison
+  (ZipArchiveHelper) »] mouraient ; le zip demeurait nul ; [7/7] répondait
+  « LIVRAISON IMPOSSIBLE (le zip échoua) » — PANDANT T10 VERT (le jeton échangé
+  0,7 s : la route est saine, la faute au bac fut la mienne — pwsh 7.4 sous Linux
+  PARTAGE la lecture du transcript : voilà pourquoi la répétition v100 passa et non
+  les runs Windows réels).
+- **[10:08] LE CORRECTIF v102 BÂTI + LA RÉPÉTITION FINALE** : LA TRANSCRIPTION FERME
+  AVANT L'EMPESAGE [le marqueur nommé au journal] ; la suite du journal vit par une
+  FILE FLUSHÉE AU DERNIER GESTE [le journal local porte tout ; la copie du zip
+  s'arrête au marqueur — écart nommé au 06 même] ; LA GARDE AUX EMPREINTES [reset
+  des variables par pièce, échec = « VERROU-OU-ILLISIBLE-NOMME », plus jamais de
+  hash périmé réimprimé] ; les étiquettes internes portées à v102 ; le pwsh 7.4.6
+  OFFICIEL reposé au bac (71,6 Mo, le binaire de GitHub, chmod +x) ; LA RÉPÉTITION
+  FINALE aux OCTETS EXACTS du kit [moteur sha 32304b63…] : le run complet vécu —
+  l'empesage à 7 pièces aux vrais hash, le zip 6 723 o, LA LIVRAISON RÉELLE au
+  /test VERT 3/3 [recoupes md5 hex], puis LA PURGE des 6 pièces de répétition au
+  geste même [le /test PROPRE — il attend les runs réels du maître] ; LA LIMITE
+  NOMMÉE : le verrou exclusif n'existe pas au bac — la preuve définitive attend
+  les runs Windows.
+- **[10:12] LE KIT SCELLÉ ET LIVRÉ** : TRIADE_kit_qualification_portables_0clic_v102.zip
+  au /livrables [18 379 o ; sha256 06d09356775ebe535f4f71bbcdbc3a6ad3c8ec62cb79e7da42cf03
+  b22f7aef26 ; id 1Z4VQk174omhsgp7k98gqbWuBoC-xbpHl ; recoupes byte-byte + md5 hex
+  VERT ; les QUATRE pièces au MANIFESTE — bat a5be55bf… 2 614 o ; moteur 32304b63…
+  33 470 o ; jeton dcf076d2… 876 o ; LISEZMOI 1241e5b6… 7 482 o] ; LA CONSIGNE
+  C-20261211-kit-qualification-v102 DÉPOSÉE à AU-MAITRE/ [id
+  1yyR0jooCI6Uq8Wx9l4LHxl6RlMXfEoad] : LANCE LE LENOVO D'ABORD (SA QUALIFICATION
+  MANQUE), PUIS LE HP (la preuve de livraison directe), le repli manuel demeure ;
+  le /test re-éprouvé au geste même : PROPRE.
+- **[09:06] LES BORDS BATTUS** : le tableau aux DEUX bords — la ligne S03 battue au
+  11/12 ~09:06 Paris, le statut porteur du repli reçu + du constat HP + du verrou
+  nommé + du v102 livré, le pointage AU-MAITRE à 33 [32 + le kit-qualification-v102 :
+  mes cinq du jour portés — blackview, deux-portables, kit v100, kit-v101, kit-v102] ;
+  le journal de CH-02 APPENDÉ de la ligne [594] [le statut INCHANGÉ : EN ATTENTE DU
+  MAÎTRE — sa décision demeure souveraine ; la recevabilité HP définitive par
+  pièces ne déplace pas la décision du maître] ; le présent journal appendé ; les
+  copies locales synchronisées au geste même ; LE DÉPÔT GIT INTACT — le kit porte
+  le jeton relais, la garde scan_secrets l'interdit, le coffre seul le porte ;
+  AUCUNE Entrée worklog (aucun changement d'état de chantier — l'instrument guéri,
+  pas un état déplacé).
+
+- **[10:15] LE LIEN DU MAÎTRE REÇU** (le chat : son dossier
+  qualification-PORTABLE-20261211-100542) — LE RUN HP v102 DE 10:05 : les 9 pièces
+  rapatriées par la route relais, le dossier vivant dans son partage.
+- **[10:25] LES RECOUPES VÉCUES** : les 3 pièces du /test recoupées aux md5 du
+  07-rapport [zip 38e0b023… + 06 5dfebc96… + 04-tests f706ef9d… — VERT 3/3 VÉRIFIÉS
+  AU COFFRE] ; les 9 du dossier aux empreintes embarquées [7/8 VERT ; le 05-journal
+  porte l'écart que le kit LUI-MÊME nomme au 06 (la queue flushée après l'empesage)]
+  — LA LIVRAISON DIRECTE PROUVÉE PAR PIÈCES : le zip né, livré seul, recoupé. LE
+  LENOVO DEMEURE SANS RUN.
+- **[10:30] LE DIAGNOSTIC SUR PIÈCES — DEUX ÉCARTS NOMMÉS** : (1) 03-capteurs.csv
+  DÉCHIRÉ — la colonne « seconde » s'écrivait avec la VIRGULE DÉCIMALE fr-FR
+  [ToString('0.0') sans culture : la colonne « instant » portait le Replace(',', '.')
+  réparateur, SA JUMELLE PAS — 8 champs pour 7 colonnes ; le bac en-US, voilà
+  pourquoi les répétitions v100-v102 passèrent] ; (2) T04 : la route 2 Win32_Tpm
+  avalait son échec EN SILENCE [-ErrorAction SilentlyContinue ; le dépôt WMI du HP
+  2012 : « Classe non valide »] — « SpecVersion=non lue » sans cause, contre la
+  maison (fail-closed NOMMÉ, jamais muet).
+- **[10:38] LE CORRECTIF v103 BÂTI + LA RÉPÉTITION SOUS CULTURE FR-FR FORCÉE** :
+  TOUTE la ligne CSV en CULTURE INVARIANTE [secTxt ToString invariant, les deux
+  colonnes] ; T04 : la route 2 NOMMÉE au verdict [« route 2 nommée : … »] + le
+  constat tente la route 2 MÊME QUAND Get-Tpm réussit [SpecVersion Add-Member,
+  l'échec « ECHEC-NOMME : … » consigné au 01-constat] ; l'étiquette
+  ELEVATION-ERREUR corrigée [elle portait « v101 »] ; LE LANCEUR INCHANGÉ. LA
+  RÉPÉTITION au pwsh 7.4.6 SOUS CULTURE fr-FR FORCÉE : le probe vécut [ToString
+  courant « 0,5 », invariant « 0.5 »], les 7 phases enchaînées, LE CSV 59 LIGNES À
+  7 CHAMPS AVEC POINTS [la preuve de la guérison dans la culture même du maître],
+  le zip né, SANS-LIVRAISON [la route vit prouvée par le run Windows réel —
+  aucune pièce de répétition ne touche le /test du maître].
+- **[10:44] LE KIT SCELLÉ ET LIVRÉ** : TRIADE_kit_qualification_portables_0clic_v103.zip
+  au /livrables [19 680 o ; sha256 2ebbe558de873e1d9a7cb672bbb75755e81a98d237af0c15a5918
+  1720290d13b ; id 1A2YyO_ss159KkJi8pMmMccKh3rzpzkTB ; recoupes byte-byte + md5 hex
+  VERT ; les QUATRE pièces au MANIFESTE — bat 299572c3… 2 614 o ; moteur 4f582646…
+  34 741 o ; jeton dcf076d2… inchangé 876 o ; LISEZMOI c4bc1f1e… 8 856 o] ; LA
+  CONSIGNE C-20261211-kit-qualification-v103 DÉPOSÉE à AU-MAITRE/ [id
+  1DF4oN0-Cfn390bCfunuy5Y-tlm8VGiWl] : LANCE LE LENOVO D'ABORD (SA QUALIFICATION
+  MANQUE TOUJOURS), PUIS LE HP AU v103 (le CSV propre de CH-11) ; le /test vérifié
+  au geste même : LES 3 PIÈCES DU RUN HP v102 INTACTES.
+- **[{HEURE}] LES BORDS BATTUS** : le tableau aux DEUX bords — la ligne S03 battue
+  au 11/12 ~{HEURE} Paris, le statut porteur du run v102 reçu-vérifié + des deux
+  écarts nommés + du v103 livré, le pointage AU-MAITRE à 34 [33 + le
+  kit-qualification-v103 : mes six du jour portés — blackview, deux-portables,
+  kit v100, kit-v101, kit-v102, kit-v103] ; le journal de CH-02 APPENDÉ de la
+  ligne [595] [le statut INCHANGÉ : EN ATTENTE DU MAÎTRE — sa décision demeure
+  souveraine] ; le présent journal appendé ; les copies locales synchronisées au
+  geste même ; LE DÉPÔT GIT INTACT (le kit porte le jeton relais, la garde
+  scan_secrets l'interdit, le coffre seul le porte) ; AUCUNE Entrée worklog
+  (aucun changement d'état de chantier — l'instrument corrigé, pas un état déplacé).
+
+- **[~10:55] LES DEUX RUNS v103 REÇUS ET RECOUPÉS** : au mot du maître (« nouveaux resultats dans /test du drive »), les SIX pièces v103 rapatriées par la route relais [LENOVO ALEKPC @10:32 + HP @10:27 : zips + empreintes + verdicts au /test] ; LES RECOUPES AU COFFRE PIÈCE À PIÈCE [moteur sha 4f582646… = le contrat des DEUX runs ; md5 recomputés 7/7 VERT par zip ; pièces individuelles du /test identiques aux zips, diff vide ; CSV 38 lignes à 7 champs, points décimaux, aux deux machines ; T04 route 2 nommée vécue] ; LA BOUCLE WIN11 GUÉRIE PAR PIÈCES [run 0-clic admin de bout en bout, 57 s, aucun ELEVATION-ERREUR.txt — le lanceur v101-v103 fit son œuvre] ; LE LENOVO QUALIFIÉ PAR SES PIÈCES [ThinkPad P53s Win 11 26300 : T01·T02·T06·T09·T10·T11 RECEVABLE ; T03·T04·T05·T08 INFO ; T07 AVERTI-NOMMÉ 5/300 000 ; 95,1 °C constants + dip 2 767-2 999 MHz — la matière CH-11 nommée, jamais habillée] ; LA PIÈCE MANQUANTE DE CH-02 FOURNIE — les deux portables qualifiés par pièces des deux côtés ; la décision (Option A / B / le mixte) DEMEURE AU MAÎTRE ; LES REGISTRES PORTÉS [CH-02 [596] apposée ; le tableau battu (ligne S03 + statut CH-02) ; le présent journal appendé ; les runs archivés à runs-recus/] ; AUCUNE Entrée worklog (l'état de CH-02 ne bouge pas : EN ATTENTE DU MAÎTRE — seule sa matière s'étoffe).
