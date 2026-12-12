@@ -734,3 +734,54 @@
 - **[~10:15] LA v16 LIVRÉE AU MAÎTRE (LA QUESTION DU CHAT EXAUCÉE)** : le maître demanda au chat (« tu peux pas faire une v16 qui change l'image ou fait les corrections toute seule en fonction des résultats des sondes de boot ? ») — LA v16 CONSTRUITE, VÉRIFIÉE ET ÉPROUVÉE [Entrainement-Colab-RL-v1-RECOMPENSE-TYPIEE-medecin-couveuse-v16.ipynb, 29 cellules — la v15 archivée + la cellule 2ter + la garde de tête de la 8, 209 309 o] : LE MÉDECIN DE GARDE (les corrections TOUTES SEULES selon les sondes de boot : B ROUGE → pip install -U triton puis L'ÉPINGLE DU PÈRE [la version exacte que torch exige, relue de ses métadonnées] ; C ROUGE → llvmlite/numba, même escalier ; la re-sonde éprouve la guérison AVANT le run) + LA COUVEUSE (la boucle RL EN FILS SUPERVISÉ : un python neuf rejoue les cellules 0→8 TELLES QUELLES — les sources vécues de l'historique du noyau même, la cellule 0 au jeton-fichier ; un abort natif ne tue plus que LE FILS : LA LIGNE DU MAL CAPTURÉE AU TUYAU [jamais vue d'antan], l'ESCALIER DES CURES [1. relance nue → 2. cure triton → 3. épingle du père → 4. l'image d'avant émulée par CURE_PIN_IMAGE que le maître nomme], la RELANCE au point du pas sauvé [au plus UN pas perdu], le chien de garde 2 h de silence, fail-closed au 4e lancement) ; L'HONNÊTETÉ NOMMÉE : l'image ne se change PAS en Python — la v16 en ÉMULE la couche utile et NOMME le geste UI au fail-closed ; LA LOI INTACTE [24 cellules byte-pour-byte vérifiées à la construction même, la boucle de la 8 au fils byte-pour-byte, AUCUN chiffre touché : PAS=240, K=4, lr=2e-5, beta=0,1, la graine 20261206, le seuil 6000] ; LE HARNAIS 3/3 au bac [1. LA MORT VÉCUE : le fils meurt deux fois d'un SIGABRT à la ligne du mal, la cure 2 le guérit, la 3e relance achève, le point reposé au noyau, SystemExit au bout ; 2. LA COUVEUSE DÉSACTIVÉE : la boucle au noyau même, aucun lancement ; 3. LE CHIEN DE GARDE : le fils muet tué (-9) deux fois puis remplacé] ; L'ÉCART NOMMÉ : la v16 naît de la v15 ARCHIVÉE — la corrigée du maître vit toujours qu'au Colab (le rapatriement à S02 demandé, le delta sera porté à la réception) ; LA CONSIGNE à S02 DÉPOSÉE [C-20261212-v16-couveuse : l'entrée point à réexaminer à sa lumière, la corrigée à rapatrier] ; les outils AU DÉPÔT [atelier-couveuse-v16-s03alpha/ : construire_v16.py + harnais_v16.py + les sources + les stubs] ; LISEZMOI-V16-MEDECIN-COUVEUSE au download et au coffre ; la pièce au /livrables + au dépôt git ; le tableau battu [ma ligne au ~10h15, la ligne CH-01 portée à LA v16 PRÊTE AU MAÎTRE], le présent journal appendé, les écrits portés aux bords [coffre racine + Reprise + le dépôt git poussé au jeton].
 
 - **[~11:00] LE RUN RELANCÉ PAR LE MAÎTRE — LA v16 VÉCUE : QUATRE FILS TOMBÉS AU MÊME MAL, FAIL-CLOSED NOMMÉ** : le maître ouvrit un runtime NEUF (10:14:52-56, l'image gpu-t4-s-ft-usw1b3-15k9szvci8nf6 — AUTRE machine que celle du matin usw4b0), sa pièce portée au chat [le clone 10:18:31-36 : **266 pièces** = les 264 du matin + LA v16 ET SON LISEZMOI à la racine — le commit 15a6358 poussé à 10:13:17, RAMASSÉ 5 min plus tard : le dépôt cloné par le maître PORTE la v16] ; LE POSTE D'ÉCOUTE rejoué (~10:54) : **journal-couveuse.json AU MIROIR** (5 485 o — la pièce que seule la v16 écrit) : LES VERDICTS DE BOOT TOUS VERTS [A/B/C/D — le médecin n'eut RIEN à poser : le mal vit sous la portée des sondes], LA COUVEUSE LANÇA QUATRE FILS : CHACUN MEURT à ~292-297 s DE LA MÊME LIGNE DU MAL [« LLVM ERROR: Cannot encode high byte register in REX-prefixed instruction » — CAPTURÉE AU TUYAU 4×, jamais vue d'antan, désormais CONSIGNÉE], LES CURES POSÉES ET ÉPROUVÉES INSUFFISANTES [essai 2 : pip install -U triton ; essai 3 : l'épingle triton — le mal survécut aux deux], **FAIL-CLOSED AU 4e À 10:49:17** [le bandeau nomme le geste UI qui reste : Exécution → Modifier le type d'environnement] ; LES PIÈCES RECOUPÉES : le point INTACT [journal-rl.json TOUJOURS au pas 136, etat.pt SÛR 121 Mo, AUCUN pas achevé — RIEN ne se perd], le noyau du maître VIVANT [seuls les fils moururent — le dessein même de la couveuse], LA LIGNE DU MAL TOMBANT à ~1 min dans le pas repris des fils [contre ~14 min au noyau d'antan : le mal frappe à PLUS D'UN point de compilation — la matière diagnostique pour S02 et la v17] ; LA LECTURE RENDUE AU MAÎTRE AU CHAT [les marches par coût croissant : (a) LA MACHINE NEUVE AU MÊME NOTEBOOK — Colab roule ses images par vagues, une machine peut encore porter l'ancienne (celle des 128 pas) ; (b) LE TYPE DE GPU CHANGÉ (T4 → L4/A100 : autre famille d'image) ; (c) CURE_PIN_IMAGE si les épingles de l'image d'avant se trouvent — les pièces de boot ne portent QUE des empreintes de sources (juge-empreintes lu : AUCUNE version), la voie est SANS munitions à ce jour ; (d) LA v17 DIAGNOSTIQUE — les morts rapides (~5 min) rendent l'itération véloce : les drapeaux d'aveu (NUMBA_DISABLE_JIT et ses frères) nommeraient le JIT coupable en quelques essais] ; L'ÉCART NOMMÉ : le tableau ET la consigne S02 NON battus à ce geste [l'alerte au maître passe première — la ligne CH-01 porte encore « LA v16 PRÊTE AU MAÎTRE » ; la consigne C-20261212-v16-couveuse attend l'appendice de la fail-closed (l'entrée point datée : ~1 min dans le pas repris)] — au battement qui suit la parole du maître.
+
+- **[~12:40] LE GESTE : LA v17 — LA PHARMACIE AUTOMATIQUE LIVRÉE AU MAÎTRE**
+  (la question du maître au chat, le 12/12 à midi : « fais une v17 qui
+  automatise les cures » — venue juste après LE RUN v16 VÉCU : quatre fils
+  tombés de la même ligne LLVM à ~292 s, les cures triton/épingle POSÉES ET
+  INSUFFISANTES, CURE_PIN_IMAGE SANS MUNITIONS, fail-closed au 4e à
+  10:49:17). LA v17 NAÎT DE LA v16 PAR TROIS GESTES SEULS : LE TITRE PORTÉ
+  + LE BLOC DU REMÈDE appendé ; le markdown de la 2ter REMPLACÉ ; le CODE
+  de la 2ter REMPLACÉ — **LA CELLULE 8 ENTIERE (la garde + la boucle au
+  fils) DEMEURE BYTE POUR BYTE LA v16** (vérifié à la construction : 26
+  cellules inchangées sur 29, md5 v16 recoupé 0263f9a1…) ; LA PHARMACIE :
+  (1) **LE DIAGNOSTICIEN** — la ligne du mal, le code de sortie et la
+  queue lus aux DRAPEAUX D'AVEU de LA PHARMACOPÉE [LE MAL JIT (LLVM) ;
+  LE MAL TRANSITOIRE (BadZipFile, réseau) ; LA MÉMOIRE ÉPUISÉE (OOM) ;
+  LE FILS MUET (-9) ; LE MAL INCONNU (le repli générique)] — CHAQUE mal
+  porte SA famille : le transitoire ne verra JAMAIS une pip de triton, le
+  fils muet est tué-remplacé sans pip ; (2) **LA MÉMOIRE DES CURES** —
+  journal-couveuse.json (le miroir) LU À L'OUVERTURE DE LA PHARMACIE (au
+  premier lancement : SORTIES ne vit qu'à la cellule 4 — la loi du
+  notebook l'exige, nommé à la 2ter même) : les cures ÉCHOUÉES d'un mal ne
+  se REPOSENT JAMAIS, l'escalier CONTINUÉ entre les sessions (le barreau
+  pip non épuisé posé D'OFFICE avant le premier fils), MÊME LE JOURNAL
+  v16 DU MAÎTRE DÉRIVÉ [ses gestes pip relus en barreaux, jugés échoués
+  aux lancements qui suivirent] ; au décès : LE JUGEMENT [le mal revient →
+  échouée ; le run vit → guérie] ; la pharmacie ÉPUISÉE pour un mal →
+  FAIL-CLOSED D'OFFICE (le 2e lancement suffit, plus de barreaux brûlés
+  pour rien) ; (3) **L'IMAGE QUI GUÉRIT** — chaque lancement consigne SON
+  SOCLE [torch/triton/llvmlite/numba + machine + GPU : les munitions que le
+  journal v16 n'avait pas], le socle du lancement qui PROUVA la guérison
+  devient L'IMAGE QUI GUÉRIT posée TOUTE SEULE au dernier barreau ET
+  D'OFFICE AU BOOT de la session qui suit ; CURE_PIN_IMAGE (l'épingle du
+  maître) GAGNE si nommée. LE HARNAIS 6/6 AU BAC [1. la mort JIT vécue :
+  diagnostic à chaque mort, cure triton JUGÉE GUÉRIE, point reposé,
+  SystemExit ; 2. le mal transitoire : BadZipFile code 1, AUCUNE pip, la
+  relance nue guérit ; 3. la mémoire v16 lue : le journal vécu semé,
+  AUCUN barreau épuisé re-cheminé, fail-closed d'office au 2e, aucune pip ;
+  4. l'image qui guérit : posée TOUTE SEULE au boot (les épingles
+  exactes), le PREMIER lancement achève ; 5. la couveuse désactivée : la
+  boucle au noyau ; 6. le chien de garde : le muet tué-remplacé, aucune
+  pip] ; les outils à scripts/v17/ portés au dépôt
+  [atelier-pharmacie-v17-s03alpha/] ; LA LOI INTACTE [AUCUN chiffre touché
+  : PAS=240, K=4, lr=2e-5, beta=0,1, les cliquets, la graine 20261206, le
+  seuil 6000 ; le point À CHAQUE PAS, AU PLUS UN pas perdu] ; la pièce au
+  /livrables + au dépôt [md5 c297fa3e…, 238 522 o, 29 cellules] +
+  LISEZMOI-V17-LA-PHARMACIE ; LA CONSIGNE à S02
+  [C-20261212-v17-pharmacie : ton journal ÉTENDU (mal_nommé + socle +
+  verdicts + memoire — ton lecteur ancien ne casse pas), ton entrée point
+  SI tu la nommes (la pharmacopée se pose en une ligne), la v15 corrigée
+  toujours à rapatrier] ; le tableau battu [S03 ~12h40, CH-01 portée à la
+  v17 prête au maître] ; l'écart d'antan REFERMÉ [le tableau et la consigne
+  S02 attendaient ce battement depuis le geste d'avant].
