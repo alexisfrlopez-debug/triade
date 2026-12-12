@@ -1,0 +1,148 @@
+{
+ "cures": [],
+ "lancements": [
+  {
+   "essai": 1,
+   "code": 1,
+   "ligne_du_mal": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated.",
+   "mal_nommé": "LA MÉMOIRE ÉPUISÉE (OOM)",
+   "duree_s": 1136,
+   "socle": {
+    "machine": "1842b33a2a43",
+    "gpu": "Tesla T4",
+    "paquets": {
+     "torch": "2.14.1+cu130",
+     "triton": "3.8.0",
+     "llvmlite": "0.46.0",
+     "numba": "0.64.0"
+    }
+   },
+   "queue": [
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py\", line 1072, in _engine_run_backward",
+    "    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "        t_outputs, *args, **kwargs",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )  # Calls into the C++ engine to run the backward pass",
+    "    ^",
+    "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated."
+   ]
+  },
+  {
+   "essai": 2,
+   "code": 1,
+   "ligne_du_mal": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated.",
+   "mal_nommé": "LA MÉMOIRE ÉPUISÉE (OOM)",
+   "duree_s": 1143,
+   "socle": {
+    "machine": "1842b33a2a43",
+    "gpu": "Tesla T4",
+    "paquets": {
+     "torch": "2.14.1+cu130",
+     "triton": "3.8.0",
+     "llvmlite": "0.46.0",
+     "numba": "0.64.0"
+    }
+   },
+   "queue": [
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py\", line 1072, in _engine_run_backward",
+    "    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "        t_outputs, *args, **kwargs",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )  # Calls into the C++ engine to run the backward pass",
+    "    ^",
+    "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated."
+   ]
+  },
+  {
+   "essai": 3,
+   "code": 1,
+   "ligne_du_mal": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated.",
+   "mal_nommé": "LA MÉMOIRE ÉPUISÉE (OOM)",
+   "duree_s": 1147,
+   "socle": {
+    "machine": "1842b33a2a43",
+    "gpu": "Tesla T4",
+    "paquets": {
+     "torch": "2.14.1+cu130",
+     "triton": "3.8.0",
+     "llvmlite": "0.46.0",
+     "numba": "0.64.0"
+    }
+   },
+   "queue": [
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py\", line 1072, in _engine_run_backward",
+    "    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "        t_outputs, *args, **kwargs",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )  # Calls into the C++ engine to run the backward pass",
+    "    ^",
+    "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated."
+   ]
+  },
+  {
+   "essai": 4,
+   "code": 1,
+   "ligne_du_mal": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated.",
+   "mal_nommé": "LA MÉMOIRE ÉPUISÉE (OOM)",
+   "duree_s": 1142,
+   "socle": {
+    "machine": "1842b33a2a43",
+    "gpu": "Tesla T4",
+    "paquets": {
+     "torch": "2.14.1+cu130",
+     "triton": "3.8.0",
+     "llvmlite": "0.46.0",
+     "numba": "0.64.0"
+    }
+   },
+   "queue": [
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py\", line 1072, in _engine_run_backward",
+    "    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "        t_outputs, *args, **kwargs",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )  # Calls into the C++ engine to run the backward pass",
+    "    ^",
+    "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated."
+   ]
+  }
+ ],
+ "ligne_du_mal": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 319.81 MiB is free. Process 4614 has 2.23 GiB memory in use. Including non-PyTorch memory, this process has 12.02 GiB memory in use. Of the allocated memory 11.64 GiB is allocated by PyTorch, and 249.28 MiB is reserved by PyTorch but unallocated.",
+ "verdicts_boot": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "D": true
+ },
+ "memoire": {
+  "cures_echouees": {
+   "LE MAL JIT (LLVM)": [
+    "la cure triton",
+    "les épingles du père"
+   ]
+  },
+  "image_guérie": [],
+  "mal_dernier": "LA MÉMOIRE ÉPUISÉE (OOM)",
+  "mots_du_mal": [
+   {
+    "instant": "2026-12-12 12:16:22",
+    "code": 1,
+    "ligne_du_mal": "LLVM ERROR: Cannot encode high byte register in REX-prefixed instruction",
+    "bloc": "loupe-16-saisie",
+    "logique": "movzx rax, byte ptr [rbp + 0x28]  ; Q1\ntest al, 0xf                      ; Q1\njne LBL-002                       ; Q1\nmovzx rdx, byte ptr [rbp + 0x28]  ; Q2\nshl edx, 4                        ; Q2\nor eax, edx                       ; Q2\ncmp rcx, 256                      ; Q2\njnb LBL-003                       ; Q2\nmov byte ptr [rcx], al            ; Q2\nmov byte ptr [rax + r15 * 4], ah  ; Q2\nadd rcx, 1                        ; Q2\nmovzx rax, byte ptr [rbp + 0x28]  ; Q4\ntest rax, rax                     ; Q4\njz LBL-004                        ; Q4\nmov byte ptr [rcx], al            ; Q4\nmov byte ptr [rax + r15 * 4], ah  ; Q4\nadd rcx, 1                        ; Q4\nmovzx rax, byte ptr [rbp + 0x28]  ; Q4\ntest rax, rax                     ; Q4\njz LBL-004                        ; Q4\nmov byte ptr [rcx], al            ; Q4\nmov byte ptr [rax + r15 * 4], ah  ; Q4\nadd rcx, 1                        ; Q4\nmovzx rax, byte ptr [rbp + 0x28]  ; Q4\ntest rax, rax                     ; Q4\njz LBL-004                        ; Q4"
+   },
+   {
+    "instant": "2026-12-12 12:14:52",
+    "code": 1,
+    "ligne_du_mal": "LLVM ERROR: Cannot encode high byte register in REX-prefixed instruction",
+    "bloc": "loupe-16-saisie",
+    "logique": "mov r12, [rsp + 0x28]\nmovzx rdx, byte ptr [r12 + 1]\ncmp rdx, '0'\njb LBL-024\ncmp rdx, '9'\nja LBL-024\nsub rdx, '0'\nmovzx rax, byte ptr [r12 + 0]\ncmp rax, '0'\njb LBL-024\ncmp rax, '9'\nja LBL-024\nsub rax, '0'\nimul rax, rax, 16\nadd rax, rdx\nmovzx rdx, byte ptr [r12 + 0]\nmov r13, rax\nmov r15, r12\nadd r12, 2\nmov byte ptr [r15 + 1], dl\nmov byte ptr [r15 + 0], dh\nmov r13, 1\nmov byte ptr [r15 + 2], 1\nmov r13, 0\nmov rax, 0\nret"
+   }
+  ]
+ },
+ "memoire_source": "drive",
+ "instant": "2026-12-12 15:02:25"
+}

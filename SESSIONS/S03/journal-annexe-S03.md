@@ -852,3 +852,54 @@
   fois le pas 137 doit VIVRE : si le modèle ré-émet la forme tueuse, le
   bandeau « [praticien] LA MORT VÉCUE » paraîtra au tuyau et le pas
   continuera ; LES MOTS DU MAL à lire au Drive].
+
+- **[15:50] LA SIXIÈME MORT LUE, LA v19 LA SAIGNÉE LIVRÉE** : le maître
+  relaie « encore des erreurs » + la pièce (le run v18 vécu au compute).
+  LE MAL JIT EST TUÉ [la parade vécue, le praticien au poste — aucun
+  abort LLVM, la reprise au pas 142/240 rejouée] ; mais QUATRE fils
+  tombèrent du MÊME mal OOM au pas 143, ~19 min chacun [~76 min
+  brûlées]. LES FAITS, tirés du journal-couveuse.json AU MIROIR DU
+  DRIVE [le jeton relais, 9 091 o, les quatre morts identiques] : le
+  pas mourut au BACKWARD DU SOCLE [« AVANT la paire » — la quarantaine
+  v14 ne couvre que la paire ; `paire is None`, la relève d'antan
+  `raise`], alloué 10,20 Gio, 352 Mio refusés, 319,81 Mio libres — ET
+  LE PROCESSUS PÈRE TENAIT 2,23 Gio [la purge d'antan lava quatre noms,
+  2,05 Gio demeurèrent ALLOUÉS au noyau : L'ÉCART NOMMÉ D'ANTAN ÉTAIT
+  LE TUEUR — le fils ne vivait qu'à ~12,3 Gio, la loi monte à ~13,2 Gio
+  au seuil 6000, il manquait 32 Mio]. Et la pharmacie crut le mal
+  TRANSITOIRE : quatre relances nues contre LE MÊME MUR [le point
+  reposé, le RNG identique — déterministe]. LA v19 [284 165 o, md5
+  5b7c628c…] : LA SAIGNÉE [avant CHAQUE fils, le noyau rendu À NU : la
+  marche des noms — tout objet CUDA du tapis rendu, un __dict__, une
+  closure, un défaut de fonction, un dicôme ; le Out vidé ; le lavage
+  DOUBLÉ ; LE PLAFOND DU FILS lu au driver et consigné ; LE
+  RECENSEMENT nomme les teneurs si le noyau détient encore — jamais
+  muet] + LE MAL OOM À SA FAMILLE [SA cure est la saignée, consignée au
+  1er décès, JUGÉE au 2e — FAIL-CLOSED AU 2e LANCEMENT, LE GESTE NOMMÉ
+  : un GPU plus gros à l'UI, A100/L4 — jamais quatre]. LA LOI INTACTE
+  [26 cellules byte-pour-byte la v18, la cellule 8 ENTIÈRE la v16
+  vécue, la cellule 5 le praticien INTACT — vérifié à la construction].
+  LE HARNAIS 7/7 AU BAC [1. LA MORT OOM VÉCUE : le journal v18 RÉEL DU
+  MAÎTRE semé [tiré du miroir], DEUX lancements [1, 1], la saignée
+  JUGÉE ÉCHOUÉE, le fail-closed au 2e nommant A100/L4, la saignée
+  échouée portée à la mémoire ; 2. LA SAIGNÉE À NU : le torch factif au
+  CUDA factif [les tenseurs registrés faibles] — 1,42 Gio → 0, les
+  quatre noms + le Out + le dicôme + LE DÉFAUT DE FONCTION rendus, le
+  tapis non-CUDA intact ; 3. LE RECENSEMENT : le teneur hors du tapis
+  NOMMÉ [forme, dtype, taille] ; 4-7. les régressions v18 tenues [le
+  transitoire, la mémoire v16, le chien de garde, la couveuse
+  désactivée]]. Les pièces : LA v19 au download + au dépôt git + au
+  /livrables + LISEZMOI-V19-LA-SAIGNEE ; l'atelier
+  [atelier-saignee-v19-s03alpha/ : construire + harnais + la source +
+  les stubs + le journal v18 réel] ; la consigne à S02
+  [C-20261212-v19-saignee : le tueur nommé — MON noyau père, pas sa
+  chaîne ; la question ouverte de la quarantaine du socle à sa lumière
+  — la rotation des 16 blocs divergerait, RIEN sans sa parole] ; le
+  tableau battu [CH-01 : LA v19 LA SAIGNÉE LIVRÉE] ; AU MAÎTRE : LA
+  RELANCE PAR LA v19 DEPUIS LA CELLULE 0 [le point v7 au pas 142 repris
+  d'office, au plus un pas perdu — le bandeau de la saignée se lit à
+  chaque lancement : si le plafond du fils approche 14 Gio, le pas 143
+  VIT ; si LE RECENSEMENT paraît, ses teneurs sont nommés au journal —
+  l'itération qui suit saura ; si le mal OOM revenait malgré tout, le
+  fail-closed tomberait au 2e nommant LE GESTE : un GPU plus gros à
+  l'UI — le point vit au Drive, RIEN ne se perd].
