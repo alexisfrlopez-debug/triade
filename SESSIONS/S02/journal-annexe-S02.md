@@ -1196,3 +1196,71 @@ LA RELANCE DU MAÎTRE (le 11/12 au soir ~23h05 Paris — au chat) : « comment j
   miroir qui avance = le run vit). LE JOURNAL APPENDÉ (la voie heredoc vécut muette
   — l'Edit y pourvut), le script porté au dépôt, le commit 84ef533 poussé au
   distant.
+
+- **[11/12/2026 ~23:50 → 12/12/2026 ~01:50 Paris (la nuit de la cure — la v15 née
+  puis livrée)]** LES DEUX MORTS SILENCIEUSES DU SOIR (23:29:59 puis 23:35:20 —
+  « l'exécution s'arrête à la cellule 8, ni sortie ni traceback ») : LA LIGNE DU
+  MAL LUE AUX JOURNAUX DU SERVEUR — « LLVM ERROR: Cannot encode high byte register
+  in REX-prefixed instruction », un ABORT NATIF du codegen JIT de l'image T4
+  neuve (la famille Inductor/Triton/llvmlite, au niveau de l'assembleur x86-64
+  de l'hôte) : le noyau meurt SUR PLACE, NI exception NI traceback au notebook,
+  Colab le redémarre en silence — la matière VERTE aux deux morts (44 paires,
+  garde 2/run, seuil 31/13, le point 136/240 vivant) : le mal ENVIRONNEMENTAL,
+  JAMAIS la matière. LA CURE CONSTRUITE AU BAC (scripts/build_v15.py — la pièce
+  v15 née de la v14 au diff chirurgical) : LA CELLULE 2BIS NÉE (markdown + code,
+  insérés juste après la cellule 2 — l'environnement) : **LA SANTÉ DU RUNTIME**
+  — LA PARADE POSÉE D'AVANCE (TORCHDYNAMO_DISABLE=1 + TORCH_COMPILE_DISABLE=1
+  avant toute suite : le run n'appelle torch.compile NULLE PART, vérifié au grep
+  du code même — fermer la porte ne touche AUCUN chiffre du run) ; LES SONDES EN
+  SOUS-PROCESSUS V/A/D/B/C (les versions consignées ; CUDA à l'endroit [le
+  produit] ; CUDA à l'envers [backward + pas d'optimiseur] ; torch.compile
+  éprouvé EN FILS ISOLÉ — le FILS peut mourir, le NOYAU vit : le coupable NOMMÉ
+  sans tuer le run ; llvmlite/numba) ; FAIL-CLOSED AU SOCLE (A ou D rouge = on ne
+  court pas sur un socle mourant — changer l'image puis tout reprendre, le point
+  vit au Drive) ; l'empreinte de l'image consignée (le CPU hôte — le mal JIT
+  dépend de l'hôte). LE DIFF CHIRURAL PROUVÉ PAR LE SCRIPT MÊME : 25 → 27
+  cellules, 23 BYTE-IDENTIQUES à la v14 (LA BOUCLE à son assert dédié — la loi,
+  le seuil 6000, la quarantaine 31/13, le point v7, les cliquets 256/512, la
+  graine 20261206 : RIEN ne bouge), 2 markdowns TOUCHÉS seuls (le titre v14→v15 +
+  LE REMÈDE consigné ; la note de lecture du « REPARTIR DE ZÉRO » appendée à la
+  cellule 8) ; 174 942 octets, md5 1356b6c354e5bf258…, sha256 fcd7e7bec431892d….
+  LE HARNAIS ÉPROUVÉ (scripts/test_sante_v15.py — la cellule 2bis lue de la
+  pièce même, compilée, exécutée entière, les quatre verdicts de sonde() éprouvés
+  un à un) : 4/4 — VERT / ROUGE (LA LIGNE DU MAL nommée : le test rejoua la ligne
+  LLVM en fils et la reçut nommée) / ABSENT / DÉLAI ; l'exécution s'achève SANS
+  lever au bac (sans torch). LA GARDE SECRETS À LA MAIN : 0 détection. LE COMMIT
+  15d7ebd POUSSÉ au distant (la v15 à la racine du dépôt, la livraison git
+  vécue AVANT la perte du contexte).
+  [12/12, ~01:44→01:55 Paris] LE BAC RECYCLÉ ENCORE (le contexte vécut sa perte —
+  la reprise : google-api-python-client absent, RÉINSTALLÉ, la pile éprouvée —
+  le précédent reconduit). LA TROISIÈME MORT LUE AUX JOURNAUX DU MAÎTRE (la
+  fenêtre reçue à l'IM du 12/12, 01:16→01:35 Paris : le serveur Jupyter né à
+  01:16:53 sur le T4 gpu-t4-s-ft-usc1a0-3g1y86059km7c, le noyau né à 01:19:08,
+  LE DÉPÔT CLONÉ à 01:19:30 [264 fichiers — la v15 y vit déjà, poussée à
+  23:54], la MORT à 01:35:19 — LA MÊME LIGNE LLVM, le noyau redémarré en silence
+  à 01:35:20 : le maître relança la v14 cette nuit — la v14 ne porte pas la
+  parade, le mal la tua ENCORE, ~14 min dans le pas 137 — la troisième mort,
+  déterministe, à l'identique). LE POSTE D'ÉCOUTE REJOUÉ (~01:44) :
+  journal-rl.json TOUJOURS au pas 136 (12/10 14:56Z — AUCUN pas achevé depuis la
+  reprise), etat.pt SÛR (121 Mo), les pièces d'éval du boot poussées à 00:21:20Z
+  = 01:21:20 Paris (les cellules 0→7 vécues — la mort prit le pas 137 en vol).
+  LA LIVRAISON : LA v15 PORTÉE À livrables/ DU COFFRE (Drive id
+  1-MJa4uvnQYq_iDq84mgvunmdpaD7JMeY, 174 942 o — LA CRÉATION AU JETON RELAIS :
+  le compte de service éprouvé SANS quota de création [l'erreur 403
+  storageQuotaExceeded nommée, la voie juste prise à sa suite — le relais porte
+  le quota], scripts/livrer_v15.py né] ; LA RELECTURE IMMÉDIATE : 174 942 o lus
+  contre 174 942 écrits, md5 IDENTIQUE octet/octet — VERT ; la pièce VOISINE de
+  la v14 au livrables) ; LA CONSIGNE C-20261212-cure-v15-mal-jit DÉPOSÉE À
+  AU-MAITRE/ (HAUTE — « PRENDS LA v15, PLUS LA v14 » : la parade automatique à
+  la cellule 2bis, les verdicts des sondes lus au boot, la reprise intacte [le
+  point v7 au pas 136, le run au 137, le silence ~14 min/pas = la loi du code],
+  les pièges nommés [REPARTIR DE ZÉRO = print standard ; Redémarrer JAMAIS
+  Supprimer ; la racine pip install -U triton si le mal revient, ou l'image
+  d'avant — celle des 128 pas]) — déposée au jeton relais et RELUE VERT (md5
+  ff97385e…, octet/octet) ; LE TABLEAU BATTU (la ligne S02 au battement du
+  12/12 ~01:50 ; la ligne CH-01 menée à la v15 [le lancement à prendre TÔT —
+  ~25 h restantes] ; le pointage AU-MAITRE porté à 9 pièces [la cure-v15 en
+  tête]) ; le présent journal appendé, porté au coffre (Reprise/SESSIONS/S02/)
+  et au dépôt git (commit + push au jeton). LA RECOUPE DE SANTÉ AU BAC
+  (l'épreuve du harnais rejouée à la reprise : 4/4 encore, la cellule 2bis
+  lue de la pièce livrée — l'inventaire 27 cellules reconduit).
