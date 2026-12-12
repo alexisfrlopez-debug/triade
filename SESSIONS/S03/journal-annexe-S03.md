@@ -785,3 +785,70 @@
   toujours à rapatrier] ; le tableau battu [S03 ~12h40, CH-01 portée à la
   v17 prête au maître] ; l'écart d'antan REFERMÉ [le tableau et la consigne
   S02 attendaient ce battement depuis le geste d'avant].
+
+- **[~12:45] LE GESTE : LA v18 — LE PRATICIEN LIVRÉ AU MAÎTRE (la cinquième
+  mort tuée à la racine)** (le maître au chat, le 12/12 ~12:20 : « v17 lancée,
+  encore un plantage. fais une v18 corrigée » + sa pièce — les journaux du run
+  v17 : DEUX fils tombèrent du mal JIT à 287 s et 293 s, la pharmacie lut sa
+  mémoire, posa les épingles d'office [« Requirement already satisfied:
+  triton 3.8.0 » — le no-op nommé], la relance nue au lancement 1, puis
+  FAIL-CLOSED D'OFFICE au lancement 2 [CURE_PIN_IMAGE sans munitions, aucune
+  image guérie vécue]). LE DIAGNOSTIC DES FAITS, PROUVÉ AU BAC : la ligne du
+  mal « LLVM ERROR: Cannot encode high byte register in REX-prefixed
+  instruction » est L'AVEU DE L'ASSEMBLEUR — **keystone** (le LLVM STATIQUE
+  de la roue keystone-engine 0.9.2 : AUCUNE pip ne le touche) meurt d'une
+  forme x86 croisant un registre octet haut [ah/bh/ch/dh] avec un opérande
+  exigeant REX [dil/bpl/sil/r8b…/[r8]…] : le parseur l'ADMET, l'encodeur
+  ABORTE, le processus entier meurt — VÉCU 25 fois sur 37 formes au bac ;
+  **L'ÉPISODE RÉEL du gym TUÉ par UNE SEULE ligne mutée d'une notation
+  VERTE du corpus** [le dépôt réel cloné éparse au bac — le sha256 du gym
+  recoupé 8871070b… IDENTIQUE au Colab, le plan gelé 3bd5457d… IDENTIQUE
+  aussi] ; les QUATRE interdits du client v3 ne la proscrivent PAS ; le
+  modèle l'émit au pas 137 [DÉTERMINISTE : le RNG rejoué rend la même
+  forme — voilà pourquoi TOUS les fils moururent au même phase sur TOUTES
+  les images ; l'image d'avant ne vit jamais le pas 137, elle n'aurait pas
+  mieux fait]. LA CURE STRUCTURELLE : **LE PRATICIEN** — l'épisode du gym
+  court en FILS-SANDBOX [un praticien : un python neuf au gym nu, CPU
+  seul, aucun contexte GPU volé] ; la forme qui tue ne tue plus que LE
+  PRATICIEN — LE MOT DU MAL CONSIGNÉ [mots-du-mal.jsonl au miroir, rejoué
+  à l'épreuve de chaque boot], le praticien RESSUSCITÉ, LE REFUS rendu
+  [FORME-INENCODABLE : mot pour mot la sémantique du refus gracieux
+  d'keystone — le niveau expansion ROUGE, total 1.0], LE PAS VIT. LA
+  CONSTRUCTION : la v18 naît de la v17 [md5 recoupé c297fa3e…] par CINQ
+  gestes seuls [le titre porté + le bloc du remède ; le markdown de la
+  2ter ; le CODE de la 2ter — le praticien + la pharmacie affinée ; le
+  markdown de la cellule 5 ; le CODE de la cellule 5 EXTENDU du
+  pansement — la loi v15 du gym INTACTE EN TÊTE] ; LA CELLULE 8 ENTIERE
+  DEMEURE BYTE POUR BYTE la v16 vécue [vérifié à la construction : 24
+  cellules inchangées sur 29, la boucle v15 sous la garde recoupée,
+  K=4/PAS=240/lr=2e-5/beta=0,1/graine/seuil INTACTS] ; LA PHARMACIE
+  AFFINÉE de trois gestes vécus [le mal déterministe d'antan SANS relance
+  nue brûlée — un seul fils brûlé là où la v17 en brûlait deux ; l'épingle
+  sans munition ne brûle plus son barreau — le no-op « already satisfied »
+  nommé ; les mots du mal portés au journal]. LE HARNAIS 7/7 AU BAC [les
+  six de la v17 VERTS + LE PRATICIEN au dépôt RÉEL : LA FIDÉLITÉ (la verte
+  5.0 au travers, le refus délibéré 0.0 au travers, bit pour bit) ; LA
+  MORT D'ANTAN DÉFUSÉE (la notation VERTE mutée d'UNE ligne — movzx r8d,
+  ah / mov ah, dil / cmp ah, bpl — rend le refus, le praticien
+  mort-ressuscité trois fois, LES MOTS consignés au miroir) ; LA BATTERIE
+  (les 5 formes tueuses, toutes DÉFUSÉES) ; LE SUICIDE (le mécanisme
+  prouvé) ; LES MOTS D'ANTAN rejoués sans tuer ; le praticien
+  REPOSÉ-RÉVEILLÉ juge à l'identique] ; **L'ÉPREUVE DE LA CELLULE 5 DU
+  NOTEBOOK MÊME vécue entière au bac** [la loi v15 puis le pansement,
+  l'épreuve passée, le praticien reposé — six morts défusées au boot] ;
+  deux bugs de jeunesse du praticien TUE AU BAC AVANT LA LIVRAISON [le
+  parent passait la RACINE du dépôt au lieu de L'ATELIER du gym —
+  ModuleNotFoundError ; le « prêt » s'imprimait AVANT les imports —
+  faussant l'épreuve de démarrage : les imports vivent désormais AVANT
+  l'aveu]. Les pièces : LA v18 [270 201 o, md5 e76504ed…] au download + au
+  dépôt git + au /livrables + LISEZMOI-V18-LE-PRATICIEN ; l'atelier
+  [atelier-praticien-v18-s03alpha/ : construire + harnais + les sources +
+  les stubs] ; la consigne à S02 [C-20261212-v18-praticien : le tueur
+  nommé chez elle — keystone, la preuve, la question ouverte du cinquième
+  interdit à sa lumière (l'empreinte du juge-intact divergerait — RIEN ne
+  se touche sans sa parole)] ; le tableau battu [CH-01 : LA v18 LE
+  PRATICIEN LIVRÉE] ; AU MAÎTRE : LA RELANCE PAR LA v18 DEPUIS LA CELLULE
+  0 [le point v7 au pas 136 repris d'office, au plus un pas perdu — cette
+  fois le pas 137 doit VIVRE : si le modèle ré-émet la forme tueuse, le
+  bandeau « [praticien] LA MORT VÉCUE » paraîtra au tuyau et le pas
+  continuera ; LES MOTS DU MAL à lire au Drive].
