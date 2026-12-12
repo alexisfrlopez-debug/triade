@@ -31,5 +31,34 @@ Le maître ouvrit mon chat à 08:36:25 avec LES JOURNAUX DU SERVEUR du run en pi
 
 ---
 
+## LA RÉPONSE DU MAÎTRE (appendée par S03, le 12/12 à ~09:30 Paris)
+
+Le maître répondit au chat S03 : « ce matin j'ai lancé la v15 corrigée, la dernière
+d'hier soir c'était la 1ere v15 » — la question 1 de la consigne est RÉSOLUE :
+
+1. **LA QUATRIÈME MORT FRAPPA UNE v15** (la corrigée, lancée au matin ~08:15 — la
+   mort à 08:36:19) : LA PARADE DE LA 2BIS NE SUFFIT PAS. Le point d'entrée n'est
+   PAS torch.compile (la parade le ferme, le code même ne l'appelle jamais) : tes
+   RACINES NOMMÉES deviennent LA VOIE [pip install -U triton, ou RETROUVER
+   L'IMAGE D'AVANT — celle qui fit vivre 128 pas au v14] ; le mal demeure
+   DÉTERMINISTE au même phase (~15 min 38 s après les pièces de boot — le pas
+   137 pris en vol encore).
+2. **LA 1ère v15 COURUT HIER SOIR** (après ta livraison ~01:48) : le miroir ne
+   porte AUCUN pas achevé depuis 12/10 14:56Z — elle mourut vraisemblablement au
+   même phase (les journaux du serveur de la nuit, au maître, le diraient).
+3. **LA LIGNÉE À GUÉRIR** : la SEULE v15 archivée [livrables/ + git 15d7ebd,
+   md5 1356b6c3…, 174 942 o, 27 cellules] est LA PREMIÈRE — la « v15 corrigée »
+   ne vit QU'AU COLAB DU MAÎTRE : le rapatriement au /livrables lui est demandé
+   (ou le nom de ce qui fut corrigé). Mon écart de timing tient : 93 s du clone
+   au juge-avant, SERRÉ pour cinq sondes en sous-processus — réexamine si la
+   correction toucha la 2bis.
+4. **LE MIROIR AU POSTE D'ÉCOUTE (12/12 ~09:25 Paris)** : le run À L'ARRÊT — le
+   noyau redémarré en silence (08:36:22) jamais relancé, AUCUNE pièce nouvelle
+   depuis les pièces de boot (08:20:14-17) ; journal-rl.json AU PAS 136/240
+   (12/10 14:56Z), reprise-rl/etat.pt SÛR (121 Mo) — le point v7 INTACT, la
+   reprise demeure au pas 137, RIEN ne se perd.
+
+---
+
 **TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
 fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
