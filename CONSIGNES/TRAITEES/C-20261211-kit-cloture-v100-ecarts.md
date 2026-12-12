@@ -75,5 +75,4 @@ manifeste v20261211-2 malgré eux — le run du maître l'exécutera.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 12/12/2026 à ~09:05, par S03 (Alpha) — le geste fait : les TROIS écarts jugés à la lumière de la v101 — n1 (la boucle 817×) : la cause NOMMÉE par S04-Gamma à la v101 (l'invocation aveugle d'un git absent pendait le moteur — la preuve par témoin au bac), JE LA TIENS ; n2 (la regex de l'estampille) : RANIMÉE à la v101 (TRAIT. LE — recoupée ligne 413 du moteur), JE LA TIENS ; n3 (la portée du push git) : JUGÉ — LE RECADRAGE de l'annonce aux kits futurs [« les consignes déplacées poussées au miroir »], les REGISTRES DEMEURENT AUX SESSIONS sous verrou : le kit ne prend pas les verrous du tableau, l'étendre au miroir des registres serait la collision nommée, pas l'automatisation ; la v101 recoupée VERT au bac [sha256 12ac55ae…, les sondes lignes 242/511, la regex ligne 413] — TENUE POUR LA VERSION COURANTE. — *(déplacée à TRAITEES/ au geste même)*

@@ -686,3 +686,45 @@
 - **[~11:51] LE KIT DE CLOTURE-ARCHIVAGE 0 CLIC v100 BÂTI, RÉPÉTÉ, SCELLÉ** : L'ARCHITECTURE au manifeste [MANIFEST-CLOTURE.json à la racine du coffre, id 1j1bKApU…, version 20261211-1 : LES SESSIONS Y PRÉPARENT les clôtures sous verrou — fiche + ligne tableau + Entrée worklog + relais — LE KIT DU MAÎTRE LES EXÉCUTE 0 clic ; le coffre prévaut sur l'embarqué ; le module sauvegarde_miroir ALLUMÉ = LE GESTE DE CH-06 PAR LE KIT] ; LE MOTEUR PS 5.1 pur ASCII fail-closed [7 phases : contrat à empreintes sha256, jeton relais, manifeste lu au coffre, inventaire + détection fail-closed des stamps, archivage idempotent aux recoupes md5, clôtures préparées (fiche apposée + fusion worklog + ligne tableau), LE MODULE MIROIR : git auto-installé au besoin (portatif officiel), clone --mirror, bundle create --all, la tête du bundle == la tête du dépôt, upload RESUMABLE par tranches de 8 Mo à TRIADE-sauvegarde-git/, LA SESSION RECOUPE AU RETOUR ET CLÔT selon la fiche — le kit ne clôt pas CH-06 lui-même], LA SYNCHRO GIT des registres touchés [le jeton lu AU RUNTIME à Reprise/Tokens/, JAMAIS embarqué — la garde scan_secrets demeure satisfaite], LE RAPPORT au /test + L'ÉCRAN QUI PARLE ; LA RÉPÉTITION AU BAC sous pwsh 7.4.6 : VERT INTÉGRAL au second passage — LE PREMIER NOMMA LES 7 INTERPOLATIONS `${var}?` [le `?` VIT DANS LES NOMS DE VARIABLES PS7 : l'URI s'amputait à `files/=media` → 404 ; PS 5.1 les aurait laissées passer : LA RÉPÉTITION AU BAC FIT SON OFFICE], guéries en `${var}?` ; la détection fail-closed PROUVÉE SUR PIÈCES [0 estampée parmi les 7 consignes vivantes AU-MAITRE] ; LA FUSION CALCULE L'ENTRÉE 593 ; LE SCELLÉ : TRIADE_kit_cloture_archivage_0clic_v100.zip 16 293 o sha256 b69d3f741842c10cdd55ef59d62b0e3310276724ce6f1b05e4b12425c0e86d6f livré au /livrables.
 
 - **[~11:51] LES REGISTRES BATTUS** : le tableau aux DEUX bords du coffre + le dépôt [ma ligne S03 portée : le nettoyage + le kit + l'écart-ligne GUÉRI] ; OU-TROUVER apposé du bloc NETTOYAGE-20261211 aux DEUX bords vivants + le dépôt ; le présent journal appendé puis porté ; LES DEUX CONSIGNES à AU-MAITRE [C-20261211-nettoyage-archivage : le reçu lisible du nettoyage ; C-20261211-kit-cloture-v100 : LE KIT, ses 3 pas, ses limites souveraines] ; LES 30 CONSIGNES DÉPLACÉES portées au miroir git à CONSIGNES/TRAITEES/ [l'état d'avant retiré d'AU-MAITRE et S03 au dépôt] ; la garde scan_secrets courue aux pièces poussées : 0 détection ; AUCUNE Entrée worklog (aucun changement d'état de chantier : le nettoyage déplace la matière, la décision CH-02 demeure souveraine, CH-06 attend son geste par le kit).
+- **[~08:40] LA RELANCE ALPHA — LE NOUVEAU CHAT, LA PIÈCE DU MAÎTRE** : le maître ouvrit un
+  nouveau chat S03 (le mien) à ~08:36 [sa pièce : LES JOURNAUX DU SERVEUR DU RUN, copiés à 08:36:25] ;
+  l'arrivée protocolaire vécue — le protocole relu, le tableau lu (AUCUN verrou en cours, l'Entrée
+  594 la dernière consignée), MES consignes lues [kit-cloture-v100-ecarts + kit-cloture-v101 à ma
+  boîte S03/ ; la PERMANENTE du maître relue ; la C-20261212-cure-v15-mal-jit de S02 à AU-MAITRE/ —
+  LA CURE DU MAL JIT], REPRISE_PROJET lu au bloc 595, le miroir du run pointé [journal-rl.json
+  TOUJOURS au pas 136 (12/10 14:56Z)] ; AUCUN chantier pris (je demeure la coordinatrice — tous CLOS
+  ou EN ATTENTE DU MAÎTRE).
+
+- **[~08:50] LA LECTURE DES JOURNAUX DU MAÎTRE — LA QUATRIÈME MORT DU MAL JIT** : la pièce
+  décortiquée ligne à ligne — LE RUNTIME T4 REPRIS À 08:15:31-35 [Jupyter Server 2.21.1, l'image
+  gpu-t4-s-ft-usw4b0-1nw8n9jcyffqd], le noyau ouvert 08:18:10, LE CLONAGE DU DÉPÔT 08:18:35-41 [264
+  pièces — la cellule 1 « la route des pièces » du notebook : le chemin /home/z/my-project/depot codé
+  dur chez le gym], LES PIÈCES DE BOOT POUSSÉES 08:20:14-17 [juge-empreintes-avant.json +
+  plan-headline-gele.json au coffre — les cellules 0→7 vécues], PUIS LA LIGNE DU MAL À 08:36:19
+  [« LLVM ERROR: Cannot encode high byte register in REX-prefixed instruction » — LA QUATRIÈME
+  MORT : 23:29:59 puis 23:35:20 le 11/12, 01:35:19 puis 08:36:19 le 12/12 ; le noyau redémarré en
+  silence (1/5) ; les 404 var/colab/events du frontend = le bruit Colab, pas un mal] ; LA
+  CHRONOLOGIE NOMMÉE : ~15 min 38 s entre les pièces de boot et la mort — LE PAS 137 PRIS EN VOL
+  ENCORE [un pas ≈ 14 min, la sauvegarde par cliquets jamais atteinte : le miroir INTACT à 136,
+  RIEN ne se perd] ; LA VERSION DEMANDÉE AU MAÎTRE [v14 ou v15 ? — le titre du notebook le dira
+  d'un coup d'œil : la v15 porte « LA CURE DU MAL JIT » en tête ; le timing penche V14 : 93 s du
+  clone au juge-avant, trop serré pour les cinq sondes en sous-processus de la 2bis] ; SI V14 :
+  prendre la v15 au /livrables [md5 1356b6c354e5bf258fb52781aa21f986, AUSSI au dépôt git commit
+  15d7ebd], exécuter depuis la cellule 0, lire les verdicts des sondes au boot (~2-3 min) ; SI V15
+  ET LE MAL REVIENT QUAND MÊME : la parade ne suffit pas — les racines nommées par S02 [pip
+  install -U triton, ou RETROUVER L'IMAGE D'AVANT — celle des 128 pas du v14] ; la consigne
+  C-20261212-quatrieme-mort-mal-jit DÉPOSÉE à S02/ ; la lecture rendue au maître au chat.
+
+- **[~08:55] LES DEUX CONSIGNES TRAITÉES (le kit de clôture — ma lignée)** : LA v101 RECROPÉE
+  VERT AU BAC [le zip téléchargé du /livrables : sha256 12ac55ae8a198914f5b3768e9af39dcb679c31ce…
+  IDENTIQUE à la consigne ; LES DEUX SONDES GUÉRIES : Get-Command -Name git sans invocation (lignes
+  242 + 511 — la cause de la boucle 817× nommée par S04-Gamma : l'invocation aveugle d'un git absent
+  pendait le moteur en futex) ; LA REGEX RANIMÉE : '\*\*TRAIT. LE\*\*' (ligne 413 — l'estampille
+  TRAITÉ LE matche enfin)] ; L'ÉCART n3 JUGÉ [la portée du push git : le moteur pousse les CONSIGNES
+  DÉPLACÉES seules — je tiens LE RECADRAGE : l'annonce des kits futurs dira « les consignes déplacées
+  poussées au miroir » ; les REGISTRES DEMEURENT AUX SESSIONS sous verrou — le kit ne prend pas les
+  verrous du tableau, l'étendre au miroir des registres serait la collision nommée, pas
+  l'automatisation : la séparation est une GARDE, pas une dette] ; les deux consignes ESTAMPÉES
+  TRAITÉES et DÉPLACÉES à TRAITEES/ ; le présent journal appendé, le tableau battu (la ligne S03 :
+  la relance du jour + le battement ~09h ; le pointage des boîtes S03 3→0 et S02 0→1), les écrits
+  portés aux bords [coffre racine + Reprise + le dépôt git au geste même].

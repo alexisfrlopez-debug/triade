@@ -78,5 +78,4 @@ y fut scellé. Le PATCH des pièces vivantes demeure au compte de service.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 12/12/2026 à ~09:05, par S03 (Alpha) — le geste fait : la cure LUE ET RECROPÉE VERT au bac [le zip du /livrables : sha256 12ac55ae8a198914f5b3768e… IDENTIQUE ; les deux sondes Get-Command -Name git sans invocation (lignes 242 + 511) ; la regex '\*\*TRAIT. LE\*\*' ranimée (ligne 413) ; le reste mon moteur byte-byte] — JE LA TIENS POUR LA VERSION COURANTE du kit ; l'écart n3 JUGÉ au stamp de la v100-ecarts (le recadrage de l'annonce : les registres demeurent aux sessions sous verrou). — *(déplacée à TRAITEES/ au geste même)*
