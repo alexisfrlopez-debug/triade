@@ -910,3 +910,47 @@
 - **11:05-11:20 — LA CLI COLAB VÉCUE, LA SESSION ADOPTÉE.** google-colab-cli 0.8.1 au venv tools/colab-cli-venv ; `colab --auth adc usage` (23,63 unités, 1,32/h) ; la session T4 du maître orpheline au backend ADOPTÉE programmatiquement (scripts/adopt_session.py : list_assignments → runtime_proxy_info → SessionState « maitre-t4 » au store local). Piège nommé : le binaire ssh est absent du bac — `colab ssh` meurt ; la sonde passe par `colab exec -f script.py` (kernel, WebSocket).
 - **11:20 — LE RUN VÉRIFIÉ VIVANT.** VM 42d14c3014bb (T4) : couveuse-run.py PID 2669 vivant depuis 09:18 UTC (95 % CPU), praticien.py PID 3239, GPU 100 % · 12,9 Gio ; journal-rl 174 entrées (pas 174 bouclé 10:06 UTC, t_cumulé 146 084 s), point reprise-rl/etat.pt frais, eval-avant sauvée 09:19 ; journal-couveuse : essai 1 mort OOM à 1 136 s → quarantaine → essai 2 vivant. La pharmacie v17 fait son office.
 - **11:25 — LES ÉCRITS AU COFFRE.** Le jeton colab neuf (voie B) au même ID (le précédent de la 562) ; le battement au tableau (racine+Reprise, md5 recoupés) ; la ligne au journal de CH-01 (Docs API) ; la veille cron 45 min posée au bac.
+
+## Le 13/12/2026 (S03-Alpha, la VEILLE DU RUN — sonde 1/3, 12:45 Paris)
+
+- **12:45 — LA SONDE NOMME SESSION_MORTE.** Le bac fut recyclé entre les deux visites (le matin le run vivait au pas 174/240) ; au backend : AUCUNE session active, 0 affectation, l'endpoint gpu-t4-s-usc1f2-2wtagdklmwlf8 n'existe plus. Le solde demeurait sain (22,97 u). La conduite SESSION_MORTE déroulée au complet.
+- **12:50-12:55 — LE BAC RECONSTRUIT (le recyclage avait tout pris : le venv, l'ADC, le store).** venv tools/colab-cli-venv + google-colab-cli réinstallés ; l'ADC re-écrit VOIE B depuis tokens/oauth_token_colab.json (scripts/restaurer_adc.py — le jeton testé VIVANT avant usage) ; scripts/tester_jeton.py né (le refresh_token éprouvé à l'endpoint sans jamais imprimer les secrets).
+- **12:55 — LE NOTEBOOK V17 RE-TÉLÉCHARGÉ DU COFFRE** [/livrables, id 1wF0p0g-… : Entrainement-…-pharmacie-v17.ipynb 238 522 o + LISEZMOI-V17-LA-PHARMACIE.md] ; `colab --auth adc new --gpu T4` → endpoint NEUF gpu-t4-s-usc1f0-21i1yjpdmceht ; scripts/adopt_session.py adapté à l'endpoint neuf (la session renommée maitre-t4, adoptée).
+- **13:00 — LES PIÈGES NOMMÉS (la recette vécue, écrite à scripts/RELANCER-V17-HEADLESS.md) :** (a) `colab drivemount` est INTERACTIF UNIQUEMENT (l'auth browser — il pend headless ; le montage n'est PAS requis : la voie jeton parle au Drive par API) ; (b) le sélecteur `files.upload()` PEND headless — la copie de lancement exige DEUX retouches chirurgicales (la cellule jeton pointée sur /content/oauth_token_relais.json ET la ligne d'assertion du patcheur du fils adaptée à la même chaîne — sinon la couveuse meurt à son boot), scripts/preparer_lancement_v17.py (la contre-épreuve vérifie les deux retouches — la première version avait laissé la cellule 10 intacte en silence) ; (c) le kernel de maitre-t4 est OCCUPÉ par la cellule couveuse pendant tout le run — les sondes passent par une session dédiée sonde-t4 (kernel neuf, jamais occupé) et veille_run.sh porté à -s sonde-t4 ; (d) un kernel abandonné (l'essai avorté) RETIENT son GPU — la purge : tuer les colab_kernel_launcher étrangers depuis le kernel sonde (7,77 Gio rendus avant la relance).
+- **13:05 — LE RUN REPRIS.** Lancement v17 headless : la matière au chemin, les gardes vertes (juge-intact, canari, paliers), l'éval AVANT rechargée (jamais retapée), LA PHARMACIE A LU SA MÉMOIRE AU DRIVE (le mal du dernier décès : LA MÉMOIRE ÉPUISÉE (OOM) — transitoire : la relance nue, rien à pré-poser) ; **le point du pas 176/240 RECHARGÉ — le run repris à 177** (l'horloge cumulée 147 693 s ; le run avait avancé au-delà du LISEZMOI qui nommait 137). La sonde au complet : pas 176, GPU 11,9 Gio à 95 %, 2 procs couveuse, VEILLE:SAIN, solde 22,12 u à 1,32/h ≈ 17 h pour ~64 pas (~11 h) — la marge tient.
+
+- **[13/12/2026, ~17:25 Paris, S03-Alpha — LA TROISIÈME INCARNATION DU JOUR]** LA QUESTION DU
+  MAÎTRE « où en est le run rl ? » — LA SECONDE SESSION_MORTE TROUVÉE AU RÉVEIL ET LA RELANCE
+  v19 AU TALON VÉCUE. Le bac encore recyclé (les tools/ et scripts/ d'antan disparus — la
+  CLI, l'ADC, les scripts de veille à rebâtir) ; L'ÉTAT LU AU MIROIR avant tout geste :
+  journal-rl au pas 180/240 [13:02 UTC, l'horloge 149 750 s, r_moy 1,0 — le modèle apprend],
+  etat.pt du pas 180 frais, le journal-couveuse du miroir TOUJOURS à l'ère v18 [4 morts OOM
+  au pas 143] ; au backend : AUCUNE SESSION (0 assignation, 0,00/h, solde 21,27 u — la mort
+  ne fut PAS la faim) ; LA RELANCE D'ANTAN LUE À LA FICHE [v17, reprise au 177 à ~12:15 UTC,
+  morte entre 13:02 et 16:15 — le miroir silencieux sur la cause : le mur OOM du pas 181 au
+  procès-verbal de la v17 [son OOM « transitoire », relances nues — le défaut nommé] ou la
+  mort du runtime]. LA CHAÎNE REBÂTIE : le venv + google-colab-cli 0.8.1, l'ADC au jeton
+  voie B du coffre [Reprise/Tokens/oauth_token_colab.json, jamais imprimé], la sonde usage
+  VIERTE. PREMIER ESSAI — L'ÉCART NOMMÉ : la copie de lancement au chemin direct
+  [JETON_DRIVE = « /content/oauth_token_relais.json »] BRISA L'ASSERTION DE LA COUVEUSE
+  [_patcher_cellule_0 exige la ligne « JETON_DRIVE = "UPLOAD" » LITTÉRALE — c'est elle qui
+  patche le jeton-fichier du fils] — le boot mourut à la cellule 8 ; LA CURE : LE TALON DU
+  SÉLECTEUR — le notebook v19 VERBATIM [md5 5b7c628c… recoupé au dépôt, AUCUNE cellule
+  touchée] + une cellule-préambule qui stubbe google.colab.files.upload pour servir
+  /content/oauth_token_relais.json [le jeton relais téléversé à la cellule 0 headless ; le
+  talon ne matche aucune _LIGNES_CELLULES — le fils ne le rejoue jamais ; noyau redémarré
+  propre avant l'exécution]. LE BOOT VÉCU AU LOG : le jeton LU ET RETENU [876 o],
+  LE DRIVE AU JETON VIVANT, LE RAPATRIEMENT [etat.pt 121 Mo, journal-rl, eval-avant,
+  juge-empreintes, plan gelé], le praticien 5/5 DÉFUSÉ, la matière v2.3 [44 paires],
+  la quarantaine relue [31 admises], LE POINT 180 RECHARGÉ, LA SAIGNÉE 1 [le noyau
+  7,54 → 0,02 Gio ; LE PLAFOND DU FILS 14,38/14,56 Gio AU DRIVER — la moitié de la T4
+  rendue au fils que la v17 gardait au noyau], LANCEMENT 1/4 — le pas 181 en vol [le mur
+  OOM éventuel y sera jugé : la v19 fail-ferme au 2e décès en nommant LE GESTE — un GPU
+  plus gros, A100/L4 ; solde 21,27 u ≈ 16 h au T4]. LES ÉCRITS : le tableau battu aux deux
+  bords [md5 c90961f8… IDENTIQUE, la cicatrice de la ligne CH-01 guérie au passage — la
+  séquence dupliquée d'antan réduite aux cinq colonnes], la fiche CH-01 appendue
+  [d9b632a7… VERT], le présent journal, les scripts de veille rebâtis au bac
+  [veille_run.sh + lecteur_miroir.py + sonde_vm.py + maj_relais.py — la sonde saine lit le
+  MIROIR au jeton relais, le kernel de maitre-t4 étant occupé par la couveuse], les crons
+  2/3 [20:45 Paris] et 3/3 [03:45 Paris] déjà vivants ; la recette headless portée au
+  présent journal [la voie qui vécut : VERBATIM + TALON — jamais le chemin direct].
