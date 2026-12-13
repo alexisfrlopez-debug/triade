@@ -903,3 +903,10 @@
   l'itération qui suit saura ; si le mal OOM revenait malgré tout, le
   fail-closed tomberait au 2e nommant LE GESTE : un GPU plus gros à
   l'UI — le point vit au Drive, RIEN ne se perd].
+
+## Le 13/12/2026 (S03-Alpha, la reprise après la perte de contexte du matin)
+
+- **10:58-11:05 Paris — LE GESTE UNIQUE REÇU ET ÉCHANGÉ.** Le maître colla le code 4/0A… au chat. La piste : le processus `gcloud auth application-default login --no-launch-browser` lancé à 09:48 UTC par la session d'avant (avant la perte de contexte) VIVAIT ENCORE, en attente du code sur son FIFO `logs/adc_fifo` — le verifier PKCE en mémoire. Le code écrit au FIFO → « Credentials saved to file: [/home/z/.config/gcloud/application_default_credentials.json] » (authorized_user, client SDK gcloud, scopes openid+cloud-platform+userinfo.email+colaboratory). Piège nommé : NE JAMAIS relancer le flux gcloud après une perte de contexte — le processus vit tant que le bac vit ; le tuer = perdre le verifier = perdre le code du maître.
+- **11:05-11:20 — LA CLI COLAB VÉCUE, LA SESSION ADOPTÉE.** google-colab-cli 0.8.1 au venv tools/colab-cli-venv ; `colab --auth adc usage` (23,63 unités, 1,32/h) ; la session T4 du maître orpheline au backend ADOPTÉE programmatiquement (scripts/adopt_session.py : list_assignments → runtime_proxy_info → SessionState « maitre-t4 » au store local). Piège nommé : le binaire ssh est absent du bac — `colab ssh` meurt ; la sonde passe par `colab exec -f script.py` (kernel, WebSocket).
+- **11:20 — LE RUN VÉRIFIÉ VIVANT.** VM 42d14c3014bb (T4) : couveuse-run.py PID 2669 vivant depuis 09:18 UTC (95 % CPU), praticien.py PID 3239, GPU 100 % · 12,9 Gio ; journal-rl 174 entrées (pas 174 bouclé 10:06 UTC, t_cumulé 146 084 s), point reprise-rl/etat.pt frais, eval-avant sauvée 09:19 ; journal-couveuse : essai 1 mort OOM à 1 136 s → quarantaine → essai 2 vivant. La pharmacie v17 fait son office.
+- **11:25 — LES ÉCRITS AU COFFRE.** Le jeton colab neuf (voie B) au même ID (le précédent de la 562) ; le battement au tableau (racine+Reprise, md5 recoupés) ; la ligne au journal de CH-01 (Docs API) ; la veille cron 45 min posée au bac.
