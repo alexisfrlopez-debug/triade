@@ -729,6 +729,25 @@ d'ouverture) ; LA RÈGLE DU DÉVELOPPEUR (12/11) : à chaque livraison
 d'une nouvelle version d'un document, les anciennes versions sont
 archivées (racine → /ARCHIVE, déplacement vérifié).
 
+### 1.17 Ce que change la v0.16.0
+
+La révision est née d'un événement nouveau : le premier recodage complet d'un moteur
+applicatif réel sous le protocole — VoixLocale-MC, 22 blocs `x86-64-linux-elf64`,
+~7 500 octets de code machine, 3 000+ cas différentiels, 13 défauts attrapés
+(retour d'expérience consigné : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md`,
+commandé par le développeur le 14/12/2026). Huit propositions (P1–P8) y sont
+converties en règles et outils (D290–D297) : le tableau des pièges de convention
+x86-64 au manuel agent (§ 7.6 du manuel, D290) ; la disposition mémoire contractuelle
+unique par profil, neuvième livrable de la fiche (§ 16, D291) ; la couverture de
+spécification mécanique — chaque post-condition et chaque cas d'échec exercés par au
+moins un vecteur nommé, contrôlés à l'audit (§ 2.2, D292) ; le recodage comme audit —
+les écarts vitrine → I consignés comme livrables (§ 6 du manuel, D293) ; la surface de
+la porte R10 spécifiée (§ 8.6, D294) ; la complétude et le déterminisme de l'outillage
+du round-trip (§ 6 du manuel + kit, D295) ; le traceur ptrace au kit de terrain du
+profil (§ 13.6, D296) ; le compteur de cristallisation instrumenté et persisté dans
+frag-prf (§ 9, D297). Aucune règle affaiblie, aucune couche d'exécution ajoutée,
+hiérarchie inchangée.
+
 ## 2. La couche I : format normalisé des spécifications
 
 La v0.3 décrivait la couche I comme « contrats légers : signatures typées, pré et
@@ -773,6 +792,17 @@ numérotée** (le diff montre exactement quelle exigence change) ; **aucune conn
 dupliquée** (ce qui est écrit dans une spécification n'est pas réécrit dans une autre —
 renvoi par identifiant, sinon défaut T5) ; **chaque pre/post/invariant relie au moins un
 vecteur** (une exigence invérifiable est une exigence mal formulée).
+
+La v0.16.0 rend cette troisième règle **mécanique** (D292) : la liaison exigence ↔
+vecteur ne se déclare plus, elle se contrôle — l'audit de traçabilité refuse le build
+si une post-condition, un invariant ou un cas d'échec d'une spécification n'est
+référencé par aucun vecteur nommé du champ Vecteurs (et réciproquement, un vecteur
+orphelin reste un refus, § 4.2). La leçon qui motive la règle : au recodage
+VoixLocale-MC, un fractionnement obligatoire (segment > 300 points de code) a vécu
+invisible à la fois de l'oracle ET du binaire — 15 000 cas différentiels verts —
+parce que l'oracle et le binaire partageaient la même omission ; la différentielle
+valide la conformité au modèle, jamais la complétude du modèle. Le contrôle livré :
+`kit-developpement-triade-v1.4.0/scripts/couverture_spec.py`.
 
 La provenance distingue les spécifications écrites avant le code — le cas normal, exigé par
 R2 — des reverse-specs (§ 10), extraites de binaires scellés hérités.
@@ -1252,6 +1282,19 @@ profil, vit à `atelier-w17-r10-confiance/MATRICE-R10.md` ; les mécanismes d'ex
 (Authenticode, IMA, secure boot, sentinelle SACL/4663) restent **en attente du poste réel**
 et ne sont ni activés ni simulés ici.
 
+La v0.16.0 spécifie la **surface de la porte elle-même** (D294), apprise du recodage
+VoixLocale-MC : (a) la porte est du code — elle doit être minuscule, paginée seule,
+et son intégrité propre est vérifiée PREMIÈRE (la porte peut hacher des octets hors
+de sa page : son empreinte se vérifie par elle-même avant qu'elle ne vérifie
+quoique ce soit d'autre) ; (b) toute entrée de table descripteur (empreintes,
+manifestes, adresses de blocs) est validée en **bornes AVANT déréférencement** —
+cette exigence, aujourd'hui implicite, a coûté un crash au recodage : une table
+corrompue faisait déréférencer des offsets insensés avant toute vérification ;
+(c) les variantes assumées de R10-b — empreinte de manifeste embarquée contre
+vérification de signature complète in-binary — se déclarent dans la fiche du profil
+avec leur justification (la vérification Ed25519 complète en code machine est un
+bloc de ~2 000 instructions : cet écart se nomme, il ne se tait pas).
+
 ## 9. Cristallisation et pré-versions
 
 La v0.3 connaissait les balises de version sans en fixer la sémantique ; la démonstration
@@ -1273,6 +1316,14 @@ qui rompt un contrat publié passe par `X.(Y+1).0` avec révision explicite de l
 spécification I concernée (§ 2.3). Le schéma généralise la séquence vécue par RoomEq
 (v3.0.0-dev.1 → v3.0.0 → v3.0.1 → v3.0.2 : deux échecs d'intégration continue honorés puis
 corrigés en patchs à contrat stable), qui demeure l'occurrence de référence.
+
+La v0.16.0 outille la cristallisation (D297) : le compteur de vérifications n'est
+plus une discipline de session, il est un **instrument persisté dans frag-prf** —
+chaque tour de vérification complet (verrou croisé + oracle + conformité) incrémente
+le compteur du bloc, l'échec d'un tour n'incrémente rien, et le compteur à dix fait
+l'état `cristallise` par fait de carte, non par déclaration. L'outil de référence
+vécu : `carte.py cristalliser` du projet VoixLocale-MC ; le contrôle livré au kit :
+`kit-developpement-triade-v1.4.0/scripts/compteur_cristallisation.py`.
 
 ## 10. Binaires scellés hérités : reverse-specs
 
@@ -1583,6 +1634,21 @@ signatures par le déterminisme Ed25519, m0 re-signé au registre étendu, l'arb
 `loupe` neuf), installe canoniquement — et le garde passe à QUATORZE arbres
 VERTS : le build de Loupe peut naître.
 
+### 13.6 Le traceur du kit de terrain du profil (D296)
+
+Le débogage du code machine écrit à la main vit ou meurt par une seule capacité :
+**voir les registres à l'instruction fautive**. La session VoixLocale-MC a écrit un
+traceur ptrace de 120 lignes ; deux défauts (slot de pile sale, aliasing 32/64 bits)
+n'ont pas cédé à l'analyse statique et ont cédé en 30 secondes chacun au traceur.
+La règle v0.16.0 : le kit de terrain de chaque profil **embarque un traceur** —
+ptrace sous Linux, équivalent natif (DebugActiveProcess) sous Windows — points
+d'arrêt par offset, dump des registres généralistes, lecture de mémoire configurable
+par registre + décalage, reprise pas-à-pas avec re-pose du piège. Le livrable :
+`kit-developpement-triade-v1.4.0/scripts/traceur_profil.c` (compilation :
+`cc traceur_profil.c -o traceur`). Pour tracer à travers la porte R10, la variante
+« porte neutre » se compile hors de l'artefact de production — jamais une faiblesse
+du livrable n'est admise pour faciliter le traçage.
+
 ## 14. Coût en tokens : fragmentation, localisation, budgets
 
 Le coût en tokens est le seul des quatre objectifs spécifique à l'ère agent-first. Il est
@@ -1687,6 +1753,18 @@ round-trip ; (7) la granularité des blocs et le padding garantissant les adress
 (R7). Un huitième livrable s'ajoute en v0.4.0 : la **politique anti-rollback et de
 vérification au chargement** propre au profil (déclinaison concrète de R10 — registre des
 versions acceptées, stockage du plancher, contrôles d'environnement).
+
+Un neuvième livrable s'impose en v0.16.0 (D291) : le **tableau de disposition mémoire
+contractuel** — bases des zones, tailles d'entrées, PAS des structures, bornes des
+segments — source unique dont toute écriture et toute lecture dérivent, mécaniquement
+vérifiable par l'audit de traçabilité (un pas lu ailleurs qu'écrit, une borne franchie,
+une entrée parcourue au mauvais pas : refus de build). Trois défauts du recodage
+VoixLocale-MC (entrées de 12 octets parcourues au pas de 8, identifiant de balise
+tronqué, zone hors bornes du segment RW) ont la même cause racine : la géométrie
+mémoire vivait dans plusieurs têtes sans contrat écrit. La disposition mémoire mérite
+le même statut contractuel que les huit livrables qui la précèdent ; la référence vécue
+est `voixlocale-mc/outils/manifeste.py` (le manifeste y est la source unique des
+adresses et des pas, D16 du projet-fils).
 
 | Profil | ISA | OS | Format | Interface | Statut |
 |---|---|---|---|---|---|
@@ -2183,6 +2261,22 @@ rejeté (l'autotest éprouve le MÉCANISME, le run appartient au
 développeur) ; réécrire les entrées d'hier au sujet du croisement —
 rejeté (append-only : la correction vit dans l'Entrée 230 et D197).
 
+### 19.18 Correspondance v0.15.22 → v0.16.0
+
+| Élément | v0.15.22 | v0.16.0 |
+|---|---|---|
+| Pièges de convention x86-64 | implicites, réappris en session | tableau nommé au manuel agent § 7.6 + linter `pieges_convention.py` (D290) |
+| Disposition mémoire | exigence de profil implicite | neuvième livrable : tableau contractuel unique (D291) |
+| Liaison exigence ↔ vecteur | règle de rédaction | contrôle mécanique à l'audit, refus de build (D292) |
+| Recodage de vitrine | non normé | « le recodage comme audit » : écarts consignés, livrables (D293) |
+| Surface de R10 | implicite | intégrité propre vérifiée première, bornes avant déréférencement, variantes R10-b déclarées (D294) |
+| Round-trip de notation | comparaison exacte | + complétude par comptage + déterminisme de l'outillage (D295) |
+| Kit de terrain | sans traceur | traceur ptrace embarqué par profil (D296) |
+| Cristallisation | discipline de session | compteur instrumenté, persisté dans frag-prf (D297) |
+
+Aucune règle affaiblie ; les ajouts sont additifs et rétrocompatibles : un projet
+conforme à v0.15.22 le reste sous v0.16.0 jusqu'à sa prochaine évolution de contrat.
+
 ## 20. Glossaire
 
 | Terme | Définition |
@@ -2234,6 +2328,7 @@ rejeté (append-only : la correction vit dans l'Entrée 230 et D197).
 
 | Version | Date | Contenu |
 |---|---|---|
+| v0.16.0 | 14 déc. 2026 | Révision du RETOUR D'EXPÉRIENCE VOIXLOCALE-MC (D290–D297) : le premier recodage complet d'un moteur applicatif réel (22 blocs `x86-64-linux-elf64`, ~7 500 octets, différentielle 3 000+, fuzz 15 000 sans signal, reconstruction octet-identique) produit huit propositions, toutes converties — le tableau des pièges de convention x86-64 au manuel agent § 7.6 avec linter ; la disposition mémoire contractuelle unique neuvième livrable de la fiche de profil ; la couverture de spécification mécanique (chaque post-condition et cas d'échec exercés par un vecteur nommé, refus de build) ; « le recodage comme audit » (les écarts vitrine → I consignés comme livrables) ; la surface de R10 (intégrité propre vérifiée première, bornes des tables avant déréférencement, variantes R10-b déclarées) ; la complétude par comptage et le déterminisme exigé de l'outillage du round-trip ; le traceur ptrace embarqué au kit de terrain du profil ; le compteur de cristallisation persisté dans frag-prf. Kit de développement v1.4.0 porteur des cinq contrôles exécutables (`scripts/retex-vlmc/`). Aucune règle affaiblie, aucune couche d'exécution ajoutée, hiérarchie inchangée |
 | v0.15.0 | 12 nov. 2026 | Révision des PREUVES NON BORNÉES ET DU RAFFINEMENT (D197/D198) : le croisement d'attribution des instructions n°5/n°6 recoupé aux métadonnées Drive et corrigé aux gestes (la règle du contenu cité, la règle d'archivage des versions) ; l'invariant inductif (P1-P4 PROUVÉES NON BORNÉES : le plafond d'époque retiré, la préservation par les 13 règles sur 288 formes, la translation δ∈{7,50,1000}, la monotonie inconditionnelle, la fidélité D187 reproduite 154/1 152, les bornes étendues zéro hors I) ; le raffinement modèle↔implémentation (34 pas, zéro écart, les chemins d'échec inclus, cinq époques vécues aux deux niveaux) ; les trois kits de mesure matérielle EN ATTENTE (dudect temps réel à l'appel natif validé FIPS, fence.i sur silicium, terrain tiers Loupe) ; la réplication outillée (grille T/X finalisée, κ autotesté, critères inchangés, statuts consignés) ; les statuts de preuve systématiques ; la dette de la table des preuves du manuscrit guérie (longtable). Aucune règle modifiée, aucune couche d'exécution ajoutée, hiérarchie inchangée |
 | v0.14.0 | 11 nov. 2026 | Révision du PROGRAMME EMPIRIQUE (D193/D194/D195) : le bras de référence compilateur pré-enregistré (zéro divergence aux vecteurs, sha-256 paritaire à travail égal [9 089/9 146], H4 tenue) ; la re-mesure RQ2 en distributions (580/2 143/3 510, la baseline naive 300 304, les valeurs M1 historiques, la lecture défavorable consignée) ; l'indépendance par instance isolée (128 constantes, zéro divergence, l'écart de famille nommé) ; le re-jeu des 832 mutants aux composition-killers (93,3 %, tls13/sys à 100 %, 56 loupe nommés) ; le kit terrain en attente. Aucune règle modifiée, aucune couche d'exécution ajoutée, hiérarchie inchangée |
 | v0.13.0 | 11 nov. 2026 | Révision des CORRECTIONS DE L'ÉDITION (D190/D191/D192) : les incohérences vérifiées une à une (quatorze arbres, douze runs au § 1.10, comptes exacts en macros, Table 6 régénérée anti-troncature, la note TOTAL/brouillons, les renvois recalés) ; les statistiques reformulées (P(sceller\|q) = (1−q)ⁿ, quantiles 1,87σ/3,10σ, l'IC95 exact de 11/12 [0,615 ; 0,998], la règle de comptage opérationnelle) ; le benchmark AUDITÉ — le facteur 15,3 retiré comme artefact de périmètre, les chiffres corrigés (75 983 contre 69 132/-Os 77 505), le M7 requalifié (qemu TCG, fence.i non prouvé sur silicium) ; la neutralité documentaire (l'anti-debug arbitré, la conséquence D81 au modèle de menace, la frontière D105/D81, le kit D183 préparé sans l'appliquer) ; l'état de l'art étendu (huit références vérifiées, la revendication scopée, RQ3 recadrée en garanties silencieuses du compilateur). Aucune règle modifiée, aucune couche d'exécution ajoutée, hiérarchie inchangée |

@@ -1,10 +1,16 @@
-# PROTOCOLE TRIADE v0.4.0 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.1 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
 > intégralement avant d'écrire le moindre octet. En cas de contradiction entre une consigne
 > de conversation et ce manuel, ce manuel prévaut — sauf décision explicite du développeur
 > consignée au journal des décisions (`docs/DECISIONS.md`).
+>
+> v0.4.1 (14 déc. 2026, D290–D297) : retour d'expérience du recodage VoixLocale-MC
+> (22 blocs x86-64, 13 défauts attrapés) — le tableau des pièges de convention
+> x86-64 (§ 7.6), le recodage comme audit (§ 6), la complétude du round-trip de
+> notation et l'exigence de déterminisme de l'outillage (§ 6), le traceur du kit
+> de terrain (§ 7.6, `kit-developpement-triade-v1.4.0/scripts/`).
 
 Références complètes : `docs/PROTOCOLE_TRIADE.md` (spécification), `docs/FORMAT_CARTE.md`
 (format de la Carte), `docs/PLAN_MILESTONES.md` (feuille de route).
@@ -190,7 +196,26 @@ détruite à la fin. Tests différentiels par propriétés : entrées aléatoire
 les pré-conditions, sorties comparées octet par octet — environ douze mille cas par bloc
 critique. Le **round-trip de notation** : chaque bloc assemblé par le moteur du profil est
 désassemblé et comparé exactement à la notation d'origine ; tout écart (instruction,
-opérande, taille d'encodage) est un échec de build.
+opérande, taille d'encodage) est un échec de build. La **complétude** en est une pièce
+à part entière (D295, retour d'expérience VoixLocale-MC) : le désassemblage doit rendre
+exactement autant d'instructions que la notation en déclare — une ligne jetée
+silencieusement par l'assembleur est un refus de build, pas une curiosité ; la
+couverture intégrale de la longueur fait foi. Le **déterminisme de l'outillage** est
+exigé au même titre : un moteur de notation qui fuit de l'état entre assemblages ou
+tolère par intermittence des opérandes invalides est écarté — assemble deux fois avec des moteurs
+neufs et compare : la stabilité s'exige, jamais la chance. Le contrôle livré :
+`kit-developpement-triade-v1.4.0/scripts/roundtrip_notation.py` (complétude +
+double-assemblage ; référence vécue : `voixlocale-mc/outils/moteur_notation.py`).
+
+**Le recodage comme audit** (D293) : un recodage TRIADE d'une application existante est
+aussi un audit de cette application. Écrire la couche I AVANT les octets confronte le
+comportement réel du programme d'origine à des contrats explicites — tout écart entre I
+(écrite avant le code) et le comportement du programme d'origine est un **défaut à
+consigner avec sa classe T** (§ 3), livrable du recodage au même titre que le binaire.
+RoomEq a trouvé un défaut historique ; VoixLocale-MC en a trouvé trois (perte de
+données silencieuse, branche morte, dépendance Unicode non contractualisée). Consigne
+ces trouvailles au journal des décisions du projet-fils : elles sont la preuve que le
+protocole est un auditeur d'applications autant qu'un mode de développement.
 
 **Verrou croisé avant chaque édition** : vérifier la signature (algorithme de l'en-tête)
 sur les quatre fragments, recalculer les empreintes des blocs visés et de leurs dépendances
@@ -303,6 +328,27 @@ le réflexe msx64, et porte la convention effective dans frag-con. Sur RISC-V, p
 trampoline de 5 octets : la bascule passe par un registre scratch et une barrière
 d'invalidation du cache d'instructions ; la séquence exacte et son atomicité sont
 spécifiées par la fiche du profil.
+
+### 7.6 Les pièges de convention x86-64 — tableau des pièges connus (D290)
+
+Six pièges ont coûté chacun 20 à 60 minutes au recodage VoixLocale-MC — aucun n'était
+une erreur d'ISA, tous étaient des **conventions de registre que la spécification ne
+nommait pas**. Les nommer les transforme en contrôle de rédaction : relis ce tableau
+avant d'écrire un bloc, et passe le linter `pieges_convention.py` après.
+
+| # | Piège | Symptôme vécu | Règle |
+|---|---|---|---|
+| 1 | **Prolongement par zéro** : `mov eax, -1` met ZÉRO dans les 32 bits hauts de RAX | le plancher anti-rollback (R10-c) ne se déclenchait jamais : -1 attendu, 0x00000000FFFFFFFF obtenu | un sentinelle 64 bits s'écrit sur un registre 64 bits : `mov rax, -1` |
+| 2 | **Argument dans AL détruit** : `xor eax, eax` efface l'argument passé dans AL avant sa première lecture | aucune balise ne matchait — le code muet de conformité apparente | ne jamais écraser le registre porteur d'un argument avant de l'avoir lu |
+| 3 | **Slot de pile de largeur discordante** : écrit en dword (`mov [rsp+N], eax`), relu en qword | 4 octets de pile sale dans le curseur → segfaults aléatoires | un slot de pile s'écrit et se relit à la même largeur — 64 bits par défaut |
+| 4 | **Échelle SIB illégale** : ×12 n'existe pas en x86 (échelles ∈ {1,2,4,8}) | échec d'assemblage non déterministe — l'assembleur accepte ou rejette selon son humeur | échelles SIB restreintes à {1,2,4,8} ; sinon multiplie par addition/LEA |
+| 5 | **Aliasing 32/64 bits d'un même registre** : `mov edx, X` détruit la valeur 64 bits de RDX en cours | les octets BAS d'une adresse se retrouvaient stockés comme style | quand un registre porte une donnée 64 bits vivante, ses découpes 32 bits sont interdites jusqu'à consommation |
+| 6 | **Borne de boucle en registre volatile** : conservée dans RCX, grattée par l'encodage | 8 unités nulles transcodées en trop — la borne relue dépassait la vraie | une borne qui traverse des appels ou des sous-programmes vit en registre callee-saved (r12-r15, rbx) |
+
+Le contrôle exécutable : `kit-developpement-triade-v1.4.0/scripts/pieges_convention.py`
+(balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs ; le 6 est une règle de
+rédaction vérifiée en revue — l'outillage ne peut pas deviner ce qu'est « la borne »).
+La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1.
 
 ## 8. Priorités et arbitrages
 
