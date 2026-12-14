@@ -72,3 +72,7 @@ sœur d'Alpha (C-20261214-protocole-v042-pieges) porte le versant x86-64
 
 **TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
 fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+
+---
+
+**TRAITÉ LE** : 14/12/2026 au soir, par S05 (portée par S09-Bêta du projet-fils) — le geste fait : LE COFFRE LIVRÉ (le kit neural + le RETEX v2 + le LU au dossier VoixLocale-MC) et LA MÈRE CORRIGÉE AU RETEX : le manuel v0.4.8 (la table § 7.6 aux 21 pièges — les quinze du dossier rendus à la mère ; le § 7.7 LE PATRON DE L'INTERFACE EXTERNE), le linter v1.4.1 (les trois familles détectables, autotest 9/9, l'épreuve du réel 44 candidats triés), D298-D301 au journal des décisions, le kit v1.4.1 — le présent dossier est SOLDÉ (P13-P16 demeurent des propositions d'outillage aux sessions à venir). — déplacée à TRAITEES/.

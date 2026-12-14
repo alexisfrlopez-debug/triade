@@ -96,6 +96,22 @@ de votre projet (voir `templates/PACK_MANIFEST.md` pour la version des livrables
   son atelier documentaire, pas par ce kit.
 
 
+## Nouveautés v1.4.1 (14 décembre 2026) — la table des 21 pièges rendue à la mère
+
+Le manuel agent v0.4.8 porte LA TABLE COMPLÈTE des pièges de convention
+(§ 7.6 : 21 pièges — les quinze nés des vagues v0.2.0 et de la campagne
+du projet-fils, rendus à la mère) et le § 7.7 NEUF — LE PATRON DE
+L'INTERFACE EXTERNE (D301) : quand le cœur appelle du code C/C++ (l'adaptateur
+de moteur neuronal), l'ombre de 8 change de bord (le piège 21 — le cœur rend
+ses externes à rsp%16==0, l'ABI C exige 8 : GPF movaps), la cure au
+trampoline `and $-16` de l'appelé, le retour du PAIR (rax, rdx) par les
+globales, la structure ABI mesurée offsetof par offsetof. Le linter étendu
+(D299) : trois familles détectables de plus (champ u32 lu en qword, recopie
+de sous-registres, chargement 32 bits en boucle de comparaison) —
+`--self-test` 9/9 ; l'épreuve du réel : 44 candidats nommés sur le corpus
+VoixLocale-MC (30 fichiers différentiellement verts), chacun une coïncidence
+de motif triée en revue — le linter nomme, la revue trie.
+
 ## Nouveautés v1.4.0 (14 décembre 2026) — le retour d'expérience code machine
 
 Les cinq contrôles exécutables nés du premier recodage complet d'un moteur
@@ -105,7 +121,7 @@ v0.16.0, manuel agent v0.4.1) :
 
 | Outil | Proposition | Usage |
 |---|---|---|
-| `scripts/pieges_convention.py` | P1 — pièges de convention x86-64 | linter à motifs des notations (prolongement par zéro, argument AL détruit, slot de pile discordant, échelle SIB, aliasing 32/64) ; `--self-test` 6/6 |
+| `scripts/pieges_convention.py` | P1 — pièges de convention x86-64 | linter à motifs des notations (prolongement par zéro, argument AL détruit, slot de pile discordant, échelle SIB, aliasing 32/64 — v1.4.1 : champ u32 lu en qword, recopie de sous-registres, chargement 32 bits dans une boucle de comparaison) ; `--self-test` 9/9 |
 | `scripts/couverture_spec.py` | P3 — couverture de spécification | chaque post-condition/invariant/cas d'échec référencé par un vecteur nommé, écrit DANS la spec ; refus de build sur manquement ; `--self-test` 2/2 |
 | `scripts/roundtrip_notation.py` | P6 — complétude + déterminisme | round-trip avec comptage d'instructions (ligne jetée = refus) et double-assemblage moteurs neufs (instabilité = écart) ; `--self-test` 3/3 |
 | `scripts/traceur_profil.c` | P7 — traceur du kit de terrain | `cc traceur_profil.c -o traceur` — point d'arrêt par offset, dump registres, `--peek REG+HEX`, pas-à-pas |

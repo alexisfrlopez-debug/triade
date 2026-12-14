@@ -66,5 +66,4 @@ la campagne L3 outillée de fil-06.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 14/12/2026 au soir, par S05 (portée par S09-Bêta du projet-fils) — le geste fait : LES PIÈGES 19-20 rendus à LA TABLE du manuel mère (§ 7.6 v0.4.8, D298 : le chargement 32 bits du memcmp, le global à double vie — avec leurs symptômes vécus et leurs règles) ; le piège 19 devient DÉTECTABLE au linter v1.4.1 (le chargement 32 bits en boucle de comparaison, D299) ; le contrat FIL-06 rev 1 demeure LA RÉFÉRENCE au fils — la consigne est résolue au plan de la mère : quiconque lit le manuel lit maintenant les leçons.

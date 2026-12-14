@@ -10,7 +10,22 @@
 > (22 blocs x86-64, 13 défauts attrapés) — le tableau des pièges de convention
 > x86-64 (§ 7.6), le recodage comme audit (§ 6), la complétude du round-trip de
 > notation et l'exigence de déterminisme de l'outillage (§ 6), le traceur du kit
-> de terrain (§ 7.6, `kit-developpement-triade-v1.4.0/scripts/`).
+> de terrain (§ 7.6, `kit-developpement-triade-v1.4.1/scripts/`).
+
+> v0.4.8 (14 déc. 2026, D298/D301) : la table § 7.6 rejoint LA VÉRITÉ VÉCUE du
+> projet-fils — les pièges **7-21**, quinze nés de la vague v0.2.0 et de la campagne
+> (champ u32 lu en qword, double index, octet partiel, argument volatile, constantes de
+> tête, la copie fait foi, l'ancre du retour, rcx/r11 morts au syscall, le curseur à
+> zéro, la conversion en 64 bits, la page de garde de l'arène, le résumé borné du
+> harnais, le chargement 32 bits du memcmp, le global à double vie) — le manuel mère
+> portait les six premiers, le fils avait consigné les autres dans ses versions locales
+> sans les rendre à la mère : la présente LES REND (le dossier lecons-recodage-triade
+> TRAITÉ). Et le § 7.7 NEUF — LE PATRON DE L'INTERFACE EXTERNE (D301) : quand le cœur
+> appelle du code C/C++ extérieur (l'adaptateur de moteur neuronal), l'ombre de 8 change
+> DE BORD — le cœur rend ses externes à rsp%16==0, l'ABI C exige 8 : le piège 21, vécu
+> au GPF movaps de sherpa-onnx ; la cure vit à la frontière (le trampoline `and $-16`
+> dans l'appelé), le retour du PAIR (rax, rdx) par les globales, la structure ABI
+> mesurée offsetof par offsetof, jamais devinée.
 
 Références complètes : `docs/PROTOCOLE_TRIADE.md` (spécification), `docs/FORMAT_CARTE.md`
 (format de la Carte), `docs/PLAN_MILESTONES.md` (feuille de route).
@@ -204,7 +219,7 @@ couverture intégrale de la longueur fait foi. Le **déterminisme de l'outillage
 exigé au même titre : un moteur de notation qui fuit de l'état entre assemblages ou
 tolère par intermittence des opérandes invalides est écarté — assemble deux fois avec des moteurs
 neufs et compare : la stabilité s'exige, jamais la chance. Le contrôle livré :
-`kit-developpement-triade-v1.4.0/scripts/roundtrip_notation.py` (complétude +
+`kit-developpement-triade-v1.4.1/scripts/roundtrip_notation.py` (complétude +
 double-assemblage ; référence vécue : `voixlocale-mc/outils/moteur_notation.py`).
 
 **Le recodage comme audit** (D293) : un recodage TRIADE d'une application existante est
@@ -345,10 +360,65 @@ avant d'écrire un bloc, et passe le linter `pieges_convention.py` après.
 | 5 | **Aliasing 32/64 bits d'un même registre** : `mov edx, X` détruit la valeur 64 bits de RDX en cours | les octets BAS d'une adresse se retrouvaient stockés comme style | quand un registre porte une donnée 64 bits vivante, ses découpes 32 bits sont interdites jusqu'à consommation |
 | 6 | **Borne de boucle en registre volatile** : conservée dans RCX, grattée par l'encodage | 8 unités nulles transcodées en trop — la borne relue dépassait la vraie | une borne qui traverse des appels ou des sous-programmes vit en registre callee-saved (r12-r15, rbx) |
 
-Le contrôle exécutable : `kit-developpement-triade-v1.4.0/scripts/pieges_convention.py`
-(balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs ; le 6 est une règle de
-rédaction vérifiée en revue — l'outillage ne peut pas deviner ce qu'est « la borne »).
-La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1.
+| 7 | **Champ u32 lu en qword** : `mov rax, [r14]` lit 8 octets quand le champ en fait 4 | HIS-01 : rsi empoisonné, SIGSEGV au RIP 0x78FBBF (ptrace) | champ u32 → `mov eax` TOUJOURS (la lecture 32 bits lit 4 octets ET zéro-propage) ; en arm64 : `ldr w`, jamais `ldr x` |
+| 8 | **Aide à double index** : `[r8 + r11]` avec r8 en INDEX — l'adressage x86-64 porte UNE base et UN index | FIL-02 : SIGSEGV au RIP 0x52D — l'arène lue via une adresse impossible | les sous-programmes reçoivent des POINTEURS absolus (lea) et des longueurs, jamais base + deux index |
+| 9 | **L'octet partiel écrase le parent** : `mov al, dl` détruit le bas d'un registre vivant (le cousin 8 bits de l'aliasing 32/64) | FIL-02 : 0xE9 rendait C3 83 — le codepoint perdu au premier émet | une valeur qui traverse des écritures partielles vit dans un registre PLEIN dédié ; les littéraux s'écrivent en constantes directes |
+| 10 | **L'argument volatile ne survit pas à l'appel interne** : rdx consommé après un call qui s'en sert comme grattoir | CFG-01 : la valeur posée mourait à l'appel chercher_cle (la différentielle l'attrapa, le round-trip ne le peut pas) | tout registre qui doit traverser un call est pushé ou déménagé en callee-saved AVANT l'appel |
+| 11 | **Les constantes structurelles de tête** : le qword littéral transposé, la borne copée à la main (9 écrit, 8 voulu) | HIS-01 : le qword `{"text":` dans le mauvais ordre d'octets ; FIL-02 : l'off-by-one du coupe-nom | un littéral multi-octets s'écrit little-endian VÉRIFIÉ octet par octet ; une borne structurelle se DÉRIVE de la source unique — jamais copiée de tête |
+| 12 | **La copie fait foi, jamais le tampon** : la pile des noms gardait les OFFSETS d'entrée, relisait après le rendu in-place qui MUTA l'entrée | FIL-04 : « fb2 simple » in-place rendait 69 — les octets relus étaient mutés | toute structure qui survit au rendu vit EN COPIE sur la pile machine (octets + longueur) |
+| 13 | **Le retour s'ancre, il ne compte pas** : l'épilogue supposait l'équilibre de ses piles internes, la lettre tolère les éléments non fermés | FIL-04 : le ret final sautait à l'adresse morte (RIP 0, fuzz 968) | `mov rsp, r12` avant les pop — le retour indépendant de l'équilibre des piles internes |
+| 14 | **SYSCALL ne rend NI rcx NI r11** : le noyau y dépose RIP et RFLAGS | EXP-01 : l'offset de la boucle d'écriture devenait n'importe quoi (r11 gratté à chaque write) | autour d'un syscall, rax rcx r11 sont MORTS au retour — l'accumulé en r9/callee-saved, rcx pushé si le caller en vit |
+| 15 | **Le curseur interne part de zéro** : le compteur de scène vivait du registre du caller sans remise | EXP-01 : chaque ECRIRE remplissait la scène à un offset hérité | tout curseur QUE LE BLOC POSSEDE part de ZÉRO à sa propre entrée ; le caller ne porte JAMAIS l'état interne du bloc |
+| 16 | **La conversion float→int vit en 64 bits** : `cvttss2si eax` rend l'indéfini 0x80000000 pour tout débordement | EXP-01 : un débordement positif rendait -32768, la vitrine sature à 32767 | en 64 bits la troncature est exacte et le clamp lave ; au-delà de 2^63 l'écart se NOMME |
+| 17 | **L'arène épouse le chargeur** : une seule plage anonyme généreuse masque les débordements de LOAD | EXP-01 : la scène vivait 64 o au-delà du LOAD 4 — 2043 cas verts sur un terrain menteur | l'arène mappe l'image EXACTEMENT à memsz page-arrondie, une PAGE DE GARDE PROT_NONE au-delà, le trampoline à la page suivante |
+| 18 | **Le tampon d'enregistrement du harnais se borne** : le stub sink copiait le flux intégral, écrasait les plans/ctx du scénario | ORC-01 au harnais : passé le million d'échantillons, le bloc appelait un callback NUL — RIP 0 au ptrace ; LE BLOC ÉTAIT JUSTE | quand le contenu enregistré est trivial, LE RÉSUMÉ BORNÉ {n, type} vaut la copie intégrale — un défaut de harnais peut habiller un faux procès en défaut de bloc |
+| 19 | **Le chargement 32 bits du memcmp TUE le pointeur voisin** : `movzx esi, byte [rdi+rax]` zéro la moitié haute de RSI (la SECONDE source du memcmp) | FIL-06 : SIGSEGV au premier chapitre, invisible au round-trip | les chargements d'une boucle de comparaison vont à des registres VRAIMENT morts — ou la forme MÉMOIRE DIRECTE `cmp r10b, byte ptr [rdx+rcx]` |
+| 20 | **Le global à double vie** (état d'entrée d'interface ET état de sortie) : le second appel lisait un conteneur « rétréci » | FIL-05 : 75, l'EOCD hors d'un conteneur fantôme de 129 octets | tout global d'interface se RESTAURE avant CHAQUE appel — l'invariant pré-appel est un devoir du CALLER |
+| 21 | **L'OMBRE DE 8, L'AUTRE BORD — le cœur rend ses externes à rsp%16==0, l'ABI C exige 8** : le bloc entre à 8 (l'ombre du pont), ses pushes le laissent à 8, son call indirect rend la cible à 0 | la voix neuronale : le movaps de sherpa-onnx GPF à ip ld.so+0x72ce — la démo d'antan ne devait la vie qu'à son `sub $8` posé à la main | tout APPELÉ DU CŒUR en C/C++ passe par le trampoline d'entrée `and $-16` (§ 7.7) — la cible entre TOUJOURS à 8, quelle que soit l'entrée |
+
+Le contrôle exécutable : `kit-developpement-triade-v1.4.1/scripts/pieges_convention.py`
+(balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs — et depuis v1.4.1 les motifs
+des pièges 7, 9 et 19 : le `mov rXX, [reg]` sur champ déclaré u32, l'octet partiel
+après un movzx vivant, le chargement 32 bits dans une boucle de comparaison ; le 6 et
+les pièges de contexte restent des règles de rédaction — l'outillage ne peut pas
+deviner ce qu'est « la borne »).
+La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1 et ses
+addendums (§ 6, § 7, § 8) — la source unique des vingt-et-un pièges.
+
+### 7.7 Le patron de l'interface externe — quand le cœur appelle du code C/C++ (D301)
+
+Le cœur recode la logique déterministe ; les moteurs lourds (synthèse neuronale,
+compression, chiffrement de bibliothèque) demeurent des **interfaces externes** —
+jamais recodées, jamais modifiées. Quand le cœur les appelle (un pointeur posé à son
+contexte d'orchestration, `call [ctx+slot]`), trois règles — toutes apprises de la voix
+neuronale sherpa-onnx posée sur le cœur VoixLocale-MC (L7, le 14/12/2026) :
+
+1. **L'OMBRE DE 8, L'AUTRE BORD (le piège 21)** : § 7.5 nomme l'ombre côté bloc
+   (l'entrant du cœur) ; le CÔTÉ INVERSE existe — le cœur rend ses externes à
+   rsp%16==0 (l'entrant est à 8, les pushes internes y restent, le call indirect rend
+   la cible à 0), et toute fonction C/C++ exige 8 au premier SSE sur pile : GPF
+   movaps. **La cure vit à LA FRONTIÈRE — aucun octet du cœur ne bouge** : le
+   trampoline d'entrée dans l'APPELÉ, `push rbp ; mov rbp,rsp ; and $-16,rsp ;
+   call le_corps` — la cible entre TOUJOURS à 8, quelle que soit l'entrée du cœur.
+2. **LE RETOUR DU PAIR** : un appelé peut devoir rendre DEUX registres (le cœur lit
+   rax ET rdx — par exemple ptr-échantillons + compte) ; le retour C n'en rend
+   qu'un. Les globales + un petit trampoline de retour déposent le second registre
+   — le patron du pont d'hôte, transplanté à l'interface externe.
+3. **LA STRUCTURE ABI DE L'APPELÉ SE MESURE, NE SE DEVINE PAS** : les structures de
+   configuration de l'externe (les champs du header) se recoupent `sizeof` ET
+   `offsetof` champ par champ contre le VRAI header avant le premier appel — le banc
+   éprouve les tailles AVANT le premier call ; un écart d'ABI est un arrêt nommé,
+   jamais un segfault muet.
+
+Trois règles de banc complètent le patron : (a) le **moteur stochastique ne se
+compare pas octet pour octet** — un réseau neuronal rend deux rendus légèrement
+différents (la note se porte au LU du kit, les bancs d'antan éprouvent la démo
+déterministe, une variable d'environnement coupe la voix pour l'objet d'antan) ;
+(b) **le modèle ne se commet pas** (170 Mo vivent au bac, hors de l'arbre — la garde
+de secrets veille) ; (c) **le recours du banc se NOMME au stderr et se COUPE par
+l'environnement** — une voie de secours muette est un piège de banc. La référence
+complète : `voixlocale-mc/kit/adaptateur-voix.c` (l'adaptateur, 16 784 o, cinq
+exports) et `voixlocale-mc/outils/test_voix_neuronale.py` (le banc, 19 épreuves).
 
 ## 8. Priorités et arbitrages
 
