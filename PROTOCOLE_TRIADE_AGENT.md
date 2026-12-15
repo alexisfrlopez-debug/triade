@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.10 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.11 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -26,6 +26,25 @@
 > au GPF movaps de sherpa-onnx ; la cure vit à la frontière (le trampoline `and $-16`
 > dans l'appelé), le retour du PAIR (rax, rdx) par les globales, la structure ABI
 > mesurée offsetof par offsetof, jamais devinée.
+
+> v0.4.11 (15 déc. 2026, D304/D305) : à la commande du maître (« vérifie que tout ce
+> que tu as fait depuis le début de la campagne de recodage soit consigné au retex, et
+> d'utiliser le retex pour corriger, améliorer et optimiser Triade »), la consignation
+> de la fin de campagne (RETEX fils § 15) et son service au geste même — la table § 7.6
+> rejoint LA TABLE ENTIÈRE : les pièges **22-30** vivaient au RETEX du fils sans jamais
+> atteindre la mère (l'ordre des movs, le droit d'écriture neuf, le projet quota, la
+> démo qui compte, l'exe au sol lié à la main, le banc qui n'entend pas, l'abs32
+> tronquée de l'encodeur, la fin du rendu ≠ la fin du son, l'anneau préparé mort-né)
+> ET les neufs de la clôture (**31-36** : l'hôte à l'URL, le tar à un seul niveau, le
+> bac recyclé, le CRLF du fichier machine-exécuté, le déléguant blr/x30, le count
+> hérité du harnais) ; le § 7.7 gagne la règle 5 — LE BASSIN ET LE BILAN (la
+> conservation du flux se prouve au journal : reçues = versées + au bassin +
+> par-dessus bord) et la règle de banc (e) — LA DÉPENDANCE SE SCELLE PAR VERSION ;
+> le § 7.8 NEUF — LA LIVRAISON AU TERRAIN (la vérité au premier regard, les
+> paramètres lus à la pièce) ; le § 6 — LE HARNAIS RELIT SES PARAMÈTRES ; le § 11 —
+> LA LIVRAISON AU PREMIER SCELLÉ (le durcissement de D13) ; le kit passe v1.4.3
+> (l'épreuve du déléguant au prouveur aarch64 39/39, le contrôle `fins_de_lignes.py`
+> — qui attrapa et guérit le LANCEUR-WINDOWS.bat du kit même).
 
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
@@ -232,7 +251,7 @@ couverture intégrale de la longueur fait foi. Le **déterminisme de l'outillage
 exigé au même titre : un moteur de notation qui fuit de l'état entre assemblages ou
 tolère par intermittence des opérandes invalides est écarté — assemble deux fois avec des moteurs
 neufs et compare : la stabilité s'exige, jamais la chance. Le contrôle livré :
-`kit-developpement-triade-v1.4.2/scripts/roundtrip_notation.py` (complétude +
+`kit-developpement-triade-v1.4.3/scripts/roundtrip_notation.py` (complétude +
 double-assemblage ; référence vécue : `voixlocale-mc/outils/moteur_notation.py`).
 
 **Le recodage comme audit** (D293) : un recodage TRIADE d'une application existante est
@@ -244,6 +263,16 @@ RoomEq a trouvé un défaut historique ; VoixLocale-MC en a trouvé trois (perte
 données silencieuse, branche morte, dépendance Unicode non contractualisée). Consigne
 ces trouvailles au journal des décisions du projet-fils : elles sont la preuve que le
 protocole est un auditeur d'applications autant qu'un mode de développement.
+
+**Le harnais relit ses propres paramètres** (D305, le piège 36 — vécu au banc de la
+famille TXT, D58-fils) : un paramètre hérité d'un banc d'antan est un piège silencieux
+— `emu_start(count=400)` (l'héritage du classifieur O(1)) tuait l'émulation aux
+entrées longues sans aucun symptôme au banc court. Un count, un timeout, une taille
+de tampon copiés d'un autre harnais SE RELENT ; l'exécution va au bout de l'anneau
+d'instructions ou à son arrêt nommé — jamais à une borne héritée. Et quand une
+frontière matérielle rythme le flux (carte son, réseau, disque), elle se SIMULE au
+banc au FIFO strict (le patron vécu : la carte waveOut à 4096 échantillons, le tic
+20 ms — le portrait exact du journal du terrain reproduit AVANT la cure).
 
 **Le port par traduction importe l'oracle** (D302, P15 du retour d'expérience) : quand un
 bloc passe à un second profil (his-01 traduit de x86-64 en arm64), l'épreuve du port
@@ -373,10 +402,15 @@ spécifiées par la fiche du profil.
 
 ### 7.6 Les pièges de convention x86-64 — tableau des pièges connus (D290)
 
-Six pièges ont coûté chacun 20 à 60 minutes au recodage VoixLocale-MC — aucun n'était
-une erreur d'ISA, tous étaient des **conventions de registre que la spécification ne
-nommait pas**. Les nommer les transforme en contrôle de rédaction : relis ce tableau
-avant d'écrire un bloc, et passe le linter `pieges_convention.py` après.
+Les six premiers ont coûté chacun 20 à 60 minutes au recodage VoixLocale-MC — aucun
+n'était une erreur d'ISA, tous étaient des **conventions que la spécification ne
+nommait pas**. La table s'étend à chaque vague vécue (la numérotation continue fait
+la référence croisée avec le RETEX du projet-fils) : 7-21 (la vague v0.2.0 et la
+campagne, D298-D301), **22-33 (la campagne W7 au vrai terrain du maître, D305 —
+frontières, livraison, banc : les conventions du métier, pas de l'ISA)**, 34-36 (la
+clôture : le scellé, le déléguant aarch64, le harnais). Les nommer les transforme en
+contrôle de rédaction : relis ce tableau avant d'écrire un bloc ou un kit, et passe
+les linters du kit après.
 
 | # | Piège | Symptôme vécu | Règle |
 |---|---|---|---|
@@ -402,18 +436,33 @@ avant d'écrire un bloc, et passe le linter `pieges_convention.py` après.
 | 19 | **Le chargement 32 bits du memcmp TUE le pointeur voisin** : `movzx esi, byte [rdi+rax]` zéro la moitié haute de RSI (la SECONDE source du memcmp) | FIL-06 : SIGSEGV au premier chapitre, invisible au round-trip | les chargements d'une boucle de comparaison vont à des registres VRAIMENT morts — ou la forme MÉMOIRE DIRECTE `cmp r10b, byte ptr [rdx+rcx]` |
 | 20 | **Le global à double vie** (état d'entrée d'interface ET état de sortie) : le second appel lisait un conteneur « rétréci » | FIL-05 : 75, l'EOCD hors d'un conteneur fantôme de 129 octets | tout global d'interface se RESTAURE avant CHAQUE appel — l'invariant pré-appel est un devoir du CALLER |
 | 21 | **L'OMBRE DE 8, L'AUTRE BORD — le cœur rend ses externes à rsp%16==0, l'ABI C exige 8** : le bloc entre à 8 (l'ombre du pont), ses pushes le laissent à 8, son call indirect rend la cible à 0 | la voix neuronale : le movaps de sherpa-onnx GPF à ip ld.so+0x72ce — la démo d'antan ne devait la vie qu'à son `sub $8` posé à la main | tout APPELÉ DU CŒUR en C/C++ passe par le trampoline d'entrée `and $-16` (§ 7.7) — la cible entre TOUJOURS à 8, quelle que soit l'entrée |
+| 22 | **La traduction à trois registres s'ordonne** : `mov rsi, rdx` AVANT `mov rdx, r8` écrase le diction par la longueur avant sa lecture | W7-v5 : verdict 0x1d — 29 = LA LONGUEUR passée comme pointeur | l'ordre DÉCROISSANT DE DESTINATION ; la preuve négative (le motif fautif REFUSÉ du binaire) entre au harnais |
+| 23 | **Le droit d'écriture neuf s'éprouve sur une pièce jetable** : le premier PATCH tomba sur les pièces historiques | l'incident du coffre (D50-bis) — guéri par les RÉVISIONS Drive, le v2 recoupa son md5 d'antan | l'append-only au coffre (le nom suffixé) ; le canal de restauration se nomme AVANT le premier jet |
+| 24 | **Le 403 se lit avant de se contourner** : le message de l'API NOMME la cure | W7-v8 (D52) : « requires a quota project » → le header X-Goog-User-Project | l'erreur d'API se DÉCODE — le message nomme la cure, la doc la confirme |
+| 25 | **La démo qui compte n'est pas l'audio** : le sink comptait les octets, personne ne jouait | W7-v8/v9 (D53) : « je n'ai pas entendu le son de la lecture » | un chemin sonore s'éprouve AU CASQUE du terrain ; le banc éprouve les octets, jamais l'oreille |
+| 26 | **L'exe au sol lié à la main n'est pas la preuve du script** | W7-v9 (D53) : le build échoua faute de comdlg32 au script | chaque binaire livré NAÎT DU SCRIPT — le geste à la main est une dette que le premier rebuild paie |
+| 27 | **Le banc n'entend pas** : la carte son n'y vit pas | W7-v9/v10 (D54) : le silence au poste, le vert au banc | la trace JOURNALISÉE À CHAQUE GESTE est la seule réponse à l'écart banc/monde |
+| 28 | **L'abs32 tronquée de l'encodeur** : « [imm64] » devient abs32 signé — toute adresse de mmap devient fausse | W7-v10 (D54) : le banc de conduite crashait au premier geste | l'adressage PAR REGISTRE au banc ; l'encodeur ment, le désassembleur vérifie |
+| 29 | **La fin du rendu n'est pas la fin du son** : le reset tua le son en vol | W7-v10 (D54) : 68 536 octets prêts, l'anneau joué 0 fois | le drainage est un devoir — l'étape suivante attend le DERNIER échantillon joué |
+| 30 | **WHDR_PREPARED n'est pas « en jeu »** : l'anneau préparé à l'ouverture est mort-né | W7-v10 (D54) : 0 octet versé, à chaque segment, à jamais | le contrat des drapeaux se LIT au MM ; les blocs naissent LIBRES, préparés À LA VERSE ; WHDR_DONE seul rend au bassin |
+| 31 | **L'hôte figé à la première URL** : le client forgeait github.com pour TOUTE URL | W7-v11 (D55) : le vc_redist à aka.ms ne téléchargeait jamais | le client HTTP joint L'HÔTE DE L'URL — jamais un hôte codé |
+| 32 | **Un seul niveau retiré du tar perd les pièces imbriquées** | W7-v11 (D55) : les DLL à bin\ et lib\, le GetLastError 126 éternel | le filtre par SOUS-CHAÎNE (strstr, jamais strncmp au préfixe) ; la présence VÉRIFIÉE après la pose ; l'épreuve au VRAI tarball |
+| 33 | **Le bac meurt entre deux messages** : le travail vécut puis mourut avant livraison | W7-v13 puis v14 — vécu DEUX fois | LIVRER AU PREMIER SCELLÉ (§ 11) ; la reprise se prouve byte-identique |
+| 34 | **Le fichier machine-exécuté exige ses fins de ligne** : la .bat perdit son CRLF — deux fois | W7-v11 puis v14 (le sceau rescellé) ; ET le kit même (LANCEUR-WINDOWS.bat, v1.4.3) | l'outil qui réécrit PRÉSERVE les fins de ligne (CRLF aux .bat — le goto/:fin peut boguer au vieux cmd.exe) ; le contrôle `fins_de_lignes.py` |
+| 35 | **Le déléguant : blr écrase x30** (aarch64) : le retour du propriétaire sautait en boucle | CH-09 D58 (TXT-01) : le ret relisait le x30 écrasé par le blr | `stp x30, x8, [sp, #-16]!` autour du blr — l'AAPCS64 vit du REGISTRE x30, pas de la pile call/ret (le cousin du piège 13) |
+| 36 | **Le count hérité du harnais** : emu_start(count=400) tuait l'émulation aux entrées longues | CH-09 D58 (le banc txt) : x0 gardait le pointeur d'entrée | emu_start SANS count ; tout paramètre de harnais hérité d'un banc d'antan SE RELIT (§ 6) |
 
-Le contrôle exécutable : `kit-developpement-triade-v1.4.2/scripts/pieges_convention.py`
+Le contrôle exécutable : `kit-developpement-triade-v1.4.3/scripts/pieges_convention.py`
 (balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs — et depuis v1.4.1 les motifs
 des pièges 7, 9 et 19 : le `mov rXX, [reg]` sur champ déclaré u32, l'octet partiel
 après un movzx vivant, le chargement 32 bits dans une boucle de comparaison ; le 6 et
 les pièges de contexte restent des règles de rédaction — l'outillage ne peut pas
 deviner ce qu'est « la borne »).
 La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1 et ses
-addendums (§ 6, § 7, § 8) — la source unique des vingt-et-un pièges.
+addendums (§ 6-§ 15) — la source unique des trente-six pièges.
 
 Deux contrôles de plus au kit v1.4.2 (D303 — les deux restes du retour d'expérience,
-P12 et P13) :
+P12 et P13), le tout porté et étendu à la v1.4.3 (D305) :
 
 - **`constantes_source.py` (P12, le piège 11 outillé)** : la relecture des
   constantes contre leur source unique s'automatise — chaque littéral cité au
@@ -422,11 +471,21 @@ P12 et P13) :
   littéral NON TRACÉ est un candidat de recopie de tête, nommé pour la revue —
   le linter nomme, la revue trie.
 - **`pieges_aarch64.py` (P13, le versant arm64 prouvé)** : la table des pièges
-  aarch64 (née au projet-fils — `voixlocale-mc/docs/PIEGES-aarch64.md`, P1-P11)
+  aarch64 (née au projet-fils — `voixlocale-mc/docs/PIEGES-aarch64.md`, P1-P13)
   se réécrit SUR PREUVES au kit : chaque règle vit son épreuve au standard du
   round-trip (immédiats imm12/movz-movk, composée ×N vérifiée À L'EXÉCUTION,
   argument AAPCS, x18 réservé, SP aligné 16…) — toute session qui traduit un
-  bloc entre ISA relit la table AVANT d'écrire et passe le prouveur après.
+  bloc entre ISA relit la table AVANT d'écrire et passe le prouveur après. La
+  v1.4.3 y ajoute **P13 LE DÉLÉGUANT (le piège 35)** : le `blr` nu est SIGNALÉ
+  (x30 non sauvegardé dans sa fenêtre), la cure `stp x30, x8, [sp, #-16]!`
+  round-tripe, et l'EXÉCUTION prouve la destruction (le sentinelle ne survit
+  pas au blr) — 39/39 épreuves.
+- **`fins_de_lignes.py` (P19, le versant outillé du piège 34)** : tout fichier
+  MACHINE-EXÉCUTÉ (.bat, .cmd) porte son CRLF intégral (le goto/:fin et les
+  blocs parenthésés peuvent boguer au vieux cmd.exe — vécu deux fois au kit W7,
+  et une troisième fois DANS le kit même : LANCEUR-WINDOWS.bat vivait en fins
+  LF, détecté et recousu à la v1.4.3) ; les fins MIXTES sont une odeur nommée
+  partout ; `--corriger` recoud, `--self-test` 6/6.
 
 ### 7.7 Le patron de l'interface externe — quand le cœur appelle du code C/C++ (D301)
 
@@ -463,8 +522,20 @@ apprises de la voix neuronale sherpa-onnx posée sur le cœur VoixLocale-MC (L7,
    enregistrait l'appel sans juger le chemin nu de NtCreateFile, le vrai noyau répond
    STATUS_OBJECT_PATH_SYNTAX_BAD (RC 66 au .bat) ; l'écart de classe se NOMME à la
    livraison, la sémantique vit au terrain du maître.
+5. **LE BASSIN ET LE BILAN — LA CONSERVATION DU FLUX SE PROUVE (P18, D305, le
+   retour du « son haché »)** : quand l'hôte consomme un flux par petites tranches
+   (la carte son prend 8 blocs, le cœur rend par SEGMENTS ENTIERS), le refusé ne
+   meurt JAMAIS : il vit au BASSIN (un FIFO borné), la frontière s'y refille au fil
+   des places libérées, le drainage ne rend fini que bassin VIDE — et LA FERMETURE
+   ÉCRIT LE BILAN : reçues = versées + au bassin + par-dessus bord. L'invariant de
+   conservation au journal est la preuve au poste du maître (vécu : « tout ok pour
+   la synthèse vocale » — 284 406 reçues = 284 406 versées, 0 au bassin, 0
+   par-dessus bord). Et le signe de la faute vit aux chiffres : trois lectures du
+   MÊME texte déterministe versèrent trois comptes différents (l'écart : 8 192
+   octets = UN BLOC) — quand un flux déterministe rend des comptes variables, LA
+   VARIANCE EST LA FAUTE.
 
-Quatre règles de banc complètent le patron : (a) le **moteur stochastique ne se
+Cinq règles de banc complètent le patron : (a) le **moteur stochastique ne se
 compare pas octet pour octet** — un réseau neuronal rend deux rendus légèrement
 différents (la note se porte au LU du kit, les bancs d'antan éprouvent la démo
 déterministe, une variable d'environnement coupe la voix pour l'objet d'antan) ;
@@ -475,9 +546,44 @@ de l'archive** — un exécutable livré par zip perd son bit d'exécution à l'
 (l'archive le porte, l'extracteur ne restitue pas les permissions Unix ; et un fichier
 sans AUCUN bit x refuse même root) : le LU de tout kit qui livre un exécutable porte la
 ligne `chmod +x <exe>` — JAMAIS sudo (le REX du kit TEST-1CLIC-APPLI à la clôture
-CH-07 : le « Permission denied (os error 13) » même sous sudo, guéri par chmod). La
+CH-07 : le « Permission denied (os error 13) » même sous sudo, guéri par chmod) ;
+(e) **LA DÉPENDANCE SE SCELLE PAR VERSION** (D305, le retour de sherpa-onnx) : une
+bibliothèque choisie (1.13.8, la dernière 1.x — la 2.0.4 imprimait « deprecated and
+ignored » et rendait NULL sans refuser) se SCELLE au dossier par un fichier-sceau
+portant le numéro : les pièces périmées vivent sous les MÊMES NOMS, l'absence ne
+prouve rien ; et l'ABI de l'intermédiaire se mesure À SA VERSION, champ par champ —
+L'EXÉCUTION DU BINAIRE OFFICIEL au banc renverse le préjugé en une ligne (il parla
+au bac, la faute vivait au couteau). La
 référence complète : `voixlocale-mc/kit/adaptateur-voix.c` (l'adaptateur, 16 784 o, cinq
 exports) et `voixlocale-mc/outils/test_voix_neuronale.py` (le banc, 19 épreuves).
+
+### 7.8 La livraison au terrain — le kit au poste du maître (D305)
+
+La campagne W7 vécut quatorze versions du kit au double-clic d'un non-développeur :
+chaque verdict (RC 66 · 0xC0000005 · -1 · 0x1d · le silence · le son haché) fut une
+autopsie — le terrain devint le rail le plus fin de la campagne. Quatre règles :
+
+1. **LA VÉRITÉ AU PREMIER REGARD** : la pièce livrée porte SA VERSION À L'ÉCRAN (le
+   titre de fenêtre versionné — l'écart « l'exe au poste était la v10 » se voit sans
+   journal), le bandeau nomme LE DOSSIER de l'exe, et l'erreur d'API INVENTORIE LES
+   PIÈCES (« couteau-sherpa.dll VIT, sherpa-onnx-c-api.dll MANQUE »). Quand le
+   journal du poste revient, LA FORENSIQUE PAR MATRICE tranche (les signatures
+   exclusives à chaque version : la version qui vécut se LIT, jamais ne se devine).
+2. **LA LIVRAISON AU PREMIER SCELLÉ** (le piège 33, vécu deux fois) : le poste de
+   travail peut mourir entre deux messages — tout artefact signé (kit, preuve,
+   journal) vit AU COFFRE dès son premier scellé, jamais « à la fin de séance » ;
+   et la reprise d'un travail perdu se prouve BYTE-IDENTIQUE (recompile, recoupe)
+   à la pièce livrée.
+3. **LES PARAMÈTRES SE LISENT À LA PIÈCE** : le débit d'ouverture de la carte vit
+   au .onnx.json du modèle (16 000 — jamais les 22 050 du stub) ; le message
+   d'erreur cite les clés du FICHIER VIVANT (relues au geste, jamais héritées du
+   code d'antan) ; et tout paramètre que l'utilisateur touche se RELIT à CHAQUE
+   geste qui le consomme (les curseurs câblés d'antan vivaient à 1.0).
+4. **LE FICHIER MACHINE-EXÉCUTÉ EXIGE SES FINS DE LIGNE** (le piège 34) : la .bat
+   perdit son CRLF deux fois (l'écriture Python) — le goto/:fin et les blocs
+   parenthésés peuvent boguer au vieux cmd.exe : CRLF aux fichiers machine, LF aux
+   textes humains, et l'outil qui réécrit PRÉSERVE les fins de ligne — le contrôle
+   `fins_de_lignes.py` du kit (v1.4.3) veille.
 
 ## 8. Priorités et arbitrages
 
@@ -538,7 +644,11 @@ Le projet vit dans un dépôt git (source de vérité), sauvegardé sur Google D
 sur GitHub privé. Exigences qui te sont propres :
 
 - **Après chaque modification** : `bash scripts/sync_backup.sh "description courte"` —
-  commit, synchro Drive (fichiers + bundle d'historique), push GitHub. C'est la règle D13.
+  commit, synchro Drive (fichiers + bundle d'historique), push GitHub. C'est la règle D13,
+  durcie par D305 : **la livraison au premier scellé** — le poste peut mourir entre deux
+  messages (le piège 33, vécu deux fois) ; tout artefact signé (kit, preuve, journal) vit
+  AU COFFRE dès son premier scellé, jamais « à la fin de séance », et la reprise se
+  prouve byte-identique à la pièce livrée.
 - Le dossier `.gdrive/` contient les jetons : tu ne le lis pas, ne le commites pas, ne le
   synchronises pas, ne l'affiches jamais.
 - Le hook `post-commit` déclenche une synchro Drive à chaque commit ; s'il est absent,
