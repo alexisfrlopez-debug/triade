@@ -300,5 +300,7 @@ coffre (PRENEUR-DE-CH-07) — l'incident et sa cure consignés.
   prochaine extension du kit — la règle de rédaction vit déjà au piège 11 de la table.
 - P13 (le scanner imm12 + la composée ×N au linter) vit au prouveur du projet-fils
   (eprouve_pieges_aarch64.py 35/35) ; son entrée au kit mère attend la consolidation.
-- Le PDF formel du manuel (Protocole_TRIADE_agent) se régénère à la prochaine édition
-  — la présente passe le markdown, l'empreinte consignée suivra.
+- Le PDF formel de la spécification fut régénéré au geste même (RECTIFICATIF du
+  présent cahier : build_pdf.sh servi — D302 compte aux sources du build, l'empreinte
+  consignée n°67, sha256 69f537ad…, 56 pages) ; l'édition LaTeX propre du manuel agent
+  (la table § 7.6 et le § 7.7 au corpus spec) attend sa vague.
