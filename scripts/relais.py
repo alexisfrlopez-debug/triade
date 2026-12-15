@@ -113,6 +113,22 @@ def creer(chemin, dossier_id, nom=None):
     return rep["id"]
 
 
+def maj(file_id, chemin):
+    """Met à jour EN PLACE le contenu d'une pièce (PATCH média, < 5 Mio).
+
+    La voie des registres du coffre (tableau, worklog, REPRISE_PROJET…) :
+    la pièce garde son id, son historique Drive vit. Relecture À NEUF avant
+    le geste (protocole § 4 — jamais la copie d'antan).
+    """
+    req = urllib.request.Request(
+        f"{UPLOAD}/files/{file_id}?uploadType=media", method="PATCH",
+        data=pathlib.Path(chemin).read_bytes(),
+        headers={**_auth(), "Content-Type": "text/plain; charset=UTF-8"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        rep = json.loads(r.read())
+    return rep.get("id", file_id)
+
+
 def corbeille(file_id):
     """Met une pièce à la corbeille (le déplacement consigne -> TRAITEES)."""
     req = urllib.request.Request(
@@ -168,6 +184,9 @@ def main():
         fid = creer(sys.argv[2], sys.argv[3],
                     sys.argv[4] if len(sys.argv) > 4 else None)
         print(f"OK créé : {fid}")
+    elif cmd == "maj":
+        maj(sys.argv[2], sys.argv[3])
+        print(f"OK mise à jour : {sys.argv[3]} -> {sys.argv[2]}")
     elif cmd == "corbeille":
         corbeille(sys.argv[2])
         print(f"OK corbeille : {sys.argv[2]}")
