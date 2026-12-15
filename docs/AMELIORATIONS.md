@@ -226,3 +226,79 @@ sous le seuil).
   256 manquements nommés, à solder à la révision de contrat 0.2.0).
 - Le linter P1 est à motifs : la vraie analyse de vivacité de registres
   reste à écrire si le besoin se mesure.
+
+---
+
+# LES AMÉLIORATIONS DU RESTE DE LA CAMPAGNE v0.2.0 — P14, P15, P16 + LE REX DU KIT (D302)
+
+> Décidées le 15/12/2026 sur la commande du maître réitérée (« n'oublie pas de te
+> servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
+> Triade »). Le manuel passe v0.4.9. Comme les vagues précédentes : chaque amélioration
+> nommée avec sa référence vécue et son contrôle — les trois contrôles vivent déjà au
+> projet-fils.
+
+## P14 — La conformité de profil à deux lecteurs
+
+**Le constat mesuré.** W4 vécut la conformité du build PE à QUATRE niveaux — la
+structure relue À LA MAIN (le parseur de l'audit ne réutilisait PAS le constructeur),
+corroborée par un SECOND lecteur (pefile), la disposition contractuelle (la table R10
+comme carte de traçabilité), la géométrie partagée aux zones de divergence nommées
+(115 728 o byte-identiques ELF↔PE). La leçon : la conformité s'inspecte, elle ne se
+déclare pas — le vérificateur qui lit l'artefact avec les yeux du constructeur n'est pas
+un vérificateur.
+
+**Le geste.** La norme entre au manuel agent v0.4.9 (§ 6, gouvernance) : deux lecteurs
+indépendants doivent dire la même chose, la table R10 sert de carte de traçabilité.
+
+**Le contrôle.** `voixlocale-mc/outils/conformite_profil.py --profil pe64` — la
+référence vécue, rejouable par profil.
+
+## P15 — Le port par traduction importe l'oracle
+
+**Le constat mesuré.** Le port his-01-a64 ne gagna AUCUN oracle neuf : test_his01_a64.py
+IMPORTE celui du harnais x86-64 — et les quatre fautes du port (composée ×10 fausse,
+argument x0 non posé, valeur de curseur déréférencée, immédiats hors imm12) furent toutes
+attrapées par le rail, la moitié par la différentielle seule, INVISIBLES au round-trip.
+
+**Le geste.** La règle entre au manuel v0.4.9 (§ 6) : la différentielle du port vit au
+MÊME oracle que l'original ; réécrire l'oracle pour l'occasion est le moyen d'écrire le
+défaut du port DANS l'oracle.
+
+**Le contrôle.** L'import lui-même : `from test_his01 import Ref, …` — la source unique
+se recoupe au premier run du port.
+
+## P16 — Le harnais à terrain factice, patron nommé — et sa limite de classe
+
+**Le constat mesuré.** Le patron v104 (la sonde d'entrée) fit vivre les chantiers à
+frontière OS différée au bac ; W7-v2 vécut sa LIMITE : le terrain factice enregistrait
+l'appel de NtCreateFile sans juger son chemin nu — le vrai noyau répond
+STATUS_OBJECT_PATH_SYNTAX_BAD (RC 66) : le mécanisme vécut au bac, la sémantique jamais.
+
+**Le geste.** Le patron entre au manuel v0.4.9 (§ 7.7, règle 4) — AVEC sa limite de
+classe nommée : l'écart de classe se nomme à la livraison, la sémantique vit au terrain
+du maître.
+
+**Le contrôle.** Le .bat de diagnostic du kit W7-v2 (le décodage RC en toutes lettres,
+le verdict.txt assuré même si l'exe meurt avant) — le diagnosticien nommé.
+
+## Le REX du kit livré — le bit x de l'archive
+
+**Le constat mesuré.** La clôture CH-07 : le premier essai du maître mourut au
+« Permission denied (os error 13) » MÊME SOUS SUDO — le bit d'exécution perdu à
+l'extraction du zip (le zip le porte : zipinfo rwxrwxr-x ; l'extracteur ne restitue pas
+les permissions Unix ; un fichier sans AUCUN bit x refuse même root).
+
+**Le geste.** La règle entre au manuel v0.4.9 (§ 7.7, règle de banc d) : le LU de tout
+kit livrant un exécutable porte « chmod +x <exe> », JAMAIS sudo.
+
+**Le contrôle.** Le kit lui-même : la consigne de clôture C-20261215-cloture-ch07 au
+coffre (PRENEUR-DE-CH-07) — l'incident et sa cure consignés.
+
+## Ce que cette vague ne règle pas — nommé
+
+- P12 (la relecture des constantes contre leur source, au constructeur) demeure la
+  prochaine extension du kit — la règle de rédaction vit déjà au piège 11 de la table.
+- P13 (le scanner imm12 + la composée ×N au linter) vit au prouveur du projet-fils
+  (eprouve_pieges_aarch64.py 35/35) ; son entrée au kit mère attend la consolidation.
+- Le PDF formel du manuel (Protocole_TRIADE_agent) se régénère à la prochaine édition
+  — la présente passe le markdown, l'empreinte consignée suivra.

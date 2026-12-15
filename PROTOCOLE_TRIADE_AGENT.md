@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.1 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.9 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -26,6 +26,19 @@
 > au GPF movaps de sherpa-onnx ; la cure vit à la frontière (le trampoline `and $-16`
 > dans l'appelé), le retour du PAIR (rax, rdx) par les globales, la structure ABI
 > mesurée offsetof par offsetof, jamais devinée.
+
+> v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
+> servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
+> Triade »), le RESTE du retour d'expérience de la campagne est rendu au manuel —
+> P15 : le port par traduction IMPORTE l'oracle de l'original, jamais réécrit (§ 6) ;
+> P14 : la conformité de profil à DEUX lecteurs — l'audit relit l'artefact À LA MAIN,
+> un second lecteur d'outil corrobore (§ 6) ; P16 : le harnais à terrain factice,
+> patron NOMMÉ des frontières OS différées, ET SA LIMITE DE CLASSE — le terrain
+> factice éprouve le mécanisme, jamais la sémantique du noyau (§ 7.7, le 66 vécu au
+> chemin nu de NtCreateFile) ; le REX du kit livré : l'exécutable d'une archive perd
+> son bit x à l'extraction — chmod +x, jamais sudo (§ 7.7, règle de banc d) ; ET LA
+> CORRECTION du titre : le manuel portait « v0.4.1 » en tête depuis v0.4.2 — le
+> numéro rattrape la vérité.
 
 Références complètes : `docs/PROTOCOLE_TRIADE.md` (spécification), `docs/FORMAT_CARTE.md`
 (format de la Carte), `docs/PLAN_MILESTONES.md` (feuille de route).
@@ -232,6 +245,14 @@ données silencieuse, branche morte, dépendance Unicode non contractualisée). 
 ces trouvailles au journal des décisions du projet-fils : elles sont la preuve que le
 protocole est un auditeur d'applications autant qu'un mode de développement.
 
+**Le port par traduction importe l'oracle** (D302, P15 du retour d'expérience) : quand un
+bloc passe à un second profil (his-01 traduit de x86-64 en arm64), l'épreuve du port
+attrape l'original par la main — son harnais IMPORTE l'oracle du harnais d'origine, la
+source unique. Réécrire un oracle pour l'occasion est le moyen d'écrire le défaut du port
+DANS l'oracle ; la différentielle du port vit au MÊME oracle que l'original — jamais un
+neuf (référence vécue : `voixlocale-mc/outils/test_his01_a64.py`, important
+`test_his01`).
+
 **Verrou croisé avant chaque édition** : vérifier la signature (algorithme de l'en-tête)
 sur les quatre fragments, recalculer les empreintes des blocs visés et de leurs dépendances
 directes, comparer à frag-bld ; tout écart = blocage de session, journal d'incident,
@@ -284,6 +305,12 @@ chiffrées ; escrow deux-sur-trois possible).
   rejetées, développement ; append-only, pas de rétrodatage.
 - **Tableau de bord de conformité** : généré par l'audit à chaque commit et cristallisation,
   archivé avec la carte — la conformité s'inspecte, elle ne se déclare pas.
+- **La conformité de profil à deux lecteurs** (D302, P14) : la suite de conformité relit
+  l'artefact À LA MAIN (le parseur de l'audit ne réutilise PAS le constructeur) et un
+  SECOND lecteur indépendant (outil éprouvé) doit dire la même chose — le vérificateur
+  qui lit l'artefact avec les yeux du constructeur n'est pas un vérificateur ; la table
+  R10 sert de carte de traçabilité (slot, taille, empreinte recoupés au manifeste).
+  Patron vécu : `voixlocale-mc/outils/conformite_profil.py --profil <p>`.
 
 ## 7. Le profil primaire — x86-64 / Windows 11
 
@@ -390,8 +417,9 @@ addendums (§ 6, § 7, § 8) — la source unique des vingt-et-un pièges.
 Le cœur recode la logique déterministe ; les moteurs lourds (synthèse neuronale,
 compression, chiffrement de bibliothèque) demeurent des **interfaces externes** —
 jamais recodées, jamais modifiées. Quand le cœur les appelle (un pointeur posé à son
-contexte d'orchestration, `call [ctx+slot]`), trois règles — toutes apprises de la voix
-neuronale sherpa-onnx posée sur le cœur VoixLocale-MC (L7, le 14/12/2026) :
+contexte d'orchestration, `call [ctx+slot]`), quatre règles — les trois premières
+apprises de la voix neuronale sherpa-onnx posée sur le cœur VoixLocale-MC (L7, le
+14/12/2026), la quatrième du terrain factice W7 :
 
 1. **L'OMBRE DE 8, L'AUTRE BORD (le piège 21)** : § 7.5 nomme l'ombre côté bloc
    (l'entrant du cœur) ; le CÔTÉ INVERSE existe — le cœur rend ses externes à
@@ -409,15 +437,30 @@ neuronale sherpa-onnx posée sur le cœur VoixLocale-MC (L7, le 14/12/2026) :
    `offsetof` champ par champ contre le VRAI header avant le premier appel — le banc
    éprouve les tailles AVANT le premier call ; un écart d'ABI est un arrêt nommé,
    jamais un segfault muet.
+4. **LE HARNAIS À TERRAIN FACTICE — patron nommé des frontières différées, et sa limite
+   de classe** (P16, D302) : tout chantier qui dépend d'une frontière OS inaccessible
+   gagne AUJOURD'HUI son harnais factice (chargeur remappé + structures factices +
+   codes d'exit portés) — la sonde d'entrée d'abord, les falsifications ensuite ;
+   seule la frontière attend le terrain du maître. MAIS le terrain factice éprouve le
+   MÉCANISME (conventions d'appel, ordre des arguments, flux), JAMAIS la sémantique
+   du noyau (statuts réels, chemins préfixés) : W7 vécut l'écart — le stub
+   enregistrait l'appel sans juger le chemin nu de NtCreateFile, le vrai noyau répond
+   STATUS_OBJECT_PATH_SYNTAX_BAD (RC 66 au .bat) ; l'écart de classe se NOMME à la
+   livraison, la sémantique vit au terrain du maître.
 
-Trois règles de banc complètent le patron : (a) le **moteur stochastique ne se
+Quatre règles de banc complètent le patron : (a) le **moteur stochastique ne se
 compare pas octet pour octet** — un réseau neuronal rend deux rendus légèrement
 différents (la note se porte au LU du kit, les bancs d'antan éprouvent la démo
 déterministe, une variable d'environnement coupe la voix pour l'objet d'antan) ;
 (b) **le modèle ne se commet pas** (170 Mo vivent au bac, hors de l'arbre — la garde
 de secrets veille) ; (c) **le recours du banc se NOMME au stderr et se COUPE par
-l'environnement** — une voie de secours muette est un piège de banc. La référence
-complète : `voixlocale-mc/kit/adaptateur-voix.c` (l'adaptateur, 16 784 o, cinq
+l'environnement** — une voie de secours muette est un piège de banc ; (d) **le bit x
+de l'archive** — un exécutable livré par zip perd son bit d'exécution à l'extraction
+(l'archive le porte, l'extracteur ne restitue pas les permissions Unix ; et un fichier
+sans AUCUN bit x refuse même root) : le LU de tout kit qui livre un exécutable porte la
+ligne `chmod +x <exe>` — JAMAIS sudo (le REX du kit TEST-1CLIC-APPLI à la clôture
+CH-07 : le « Permission denied (os error 13) » même sous sudo, guéri par chmod). La
+référence complète : `voixlocale-mc/kit/adaptateur-voix.c` (l'adaptateur, 16 784 o, cinq
 exports) et `voixlocale-mc/outils/test_voix_neuronale.py` (le banc, 19 épreuves).
 
 ## 8. Priorités et arbitrages
