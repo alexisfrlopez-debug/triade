@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.9 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.10 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -10,7 +10,7 @@
 > (22 blocs x86-64, 13 défauts attrapés) — le tableau des pièges de convention
 > x86-64 (§ 7.6), le recodage comme audit (§ 6), la complétude du round-trip de
 > notation et l'exigence de déterminisme de l'outillage (§ 6), le traceur du kit
-> de terrain (§ 7.6, `kit-developpement-triade-v1.4.1/scripts/`).
+> de terrain (§ 7.6, `kit-developpement-triade-v1.4.2/scripts/`).
 
 > v0.4.8 (14 déc. 2026, D298/D301) : la table § 7.6 rejoint LA VÉRITÉ VÉCUE du
 > projet-fils — les pièges **7-21**, quinze nés de la vague v0.2.0 et de la campagne
@@ -232,7 +232,7 @@ couverture intégrale de la longueur fait foi. Le **déterminisme de l'outillage
 exigé au même titre : un moteur de notation qui fuit de l'état entre assemblages ou
 tolère par intermittence des opérandes invalides est écarté — assemble deux fois avec des moteurs
 neufs et compare : la stabilité s'exige, jamais la chance. Le contrôle livré :
-`kit-developpement-triade-v1.4.1/scripts/roundtrip_notation.py` (complétude +
+`kit-developpement-triade-v1.4.2/scripts/roundtrip_notation.py` (complétude +
 double-assemblage ; référence vécue : `voixlocale-mc/outils/moteur_notation.py`).
 
 **Le recodage comme audit** (D293) : un recodage TRIADE d'une application existante est
@@ -403,7 +403,7 @@ avant d'écrire un bloc, et passe le linter `pieges_convention.py` après.
 | 20 | **Le global à double vie** (état d'entrée d'interface ET état de sortie) : le second appel lisait un conteneur « rétréci » | FIL-05 : 75, l'EOCD hors d'un conteneur fantôme de 129 octets | tout global d'interface se RESTAURE avant CHAQUE appel — l'invariant pré-appel est un devoir du CALLER |
 | 21 | **L'OMBRE DE 8, L'AUTRE BORD — le cœur rend ses externes à rsp%16==0, l'ABI C exige 8** : le bloc entre à 8 (l'ombre du pont), ses pushes le laissent à 8, son call indirect rend la cible à 0 | la voix neuronale : le movaps de sherpa-onnx GPF à ip ld.so+0x72ce — la démo d'antan ne devait la vie qu'à son `sub $8` posé à la main | tout APPELÉ DU CŒUR en C/C++ passe par le trampoline d'entrée `and $-16` (§ 7.7) — la cible entre TOUJOURS à 8, quelle que soit l'entrée |
 
-Le contrôle exécutable : `kit-developpement-triade-v1.4.1/scripts/pieges_convention.py`
+Le contrôle exécutable : `kit-developpement-triade-v1.4.2/scripts/pieges_convention.py`
 (balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs — et depuis v1.4.1 les motifs
 des pièges 7, 9 et 19 : le `mov rXX, [reg]` sur champ déclaré u32, l'octet partiel
 après un movzx vivant, le chargement 32 bits dans une boucle de comparaison ; le 6 et
@@ -411,6 +411,22 @@ les pièges de contexte restent des règles de rédaction — l'outillage ne peu
 deviner ce qu'est « la borne »).
 La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1 et ses
 addendums (§ 6, § 7, § 8) — la source unique des vingt-et-un pièges.
+
+Deux contrôles de plus au kit v1.4.2 (D303 — les deux restes du retour d'expérience,
+P12 et P13) :
+
+- **`constantes_source.py` (P12, le piège 11 outillé)** : la relecture des
+  constantes contre leur source unique s'automatise — chaque littéral cité au
+  COMMENTAIRE d'une notation se recoupe à la table qui le porte (le manifeste :
+  `NOM = valeur`, expressions, listes, compositions base + offset nommé) ; un
+  littéral NON TRACÉ est un candidat de recopie de tête, nommé pour la revue —
+  le linter nomme, la revue trie.
+- **`pieges_aarch64.py` (P13, le versant arm64 prouvé)** : la table des pièges
+  aarch64 (née au projet-fils — `voixlocale-mc/docs/PIEGES-aarch64.md`, P1-P11)
+  se réécrit SUR PREUVES au kit : chaque règle vit son épreuve au standard du
+  round-trip (immédiats imm12/movz-movk, composée ×N vérifiée À L'EXÉCUTION,
+  argument AAPCS, x18 réservé, SP aligné 16…) — toute session qui traduit un
+  bloc entre ISA relit la table AVANT d'écrire et passe le prouveur après.
 
 ### 7.7 Le patron de l'interface externe — quand le cœur appelle du code C/C++ (D301)
 
