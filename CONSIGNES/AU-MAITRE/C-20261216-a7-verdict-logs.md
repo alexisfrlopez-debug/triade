@@ -39,4 +39,4 @@ puis tu rejoues l'épreuvette du LISEZMOI aux deux drapeaux (~10 min).
 La pièce maîtresse — l'analyse complète aux preuves, ids et sources —
 vit au dossier **VoixLocale/Logs-A7** : `ANALYSE-LOGS-A7-1-20261216.md`.
 
-*Traité le : (à remplir par le maître après sa commande)*
+*Traité le : 16/12/2026 au soir — la commande « corrige » reçue, v1.3.3 servie en une passe (S04-Gamma)*

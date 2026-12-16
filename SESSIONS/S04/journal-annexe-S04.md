@@ -1001,3 +1001,94 @@
 - **LA SUITE** : à sa commande « corrige » → v1.3.3 en une passe aux
   deux cures, puis A7 REJOUÉ (l'épreuvette du LISEZMOI, ~10 min au
   téléphone, le bouton y vit déjà) — puis la clôture du chantier.
+
+
+## LA COMMANDE « CORRIGE » SERVIE — v1.3.3 AUX DEUX CURES, TOUTES LES ÉPREUVES REJOUÉES, LES PIÈCES AU COFFRE (16/12, ~15:00-15:30 l'horloge du bac)
+
+- **LA REPRISE DU BAC** (~14:15-14:35) : les dépôts CLONÉS au jeton git
+  (jamais affiché — `travail/voixlocale-mc` 77 Mo, `travail/voixlocale`
+  570 Mo : la base v1.3.1 canonique AVEC les dépendances commitées —
+  les ~340 Mo de prepare-deps déjà au dépôt, AUCUN téléchargement de
+  maquettes nécessaire) ; la phrase maîtresse RAPPORTÉE du coffre
+  (Reprise/Tokens/, 68 o, id 11mehM5…) à `.keys/` du mc (chmod 600,
+  JAMAIS affichée — la voie du jeton relais) ; le kit A6 téléchargé
+  (md5 38c38c98… recoupé à la fiche) ; les deps python du banc
+  réinstallées (keystone, argon2, pycryptodome, capstone, unicorn,
+  pefile) ;
+- **LA CURE N°1 VÉCUE (le dépôt mc)** : `constructeur_aarch64.py` l.423
+  — `phnum, 0x40, 0, 0` (e_shentsize à la taille canonique ; e_shoff/
+  e_shnum/e_shstrndx demeurent 0) ; la .so RECONSTRUITE : **md5
+  `e28d341360572f35dbf4f945344e2fff`** (159 744 o), readelf « Size of
+  section headers: 64 (bytes) », « Number of section headers: 0 » ;
+  **LA PREUVE BYTE-BYTE : UN SEUL OCTET divergent (0x3A : 00 → 40),
+  tout hors header byte-identique, fnv_table 490f77d32109f493
+  inchangé** — LES 30 BLOCS SCELLÉS INTACTS, R10 hors de cause ;
+- **LE HARNAIS 4b RATTRAPÉ (l'écart nommé au chemin)** : l'épreuve de
+  la page JNI au constructeur était DEMEURÉE À LA REV 1 (page lue sur
+  0x1000, quatorze stubs/entrées) alors que D68 porta la page aux DEUX
+  FEUILLES (0x2000) et la table aux QUINZE méthodes — l'épreuve
+  crashait (unpack au-delà de 4096) : LA FAUTE ÉTAIT AU HARNAIS,
+  jamais à la .so (byte-identique à la scellée v1.3.2 hormis l'octet
+  de cure) ; rattrapée : page sur JNI_PAGE_TAILLE, boucles à
+  len(JNI_METHODES) ;
+- **LES ÉPREUVES REJOUÉES AU BAC** : LE CONSTRUCTEUR **8/8** ; L'ORCHESTRATEUR
+  (differentielle_croisee.py) **62/62** — 29 blocs portés à l'oracle
+  commun, LA COUCHE JNI au flux entier, la géométrie recoupée, la
+  liste des blocs qui demeurent VIDE ; LE PRUVEUR kit v1.4.3
+  (TRIADE_kit_developpement_v1.4.3.zip au miroir) **39/39** ; LA CARTE
+  re-scellée : construire → verrou 30/30 · 31/31 · **30/30** →
+  cristallisation 10/10 — **LA COLLISION NOMMÉE** : le premier scellé
+  portait au ciphertext de frag-bld un run « 1//… » de 79 caractères —
+  collision fortuite avec le motif « refresh token google » de la
+  garde (l'ancienne carte ne le portait pas) ; la voie : UNE seconde
+  cristallisation (10 tours verts de plus — les états de compteurs
+  changent, le ciphertext avec) → GARDE VERT à l'arbre entier, AUCUN
+  secret ajouté (ciphertext AEAD aléatoire — la preuve : le run vit
+  au champ chiffré, aucun jeton réel n'y vit) ;
+- **LE COMMIT D69 au dépôt mc** : la .so + le constructeur + la CARTE +
+  le DECISIONS D69 (l'entrée complète : la règle bionic, la preuve
+  byte-byte, le harnais rattrapé) ; scan_secrets VERT ; **POUSSÉ**
+  (0ca63d4) ;
+- **LA CURE N°2 VÉCUE (le dépôt voixlocale)** : la base v1.3.2 du zip
+  source appliquée au dépôt (les cinq pièces A6 + PousseLogs.kt + la
+  carte Diagnostic — la base v1.3.2 n'avait JAMAIS été commitée),
+  puis **StyledText.parse : `if (BuildConfig.COEUR_MACHINE &&
+  VoixLocaleCore.actif)`** (le drapeau LU AVANT l'objet — le repli
+  n'initialise JAMAIS VoixLocaleCore, la .so jamais réclamée) ;
+  `rg` recoupé : StyledText demeure le SEUL toucher de l'objet ;
+  versionCode **7** / versionName **1.3.3** ; le drapeau canonique
+  `true` au dépôt ;
+- **L'ASSEMBLAGE AUX DEUX DRAPEAUX** : le JDK 21 extrait, l'Android SDK
+  reconstruit au bac (commandline-tools + platform-34 + build-tools
+  34.0.0 — **le disque nommé** : 99 % plein à la première pose, /tmp
+  purge (le vieux clone miroir 2,8 Go), la .temp sdk rejetée puis
+  reprise) ; jeton_logs.json RE-GÉNÉRÉ du relais + le dossier Logs-A7
+  (chemins masqués, JAMAIS commité — .gitignore étendu à LUI ET à la
+  .so scellée) ; **BUILD cœur-machine : BUILD SUCCESSFUL 4m11s** —
+  la .so e28d3413… EMBARQUÉE (md5 recoupé DANS l'APK, l'octet 0x3A =
+  0x40 au vérifié) ; **BUILD repli-kotlin : BUILD SUCCESSFUL 1m18s —
+  LA .SO RETIRÉE du jniLibs : l'APK repli NE LA PORTE PAS** (c'est son
+  épreuve : la lecture doit vivre du Kotlin seul) ; apksigner VERT
+  ×2, badging 7/1.3.3/minSdk 29/target 34, classes.dex DISTINCTS
+  (a1b8c19c… cœur / 2532eceedd… repli) ; LA CLEF D'ORIGINE
+  (voixlocale.keystore du dépôt, CN=VoixLocale — l'install par-dessus
+  vivra) ;
+- **LES PIÈCES POUSSÉES AU COFFRE (dossier VoixLocale)** : LES DEUX
+  APK v1.3.3 (316 212 406 o cœur md5 9523ff21… / 316 046 790 o repli
+  md5 b0377ba9… — 165 616 o d'écart = la .so absente du repli) au
+  md5 byte-byte ; LISEZMOI-A7-TEST.md PATCHÉ à la version v1.3.3 (A7
+  REJOUÉ) ; NOTES-v1.3.3.md créé ; VoixLocale-source-v1.3.3-code.zip
+  créé (129 484 o — la liste de fichiers recoupée au zip v1.3.2 :
+  AUCUN absent, AUCUN credential, AUCUNE .so) ; **LE KIT A6 RÉÉDITÉ**
+  (VoixLocale-A6-kit-integration.zip PATCHÉ in-place : la .so guérie
+  + le StyledText curé + le modèle v1.3.3 + le LISEZMOI-A6 à jour —
+  38 506 o) ;
+- **LE COMMIT v1.3.3 au dépôt voixlocale** (la base v1.3.2 ratée
+  POUSSÉE avec : PousseLogs + la carte Diagnostic + VoixLocaleCore.kt
+  + TtsEngine au style de session) ; scan_secrets VERT aux pièces
+  commitées (le jeton_logs.json et la .so GITIGNORÉS, jamais touchés
+  par git) ; **POUSSÉ** (50b2766) ;
+- **LA SUITE** : A7 REJOUÉ au téléphone du maître (l'épreuvette du
+  LISEZMOI aux deux drapeaux, ~10 min — le bouton y vit déjà) ; son
+  verdict (les logs au bouton si un écart se montre) → puis la
+  clôture du chantier CH-09 (fiche, tableau, worklog, OU-TROUVER).
