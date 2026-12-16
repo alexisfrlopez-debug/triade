@@ -1,0 +1,133 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.1 — LE MINTING DU RUN RL-v1 (TRIADE-TRAIN v1.2.0)
+====================================================================================
+Le 16/12/2026, à la commande du maître : « ok prépare un pousseur 1-clic pour le
+minting ». Le run RL-v1 est VÉCU AU BOUT (240/240 pas, la cible pré-enregistrée
+≥ 15/18 REMPLIE : AVANT 0/18, APRÈS 16/18 au plan gelé, le canari jamais touché).
+
+POURQUOI v1.2.1 (le 16/12 au soir — le bouton du v1.2.0 ne se laissait pas cliquer)
+--------------------------------------------------------------------------------
+Le rapport du maître : « le bouton "publier" n'est pas clicable ». LE DIAGNOSTIC
+du bac, deux causes vécues ouvrant sur la même apparence :
+  1. LA RAISON MOURAIT SOUS LE BORD DE LA FENÊTRE : la taille donnée à la fenêtre
+     était sa taille EXTÉRIEURE (745 px) — la zone utile n'en fait qu'environ 712 ;
+     la ligne d'état (y 722) VIVAIT SOUS LE BORD VISIBLE : la fenêtre coupait la
+     raison du blocage, tu voyais un bouton mort sans explication ;
+  2. LA CAUSE LA PLUS PROBABLE DU BLOCAGE LUI-MÊME : JETON ABSENT — la réédition
+     du pack disait « RE-POSE ton jeton token-zenodo.txt » ; le fichier absent,
+     vide, mal nommé (« token-zenodo.txt.txt » — Windows cache les extensions) ou
+     posé au mauvais dossier coupait le clic d'office.
+LE CORRECTIF v1.2.1 (la fenêtre seule change — le moteur et le lot demeurent) :
+  - LA RAISON EN GRAND : une zone colorée VIT AU-DESSUS DU BOUTON — VERT (prêt),
+    ORANGE (jeton manquant mais le clic demeure), ROUGE (écart au lot : les
+    pièces fautiveS NOMMÉES). Rien ne se passe plus sans que tu voies pourquoi ;
+  - LE JETON NE COUPE PLUS LE CLIC : s'il manque, LE GESTE DEMEURE À UN CLIC —
+    une boîte masquée s'ouvre au clic, tu COLLES ton jeton Zenodo, la fenêtre le
+    pose elle-même en token-zenodo.txt (UTF-8 sans BOM, à côté du moteur, jamais
+    affiché, jamais copié ailleurs — la doctrine demeure), et le geste part.
+    Fin du piège du nom de fichier ; si tu as déjà posé token-zenodo.txt, il est
+    pris tel quel ;
+  - UN BOUTON « RE-VÉRIFIER LE LOT MAINTENANT » : pose le jeton à la main ou
+    réextrait le pack pendant que la fenêtre vit, puis RE-VÉRIFIE — plus besoin
+    de tout refermer ;
+  - la fenêtre se montre AVANT de vérifier (la vérification des empreintes du zip
+    de 40 Mo ne fige plus l'ouverture), et les cas rares sont nommés : pièce
+    hors-manifeste, illisible, manquante — chacun coupe le clic EN LE DISANT.
+
+TON GESTE — TOUJOURS UN CLIC
+--------------------------------------------------------------------------------
+1. TÉLÉCHARGE PUSHER-RL-WINDOWS-V121.zip au /livrables du coffre Drive, détruis
+   l'ancien dossier extrait, dézippe, double-clique PUSHER-RL-V121.bat.
+2. Clique le bouton vert. Si la boîte du jeton s'ouvre : COLLE ton jeton Zenodo
+   (le même que les pousseurs d'antan — v0340, la suite), « POSER LE JETON » —
+   c'est tout. (Ou, avant de cliquer : pose token-zenodo.txt à côté du moteur,
+   et RE-VÉRIFIE.)
+3. RIEN À ATTENDRE : publication_date = 2026-12-16, le bord vit déjà ce jour UTC
+   — le PUBLISH passe d'emblée (la garde UTC demeure pour une relance après
+   minuit Paris ; elle attend minuit UTC le cas échéant).
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent — le moteur v1.2.0 reconduit trait
+--------------------------------------------------------------------------------
+pour trait, SEULS les noms d'atelier changent)
+TRIADE-TRAIN v1.2.0 — le concept 10.5281/zenodo.24495491 [LE CONCEPT DU TRAIN,
+le correctif de l'Entrée 478 reconduit : jamais celui du corpus] par newversion
+du PARENT RÉSOLU AU BORD (le concept relu, son record le plus récent ; le repli
+consigné = 24701223, le record v1.1.0 du registre DEPOTS.jsonl) : la pièce
+TRIADE_train_v1.2.0.zip (39 579 854 o, sha256 4d301236…, md5 6d10eb3d…) —
+l'ancienne pièce du parent (TRIADE_train_v1.1.0.zip, 343 598 o) RETIRÉE au
+nettoyage, les métadonnées LUES du json du lot (aucune transcription à la main,
+la source unique), la licence busl-1.1 reconduite, le type dataset, le créateur
+Lopez, Alexis. LA VOIE DES QUATRE FORMES de creators, l'idempotence entière,
+les reprises 5xx à six essais, TLS 1.2, le nettoyage, le parent résolu au bord :
+TOUT reconduit.
+
+LE LOT — INCHANGÉ, EMPREINTES IDENTIQUES au v1.2.0 du matin (la table au
+--------------------------------------------------------------------------------
+chargement en témoignera : 2/2 OK)
+  lot-rl-v121\TRIADE_train_v1.2.0.zip ............ 39 579 854 o, sha256 4d301236…
+  lot-rl-v121\zenodo-metadata-train-v1.2.0.json .. 4 537 o, sha256 d512f8b3…
+  lot-rl-v121\EMPREINTES-LOT-RL-V121.json ........ les 15 pièces du zip, md5/sha256
+  (le contenu du pack : l'adapter LoRA r16/α32 [adapter_model.safetensors
+  40 400 200 o] avec le tokenizer et le gabarit de chat ; les évals avant/après
+  [0/18 → 16/18, l'amorti 381.0 → 33.0] ; le plan headline GELÉ ; les journaux
+  du run et de la couveuse ; le rapport ; les empreintes du juge ; les mots du
+  mal ; le LISEZMOI-REPRISE-RL.)
+
+CE QUE ÇA NE TOUCHE PAS : l'édition, la participation, le kit développeur, le
+corpus — INCHANGÉS, non republiés (la doctrine : aucune version creuse, jamais
+un DOI minté sans la commande explicite). La pièce reprise-rl/etat.pt (121 Mo,
+l'état complet d'entraînement) DEMEURE AU DRIVE ET AU /LIVRABLES : hors du
+pack. L'upload HuggingFace de l'adapter attend SA commande propre.
+
+LE CONTENU DU PACK
+--------------------------------------------------------------------------------
+PUSHER-RL-V121.bat ........... le clic unique (double-cliquer, la fenêtre s'ouvre)
+gui_rl.ps1 ................... la fenêtre v1.2.1 : la raison en grand, la boîte
+                                 du jeton au clic, la table du lot aux empreintes,
+                                 le journal en direct, le RE-VÉRIFIE
+moteur_rl.ps1 ................. le moteur (l'éprouvé reconduit, seuls les noms
+                                 d'atelier passent v121)
+MANIFESTE-LOT-RL-V121.json .... les deux empreintes (vérifiées au chargement)
+LISEZMOI-PUSHER-RL-V121.txt .. le présent texte
+lot-rl-v121\ : TRIADE_train_v1.2.0.zip · zenodo-metadata-train-v1.2.0.json ·
+               EMPREINTES-LOT-RL-V121.json
+[TON JETON] token-zenodo.txt . posé par la boîte au clic (ou par toi) — donnée
+                               sensible, jamais copiée par le labo
+
+BON À SAVOIR
+--------------------------------------------------------------------------------
+- Les deux scripts vivent en UTF-8 AVEC BOM (Windows PowerShell 5.1 lit alors
+  correctement les accents — la glisse d'antan corrigée et reconduite).
+- Idempotent, ENTIÈREMENT : interrompu ? RELANCE (un clic) — le moteur reprend
+  le brouillon vivant, saute la pièce déjà déposée conforme, RE-POSE les
+  métadonnées puis, creators tenu, tente le PUBLISH. Une version déjà publiée
+  est sautée (DEJA). Le journal : PUSHER-RL-V121-JOURNAL.log, à côté du moteur.
+- Durée : tout est local — l'envoi du zip (40 Mo) est le plus long à charger,
+  quelques minutes selon ta liaison.
+- Si un 403 «unusual traffic» apparaît CHEZ TOI (improbable : c'est l'IP du bac
+  qui est bloquée) : attends une heure ou change de réseau, puis relance.
+- Moteur seul, sans fenêtre : powershell -NoProfile -ExecutionPolicy Bypass
+  -File moteur_rl.ps1 (avec -DryRun pour tout voir sans toucher au bord ;
+  -BrouillonTrain <id> pour reprendre un brouillon par son numéro).
+
+LE JOURNAL ATTENDU (si le bord tient creators — une des quatre formes) :
+  [lot] les deux pièces — empreintes OK
+  [concept 24495491] le parent résolu au bord : record <le plus récent>
+  [newversion] brouillon …
+  [nettoyage] TRIADE_train_v1.1.0.zip retiré du brouillon (pièce hors du lot — l'ancienne du parent)
+  [fichier] TRIADE_train_v1.2.0.zip déposé (39 579 854 o)
+  [metadata] posées — creators VIVANT au bord (forme <la gagnante>, PUT HTTP 200)
+  [lecture] brouillon relu — version v1.2.0 ; creators : tableau-vivant au bord
+  [garde UTC] (rien — le bord vit déjà le 16/12 UTC, la fenêtre est ouverte)
+  [PUBLISH] record … — DOI 10.5281/…
+  RESULTAT|train|VERT|<doi>|<record>
+  [vérification] VERT — les md5 du bord == le lot, pièce à pièce
+SI LE BORD REFUSE LES QUATRE FORMES :
+  RESULTAT|train|ROUGE|creators-non-posables|—
+→ RENVOIE-MOI LE JOURNAL TEL QUEL (PUSHER-RL-V121-JOURNAL.log, à côté du
+  moteur) : les diagnostiques porteront les métadonnées des deux portes — le
+  geste suivant se décidera sur des faits.
+
+APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl à
+l'entrée v1.2.0, les livrables du /livrables du coffre, l'OU-TROUVER, les
+miroirs, le worklog) — et l'upload HuggingFace de l'adapter attend SA commande
+propre (le pack porte l'adapter entier ; le DOI Zenodo suffit à l'archive).

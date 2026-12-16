@@ -1,0 +1,17 @@
+{
+ "lot": "TRIADE-TRAIN v1.2.0 — le minting du run RL-v1 (la commande du maître du 16/12/2026)",
+ "lots": {
+  "lot-rl-v121": {
+   "fichiers": {
+    "TRIADE_train_v1.2.0.zip": {
+     "octets": 39579854,
+     "sha256": "4d301236a8d7ebea81d59095c33bfd140669ff1dd84526f44b9e7841eb41d9bb"
+    },
+    "zenodo-metadata-train-v1.2.0.json": {
+     "octets": 4537,
+     "sha256": "d512f8b32dfc11c368f9c4165b38d414944f5f40e2a731e05f7199f4070b5315"
+    }
+   }
+  }
+ }
+}
