@@ -131,3 +131,24 @@ APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl 
 l'entrée v1.2.0, les livrables du /livrables du coffre, l'OU-TROUVER, les
 miroirs, le worklog) — et l'upload HuggingFace de l'adapter attend SA commande
 propre (le pack porte l'adapter entier ; le DOI Zenodo suffit à l'archive).
+
+--------------------------------------------------------------------------------
+LE CORRECTIF MOTEUR DU 16/12 AU SOIR (S03 — le minting v1.2.0 VÉCU ; la présente
+note ajoutée après coup à l'atelier du bac et au dépôt git — le zip du /livrables
+demeure tel quel)
+Le minting fut vécu au clic du maître (14:15) : record 25292918, DOI
+10.5281/zenodo.25292918 — le concept 10.5281/zenodo.24495491 vit v1.2.0. Le
+journal du moteur a pourtant imprimé « [vérification] ROUGE — écarts :
+TRIADE_train_v1.2.0.zip » : UN FAUX ROUGE, nommé et recoupé au bac — la
+vérification relisait le record publié SANS VOIR ses pièces : la garde
+« files.entries » ne convient pas à la forme TABLEAU que le bord renvoie à
+/records/<id> (l'entrée introuvable, la pièce marquée écart SANS que le md5 fût
+jamais comparé — le même piège que l'Entrée 436, déjà vécu au v0350). LA RECOUPE
+INDÉPENDANTE DU BAC : le md5 du bord md5:6d10eb3d… == le lot, la taille
+39 579 854 o == — le record est VERT byte-byte, RIEN À REFAIRE (le second clic
+du maître l'a dit d'emblée : DEJA — VERT).
+LE CORRECTIF (moteur_rl.ps1 de cet atelier + le dépôt git, pour les portages
+futurs) : la garde corrigée (« files » seul — Trouve-Entree tient les trois
+formes) + les lectures espacées du v0350 reconduites (trois essais à 30 s avant
+de nommer ROUGE). La relance du zip du /livrables est sûre : le chemin DEJA
+sauté ne touche pas la vérification.

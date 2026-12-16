@@ -3,6 +3,13 @@
 # d'atelier changent (manifeste, journal, dossier du lot : v121). LE CODE DU GESTE EST
 # OCTET-POUR-OCTET LE MÊME que le moteur v120 réédité (BOM corrigé) — le lot (TRIADE_train
 # v1.2.0.zip, les métadonnées) DEMEURE aux empreintes du manifeste, inchangé.
+# CORRECTIF (le 16/12 au soir, S03 — APRÈS le minting v1.2.0, le clic vécu du maître) :
+# le bloc « 5. la vérification md5 » seul change — la garde « files.entries » y tuée
+# (le faux ROUGE « md5-ecarts » du journal du maître : la vérification relisait le
+# record publié SANS VOIR ses pièces — or le md5 du bord md5:6d10eb3d… == le lot, le
+# record 25292918 est VERT byte-byte, recoupé indépendamment au bac) + les lectures
+# espacées du v0350 reconduites. AUCUN AUTRE trait du geste touché ; le lot demeure
+# aux empreintes du manifeste, inchangé.
 # du run RL-v1, à la commande du maître du 16/12/2026 : « ok prépare un pousseur
 # 1-clic pour le minting »).
 #   TRAIN v1.2.0 — le concept 10.5281/zenodo.24495491 [LE CONCEPT DU TRAIN, le
@@ -554,19 +561,42 @@ function Publier-Flux {
     Ecrire "  [PUBLISH] record $rid — DOI $doi"
 
     # 5. la vérification md5 au bord authentifié
+    #    (le correctif du 16/12 au soir, S03 — APRÈS le minting v1.2.0 : LA GARDE
+    #    « files.entries » TUÉE. Le bord renvoie « files » en TABLEAU à /records/<id>
+    #    [constaté au record vivant 25292918] : la garde laissait l'entrée introuvable
+    #    et CHAQUE PIÈCE marquée écart SANS que le md5 fût comparé — le faux ROUGE
+    #    « md5-ecarts » du minting v1.2.0. « files » seul désormais : Trouve-Entree
+    #    tient déjà les trois formes (tableau, entries-tableau, entries-carte) + la
+    #    pièce déshabillée (un tableau à un élément aplati en l'objet même). Les
+    #    lectures espacées du v0350 reconduites : trois essais à 30 s d'écart avant
+    #    de nommer ROUGE — le précédent de l'Entrée 436.)
     Start-Sleep -Seconds 2
-    $r = Invoke-Zenodo -Methode Get -Uri "$Api/records/$rid"
     $ecarts = @()
-    if ($r.Code -ne 200) { $ecarts += ('HTTP-' + $r.Code) }
-    else {
-        foreach ($chemin in $Chemins) {
-            $nom = [System.IO.Path]::GetFileName($chemin)
-            $attendu = (Get-FileHash -LiteralPath $chemin -Algorithm MD5).Hash.ToLower()
-            $ent = $null
-            if ($r.Donnees.files -and $r.Donnees.files.entries) { $ent = Trouve-Entree $r.Donnees.files $nom }
-            if (-not $ent) { $ecarts += $nom; continue }
-            $apiMd5 = ([string]$ent.checksum) -replace '^md5:', ''
-            if ($apiMd5 -and ($apiMd5.ToLower() -ne $attendu)) { $ecarts += $nom }
+    for ($essaiVerif = 1; $essaiVerif -le 3; $essaiVerif++) {
+        $r = Invoke-Zenodo -Methode Get -Uri "$Api/records/$rid"
+        $ecarts = @()
+        if ($r.Code -ne 200) { $ecarts += ('HTTP-' + $r.Code) }
+        else {
+            foreach ($chemin in $Chemins) {
+                $nom = [System.IO.Path]::GetFileName($chemin)
+                $attendu = (Get-FileHash -LiteralPath $chemin -Algorithm MD5).Hash.ToLower()
+                $ent = $null
+                $fichiersBord = $r.Donnees.files
+                if ($fichiersBord) {
+                    $ent = Trouve-Entree $fichiersBord $nom
+                    if (-not $ent -and $fichiersBord.PSObject.Properties['key'] -and $fichiersBord.key -eq $nom) {
+                        $ent = $fichiersBord
+                    }
+                }
+                if (-not $ent) { $ecarts += $nom; continue }
+                $apiMd5 = ([string]$ent.checksum) -replace '^md5:', ''
+                if ($apiMd5 -and ($apiMd5.ToLower() -ne $attendu)) { $ecarts += $nom }
+            }
+        }
+        if ($ecarts.Count -eq 0) { break }
+        if ($essaiVerif -lt 3) {
+            Ecrire ("  [vérification] le bord pas encore lu net (essai {0}/3 — écarts : {1}) — relecture dans 30 s" -f $essaiVerif, ($ecarts -join ','))
+            Start-Sleep -Seconds 30
         }
     }
     if ($ecarts.Count -eq 0) {
