@@ -1,5 +1,21 @@
 *Mise à jour : 11/12/2026 au soir très tard (~20h15 Paris), LA CÉRÉMONIE DE RE-SIGNATURE VÉCUE (l'Entrée 595, D289 — la seconde du cycle : la liste 594 signée à la clé d'ère, « Signature Verified Successfully » à la commande exacte de la garde, le commit LISTE + SIGNATURE ENSEMBLE d7b19d78 ; l'écart depuis la 555 SOLDÉ — et le piège nommé vécut aussitôt : l'écart premier du cycle neuf né [REPRISE 8110e47d… contre 39085d3a… gelée], la prochaine cérémonie le soldera)*
 
+
+## La mise à jour du 16/12/2026 — L'ÉDITION v0.42.0 (l'évaluation avant/après du run RL portée au manuscrit — l'Entrée 597)
+
+- **TRIADE_manuscrit_noyau_v0.42.0.pdf** (241 833 o) — le noyau à la sous-section 3.9
+  neuve (le run RL : l'évaluation avant/après), la clause du résumé, le statut de dépôt
+  dérivé (la dernière mintée v0.41.0). Au /livrables du coffre + à l'atelier-edition-v0420/
+  du dépôt + au bac (download).
+- **TRIADE_annexes_v0.42.0.pdf** (183 496 o) — l'entrée changelog v0.42.0 (append-only).
+  Mêmes trois bords.
+- **atelier-edition-v0420/** (dépôt) — construire_v0420.py (le bâtisseur ancré, les
+  épreuves), sources/ (noyau + annexes + données dérivées), RAPPORT-VERIFICATION-v0420.txt
+  (les empreintes sha256/md5, les valeurs de loi recomposées, les épreuves).
+- **La consigne C-20261216-edition-v0420** à CONSIGNES/AU-MAITRE/ — l'édition prête au
+  geste du minting (le DOI naît du maître ; les quatre pièces restantes du set au geste
+  du minting).
+
 - **LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE VÉCUE, LA SECONDE (l'Entrée 595, D289)** — coffre /Test : SOURCES-PRESCRIPTIVES.sig [64 o, sha256 8957e41b… — déposé 2026-12-11T18:47:16Z] + SOURCES-PRESCRIPTIVES.pub.pem [116 o, sha256 ac6be798… — déposé 18:47:49Z — LA CLÉ D'ÈRE byte-byte, la lignée D279 RESSERT] + LE PV-RESIGNATURE-ED25519.txt [21561b4d…] + le zip composé preuves-resignature-ed25519-20261211T185851Z.zip [9 177 o — les cinq pièces : la liste signée + la signature + la clé publique + le PV + le manifeste du kit] ; dépôt : atelier-ceremonie-resignature-v110/preuves-resignature-20261211/ [les deux pièces du maître + la liste signée 32c76413… + le manifeste + le PV + le zip + RAPPORT-VERIFICATION-RESIGNATURE-20261211.txt] ; LA RACINE DU DÉPÔT : SOURCES-PRESCRIPTIVES.txt 32c76413… (l'état 594 — 111 sources : SEULE REPRISE recalée bc5166b7… → 39085d3a… + PLAN-COORDINATION-CLOTURE.md ajoutée) + .sig 8957e41b… + .pub.pem ac6be798… INCHANGÉE (la clé d'ère D279 — la lignée) ; LA VÉRIFICATION : « Signature Verified Successfully » à la commande exacte de la garde (le moteur du kit v110), la clé d'ère de la 550 RESSERT (la seconde re-signature à la même clé) ; LE CYCLE NEUF : le refus SOURCE-MODIFIEE — REPRISE_PROJET.md [la liste gèle l'état 594, le fichier porte le bloc de la mise au frais 8110e47d…] — le premier écart du cycle neuf, soldé à la prochaine cérémonie (la clé d'ère ressert, le kit v110 [6a89f121…] demeure à la racine du coffre).
 
 *Mise à jour : 11/12/2026 au soir TARD (~18h20-18h31 Paris), LA COMMANDE DU MAÎTRE « supprime les doublons puis ch04 » (LE /TEST CONSOLIDÉ : les deux orphelins recoupés VERT menés à la corbeille — le rapport du run 16:30 seul y demeure ; CH-04 MIS AU FRAIS : la liste prescriptive RÉGÉNÉRÉE à l'état 594, le kit de cérémonie RECALÉ et livré au coffre racine en place)*

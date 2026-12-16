@@ -1,0 +1,70 @@
+LE RAPPORT DE CONTRÔLE DE L'ÉDITION v0.42.0 — L'ÉDITION DU RUN RL (la commande du maître
+« Evaluation avant/après au manuscrit de la publication »)
+==============================================================================
+(l'évaluation avant/après du run RL v1 PORTÉE AU MANUSCRIT DE LA PUBLICATION ;
+le 16 décembre 2026, le bac — S03-Alpha ; le DOI de l'édition naît du geste du maître)
+
+1. LES PIÈCES — chaque empreinte RECALCULÉE du fichier même
+------------------------------------------------------------------------------
+c1d0f334259abd9d1dd7635d272cba94228ca834c6ffd8f2c70497662d866c21  TRIADE_manuscrit_noyau_v0.42.0.pdf  (241 833 o — md5 514b32dc9e4579b1db72f5230e9f695f)
+24885ee4582c50a9ac4c48857f634a0dd1feb5d0fe97030bb40b331e04e42f1e  TRIADE_annexes_v0.42.0.pdf  (183 497 o — md5 86e6b9980b6050da141f73e46da22cd8)
+
+2. LA GÉNÉRATION — le bâtisseur construire_v0420.py au patron v0410 (remplacements ancrés)
+------------------------------------------------------------------------------
+La base : les sources VIVANTES v0.41.0 (atelier-editionn2/sources au dépôt) — 21
+remplacements ancrés, REFUS si une ancre manque ou n'est pas unique :
+  - les chaînes de version (pdftitle · running header · titre · date : 16 Dec 2026) ;
+  - LA NOUVELLE SOUS-SECTION 3.9 DES RÉSULTATS : « The typed-reward reinforcement run (the
+    pre-registered training plan, executed): the before/after evaluation » — quatre
+    paragraphes avant la Discussion (le plan gelé et sa cible ; le run consigné ; la
+    batterie d'évaluation et ses gardes ; le verdict publié tel quel) ;
+  - LA CLAUSE DU RÉSUMÉ (le run RL parmi les résultats quantifiés) ;
+  - LA RÉFÉRENCE CROISÉE au Related Work (le plan d'entraînement → le run exécuté, §3.9) ;
+  - L'ENTRÉE CHANGELOG v0.42.0 aux annexes (append-only, la date croît) ;
+  - LES MÉTADONNÉES DÉRIVÉES au jour : le worklog 15,953 lignes (Entrées 305–596) · le
+    journal des décisions 5,347 lignes (D1–D305) · le statut de dépôt DÉRIVÉ de
+    DEPOTS.jsonl (la dernière mintée : v0.41.0 au DOI 10.5281/zenodo.25045491, la
+    liste des DOIs datés portée en tête, la v0.42.0 au geste du maître).
+
+3. LES VALEURS DE LOI — TOUTES RECOMPOSÉES DES PIÈCES DU RUN (jamais tapées à la main)
+------------------------------------------------------------------------------
+  faisabilités AVANT 0/18 -> APRÈS 16/18        (la cible gelée >= 15/18 : VERT)
+  médiane émise parmi les validés               31,0   (eval-apres.json, 16 cas)
+  médiane émise, échecs inclus                  381,0 -> 33,0   (les 18 cas)
+  médiane totale (contrat+émission) validés     4 278,5   (<= 4 500)
+  LoRA r=16 alpha=32, q/k/v/o, 28 couches       10 092 544 paramètres (0,132 %) —
+      RECOMPTÉS du adapter_model.safetensors livré (224 tenseurs)
+  la loi : PAS=240, K=4, lr=2e-05, beta=0,1, graine 20261206, budget 384,
+      horloge cumulée 197 415,8 s (= 54,8 h), corpus v2.3 : 44 paires prouvées,
+      31 admises <= 6 000 tok, 13 quarantaine 7 708–11 397 tok (l'Entrée 572)
+  les cas résiduels publiés tels quels : loupe-09 (381 tok, ID constant en cible
+      d'appel) · loupe-08 (rep stosb, round-trip divergent) — tous deux à 1,0/5
+  le held-out jamais entraîné : loupe-14, loupe-06 — verts au complet (5/5)
+  les quatre gardes (rapport-rl-v1.json, relues) : juge-intact · canari ·
+      re-tokenisation (écart max 0) · N=1 nommé
+
+4. LES ÉPREUVES
+------------------------------------------------------------------------------
+[V1] check-tex aux deux sources (noyau, annexes) — ZÉRO erreur, zéro avertissement.
+[V2] L'ÉPREUVE DES MOTS (pdftotext v0.41.0 -> v0.42.0) : chaque mot du noyau d'antan
+     disparu vit aux PAIRES DE REMPLACEMENT nommées (AUCUNE valeur mesurée d'antan
+     perdue) ; chaque mot nouveau vit à la source neuve dont les valeurs sont
+     recomposées des pièces — aucune valeur fabriquée.
+[V3] la compilation tectonic des deux pièces (annexes puis noyau) — ZÉRO erreur.
+[V4] le regard aux pages rendues (pdftoppm 60 dpi) : le titre et la clause du résumé
+     (page 1), la sous-section 3.9 (page 14) et sa suite (page 15), les déclarations
+     au statut de dépôt neuf (page 21), le changelog v0.42.0 (annexes, page 24) —
+     aucun débordement, aucun glyphe perdu, aucun markup épars.
+[V5] pdf_qa : 14 avertissements — LA MÊME SIGNATURE QUE LA v0.41.0 (le style maison :
+     tirets cadratins en tête de ligne, marges d'article académique ; AUCUNE
+     régression — la base v0.41.0 porte les 14 mêmes).
+
+5. LE PÉRIMÈTRE (nommé, jamais habillé)
+------------------------------------------------------------------------------
+Les DEUX pièces régénérées : le noyau et les annexes. Les quatre pièces restantes du
+set complet (spécification v0.15.22, Livre v1.21, preuves, présentation) ne sont PAS
+régénérées au présent geste : elles appartiennent à l'assemblage du set au geste du
+minting du maître (le patron v0.41.0). Le DOI de la v0.42.0 n'est PAS réservé — il
+naît du geste du maître (la règle du projet).
+
+La garde secrets : 0 détection sur les pièces du geste (scan_secrets au bac).
