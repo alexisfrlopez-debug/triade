@@ -939,3 +939,65 @@
 - **LA SUITE** : le geste du maître AU TÉLÉPHONE (installer v1.3.2
   par-dessus, l'épreuvette aux deux drapeaux, le bouton si écart) —
   le verdict clos le chantier CH-09.
+
+
+## LE VERDICT DU MAÎTRE AU TÉLÉPHONE — LES LOGS REÇUS AU BOUTON, DEUX DÉFAUTS NOMMÉS À LA CURE PRÊTE (16/12, ~14:40-15:10 Paris)
+
+- **LES DEUX JOURNAUX REÇUS AU DOSSIER Logs-A7** (à sa parole « logs
+  envoyés ») : `VoixLocale-logs-coeur-machine-20261216-144021.txt`
+  (14 720 o, id 1MDHjYUF…) puis `VoixLocale-logs-repli-kotlin-
+  20261216-144135.txt` (12 283 o, id 1omjSbgG…) — **LE BOUTON VÉCU AU
+  TÉLÉPHONE DE BOUT EN BOUT, DEUX FOIS** (la commande du 16/12 servie :
+  la collecte fidèle au drapeau près, la poussée au coffre, LA PROMESSE
+  DE PRIVÉE TENUE — aucun texte lu, aucun contenu d'historique) ;
+  l'épreuve des deux chemins MENÉE AU PAS : deux « Lire » par APK, le
+  bouton aux deux, l'historique 13 → 15 entrées conservé PAR-DESSUS
+  l'install — l'appareil : Blackview XPLORE 1, **Android 16 (SDK 36)**,
+  arm64-v8a, fr-FR ;
+- **CE QUI VIT** : l'app entière sur Android 16 (premier passage), cinq
+  modèles installés, LE CHANGEMENT DE VOIX visible (Piper · Tom sr 44100
+  ↔ Piper · Siwis sr 22050, deux chargements par session — le correctif
+  v1.3.1 sain), l'outillage de diagnostic au complet pour la suite ;
+- **CE QUI MEURT** : LA LECTURE, AUX DEUX DRAPEAUX, LA MÊME FAUTE —
+  `dlopen failed: … libvoixlocalecore.so has unsupported e_shentsize:
+  0x0 (expected 0x40)` à `VoixLocaleCore.<clinit>(VoixLocaleCore.kt:15)`
+  ← `StyledText.parse(StyledText.kt:117)` ; au second essai
+  `NoClassDefFoundError` (l'init de classe ne se rejoue jamais) ;
+- **LE DÉFAUT N°1 (bloquant, universel) NOMMÉ** : la .so scellée porte
+  `e_shentsize = 0` (readelf au bac sur `B/coeur-v020-a64.so` du dépôt,
+  md5 4a0a3055… recoupé byte-byte à la .so de CHAQUE APK) — LA RÈGLE
+  bionic (`linker_phdr.cpp`, VerifyElfHeader) refuse `dlopen` pour
+  targetSdk ≥ 26 **DEPUIS ANDROID 8** (l'APK porte target 34) :
+  **AUCUN téléphone moderne n'eût chargé la .so** — A7 fut LE PREMIER
+  vrai passage par bionic (le banc éprouvait par son propre rail,
+  jamais par dlopen — le banc ne pouvait pas voir cette faute) ; LA
+  LIGNE COUPABLE `outils/constructeur_aarch64.py` l.423
+  (`phnum, 0, 0, 0` — e_shentsize émis à ZÉRO) ; LA CURE `e_shentsize
+  := 0x40` (e_shoff/e_shnum demeurent 0 — bionic exige la taille
+  canonique, jamais la table), puis LA VOIE DE LA MAISON : constructeur
+  8/8, orchestrateur 62/62 (LES 30 BLOCS INTACTS — aucun octet de code
+  ne change), prouveur kit, CARTE re-scellée, kit réédité, LES DEUX APK
+  v1.3.3 (versionCode 7) au coffre ; nota : baisser targetSdk n'est
+  PAS une cure (la règle mord dès 26) ;
+- **LE DÉFAUT N°2 (latent) NOMMÉ** : le repli-kotlin EXIGE la .so —
+  `StyledText.kt:117` lit `VoixLocaleCore.actif` ⇒ l'init de l'objet
+  court `System.loadLibrary` (VoixLocaleCore.kt:15) MÊME SOUS DRAPEAU
+  false — les stacks identiques aux deux journaux le prouvent ; `rg`
+  au zip source : StyledText est le SEUL toucher, voilà pourquoi seule
+  la lecture meurt ; le repli protège du cœur FAUX, PAS du cœur ABSENT
+  OU ILLISIBLE ; LA CURE UNE LIGNE : `if (BuildConfig.COEUR_MACHINE &&
+  VoixLocaleCore.actif)` — le court-circuit, le repli vivra SANS la .so
+  (son propre sens), `actif` garde son rôle en build cœur ;
+- **LA GARDE R10 HORS DE CAUSE** : dlopen refuse AVANT JNI_OnLoad —
+  R10 n'a jamais tourné ; la .so INTACTE au md5 dans chaque APK, la
+  faute au HEADER, pas aux blocs scellés ;
+- **LES PIÈCES AU COFFRE** : `ANALYSE-LOGS-A7-1-20261216.md` AU DOSSIER
+  Logs-A7 (la pièce maîtresse — les preuves, les ids, les sources,
+  `VoixLocale-source-v1.3.2-code.zip` lu au bac : StyledText.kt:117,
+  VoixLocaleCore.kt:15, TtsEngine.kt:402/499) ; la consigne
+  `C-20261216-a7-verdict-logs` à AU-MAITRE (le verdict, les deux cures,
+  le geste attendu : LE MOT « corrige ») ; la fiche CH-09 portée ; le
+  tableau battu aux deux bords ;
+- **LA SUITE** : à sa commande « corrige » → v1.3.3 en une passe aux
+  deux cures, puis A7 REJOUÉ (l'épreuvette du LISEZMOI, ~10 min au
+  téléphone, le bouton y vit déjà) — puis la clôture du chantier.
