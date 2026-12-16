@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.11 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.12 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -45,6 +45,23 @@
 > LA LIVRAISON AU PREMIER SCELLÉ (le durcissement de D13) ; le kit passe v1.4.3
 > (l'épreuve du déléguant au prouveur aarch64 39/39, le contrôle `fins_de_lignes.py`
 > — qui attrapa et guérit le LANCEUR-WINDOWS.bat du kit même).
+
+> v0.4.12 (16 déc. 2026, D306) : la vague A7 AU TÉLÉPHONE (RETEX fils § 18, D70) — le
+> premier passage de l'artefact du fils au vrai linker bionic nomma DEUX défauts de
+> header que le banc ne pouvait pas voir : **le piège 37 — LA RÈGLE DU GARDIEN SE LIT À
+> SA SOURCE** (e_shentsize puis e_shstrndx : la note d'antan « bionic ne lit jamais la
+> table des sections » était le folklore d'un linker d'avant ; la chaîne réelle est
+> VerifyElfHeader → ReadSectionHeaders → ReadDynamicSection — la cure porte LA TABLE
+> DES SECTIONS ENTIÈRE, et le banc se dote d'une garde qui rejoue LA CHAÎNE EXACTE du
+> gardien lue à sa source AOSP, avec la falsification d'antan refusée — `garde_bionic.py`
+> au banc du fils, P27) et **le piège 38 — LE REPLI NE REQUIERT JAMAIS CE QU'IL
+> REMPLACE** (lire un champ initialisait l'objet : le repli mourait de la faute du cœur ;
+> la cure court-circuite le drapeau AVANT l'objet et l'artefact repli ne porte PLUS la
+> pièce — l'absence est la preuve, P28) ; le § 7.8 gagne la règle 5 — LA BOUCLE DE
+> DIAGNOSTIC TERRAIN (P29 : tout livrable épreuvé au terrain physique porte sa voie de
+> retour vers le coffre du banc — le bouton de journaux d'états techniques, jamais de
+> contenu privé). Le port de la garde bionic au kit v1.4.4 attend la commande du
+> maître (P23 vit la même attente ; P27 sa sœur).
 
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
@@ -451,6 +468,8 @@ les linters du kit après.
 | 34 | **Le fichier machine-exécuté exige ses fins de ligne** : la .bat perdit son CRLF — deux fois | W7-v11 puis v14 (le sceau rescellé) ; ET le kit même (LANCEUR-WINDOWS.bat, v1.4.3) | l'outil qui réécrit PRÉSERVE les fins de ligne (CRLF aux .bat — le goto/:fin peut boguer au vieux cmd.exe) ; le contrôle `fins_de_lignes.py` |
 | 35 | **Le déléguant : blr écrase x30** (aarch64) : le retour du propriétaire sautait en boucle | CH-09 D58 (TXT-01) : le ret relisait le x30 écrasé par le blr | `stp x30, x8, [sp, #-16]!` autour du blr — l'AAPCS64 vit du REGISTRE x30, pas de la pile call/ret (le cousin du piège 13) |
 | 36 | **Le count hérité du harnais** : emu_start(count=400) tuait l'émulation aux entrées longues | CH-09 D58 (le banc txt) : x0 gardait le pointeur d'entrée | emu_start SANS count ; tout paramètre de harnais hérité d'un banc d'antan SE RELIT (§ 6) |
+| 37 | **La règle du gardien se lit À SA SOURCE, jamais au folklore** : DEUX défauts d'affilée au header ELF (e_shentsize, puis e_shstrndx) — la note « bionic ne lit jamais la table des sections » était VRAIE d'un linker d'avant, FAUSSE d'Android 16 (ElfReader::Read : VerifyElfHeader → ReadSectionHeaders → ReadDynamicSection) | CH-09 A7-1 puis A7-2 (le téléphone nomma ; le banc ne passait jamais par dlopen) | la règle du gardien logiciel à source ouverte se lit À SA SOURCE ; la cure porte l'exigence ENTIÈRE (LA TABLE DES SECTIONS RÉELLE), pas un champ ; le banc se dote d'une garde qui rejoue LA CHAÎNE DU GARDIEN avec la falsification d'antan refusée (`garde_bionic.py`, P27) |
+| 38 | **Le repli qui requiert ce qu'il remplace** : lire `VoixLocaleCore.actif` INITIALISAIT l'objet — System.loadLibrary courait même sous drapeau false, les DEUX APK mouraient de la faute du cœur | CH-09 A7-1 : les deux stacks IDENTIQUES au verdict des journaux | le drapeau court-circuite AVANT l'objet (`if (BuildConfig.COEUR_MACHINE && VoixLocaleCore.actif)`) ; l'artefact repli NE PORTE PLUS la pièce remplacée — l'absence est la preuve (P28) |
 
 Le contrôle exécutable : `kit-developpement-triade-v1.4.3/scripts/pieges_convention.py`
 (balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs — et depuis v1.4.1 les motifs
@@ -561,7 +580,7 @@ exports) et `voixlocale-mc/outils/test_voix_neuronale.py` (le banc, 19 épreuves
 
 La campagne W7 vécut quatorze versions du kit au double-clic d'un non-développeur :
 chaque verdict (RC 66 · 0xC0000005 · -1 · 0x1d · le silence · le son haché) fut une
-autopsie — le terrain devint le rail le plus fin de la campagne. Quatre règles :
+autopsie — le terrain devint le rail le plus fin de la campagne. Cinq règles :
 
 1. **LA VÉRITÉ AU PREMIER REGARD** : la pièce livrée porte SA VERSION À L'ÉCRAN (le
    titre de fenêtre versionné — l'écart « l'exe au poste était la v10 » se voit sans
@@ -584,6 +603,15 @@ autopsie — le terrain devint le rail le plus fin de la campagne. Quatre règle
    parenthésés peuvent boguer au vieux cmd.exe : CRLF aux fichiers machine, LF aux
    textes humains, et l'outil qui réécrit PRÉSERVE les fins de ligne — le contrôle
    `fins_de_lignes.py` du kit (v1.4.3) veille.
+5. **LA BOUCLE DE DIAGNOSTIC TERRAIN** (P29, D306 — la vague A7 la vécut deux fois
+   en une journée) : tout livrable épreuvé au terrain physique porte SA VOIE DE
+   RETOUR vers le coffre du banc — le bouton de journaux (identité de la build,
+   appareil, états techniques, logcat du processus seul) — et la faute nommée par
+   le terrain REVIENT AU BANC ANALYSABLE sans y retourner : le téléphone nomme
+   (bouton) → le banc lit (analyse) → la cure sert (artefact reguéri) → le téléphone
+   rejoue. LA PREUVE DE PRIVÉE se tient à la conception : aucun texte lu, aucun
+   contenu utilisateur ne quitte l'appareil — des états techniques, jamais des
+   données.
 
 ## 8. Priorités et arbitrages
 
