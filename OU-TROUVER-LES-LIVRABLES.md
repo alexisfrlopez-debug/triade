@@ -415,6 +415,7 @@ au bac de la session — il est tenu par `scripts/drive_sync.py`
 
 | Livrable | Bac de la session | Coffre /test | Miroir git |
 | --- | --- | --- | --- |
+| **LE RUN RL v1 BOUCLÉ (Entrée 596, le 16/12/2026) — LA CIBLE GELÉE VERT [faisabilités 0/18 AVANT -> 16/18 APRÈS à <= 4 500 tok], LES QUATRE GARDES VERTES, l'adapter LoRA livré [40 400 200 o] ; le run vécut en ~8 fenêtres T4 [l'horloge cumulée 197 415,8 s], l'endgame en CLI au VM [le pas 240 rejoué à l'identique, les cellules 9-11 vécues]** | work/pieces-run/ | **oui (/test/run-rl-v1/ — 14 pièces md5 recoupées 14/14 VERT : rapport-rl-v1.json · eval-avant · eval-apres · journal-rl [240 pas] · journal-couveuse · plan gelé · empreintes · LISEZMOI-RUN-RL-v1.txt [la table md5] + adapter/ [6 fichiers])** | le miroir Drive du maître [sorties-rl-v1] ; le notebook v19 au /livrables |
 | Kit-2 CORRECTIF2 (zip, sha256 0e930b80…) | oui | oui | download/ |
 | GUI kit-2 v1 (triade_gui.py, 06112518…) | oui | — | download/TRIADE_gui_kit2_v1/ |
 | Kit Android v1 — le test en 1 clic (APK 313b60aa…) | oui | oui | download/TRIADE_kit_android_v1/ |
