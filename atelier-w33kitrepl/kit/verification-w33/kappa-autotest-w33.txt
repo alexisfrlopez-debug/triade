@@ -1,7 +1,0 @@
-=== L'AUTOTEST DU CALCULATEUR κ (fixtures SYNTHÉTIQUES — jamais des annotations réelles) ===
-  accord parfait      : k = +1.0000 (attendu +1,0000) po=1.000 n=8 -> OK
-  desaccord total     : k = -1.0000 (attendu < 0) po=0.000 pe=0.500 n=10 -> OK
-  accord partiel      : k = +0.4000 (attendu +0,4000) po=0.700 pe=0.500 n=10 -> OK
-  cas n=50 construit  : k = +0.6400 (attendu +0,6400) po=0.820 pe=0.500 n=50 -> OK ; règle : SUBSTANTIEL : κ = +0.6400 ≥ 0,61 sur n = 50 — l'acceptation D189 REMPLIE
-  garde de taille     : κ=0,9 à n=10 -> n = 10 < 50 — LA RÈGLE D'ACCEPTATION NE SE REND PAS … -> OK
-[autotest] VERT — le calculateur est PRÊT ; l'acceptation pré-enregistrée demeure κ ≥ 0.61 (Landis-Koch modéré/substantiel) SUR n ≥ 50 items doubles

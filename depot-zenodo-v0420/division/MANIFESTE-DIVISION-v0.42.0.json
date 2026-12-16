@@ -1,0 +1,32 @@
+{
+ "edition": "v0.42.0",
+ "division": {
+  "cause": "le complet excede le plafond GitHub des 100 Mo par fichier",
+  "source": {
+   "fichier": "TRIADE_complet_v0.42.0.zip",
+   "octets": 169683026,
+   "md5": "f4ffd7c4e864360fb77fdcfe910b9e06",
+   "sha256": "8f9c926b2ce165e77db14c8e723f9cb1a7a62251d9bac0ee84599351a80afebe",
+   "drive_id": "1EJSJUtButGyTlnPAD_qgVKun-jcucnW4"
+  },
+  "parties": [
+   {
+    "fichier": "TRIADE_complet_v0.42.0.zip.part1",
+    "octets": 84841513,
+    "md5": "a1262e87a20c1f67e57e171015460e82",
+    "sha256": "149855528828846db6e3b413415842854f03532e8ff6c446f69175c6328ca45c"
+   },
+   {
+    "fichier": "TRIADE_complet_v0.42.0.zip.part2",
+    "octets": 84841513,
+    "md5": "307be765a99213528431a961d762909b",
+    "sha256": "cd43777cf29332965774a99596d65c1c4539d4fb0ad7e2b0b3f24890424b06ba"
+   }
+  ],
+  "remontage": {
+   "unix": "cat TRIADE_complet_v0.42.0.zip.part1 TRIADE_complet_v0.42.0.zip.part2 > TRIADE_complet_v0.42.0.zip",
+   "windows": "copy /b TRIADE_complet_v0.42.0.zip.part1+TRIADE_complet_v0.42.0.zip.part2 TRIADE_complet_v0.42.0.zip",
+   "verification": "md5 = f4ffd7c4e864360fb77fdcfe910b9e06 ; sha256 = 8f9c926b2ce165e77db14c8e723f9cb1a7a62251d9bac0ee84599351a80afebe"
+  }
+ }
+}

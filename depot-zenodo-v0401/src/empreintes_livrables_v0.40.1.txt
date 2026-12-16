@@ -1,9 +1,0 @@
-EMPREINTES DES LIVRABLES — L'ÉDITION v0.40.1 (LA VAGUE 36 : L'ÉDITION CORRECTIVE DE L'ÉVALUATION ; la génération au bac, 9 décembre 2026)
-(chaque empreinte RECALCULÉE du fichier même — le manifeste de l'édition ; le DOI naîtra du geste du maître, jamais inventé avant)
-
-de67f368e038940df2d9f2a59ede5bd8d4319deb16dfbde6e417c77a3a3a12e3  TRIADE_manuscrit_noyau_v0.40.1.pdf
-6c3fb9a110ebf153218511ccf8f779e21f8f50735f269b282016f64e650c2495  TRIADE_annexes_v0.40.1.pdf
-14323d0d286fd748adf859a631a2f5f5d2de55e777e6ca8ec80a2a2b65b8b200  Protocole_TRIADE_v0.15.21_Specification.pdf
-2674c7a8ac5e3536559624bf6bd0c3fbf5c041325b0a95ddf2cd50a25300fa55  Livre_du_Coffre_TRIADE_CF1-CF3_v1.20.pdf
-5912ada522939e08fb212de4aa461313f2270b6d280a2cdcf2f419bcf51fa27d  TRIADE_preuves_et_calculs_v0.40.1.pdf
-4b636f0280f285e63293834b82ed2a2be21c245ec72f962f960b908aa053c497  TRIADE_presentation_v0401.pdf

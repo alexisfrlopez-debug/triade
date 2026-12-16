@@ -1,3 +1,0 @@
-Livre_du_Coffre_TRIADE_CF1-CF3_v1.4.pdf
-Le Livre du Coffre v1.4 — le runbook D183 au statut VÉCU (les sept gestes, la reconstitution à froid prouvée deux fois), quatorze arbres, la matrice public + Zenodo.
-sha256:bc1e93fee893d7fb1a6fc899f56000073ba2f987cd4ae94f790f9489443dc392

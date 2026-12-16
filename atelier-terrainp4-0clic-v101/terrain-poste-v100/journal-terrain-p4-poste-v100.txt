@@ -1,6 +1,0 @@
-[CONSTAT] le kit : le pilote, loupe.exe, temoin-rejeu.bin — la séquence K6F du harnais, message à message
-[CONSTAT] loupe.exe : sha256 c111510535767a40b0122d4e42261c9d8e1ec10d94d95ef666fd76ceb93e61d1 (le binaire piloté fait foi)
-[CONSTAT] temoin-rejeu.bin : sha256 125282f6f95ac691d3c7bcbad682fba56f43302283037780c5de3bcab68ed0ff (la formule scellée, 2 000 octets)
-[CONSTAT] le poste : Windows 10.0.19045
-
-[1/6] LE LANCEMENT : loupe.exe temoin-rejeu.bin (la ligne de commande du harnais)

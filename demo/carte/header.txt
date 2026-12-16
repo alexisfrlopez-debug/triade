@@ -1,6 +1,0 @@
-[carte] version=0.4.0 generation=4
-  algo_hachage     : sha256
-  algo_signature   : ed25519
-  algo_chiffrement : xchacha20poly1305
-  profils          : x86-64-win11-pe
-  empreinte_racine : sha256:4222a5a3bca99db9556b7e22d2362ba835cabca8c65fdb8e55e409e553b08195

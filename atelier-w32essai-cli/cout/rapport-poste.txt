@@ -1,5 +1,0 @@
-TRIADE — LE RAPPORT DU POSTE — la campagne cout W32 (prompt D, jambe e) — famille qwen1.5b — MODE CLI DEPUIS LA SANDBOX
-le bord : POSTE : AUCUN GPU · RAM 4.1 Gio · disque 4.4 Gio
-le GGUF visé : ModelScope Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF (source de l'essai — HF 429 au bac)/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
-L'ÉCART NOMMÉ : GPU-ABSENT — l'essai mécanique continue AU CPU (le serving sans -ngl ; la MESURE CONFORME EXIGE le T4)
-L'ÉCART NOMMÉ : RAM 4.1 Gio — les familles épinglées IMPOSSIBLES au bac ; l'essai vit au 1.5B

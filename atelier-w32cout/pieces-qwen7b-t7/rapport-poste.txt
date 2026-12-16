@@ -1,3 +1,0 @@
-TRIADE — LE RAPPORT DU POSTE — la campagne cout W32 (prompt D, jambe e) — famille qwen7b
-le bord : GPU Tesla T4 (14.6 Gio) · RAM 12.7 Gio · disque 102.3 Gio
-le GGUF épinglé : bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf

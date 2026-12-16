@@ -1,8 +1,0 @@
-=== LA BATTERIE DE FALSIFICATION DU CANAL STRUCTUREL (traces SYNTHÉTIQUES — la loi 8) ===
-  S1 la branche sur le secret : À DIVERGENCE STRUCTURELLE, première ligne n°6 (6 attendue), 14 contre 12 lignes -> OK
-  S2 la fuite de données seules : SANS DIVERGENCE STRUCTURELLE sur ces tra… (l'angle mort NOMMÉ au verdict) -> OK
-  S3 le type hors schéma     : REFUS (TYPE-NON-DÉCLARÉ nommé) -> OK
-  S4 la ligne manquante       : À DIVERGENCE STRUCTURELLE, ligne n°4 (4 attendue) -> OK
-  S5 la classe absente       : REFUS (CLASSE-ABSENTE nommé) -> OK
-  S6 l'écart intra-classe    : REFUS (ÉCART-INTRACLASSE nommé, la ligne localisée) -> OK
-[batterie] VERT — la loi 8 : chaque garde neuve falsifiée avant d'être déclarée tenante
