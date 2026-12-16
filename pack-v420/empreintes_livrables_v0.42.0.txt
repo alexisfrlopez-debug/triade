@@ -1,0 +1,9 @@
+EMPREINTES DES LIVRABLES — L'ÉDITION v0.42.0 (L'ÉDITION DU RUN RL : L'ÉVALUATION AVANT/APRÈS 0/18 -> 16/18 PORTÉE AU MANUSCRIT ; la génération au bac, 16 décembre 2026)
+(chaque empreinte RECALCULÉE du fichier même — le manifeste de l'édition ; le DOI naîtra du geste du maître, jamais inventé avant)
+
+827bc94927a29cc4790250963e4c733deb2080237ae132b67799e98937443aea  TRIADE_manuscrit_noyau_v0.42.0.pdf
+ebc9a9546338d42093dddc16488de739ac567b9191c2c236d48b0bcd19562b16  TRIADE_annexes_v0.42.0.pdf
+d460b3b4d9476d24f2c5366208d8ac5c6efb5f4039b24690d5b87b9592e58a48  Protocole_TRIADE_v0.15.23_Specification.pdf
+1db80a6f1123a1382420fd1c2c324934a0092f64896738e2e26378ca8276afe8  Livre_du_Coffre_TRIADE_CF1-CF3_v1.22.pdf
+03054c511a7aa7f29d09fac8016165eb49e5eaf54213f6bfc3d6e2c57c6ea41c  TRIADE_preuves_et_calculs_v0.42.0.pdf
+989bd5d397e3ea988c494d2a0979715861cce50b09f623b7c124434e450b7276  TRIADE_presentation_v0420.pdf

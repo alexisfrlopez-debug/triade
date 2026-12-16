@@ -588,9 +588,26 @@ def controles_w25(t, racine, version_edition, version_spec):
     corps = {k: t[k] for k in ("manuscrit", "preuves", "presentation", "specification") if k in t}
 
     # --- C21 : tout DOI cité vient du registre, et le « courant » est le dernier publié ---
-    dois = {d["doi_version"]: d for d in depots}
+    # (le correctif de lecture du 16/12/2026, S04-Gamma, l'édition v0.42.0 : le
+    # registre a gagné DEPUIS la vague 25 deux formes légitimes — la ligne de
+    # NOTE sans doi_version [la division du complet, l'Entrée 586] et les
+    # concepts nommés AUX NOTES [le concept TRAIN 10.5281/zenodo.24495491, le
+    # minting v1.2.0]. Le lecteur devient robuste : seules les lignes
+    # MINTÉES portent doi_version ; les concepts cités aux notes entrent à la
+    # table — le registre INTACT, l'outil qui apprend à le lire.)
+    dois = {d["doi_version"]: d for d in depots if "doi_version" in d}
+    for d in depots:
+        for m in re.finditer(r"concept(?:\s+TRAIN)?\s+10\.5281/zenodo\.(\d+)",
+                             str(d.get("note", ""))):
+            dois.setdefault("10.5281/zenodo." + m.group(1),
+                            {"version": "concept", "statut": "concept"})
     dois[CONCEPT_DOI] = {"version": "concept", "statut": "concept"}
-    publies = [d for d in depots if d["statut"] == "publie"]
+    # le « dernier publié » AU SENS DES ÉDITIONS (le correctif de lecture du
+    # 16/12/2026 : le minting du TRAIN v1.2.0 est une AUTRE concept — le
+    # statut de dépôt du manuscrit se compare aux ÉDITIONS pures vX.Y.Z,
+    # jamais aux packs ; la forme pure du numéro tranche)
+    publies = [d for d in depots if d["statut"] == "publie"
+               and re.match(r"v\d+\.\d+\.\d+$", str(d.get("version", "")))]
     dernier = publies[0]
     for piece, texte in corps.items():
         for m in re.finditer(r"10\.5281/zenodo\.(\d+)", texte):

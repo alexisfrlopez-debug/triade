@@ -173,7 +173,7 @@ def etape5_generer_kit(args, parties, pack):
     bat = ("@echo off\n"
            "copy /b TRIADE_complet_%(e)s.zip.part1+TRIADE_complet_%(e)s.zip.part2 TRIADE_complet_%(e)s.zip >nul\n"
            "for /f \"delims=\" %%i in ('certutil -hashfile TRIADE_complet_%(e)s.zip MD5 ^| findstr /v /i \"hash certificat\"') do set H=%%i\n"
-           "if \"%H%\"==\"%(md5)s\" (echo VERT : reconstruit octet pour octet) else (echo ROUGE : empreinte fausse)\n"
+           "if \"%%H%%\"==\"%(md5)s\" (echo VERT : reconstruit octet pour octet) else (echo ROUGE : empreinte fausse)\n"
            ) % {"e": e, "md5": pack["md5"]}
     py = ("#!/usr/bin/env python3\n"
           "import hashlib, os, sys\n"

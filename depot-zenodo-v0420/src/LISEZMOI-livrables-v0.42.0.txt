@@ -1,0 +1,106 @@
+LISEZMOI — LES LIVRABLES DE L'ÉDITION v0.42.0 — L'ÉDITION DU RUN RL
+====================================================================
+(la commande du maître « Evaluation avant/après au manuscrit de la
+publication » : le plan gelé exécuté, l'évaluation avant/après 0/18 ->
+16/18 portée au manuscrit même ; le minting préparé au POUSSEUR 1-CLIC à
+sa commande « prépare le pousseur 1 clic pour le minting de la v0.42.0 »
+— le DOI naît du geste, jamais inventé avant : la règle du projet)
+
+LES SIX PIÈCES
+--------------
+1. TRIADE_manuscrit_noyau_v0.42.0.pdf — le cœur IMRAD portant LA NOUVELLE
+   SOUS-SECTION 3.9 DES RÉSULTATS (« The typed-reward reinforcement run
+   (the pre-registered training plan, executed): the before/after
+   evaluation » — quatre paragraphes avant la Discussion : le plan gelé
+   et sa cible ; le run consigné ; la batterie d'évaluation et ses
+   gardes ; le verdict publié tel quel), LA CLAUSE DU RÉSUMÉ (resserrée
+   à la loi des 250 mots — seuls les mots ajoutés par l'édition touchés,
+   l'épreuve des mots le prouve), la référence croisée au Related Work,
+   les métadonnées dérivées au jour du geste du minting (le worklog
+   15 955 lignes, Entrée 597 ; le journal des décisions 5 396 lignes,
+   D1–D306 ; le statut de dépôt honnête : la dernière mintée est v0.41.0
+   au DOI 10.5281/zenodo.25045491 — DÉRIVÉE du registre).
+2. TRIADE_annexes_v0.42.0.pdf — la pièce compagne : le changelog gelé
+   append-only avec L'ENTRÉE v0.42.0 (l'édition du run RL), les annexes
+   A–D, les notes D.11/D.12.
+3. Protocole_TRIADE_v0.15.23_Specification.pdf — L'AVANCÉE DU GESTE DU
+   MINTING (la porte C2/C37 l'exigeait : le journal vit à D306) : l'annexe
+   B étendue à D75–D306 — les décisions D289–D306 portées au tableau
+   décisionnel (la cérémonie de re-signature CH-04 la seconde du cycle ;
+   le retour d'expérience du recodage VoixLocale-MC au manuel agent —
+   les propositions P1–P8, la table des pièges 7–38 ; le kit développeur
+   v1.4.1→v1.4.3 ; le livret du coffre neural ; la vague A7 au
+   téléphone) ; aucune règle touchée, aucune cérémonie changée.
+4. Livre_du_Coffre_TRIADE_CF1-CF3_v1.22.pdf — l'avancée compagnon (la
+   référence de spécification portée à v0.15.23, l'annexe B à D75–D306).
+5. TRIADE_preuves_et_calculs_v0.42.0.pdf — l'écart du run RL depuis
+   v0.41.0 : le plan gelé et sa cible, le run consigné (les valeurs
+   RECOMPOSÉES des pièces du train v1.2.0 : eval-avant/eval-apres/rapport
+   + le safetensors recompté), l'évaluation avant/après, les quatre
+   gardes, les deux cas résiduels publiés tels quels, le minting du
+   train v1.2.0 vécu au clic du maître (le faux rouge nommé), la matière
+   des travaux depuis (la clôture 0-clic, la cérémonie CH-04, la
+   campagne couveuse v14–v19, le kit A6, la campagne A7 nommée à ses
+   miroirs), le socle demeuré reconduit, les rapports lus verbatim.
+6. TRIADE_presentation_v0420.pdf — la présentation (le run avant/après,
+   l'édition, la matière des travaux, le socle demeuré, ce qui reste au
+   maître).
+
+LES TROIS PACKS
+---------------
+- TRIADE_soumission_v0.42.0.zip — les cinq pièces au patron (le manuscrit
+  en deux fichiers, le manifeste des empreintes, le rapport de
+  vérification du set).
+- TRIADE_presentation_v0420.zip — le pack-v420 entier (les six pièces
+  + le manifeste + le rapport).
+- TRIADE_complet_v0.42.0.zip — chaque entrée du complet v0.41.0 servie de
+  l'arbre courant ou reprise telle quelle, PLUS les ajouts de l'écart :
+  LA MATIÈRE DES TRAVAUX DEPUIS v0.41.0 (la campagne couveuse v16–v19 et
+  les notebooks v15–v19 ; la cérémonie de re-signature v110 ; les
+  pousseurs RL v120/v121 — le minting du train vécu au clic ; le kit
+  développeur v1.4.1–v1.4.3 — l'A6 le cœur sur Android ; les registres
+  multi-sessions au jour ; le RETEX VoixLocale-MC), LA PRÉSENTE ÉDITION
+  (pack-v420 + atelier-edition-v0420 + scripts/editionv0420 +
+  scripts/spec_v230 + scripts/livre_v25), le présent LISEZMOI.
+
+LA CHAÎNE (la loi tenue à chaque geste)
+---------------------------------------
+- LE DOI NAÎT DU GESTE (jamais inventé avant : la règle du projet) — le
+  brouillon de nouvelle version naîtra du record v0.41.0 (25045491) au
+  CLIC DU MAÎTRE sur LE POUSSEUR 1-CLIC (PUSHER-EDITION-WINDOWS-V122 au
+  /livrables du coffre) ; le registre (DEPOTS.jsonl), le record et le
+  concept s'accorderont à la publication.
+- LA PROVENANCE : les six pièces recoupées au manifeste
+  empreintes_livrables_v0.42.0.txt (chaque sha256 RECALCULÉ du fichier
+  même — 6/6 VERT).
+- LES PORTES : la génération V1..V7 + L1..L43 ZÉRO ROUGE ; les contrôles
+  négatifs 42/42 (les mutations linter, ancrées aux chaînes v0.42.0) ; LA
+  PORTE DES VALEURS : 660 valeurs v0.41.0 -> 676 v0.42.0 — ZÉRO PERDUE,
+  ZÉRO FABRIQUÉE (les 16 nouvelles TOUTES AUTHENTIFIÉES à leur pièce
+  consignée : les médianes du run lues du pack du train v1.2.0, les
+  coupes anglophones du format EN nommées artefacts de rendu, les
+  comptes de lignes annotés à la liste d'exclusion) ; LE REFUS
+  VALEUR-FABRIQUÉE RECONDUIT (l'édition N=2 l'a posé — il demeure la
+  loi) et SES DEUX mutations propres (une valeur fabriquée injectée ->
+  REFUSÉE ; l'annotation ôtée -> REFUSÉE).
+- LE RESOURCE_TYPE HONNÊTE reconduit : publication-other (le type de la
+  participation v1.4.0) ; la licence BUSL-1.1 et la langue demeurent les
+  choix du maître, consignés.
+- L'ANCRE RFC 3161 : le témoin v0.42.0 posé sur les six pièces finales
+  — freetsa.org REVENU au geste (l'injoignable des gestes d'antan,
+  Sectigo les porta — le reçu d'aujourd'hui le NOMME) ; la vérification
+  hors ligne openssl ts -verify : OK.
+- AUCUNE valeur mesurée perdue, aucune fabriquée, aucun statut habillé :
+  INCOMPLETE demeure INCOMPLETE ; une cible manquée demeure MANQUÉE,
+  jamais habillée ; la frontière demeure LE RÉSULTAT, au périmètre
+  éprouvé.
+- LA DISCIPLINE TENUE : pré-enregistrer, mesurer, recomposer, ne jamais
+  habiller.
+
+LA DIVISION DU COMPLET (le miroir de transport)
+-----------------------------------------------
+(le complet v0.42.0 excède le plafond GitHub des 100 Mo par fichier — la
+coupe binaire pure en deux parties, comme la v0.41.0 : l'original ENTIER
+demeure au coffre /livrables et à Zenodo ; les parties vivent au
+depot-zenodo-v0420/ du dépôt git ; le remontage 1-clic aux côtés des
+parties ; le cat des deux rend l'octet pour octet le md5 du manifeste)

@@ -104,3 +104,10 @@ node_modules/
 # part1 + part2 ~56 Mio, le cat rend l'octet pour octet le md5 f66430e110fa3875f082a3f15ed7e661 ;
 # le kit de remontage 1-clic vit au dossier depot-zenodo-v0410/division/)
 depot-zenodo-v0410/TRIADE_complet_v0.41.0.zip
+
+# Le complet entier et le gros lot du pousseur ne vivent JAMAIS au miroir git
+# (le plafond GitHub des 100 Mo par fichier — la division binaire y pourvoie :
+# depot-zenodo-vXXXX/*.partN + le kit division/ ; l'original vit au coffre
+# /livrables et à Zenodo)
+depot-zenodo-v*/TRIADE_complet_v*.zip
+atelier-pousseur-edition-v122/lot-edition-v122/*.zip

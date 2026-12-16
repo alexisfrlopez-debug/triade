@@ -1,0 +1,46 @@
+{
+ "lot": "L'ÉDITION v0.42.0 — les trois packs au minting (la commande du maître du 16/12/2026)",
+ "recoupe": "chaque md5 et sha256 recalculé à la lecture au bac (le 16/12/2026 au soir) ; les packs recoupés au MANIFESTE-PACKS-v0.42.0.json à la copie ; la set elle-même recoupée à empreintes_livrables_v0.42.0.txt (6/6 pièces VERT à la porte)",
+ "pieces": {
+  "TRIADE_soumission_v0.42.0.zip": {
+   "octets": 429122,
+   "md5": "9947565eb902f8a30ae87e31322a37fe",
+   "sha256": "388ed3a7d96db2890db47a52355c2ae6696c83c8af01d2112eaa47172a01742e"
+  },
+  "TRIADE_presentation_v0420.zip": {
+   "octets": 2420067,
+   "md5": "87418e14e8d9172e5e4480bac596aa64",
+   "sha256": "bd026ea38c86e96ff558dea814b9b95d712e4e0da72cacc5af44f5e68973b898"
+  },
+  "TRIADE_complet_v0.42.0.zip": {
+   "octets": 169683026,
+   "md5": "f4ffd7c4e864360fb77fdcfe910b9e06",
+   "sha256": "8f9c926b2ce165e77db14c8e723f9cb1a7a62251d9bac0ee84599351a80afebe"
+  },
+  "soumission/LISEZMOI-livrables-v0.42.0.txt": {
+   "octets": 6588,
+   "md5": "74f8841be7d63eb00e56a8c4420ca6eb",
+   "sha256": "baf798a1e0400f4c01ba77b80fa9e0979c4af23df78bd1c0a7ec9f5fa7a6ae80"
+  },
+  "soumission/RAPPORT-VERIFICATION-v0420.txt": {
+   "octets": 18849,
+   "md5": "122094b759ab600e57c546cf05d0b541",
+   "sha256": "5ecaed14371c226ae38b0877cfb615e4cd1c43fd09eedc17b695a80eea466319"
+  },
+  "soumission/TRIADE_annexes_v0.42.0.pdf": {
+   "octets": 183496,
+   "md5": "a6fb2a06487206bda3e4e4f9ab69abcb",
+   "sha256": "ebc9a9546338d42093dddc16488de739ac567b9191c2c236d48b0bcd19562b16"
+  },
+  "soumission/TRIADE_manuscrit_noyau_v0.42.0.pdf": {
+   "octets": 241394,
+   "md5": "4d371743e5a217023235694c688bdff8",
+   "sha256": "827bc94927a29cc4790250963e4c733deb2080237ae132b67799e98937443aea"
+  },
+  "soumission/empreintes_livrables_v0.42.0.txt": {
+   "octets": 930,
+   "md5": "c6f85a3c03a8899cf6dba800da0085cc",
+   "sha256": "13a0fc032f3f3a54d7298aa91929ae769addfd46fd78f873c3a827b6b1d09dc5"
+  }
+ }
+}

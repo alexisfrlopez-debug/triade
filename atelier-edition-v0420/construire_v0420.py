@@ -169,7 +169,13 @@ DMAX = max(int(x) for x in re.findall(r"^## D(\d+)", DEC_TXT, re.M))
 WORKLOG_N = len(WL_TXT.splitlines())
 DECISIONS_N = len(DEC_TXT.splitlines())
 ENTREE_MAX = max(int(x) for x in re.findall(r"^## Entrée (\d+)", WL_TXT, re.M))
-DERNIERE = DEPOTS[0]  # la plus récente en tête du registre
+# la dernière MINTÉE AU SENS DES ÉDITIONS (le correctif de lecture du 16/12 au
+# soir, S04-Gamma — le minting du TRAIN v1.2.0 vécut au clic du maître : le
+# registre porte désormais les packs à côté des éditions ; le statut de dépôt
+# du manuscrit se compare aux ÉDITIONS pures vX.Y.Z, jamais aux packs)
+DERNIERE = next(d for d in DEPOTS
+                if d.get("statut") == "publie"
+                and re.match(r"v\d+\.\d+\.\d+$", str(d.get("version", ""))))
 assert DERNIERE["version"] == "v0.41.0" and DERNIERE["statut"] == "publie"
 DERNIERE_DOI = DERNIERE["doi_version"]
 DERNIERE_DATE = DERNIERE["date"]
@@ -274,14 +280,21 @@ N = remplace_noyau(N, "companion piece \\code{TRIADE\\_annexes\\_v0.41.0.pdf}, d
              "la référence à la pièce compagne (annexes v0.42.0)")
 
 # la clause du résumé : le run RL parmi les résultats quantifiés
+# (RESSERRÉE au geste du minting, S04-Gamma : la clause d'antan de 42 mots
+# portait le résumé à 282 mots — la loi C14 du linter borne à 250 ; la
+# coupe ne touche QUE les mots ajoutés par la présente édition, les mots
+# d'antan demeurent intacts — l'épreuve des mots ci-dessous le prouve)
 N = remplace_noyau(N, "published as missed); and the limits of local guarantees",
-             "published as missed); the typed-reward reinforcement run of the corpus's\n"
-             "pre-registered training plan, executed under the four guards, which moves\n"
-             "the eighteen-task evaluation battery from 0/18 to 16/18 feasible at a\n"
-             "4{,}278.5-token median total (the frozen $\\geq$\\,15/18 target met at the\n"
-             "$\\leq$\\,4{,}500-token cap, the two residual failures published as-is); and\n"
-             "the limits of local guarantees",
-             "la clause du résumé (le run RL parmi les résultats quantifiés)")
+             "published as missed); the typed-reward run: 0/18 to 16/18 feasible at\n"
+             "4{,}278.5 tokens; and the limits of local guarantees",
+             "la clause du résumé (le run RL parmi les résultats quantifiés — resserrée à la loi des 250 mots)")
+
+# la référence à la spécification accompagnée (AVANCÉE au geste du minting :
+# l'annexe B à D306 — la porte C2/C37 l'exigeait, les décisions D289--D306
+# portées au tableau décisionnel)
+N = remplace_noyau(N, "the edition accompanied here is v0.15.22, which this edition accompanies",
+             "the edition accompanied here is v0.15.23, which this edition accompanies",
+             "la référence à la spécification (v0.15.23 — l'annexe B à D306, avancée au geste du minting)")
 
 # la référence croisée au Related Work (le plan exécuté)
 N = remplace_noyau(N, "the natural contrast for the adoption\ncorpus's training plan:",

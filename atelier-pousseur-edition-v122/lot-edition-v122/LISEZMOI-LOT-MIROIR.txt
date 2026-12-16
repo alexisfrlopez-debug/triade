@@ -1,0 +1,26 @@
+LE LOT AU MIROIR GIT — OÙ VIVENT LES PACKS (v1.2.2)
+====================================================
+(le plafond GitHub des 100 Mo par fichier : les TROIS packs du lot ne vivent
+pas ici — seuls les DEUX json du lot sont portés au miroir ; le precedent
+vert : le complet vit au dépôt en ses DEUX parties binaires à
+depot-zenodo-v0420/ [part1 + part2, le kit division/ à leurs côtés], les
+packs soumission et présentation vivent à depot-zenodo-v0420/)
+
+OÙ TROUVER CHAQUE PIÈCE DU LOT :
+- TRIADE_soumission_v0.42.0.zip ....... depot-zenodo-v0420/ (au présent dépôt)
+                                         + le coffre /livrables (md5 9947565e…)
+- TRIADE_presentation_v0420.zip ........ depot-zenodo-v0420/ + /livrables (87418e14…)
+- TRIADE_complet_v0.42.0.zip .......... EN DEUX PARTIES binaires ici :
+                                         depot-zenodo-v0420/TRIADE_complet_v0.42.0.zip.part1
+                                         depot-zenodo-v0420/TRIADE_complet_v0.42.0.zip.part2
+                                         (le remontage 1-clic : depot-zenodo-v0420/division/)
+                                         + L'ORIGINAL ENTIER au coffre /livrables (f4ffd7c4…)
+                                         et à Zenodo au mint
+- zenodo-metadata-edition-v0.42.0.json . ICI (ce dossier) — la source unique
+                                         que le moteur LIT (titre, version,
+                                         description, type publication-other)
+- EMPREINTES-LOT-EDITION-V122.json .... ICI (ce dossier) — la table de recoup
+- LE ZIP OPÉRATIONNEL ENTIER (le pousseur avec son lot complet, 171 Mo) :
+  PUSHER-EDITION-WINDOWS-V122.zip au coffre /livrables — md5 7993c40e30e1c1962f6157956db05f58,
+  sha256 10b2342fd851094fb950aac9f233f57626be019a7687b50d26805878b9e293d6.
+  C'EST LUI que le maître télécharge pour le geste à un clic.

@@ -1,0 +1,147 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.2 — LE MINTING DE L'ÉDITION v0.42.0
+(LE MANUSCRIT — l'édition du run RL)
+====================================================================================
+Le 16/12/2026 au soir, à la commande du maître : « prépare le pousseur 1 clic
+pour le minting de la v0.42.0 ». L'édition v0.42.0 est NÉE (la sous-section
+3.9 : l'évaluation avant/après 0/18 -> 16/18 à la cible gelée), le set est
+ASSEMBLÉ, la porte est VERTE, les trois packs sont SCELLÉS au manifeste.
+
+POURQUOI v1.2.2 (le portage du v1.2.1 guéri — le précédent vert précède l'invention)
+--------------------------------------------------------------------------------
+Le v1.2.1 du train fut le premier minting VÉCU AU CLIC : sa fenêtre (la
+raison en grand, la boîte du jeton au clic, le RE-VÉRIFIE) marcha au poste
+du maître ; son moteur corrigé (la garde files.entries tuée du FAUX ROUGE
+« md5-écarts », les lectures espacées du v0350) vivra de nouveau ici. Le
+portage est ANCRÉ trait pour trait : SEULS la cible (le concept ÉDITION
+24367343 — JAMAIS celui du train), le lot (les TROIS packs + les
+métadonnées), la date et le resource_type changent. Le dry-run du moteur
+fut ÉPROUVÉ AU BAC (4/4 empreintes OK, le plan exact), la syntaxe de la
+fenêtre et du moteur PARSES VERTS.
+
+TON GESTE — TOUJOURS UN CLIC
+--------------------------------------------------------------------------------
+1. TÉLÉCHARGE PUSHER-EDITION-WINDOWS-V122.zip au /livrables du coffre Drive,
+   détruis l'ancien dossier extrait s'il vit, dézippe, double-clique
+   PUSHER-EDITION-V122.bat.
+2. Clique le bouton vert. Si la boîte du jeton s'ouvre : COLLE ton jeton
+   Zenodo (le même que les pousseurs d'antan — v0340, la suite), « POSER LE
+   JETON » — c'est tout. (Ou, avant de cliquer : pose token-zenodo.txt à
+   côté du moteur, et RE-VÉRIFIE.)
+3. RIEN À ATTENDRE CÔTÉ DATE : publication_date = 2026-12-16 (la date de
+   naissance de l'édition) — le bord la vit déjà ou la vivra hier au pire :
+   le PUBLISH passe d'emblée (la garde demeure pour une relance après minuit
+   Paris).
+4. L'ENVOI LE PLUS LONG : le COMPLET (170 Mo) — quelques minutes selon ta
+   liaison ; les deux autres packs sont petits. Le journal vit en direct à
+   la fenêtre.
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent — le moteur corrigé porté)
+--------------------------------------------------------------------------------
+L'ÉDITION v0.42.0 — le concept 10.5281/zenodo.24367343 [LE CONCEPT DU
+MANUSCRIT — celui des éditions, JAMAIS celui du train ni du corpus] par
+newversion du PARENT RÉSOLU AU BORD (le concept relu, son record le plus
+récent ; le repli consigné = 25045491, le record v0.41.0 du registre
+DEPOTS.jsonl) : LES TROIS PACKS —
+  lot-edition-v122\TRIADE_soumission_v0.42.0.zip ......... 429 122 o
+      (le LISEZMOI du set + le manuscrit en deux fichiers + le manifeste
+      des empreintes + le rapport de vérification du set)
+  lot-edition-v122\TRIADE_presentation_v0420.zip ....... 2 420 067 o
+      (le pack-v420 entier : les six pièces + le manifeste + le rapport)
+  lot-edition-v122\TRIADE_complet_v0.42.0.zip ........ 169 683 026 o
+      (le complet : chaque entrée du v0.41.0 servie de l'arbre ou reprise,
+      + la matière des travaux depuis — la campagne couveuse, la cérémonie
+      CH-04, les pousseurs du train, le kit A6, les registres au jour,
+      la présente édition)
+— les anciens packs du parent (v0.41.0) RETIRÉS au nettoyage (la voie du
+navigateur « Retirer l'ancien fichier »), les métadonnées LUES du json du
+lot (aucune transcription à la main, la source unique — le resource_type
+PUBLICATION-OTHER y vit, le type honnête posé depuis l'édition N=2), la
+licence busl-1.1 reconduite, le créateur Lopez, Alexis. LA VOIE DES
+QUATRE FORMES de creators, l'idempotence entière, les reprises 5xx à six
+essais, TLS 1.2, le nettoyage, le parent résolu au bord, LA GARDE CORRIGÉE
+du faux rouge + les lectures espacées : TOUT reconduit.
+
+CE QUE ÇA NE TOUCHE PAS : le train v1.2.0, la participation, le kit développeur,
+le corpus — INCHANGÉS, non republiés (la doctrine : aucune version creuse,
+jamais un DOI minté sans la commande explicite).
+
+LE CONTENU DU PACK
+--------------------------------------------------------------------------------
+PUSHER-EDITION-V122.bat ... le clic unique (double-cliquer, la fenêtre
+                             s'ouvre)
+gui_edition.ps1 ............ la fenêtre (le v1.2.1 guéri porté : la raison
+                             en grand, la boîte du jeton au clic, la table
+                             du lot aux empreintes, le journal en direct,
+                             le RE-VÉRIFIE)
+moteur_edition.ps1 ......... le moteur corrigé, porté ancré (le concept des
+                             éditions, les trois packs, la date de l'édition)
+MANIFESTE-LOT-EDITION-V122.json — les quatre empreintes (vérifiées au
+                             chargement : 4/4)
+LISEZMOI-PUSHER-EDITION-V122.txt — le présent texte
+lot-edition-v122\ : TRIADE_soumission_v0.42.0.zip · TRIADE_presentation_
+                     v0420.zip · TRIADE_complet_v0.42.0.zip ·
+                     zenodo-metadata-edition-v0.42.0.json ·
+                     EMPREINTES-LOT-EDITION-V122.json
+[TON JETON] token-zenodo.txt — posé par la boîte au clic (ou par toi) —
+                             donnée sensible, jamais copiée par le labo
+
+BON À SAVOIR
+--------------------------------------------------------------------------------
+- Les deux scripts vivent en UTF-8 AVEC BOM (Windows PowerShell 5.1 lit
+  alors correctement les accents — reconduit).
+- Idempotent, ENTIÈREMENT : interrompu ? RELANCE (un clic) — le moteur
+  reprend le brouillon vivant, saute la pièce déjà déposée conforme,
+  RE-POSE les métadonnées puis, creators tenu, tente le PUBLISH. Une
+  version déjà publiée est sautée (DEJA). Le journal :
+  PUSHER-EDITION-V122-JOURNAL.log, à côté du moteur.
+- Le bac éprouva le moteur en DRY-RUN (4/4 empreintes OK, le plan exact) et
+  la syntaxe de la fenêtre au parseur — la fenêtre ne peut être montrée
+  que sous Windows (Forms) : si l'apparence coince, le MOTEUR SEUL
+  marche : powershell -NoProfile -ExecutionPolicy Bypass -File
+  moteur_edition.ps1 (avec -DryRun pour tout voir sans toucher au bord ;
+  -BrouillonEdition <id> pour reprendre un brouillon par son numéro).
+- Si un 403 «unusual traffic» apparaît CHEZ TOI (improbable : c'est l'IP
+  du bac qui est bloquée) : attends une heure ou change de réseau, puis
+  relance.
+
+LE JOURNAL ATTENDU (si le bord tient creators — une des quatre formes) :
+  [lot] les quatre pièces — empreintes OK (4/4)
+  [concept 24367343] le parent résolu au bord : record 25045491
+  [newversion] brouillon …
+  [nettoyage] TRIADE_soumission_v0.41.0.zip retiré du brouillon (pièce hors du lot — l'ancienne du parent)
+  [nettoyage] TRIADE_presentation_v0410.zip retiré du brouillon (pièce hors du lot)
+  [nettoyage] TRIADE_complet_v0.41.0.zip retiré du brouillon (pièce hors du lot)
+  [fichier] TRIADE_soumission_v0.42.0.zip déposé (429 122 o)
+  [fichier] TRIADE_presentation_v0420.zip déposé (2 420 067 o)
+  [fichier] TRIADE_complet_v0.42.0.zip déposé (169 683 026 o)
+  [metadata] posées — creators VIVANT au bord (forme <la gagnante>, PUT HTTP 200)
+  [lecture] brouillon relu — version v0.42.0 ; creators : tableau-vivant au bord
+  [garde UTC] (rien — le bord vit déjà le 16/12 UTC ou mieux : la fenêtre est ouverte)
+  [PUBLISH] record … — DOI 10.5281/…
+  RESULTAT|edition|VERT|<doi>|<record>
+  [vérification] VERT — les md5 du bord == le lot, pièce à pièce (les lectures espacées)
+SI LE BORD REFUSE LES QUATRE FORMES :
+  RESULTAT|edition|ROUGE|creators-non-posables|—
+→ RENVOIE-MOI LE JOURNAL TEL QUEL (PUSHER-EDITION-V122-JOURNAL.log, à côté
+  du moteur) : les diagnostiques porteront les métadonnées des deux portes —
+  le geste suivant se décidera sur des faits.
+
+LE SET POUSSÉ — CE QUE LE BAC VÉRIFIA AVANT LE SCELLAGE
+--------------------------------------------------------------------------------
+La porte de génération V1..V7 + L1..L43 ZÉRO ROUGE ; les 42 mutations des
+contrôles négatifs 42/42 ; LA PORTE DES VALEURS 660 -> 676 — zéro perdue,
+zéro fabriquée (les 16 nouvelles toutes authentifiées à leur pièce : les
+médianes du run lues du pack du train v1.2.0, les coupes anglophones du
+format EN nommées artefacts, les comptes de lignes annotés) ; LE REFUS
+VALEUR-FABRIQUÉE reconduit (ses deux mutations le prouvent) ; le témoin
+RFC 3161 posé sur les six pièces finales (freetsa.org revenu — le reçu le
+nomme) ; la spécification AVANCÉE à v0.15.23 et le Livre à v1.22 (l'annexe
+B à D306 — la porte l'exigeait) ; le résumé du noyau RESSERRÉ à la loi des
+250 mots (seuls les mots de l'édition touchés) ; les métadonnées dérivées
+RÉGÉNÉRÉES au jour (le worklog 15 955 lignes, le journal D1–D306). LE DOI
+DE LA v0.42.0 N'EST PAS RÉSERVÉ — il naît de TON geste (la règle du
+projet : jamais inventé avant).
+
+APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl
+à l'entrée v0.42.0, les livrables du /livrables du coffre, l'OU-TROUVER,
+les miroirs, le worklog).

@@ -1,0 +1,25 @@
+{
+ "lot": "L'ÉDITION v0.42.0 — le minting du manuscrit au pousseur 1-clic (la commande du maître du 16/12/2026)",
+ "lots": {
+  "lot-edition-v122": {
+   "fichiers": {
+    "TRIADE_soumission_v0.42.0.zip": {
+     "octets": 429122,
+     "sha256": "388ed3a7d96db2890db47a52355c2ae6696c83c8af01d2112eaa47172a01742e"
+    },
+    "TRIADE_presentation_v0420.zip": {
+     "octets": 2420067,
+     "sha256": "bd026ea38c86e96ff558dea814b9b95d712e4e0da72cacc5af44f5e68973b898"
+    },
+    "TRIADE_complet_v0.42.0.zip": {
+     "octets": 169683026,
+     "sha256": "8f9c926b2ce165e77db14c8e723f9cb1a7a62251d9bac0ee84599351a80afebe"
+    },
+    "zenodo-metadata-edition-v0.42.0.json": {
+     "octets": 6380,
+     "sha256": "f377ed3f6f13b5cd8ef493898aa1939108fecb404256c97d36d2c42035b9ce95"
+    }
+   }
+  }
+ }
+}

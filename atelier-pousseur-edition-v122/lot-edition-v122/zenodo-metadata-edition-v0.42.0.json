@@ -1,0 +1,32 @@
+{
+ "titre": "TRIADE: Enabling LLM Agents to Write Native Code by Hand Under Signed-Intent Governance (Academic Edition v0.42.0) — manuscript, data tables, complete sources and verification evidence",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE v0.42.0 — the RL-run edition: the pre-registered training plan executed, the before/after evaluation carried to the publication's manuscript itself.</strong> THE TYPED-REWARD REINFORCEMENT RUN (the frozen plan pre-registered before any data: the reward is the judge's verdict, never a similarity; the frozen headline target — feasibility >= 15/18 over the held-out battery at <= 4,500 total tokens per validated change) LIVED END TO END: the bare Qwen2.5-Coder-7B-Instruct base (the reference adapter deliberately not mounted — the named choice), seed 20261206, K = 4 sampled notations per step, 240 steps, learning rate 2e-05, the objective pairing the typed-reward REINFORCE term with the corpus's DPO term at beta 0.1, the supervised couveuse orchestration (the complete state — LoRA, optimizer, the four RNGs, the journal — checkpointed at every step, the idempotent resume through the host windows' deaths; the cumulative clock 197,415.8 s = 54.8 h of T4-class compute), the repaired corpus v2.3 (44 DPO pairs verified fail-closed at the judge before the run; 31 admitted at the 6,000-token threshold, 13 in named quarantine at 7,708-11,397 tokens, never silently dropped), the LoRA adapter r=16, alpha=32 over the four attention projections of all 28 layers (224 tensors, 10,092,544 trainable parameters — the count recomputed from the delivered adapter itself). THE BEFORE/AFTER EVALUATION on the frozen grid and seed, the same judge before and after (its ten component fingerprints consigned before the run and re-verified after it): BEFORE (the bare base) 0/18 feasible, the failure-inclusive emission median 381.0 tokens; AFTER (the trained adapter) 16/18 feasible at the five levels — THE FROZEN TARGET MET at a 4,278.5-token median total, the validated-emission median 31 tokens, the failure-inclusive median 381.0 to 33.0. The two residual failures published as-is (loupe-09: a 381-token emission refused at the expansion level, a constant ID used as a call target; loupe-08: a rep stosb round-trip divergence); the two never-trained TEST contracts (loupe-14, loupe-06) green at the full five levels — no leak into the held-out battery; the four guards green (judge-intact, the canary confined to the training split, re-tokenisation at a maximum deviation of zero, N=1 named). THE EDITION ITSELF: the new Results subsection 3.9 (four paragraphs — the frozen plan and its target; the run as consigned; the evaluation battery and its guards; the verdict published as-is), the abstract clause (tightened to the 250-word linter law — only the edition's own added words touched, the word-for-word proof holding), the Related Work cross-reference, the append-only changelog entry, the derived metadata regenerated at the minting day (the worklog at 15,955 lines, the decision log through D306). THE SPECIFICATION ADVANCES TO v0.15.23 and the Book to v1.22 (the decision annex extended to D306 — the re-signature ceremony, the recoding experience carried to the agent manual, the developer-kit lineage, the neural-vault booklet, the A7 wave); no rule touched, no ceremony changed. THE GATES: the generation gate V1..V7 + L1..L43 zero red; 42/42 negative controls (the linter mutations, anchored to the v0.42.0 strings); the values gate 660 to 676 — zero lost, zero fabricated, every new value authenticated at its consigned piece (the fabricated-value refusal remains the law, its two own mutations proving it); the RFC 3161 anchor posed on the final six pieces (freetsa.org back — the authority consigned at the receipt). THE WORKS SINCE v0.41.0 carried to the compendium: the 0-click closure era (the kit v100-v102, the git bundle), the CH-04 re-signature ceremony (the era key lineage, D289), the couveuse campaign v14-v19 (the six deaths consigned at the words-of-evil record, never hidden), the one-click train minting v1.2.0 (lived at the master's click — the record 25292918, the engine's files-gate false-red named and cured), the developer kit v1.4.1 to v1.4.3 (the A6: the sealed core on Android), the A7 recoding campaign named at its own mirrors. The pieces: manuscript core v0.42.0, annexes v0.42.0, specification v0.15.23, the Book v1.22, proofs and presentation regenerated. The DOI of this version is born of the master's minting gesture, never invented before — the project's rule. The three packs — submission, presentation, complete.</p>",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence des éditions, reconduite)",
+ "type": "publication-other",
+ "version": "v0.42.0",
+ "fichiers": [
+  {
+   "nom": "TRIADE_soumission_v0.42.0.zip",
+   "sha256": "388ed3a7d96db2890db47a52355c2ae6696c83c8af01d2112eaa47172a01742e"
+  },
+  {
+   "nom": "TRIADE_presentation_v0420.zip",
+   "sha256": "bd026ea38c86e96ff558dea814b9b95d712e4e0da72cacc5af44f5e68973b898"
+  },
+  {
+   "nom": "TRIADE_complet_v0.42.0.zip",
+   "sha256": "8f9c926b2ce165e77db14c8e723f9cb1a7a62251d9bac0ee84599351a80afebe"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24367343",
+ "record_parent": "10.5281/zenodo.25045491",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et packs PRÉPARÉS à la session du 16/12/2026 au soir (la commande du maître « prépare le pousseur 1 clic pour le minting de la v0.42.0 ») : le set assemblé au bac (la porte de génération V1..V7 + L1..L43 VERTE, la porte des valeurs 660 -> 676 VERTE — zéro perdue, zéro fabriquée, les 42 mutations + les 2 du refus), les trois packs au MANIFESTE-PACKS-v0.42.0.json (chaque md5/sha256 recalculé), le témoin RFC 3161 posé sur les six pièces finales (freetsa.org revenu — le reçu le nomme). LE MINTING AU POSTE DU MAÎTRE par le pousseur 1-clic (atelier-pousseur-edition-v122/) — le DOI naît du geste, jamais inventé avant. La spécification avança à v0.15.23 et le Livre à v1.22 au présent geste (la porte l'exigeait : le journal vit à D306) ; le résumé du noyau reserré à la loi des 250 mots ; les métadonnées dérivées régénérées au jour."
+}
