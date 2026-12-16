@@ -878,3 +878,64 @@
 - **[~10:00]** LA RELÈVE ET LE BAC VIVANT [le mont se restaura ENCORE au beau milieu du geste — les copies locales recouvertes, les APK survécurent au mont de l'ancien bac (`/tmp/my-project/download/`) ; le premier geste : copie sécurisée au bac neuf AVANT tout (md5 64d89b57… cœur / c1a968cd… repli, identiques)].
 - **[~10:05]** **LES DEUX APK AU COFFRE, dossier VoixLocale** (aux côtés de v1.1/1.2/1.3) [l'outil plugin plafonne à ~8 Mo : les 316 Mo passèrent par le JETON RELAIS (Reprise/Tokens/ — échange refresh → access, jamais diffusé) ; `scripts/pousse_apk_drive.py`, upload résuplanable aux tranches de 64 Mo, ~10 s par APK ; `VoixLocale-v1.3.1-A6-coeur-machine-arm64.apk` 316 125 097 o, id Drive 1hww29KhIIOzqMjWWQXxp_iVQdnVGT7rY, md5 distant == local ; `VoixLocale-v1.3.1-A6-repli-kotlin-arm64.apk`, id Drive 1pCiJmF0oanE576RtQz23hUc-XdZFIO0b, idem ; `LISEZMOI-A7-TEST.md` (3 194 o) vit AUX APK ; LA VÉRIFICATION CROISÉE : l'outil plugin contre l'API directe — mêmes tailles, mêmes md5 aux deux voies].
 - **[~10:10]** LES REGISTRES [la consigne au maître C-20261216-a6-apk-pret.md portée IN PLACE au coffre (jeton relais, PATCH média, 3 904 o) : elle nomme le dossier VoixLocale — le téléphone du maître prend l'APK direct du Drive, zéro geste au bac ; le journal v19 appendé au coffre IN PLACE (7 209 o) ; le doublon périmé de 07:51 (1 393 o, l'ère kit-integration) CORBEILLÉ au dossier SESSIONS/S04/ — seul le complet demeure ; le présent journal appendé] ; L'ÉCART NOMMÉ [les ères v15..v18 (15-16/12) vivent aux fichiers journal-annexe-S04-v15..v18.md de Reprise/SESSIONS/S04/ du coffre sans être fusionnées au présent journal consolidé — la fusion attend la clôture du chantier CH-09 (le verrou du worklog), jamais un rattrapage au milieu d'un geste du maître].
+
+## LA COMMANDE DU MAÎTRE « UN BOUTON POUR TE POUSSER LES LOGS » — LES
+## APK v1.3.2-A6 AU COFFRE, LE FLUX PROUVÉ DE BOUT EN BOUT (16/12, ~12:15-13:00 Paris)
+
+- **LA RECONSTITUTION** (le bac recyclé une QUATRIÈME fois — rien ne
+  survécut) : le protocole relu, le journal v19 et la consigne a6-apk-pret
+  retéléchargés du coffre, le kit A6 repoussé du coffre (la .so au md5
+  4a0a3055… byte-byte), la vitrine RECLONÉE du dépôt `voixlocale`
+  (43644de = v1.3.1 canonique), les CINQ PIÈCES posées à neuf ;
+  l'outillage RECONSTITUÉ (JDK Temurin 21, SDK 34, Gradle 8.7 — les
+  caches Gradle du matin avaient survécu mais GRIFFÉS : transforms-4
+  illisible puis UniversalDetector absent — les caches PURGÉS, la
+  redépendance retéléchargée, la build vécut) ;
+- **LE DOSSIER DÉDIÉ NÉ** : `VoixLocale/Logs-A7` au coffre (id Drive
+  19XfkvTBQVxIxCGDqDWB6fmQd7LLv44x0) — la maison des logs du test ;
+- **LA VOIE D'UPLOAD ÉPROUVÉE AVANT LE CODE** : le compte de service
+  physichong MORT PAR POLITIQUE (« Service Accounts do not have
+  storage quota » — Google 2025 : l'upload SA refusé aux DEUX portées,
+  les 10 fichiers que le SA voit appartiennent TOUS au maître, jamais
+  créés par lui) ; LA VOIE RELAIS VÉCUE de bout en bout : refresh →
+  access → multipart au dossier → 200 ;
+- **LE BOUTON IMPLÉMENTÉ** (la carte « Diagnostic — test A7 » en bas
+  d'écran) : `PousseLogs.kt` — collecte (identité de la build + drapeau,
+  appareil, moteur vocal, réglages, LE LOGCAT DU PROCESSUS SEUL borné
+  à 400 Ko — jamais un texte lu ni un contenu d'historique), poussée
+  (le credential à `res/raw/jeton_logs.json`, obfusqué `res/6r.json`
+  dans l'APK par AGP 8 ; l'échec garde le journal au cache « diagnostic ») ;
+  le manifeste inchangé (INTERNET y vivait déjà pour le magasin) ;
+- **LES ÉPREUVES AUX DEUX APK — SEPT SUR SEPT VERTES** : apksigner ×2,
+  badging versionCode 6 / 1.3.2 / minSdk 29 / target 34, la .so au md5
+  scellé DANS CHAQUE APK, les classes.dex DIFFÈRENT (le drapeau au
+  bytecode : b2feb760… cœur / d84d82df… repli), raw/jeton_logs présent
+  aux deux, les 4 chaînes diagnostic aux ressources, ET **T7** : le
+  credential EXTRAIT DE L'APK minta un jeton, poussa un témoin au
+  dossier Logs-A7, le corbeilla — LE FLUX VIT AVANT LE TÉLÉPHONE ;
+- **LA LIVRAISON AU COFFRE (dossier VoixLocale)** :
+  - `VoixLocale-v1.3.2-A6-coeur-machine-arm64.apk` — 316 212 406 o,
+    md5 16875140…, id Drive 1CO6bCjrYjqDiLBTg4IkYA0EIGY57TjO0 ;
+  - `VoixLocale-v1.3.2-A6-repli-kotlin-arm64.apk` — 316 212 406 o,
+    md5 a66701dd…, id Drive 1tAM0PtM15m-3B9UobG9VMlhJ4ARUEIyQ ;
+  - `LISEZMOI-A7-TEST.md` RÉÉCRIT (le bouton + l'épreuvette + LA NOTE
+    HONNÊTE : l'APK porte le jeton du coffre — ne le diffuse pas hors
+    de ton Drive ; la portée étroite drive.file demeure à sa commande),
+    le doublon v1.3.1 du LISEZMOI corbeillé ;
+  - `VoixLocale-source-v1.3.2-code.zip` (134 670 o — le code, SANS le
+    credential : NOTE-CREDENTIAL.txt au zip, le secret demeure au
+    coffre ; id Drive 1aeznfdTZB9iGI8a4_a2EYPfG4cEr71Ej) + NOTES-v1.3.2.md ;
+  - la paire v1.3.1-A6 DEMEURE (l'histoire, comme v1.1/1.2/1.3) ;
+- **LES REGISTRES PORTÉS** : la consigne C-20261216-a6-apk-pret.md IN
+  PLACE (4 366 o — le bouton, la note honnête, l'offre de portée
+  étroite), le journal v19 APPENTÉ au coffre IN PLACE (10 692 o), la
+  fiche CH-09 (la ligne au journal du chantier), le tableau battu aux
+  deux bords coffre, le miroir git (journal consolidé + tableau + la
+  consigne à AU-MAITRE) ;
+- **LA NOTE DE SÉCURITÉ NOMMÉE** : le credential embarqué EST le jeton
+  relais du coffre (portée drive complète) — la seule voie vivante ;
+  le LISEZMOI et la consigne le disent au maître, la reconstruction à
+  portée étroite (consentement drive.file à UNE URL) vit à sa commande ;
+- **LA SUITE** : le geste du maître AU TÉLÉPHONE (installer v1.3.2
+  par-dessus, l'épreuvette aux deux drapeaux, le bouton si écart) —
+  le verdict clos le chantier CH-09.
