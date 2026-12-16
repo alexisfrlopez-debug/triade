@@ -1092,3 +1092,67 @@
   LISEZMOI aux deux drapeaux, ~10 min — le bouton y vit déjà) ; son
   verdict (les logs au bouton si un écart se montre) → puis la
   clôture du chantier CH-09 (fiche, tableau, worklog, OU-TROUVER).
+# Le journal d'annexe S04 — le battement v22 (la vague A7-2)
+
+> S04-Gamma, 16/12/2026 au soir (l'horloge du bac) — à la commande du maître
+> « logs envoyés pour analyse et correction. n'oublie pas de tout consigner
+> au retex pour corriger, améliorer et optimiser Triade. Il faudra vérifier
+> qu'il ne manque rien depuis le début de la campagne de recodage ».
+
+## La vague A7-2 — chaque geste et sa preuve
+
+- **LE SECOND A7 REÇU** : les deux journaux du bouton au coffre Logs-A7
+  (repli-kotlin poussé 16:35:11, coeur-machine 16:35:48 — la build v1.3.3
+  code 7 épreuvée au Blackview XPLORE 1, Android 16 / SDK 36) ;
+- **LE VERDICT A7-2** (ANALYSE-LOGS-A7-2-20261216.md au coffre Logs-A7) :
+  LE REPLI LIT AU TÉLÉPHONE — AUCUNE erreur au journal, l'AudioTrack vivant
+  (quatre underruns : la preuve du son), LA CURE N°2 PROUVÉE PAR L'ABSENCE
+  (l'APK repli ne porte pas la .so) ; LE CŒUR NOMMA LE CRAN SUIVANT :
+  `dlopen failed: has invalid e_shstrndx` — l'erreur d'antan (e_shentsize)
+  disparue, le linker moderne avança d'un cran ;
+- **LA RÈGLE LUE À LA SOURCE AOSP** (bionic main, linker/linker_phdr.cpp) :
+  VerifyElfHeader refuse e_shstrndx == 0 (targetSdk ≥ 26), ET ElfReader::Read
+  enchaîne ReadSectionHeaders (e_shnum == 0 ⇒ « has no section headers ») →
+  ReadDynamicSection (SHT_DYNAMIC exigée, sh_offset/sh_size == PT_DYNAMIC,
+  sh_link → SHT_STRTAB valide) — la note d'antan « bionic ne lit jamais la
+  table des sections » était le folklore d'un linker d'avant ;
+- **LA CURE A7-2 AU CONSTRUCTEUR** (pas 7bis, dépôt voixlocale-mc D70) : LA
+  TABLE DES SECTIONS RÉELLE appendue hors de tout segment (shstrtab 28 o +
+  4 Shdr : NULL, .dynstr, .dynamic sh_link=1, .shstrtab ; e_shoff 0x27020,
+  e_shnum 4, e_shstrndx 3) ; LA PREUVE BYTE-BYTE : seuls 0x28-0x2A/0x3C/0x3E
+  divergent + 288 o de queue ; fnv_table 490f77d32109f493 INTACTE ; LA .so
+  NEUVE md5 `a86078235968d51c2c2b016b32fd5456` (160 032 o) ;
+- **LA GARDE BIONIC NOUVELLE AU BANC** (outils/garde_bionic.py, P27 — 8/8
+  VERT) : le banc rejoue LA CHAÎNE EXACTE du linker aux huit épreuves, ET LA
+  FALSIFICATION D'ANTAN — les deux .so refusées par le téléphone
+  reconstituées à l'octet, la garde les REFUSE des messages exacts du
+  terrain (le whack-a-mole du header est clos : la faute d'antan ne
+  repassera plus la porte du banc) ;
+- **LES ÉPREUVES REJOUÉES** : constructeur 8/8 (l'épreuve 2b corrobore
+  AUSSI readelf -S), orchestrateur 62/62, JNI 37/37, appelants 25/25, CARTE
+  re-scellée 30/30 · 31/31 · 30/30 + cristallisation 10/10, prouveur kit
+  v1.4.3 39/39, scan_secrets VERT ; D70 au DECISIONS du fils (commit 484a203
+  POUSSÉ), RETEX § 18 AU GESTE MÊME (P27/P28/P29) ;
+- **LE PAIR v1.3.4 (versionCode 8) BÂTI EN BAC ET POUSSÉ AU COFFRE** :
+  coeur-machine md5 `835edc0ba3f3702a60f72daa66c6a662` (316 212 690 o, la
+  .so guérie embarquée, apksigner VERT CN=VoixLocale — install par-dessus)
+  et repli-kotlin md5 `3dc90dfa8556036d9cee72653ec7c358` (la .so ABSENTE,
+  dex distinct, apksigner VERT) ; badging 8/1.3.4/minSdk 29/target 34 aux
+  deux ; le commit v1.3.4 au dépôt voixlocale (d7a65c3) POUSSÉ ;
+- **LE KIT A6 RÉÉDITÉ v1.3.4** (md5 `8342c2e251f4a37a38a9beafc897fd51`,
+  39 137 o — la .so guérie + le LISEZMOI-A6 + le modèle code 8) PATCHÉ
+  in-place au coffre ; NOTES-v1.3.4.md et le LISEZMOI-A7-TEST v1.3.4 au
+  dossier VoixLocale (md5 recoupés byte-byte) ;
+- **LA MÈRE PORTÉE** : LE MANUEL PASSE v0.4.12 (D306 — les pièges 37 [LA
+  RÈGLE DU GARDIEN SE LIT À SA SOURCE] et 38 [LE REPLI NE REQUIERT JAMAIS
+  CE QU'IL REMPLACE], la règle 5 au § 7.8 [LA BOUCLE DE DIAGNOSTIC
+  TERRAIN]) ; le manuel racine du coffre rafraîchi au même geste ;
+- **LE BAC RECYCLÉ VÉCU UNE TROISIÈME FOIS** (le piège 33) au geste même :
+  l'essentiel vivait déjà aux bords (D70 et v1.3.4 POUSSÉS, les APK et les
+  pièces au coffre) ; le port mère refait byte-identique au premier geste
+  de la reprise, POUSSÉ AVANT TOUT AUTRE ;
+- **L'AUDIT DE COMPLÉTUDE** (la commande du maître) : mené sur toute la
+  campagne de recodage — le verdict à la consigne AU-MAITRE et au RETEX ;
+- **LA SUITE** : A7 REJOUÉ au téléphone du maître (v1.3.4, ~10 min — le
+  bouton y vit) → si le cœur lit, LA CLÔTURE du chantier CH-09 (fiche,
+  tableau, worklog, OU-TROUVER, la consigne de relais).
