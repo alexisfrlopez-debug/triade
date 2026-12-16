@@ -1156,3 +1156,61 @@
 - **LA SUITE** : A7 REJOUÉ au téléphone du maître (v1.3.4, ~10 min — le
   bouton y vit) → si le cœur lit, LA CLÔTURE du chantier CH-09 (fiche,
   tableau, worklog, OU-TROUVER, la consigne de relais).
+
+
+# Le journal d'annexe S04 — le battement v23 (la clôture A7)
+
+> S04-Gamma, 16/12/2026 au soir (l'horloge du bac) — à la commande du
+> maître « logs envoyés. Si ok pour toi, on clos A7 et tu me dis ce
+> qu'il reste comme chantiers en cours ».
+
+## La vague A7-3 — chaque geste et sa preuve
+
+- **LE TROISIÈME A7 REÇU** : les deux journaux du bouton au coffre
+  Logs-A7 (coeur-machine poussé 19:57:14 UTC, 3 366 o ; repli-kotlin
+  19:58:43 UTC, 6 590 o — la build v1.3.4 code 8 épreuvée au Blackview
+  XPLORE 1, Android 16 / SDK 36, le cœur d'abord, 89 secondes d'écart) ;
+- **LE VERDICT A7-3** (ANALYSE-LOGS-A7-3-20261216.md au coffre Logs-A7) :
+  LA CURE PROUVÉE — le journal cœur ne porte AUCUNE erreur (pas un
+  dlopen, pas un linker, pas un UnsatisfiedLinkError), le bloc
+  diagnostic lit l'état vif (`moteur prêt : oui`, Piper · Siwis sr
+  22050, diction conte) ; le repli charge en 2,8 s au démarrage froid,
+  aucune erreur, AUCUN underrun dans la fenêtre courte ; l'historique
+  conservé aux installs par-dessus (9 → 10 entrées) ;
+- **LA STRATÉGIE DE LA SOURCE VALIDÉE PAR CONTRASTE** : le folklore
+  régna deux refus, la source AOSP régna UNE PASSE — le même banc, le
+  même terminal, le même jour ; la garde bionic (P27) demeure au banc ;
+- **A7 CLOS, CH-09 CLOS** : la fiche au chapitre A7-3 (statut CLOS
+  S04-Gamma) ; LA RELAIS C-20261216-relais-ch09 au PRENEUR-DE-CH-09
+  (les pièges, les pièces, les pistes) ; le tableau battu (CH-09 rendu
+  CLOS) ; l'Entrée 10 au JOURNAL_TRAVAIL (la fusion de la campagne) ;
+  l'OU-TROUVER balayé au fils ET à la mère (la lignée APK entière à
+  la carte) ; D71 au DECISIONS ; LE RETEX § 19 AU GESTE MÊME (P30 :
+  les registres de synthèse se balayent à la clôture — la dette des
+  vagues pressées nommée : la fiche CH-09 vivait à l'ère A6, la CH-08
+  à l'ère v11, le JOURNAL_TRAVAIL à l'Entrée 9, l'OU-TROUVER MÈRE
+  sans une seule pièce VoixLocale) ;
+- **LE RATTRAPAGE CH-08** (la même dette) : la fiche portée à l'ère
+  v14 (v12 le modèle siwis fp32 + le jeton éprouvé ; v13 les trois
+  fautes emboîtées du silence ; v14 LE BASSIN D'ATTENTE guérit le son
+  haché) ; RESTE : le verdict v14 au maître au double-clic ;
+- **LES PIÈCES POUSSÉES** : le verdict A7-3 au Logs-A7 ; LE MIROIR v9
+  du RETEX au coffre VoixLocale-MC ; le LISEZMOI-A7-TEST porté « A7
+  CLOS » ; la consigne C-20261216-a7-3-clos au AU-MAITRE (ELLE PORTE
+  LA LISTE DES CHANTIERS EN COURS que le maître demanda — CH-08 au
+  verdict v14, le magasin HTTP différé, les transversaux libres, les
+  pistes d'optimisation ; à la mère : le minting v0.42.0, la cérémonie
+  CH-04, P7, les gestes matériels 2-6, la parade du jeton relais EN
+  PRODUCTION, les corbeilles) ; la consigne a7-2-corrige-servi
+  (d'hier, poussée au dépôt) PORTÉE AUSSI AU COFFRE (l'écart nommé) ;
+- **LA LOI TENUE** : la privée tenue au troisième passage (aucun texte
+  lu, aucun contenu d'historique ne quitta l'appareil — les journaux
+  ne portent que des états techniques) ; scan_secrets VERT aux
+  commits ; le jeton jamais imprimé.
+
+## LA SUITE
+
+CH-08 au verdict v14 du maître (~10 min au poste) — si la voix vit
+nette, la troisième plateforme referme comme la deuxième ; le magasin
+HTTP au chantier dédié à l'ouverture qu'il commandera ; la session
+demeure au tableau, battue, disponible.

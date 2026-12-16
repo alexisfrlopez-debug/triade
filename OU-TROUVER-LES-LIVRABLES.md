@@ -1285,3 +1285,43 @@ CHANTIERS/ (CH-01..CH-12 — les six d'antan remontés de la vue de synthèse à
 *Mise à jour : 16/12/2026 au soir (S03 — LE POUSSEUR V121 : le bouton non-cliquable guéri)* : le rapport du maître au chat « le bouton « publier » n'est pas clicable » — LE DIAGNOSTIC : la ligne d'état du V120 vivait SOUS le bord visible de la fenêtre [la taille extérieure 745 px, la zone utile ~712 — la raison coupée, jamais vue] ET le jeton absent [token-zenodo.txt à re-poser après la réédition, le piège du nom « .txt.txt »] coupait le clic d'office ; LE CORRECTIF : PUSHER-RL-WINDOWS-V121.zip AU /LIVRABLES [39 616 638 o, md5 57d31f38…, sha256 54531ad4…, id 1ubdKdY…] — la fenêtre seule change : LA RAISON EN GRAND au-dessus du bouton [vert / orange / rouge — les pièces fautives nommées], LE JETON NE COUPE PLUS LE CLIC [boîte masquée au clic, posé en token-zenodo.txt UTF-8 sans BOM — jamais affiché], LE RE-VÉRIFIE sans relancer, la fenêtre ClientSize guérie [montrée avant la vérification] ; LE MOTEUR reconduit octet-pour-octet [seuls les noms d'atelier v121], LE LOT INCHANGÉ [TRIADE_train_v1.2.0.zip 39 579 854 o, sha256 4d301236… — la recoupe 2/2 VERT dans le zip diffusé, BOM vérifié aux deux scripts] ; le zip V120 au bac [remplaçable] ; l'atelier v121 au dépôt git [le commit au geste même] ; le minting v1.2.0 attend son clic au poste du maître [publication_date 2026-12-16 — le bord vit déjà ce jour UTC].*
 
 *Mise à jour : 16/12/2026 au soir (S03 — LE MINTING TRAIN v1.2.0 VÉCU AU BOUT)* : le clic du maître au pousseur v121 (14:15) — LE PUBLISH au record 25292918 [DOI 10.5281/zenodo.25292918, le concept 10.5281/zenodo.24495491 vit v1.2.0, le record ne porte QUE la pièce v1.2.0, les métadonnées lues du json du lot, la licence busl-1.1, la publication_date 2026-12-16] ; LE FAUX ROUGE « md5-ecarts » DU MOTEUR NOMMÉ AU BAC : la vérification post-PUBLISH relisait le record SANS VOIR ses pièces [la garde « files.entries » : le bord renvoie files en TABLEAU à /records/<id> — l'entrée introuvable, la pièce marquée écart SANS que le md5 fût comparé ; le même piège que l'Entrée 436, déjà vécu au v0350] ; LA RECOUPE INDÉPENDANTE : le md5 du bord md5:6d10eb3d… [6d10eb3d19e9f96e724d4d56c05d1308] == le lot, la taille 39 579 854 o == — LE RECORD VERT BYTE-BYTE [lu au relais — l'IP du bac bloquée par le bord], la relance du maître d'emblée DEJA (VERT) ; LE CORRECTIF MOTEUR porté à l'atelier v121 + au dépôt git [la garde corrigée (« files » seul — Trouve-Entree tient les trois formes) + les lectures espacées du v0350 reconduites : trois essais à 30 s avant de nommer ROUGE ; le zip du /livrables demeure — son lot est publié, la relance sûre] ; LA CHAÎNE RENDUE : DEPOTS.jsonl [l'entrée train v1.2.0 en tête], l'OU-TROUVER [le miroir externe au minting vécu], le tableau battu, le journal d'annexe — aux deux bords + le dépôt git ; l'upload HuggingFace vécu le même soir [aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-RL-v1 public, la recoupe 7/7 byte-byte].*
+
+*Mise à jour : 16/12/2026 au soir (S04-Gamma — LA CAMPAGNE A7 CLOSE : le téléphone parle aux deux drapeaux, CH-09-fils CLOS ; le bloc porte la carte complète de la campagne de recodage Android au coffre — la dette d'OU-TROUVER nommée au RETEX § 19.3 et soldée au geste même)* :
+
+- **LE DOSSIER `VoixLocale` du coffre** — TOUTE LA LIGNÉE APK AU TÉLÉPHONE
+  (la vitrine Android, le projet-fils VoixLocale-MC) :
+  - `VoixLocale-v1.3.4-A6-coeur-machine-arm64.apk` (316 212 690 o, md5
+    835edc0ba3f3702a60f72daa66c6a662 — LA .so À LA TABLE DES SECTIONS
+    RÉELLE [a8607823…] EMBARQUÉE, la build qui PROUVA la cure au
+    troisième passage) et `VoixLocale-v1.3.4-A6-repli-kotlin-arm64.apk`
+    (316 046 786 o, md5 3dc90dfa8556036d9cee72653ec7c358 — SANS la
+    .so, le Kotlin seul) — les DEUX signés à la clef d'origine
+    (CN=VoixLocale, install par-dessus), versionCode 8 ;
+  - la lignée d'avant conservée : v1.1 → v1.2 (IMPORTANT/README/GUIDE) →
+    v1.3 (README/NOTES/GUIDE) → v1.3.1 (NOTES, le pair canonique A6) →
+    v1.3.2 (le bouton logs, code 6) → v1.3.3 (la cure n°1, code 7) —
+    chaque version avec ses APK + NOTES + zip source ;
+  - `LISEZMOI-A7-TEST.md` (porté « A7 CLOS » — le témoignage de
+    l'épreuve) ; `NOTES-v1.3.4.md` (la cure A7-2 documentée).
+- **LE DOSSIER `VoixLocale/Logs-A7`** — LES JOURNAUX DU TÉLÉPHONE (le
+  bouton de la carte Diagnostic) : les six journaux poussés aux trois
+  passages (16/12 : 14:40/14:41, 16:35/16:35, 20:57/20:58) + LES TROIS
+  VERDICTS `ANALYSE-LOGS-A7-1/-2/-3-20261216.md` (A7-1 le premier refus
+  e_shentsize ; A7-2 le repli prouvé + e_shstrndx ; **A7-3 LA CURE
+  PROUVÉE — LA CAMPAGNE CLOSE**) + les deux témoins du flux (temoin-*,
+  à la corbeille à sa commande).
+- **LE DOSSIER `VoixLocale-MC`** — LE MIROIR DU FILS : les miroirs du
+  RETEX `RETOUR-EXPERIENCE-TRIADE-v1…-v9-addendums.md` (append-only ;
+  **v9 = la clôture A7**, P27-P30), le kit `VoixLocale-A6-kit-integration.zip`
+  (v1.3.4 : 8342c2e2…), les kits TEST-1CLIC Windows v→v14, les
+  LISEZMOI-VLMC-v13/v14 (l'épreuvette du verdict Windows en attente),
+  la charte `CAMPAGNE-APPLI-ENTIERE.md` + le `PLAN-RECODAGE-APPLICATIONS.md`.
+- **LES DÉPÔTS DU FILS** : `alexisfrlopez-debug/voixlocale-mc` (le cœur —
+  D29-D71 au DECISIONS, la garde bionic, le RETEX § 15-§ 19) et
+  `alexisfrlopez-debug/voixlocale` (la vitrine — le commit v1.3.4
+  d7a65c3).
+- **LES CONSIGNES DE LA CAMPAGNE** : `CONSIGNES/AU-MAITRE/` (a6-apk-pret,
+  a7-verdict-logs, a7-corrige-servi, a7-2-corrige-servi, **a7-3-clos —
+  ELLE PORTE LA LISTE DES CHANTIERS EN COURS**) ; la relais au
+  `CONSIGNES/PRENEUR-DE-CH-09/` (C-20261216-relais-ch09).
+
