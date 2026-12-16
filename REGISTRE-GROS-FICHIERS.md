@@ -12,10 +12,12 @@
 
 | fichier | taille | emplacement | modifié (UTC) | note |
 | --- | --- | --- | --- | --- |
+| TRIADE_complet_v0.42.0.zip | 169 683 026 o (~162 Mo) | /livrables | 2026-12-16 | L'ÉDITION COURANTE — l'édition du run RL v0.42.0 [mintée au DOI 10.5281/zenodo.25308659 le 17/12 à la nuit au CLIC DU MAÎTRE sur le pousseur 1-clic ; PORTÉE AU DÉPÔT EN DEUX PARTIES (depot-zenodo-v0420/ — commit 1c8fa81 : part1 + part2 84 841 513 o chacune, le cat rend l'octet pour octet le md5 f4ffd7c4… ; la réparation 8f2ef83 : le ménage de l'automate rétabli à la fusion -s ours) ; 5 325 entrées ; le set v0.41.0 DEMEURE au /livrables — la corbeille à la commande du maître] |
+| PUSHER-EDITION-WINDOWS-V122.zip | 170 934 898 o (~163 Mo) | /livrables | 2026-12-16 | LE POUSSEUR 1-CLIC du minting v0.42.0 (le moteur + la fenêtre + le lot entier — md5 7993c40e…, sha256 10b2342f… ; éprouvé au bac en dry-run 4/4 byte-byte, LE CLIC DU MAÎTRE vécut la nuit du 16 au 17/12 : le record 25308659, LE DOI 10.5281/zenodo.25308659) |
 | cudart-prebati.tar.gz | 594 378 579 o (~567 Mo) | /livrables | 2026-12-01 | le CUDA runtime prébâti — l'ère GPU des notebooks W31/W32 (l'upload au Colab sans le pip) |
 | triade-history-20261202.bundle | 471 434 848 o (~450 Mo) | TRIADE-sauvegarde-git/ | 2026-12-02 | LE BUNDLE GIT DU MIROIR — la tête à l'Entrée 502 (commit d71d82bb…) ; la régénération en dette outillée (l'Entrée 551 : la plage 502→551 pèse ~443 Mo, hors plafond du relais de session) |
 | llama-bin-prebati.tar.gz | 229 221 738 o (~219 Mo) | /livrables | 2026-12-01 | les binaires llama.cpp prébâtis — le serving local des campagnes W31/W32 |
-| TRIADE_complet_v0.41.0.zip | 117 934 241 o (~113 Mo) | /livrables | 2026-12-10 | L'ÉDITION COURANTE — l'édition N=2 v0.41.0 [PORTÉ AU DÉPÔT EN DEUX PARTIES le 10/12 (division/ — le complet 112,47 Mio excédait le plafond GitHub des 100 Mo, le premier de l'histoire ; part1 + part2 → cat → l'octet pour octet le md5 original f66430e1… ; LA RECOUPE CROISÉE INDÉPENDANTE S02 du 10/12 : dépôt ↔ coffre octet pour octet, le kit 1-clic exit 0 VERT) ; identique au dépôt depot-zenodo-v0410/ ; mintée au DOI 10.5281/zenodo.25045491 ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b ; 4 977 entrées] |
+| TRIADE_complet_v0.41.0.zip | 117 934 241 o (~113 Mo) | /livrables | 2026-12-10 | l'édition N=2 v0.41.0 — L'HISTOIRE (supersédée par la v0.42.0 du 17/12 au DOI 10.5281/zenodo.25308659 ; la corbeille du set à la commande du maître) [PORTÉ AU DÉPÔT EN DEUX PARTIES le 10/12 (division/ — le complet 112,47 Mio excédait le plafond GitHub des 100 Mo, le premier de l'histoire ; part1 + part2 → cat → l'octet pour octet le md5 original f66430e1… ; LA RECOUPE CROISÉE INDÉPENDANTE S02 du 10/12 : dépôt ↔ coffre octet pour octet, le kit 1-clic exit 0 VERT) ; identique au dépôt depot-zenodo-v0410/ ; mintée au DOI 10.5281/zenodo.25045491 ; le set v0.40.1 supersédé au lot livrables_supersedes_20261210b ; 4 977 entrées] |
 | TRIADE_complet_v0.40.1.zip | 103 797 090 o (~99 Mo) | livrables_supersedes_20261210b | 2026-12-10 | la corrective v0.40.1 — l'histoire supersédée [mintée au DOI 10.5281/zenodo.25039970 ; le set v0.40.0 au lot livrables_supersedes_20261210] |
 | TRIADE_participer_v1.4.0.zip | 86 419 363 o (~82 Mo) | /livrables | 2026-12-05 | le pack de participation v1.4.0 [identique au dépôt atelier-participation-v140/] |
 
@@ -38,6 +40,15 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
+| TRIADE_complet_v0.42.0.zip.part1 | 84 841 513 o | 2026-12-16 | LA PREMIÈRE MOITIÉ du complet v0.42.0 (LA DIVISION du 16/12 par l'automate — md5 a1262e87a20c1f67e57e171015460e82 ; le miroir de transport du dépôt depot-zenodo-v0420/, JAMAIS une nouvelle édition ; identique au dépôt)
+| TRIADE_complet_v0.42.0.zip.part2 | 84 841 513 o | 2026-12-16 | LA SECONDE MOITIÉ du complet v0.42.0 (md5 307be765a99213528431a961d762909b ; le cat part1 part2 rend l'octet pour octet l'original md5 f4ffd7c4e864360fb77fdcfe910b9e06 — recoupé au bord)
+| TRIADE_presentation_v0420.zip | 2 420 067 o | 2026-12-16 | le pack de présentation v0.42.0 (L'ÉDITION DU RUN RL) [minté au DOI 10.5281/zenodo.25308659]
+| Protocole_TRIADE_v0.15.23_Specification.pdf | 1 010 574 o | 2026-12-16 | la spécification v0.15.23 (l'annexe B étendue à D306 — l'édition du run RL)
+| Livre_du_Coffre_TRIADE_CF1-CF3_v1.22.pdf | 847 939 o | 2026-12-16 | le Livre du Coffre CF1-CF3 v1.22 (la référence portée à v0.15.23)
+| TRIADE_manuscrit_noyau_v0.42.0.pdf | 241 394 o | 2026-12-16 | le manuscrit noyau v0.42.0 (la sous-section 3.9 : l'évaluation avant/après du run RL ; MIS À JOUR EN PLACE au geste du pousseur — le sha change, le fond demeure)
+| TRIADE_annexes_v0.42.0.pdf | 183 496 o | 2026-12-16 | les annexes v0.42.0 (l'entrée changelog v0.42.0 append-only)
+| TRIADE_preuves_et_calculs_v0.42.0.pdf | 183 370 o | 2026-12-16 | les preuves et calculs v0.42.0 (l'écart du run RL depuis v0.41.0 — lu du pack du train v1.2.0)
+| TRIADE_presentation_v0420.pdf | 79 618 o | 2026-12-16 | la présentation v0420 (le run avant/après, l'édition, la matière des travaux, le socle, ce qui reste au maître)
 | TRIADE_complet_v0.41.0.zip.part1 | 58 967 121 o | 2026-12-10 | LA PREMIÈRE MOITIÉ du complet v0.41.0 (LA DIVISION du 10/12, S03 à la commande du maître — md5 d897bd8f9ea5fc55f99f372a6eefbb26 ; le miroir de transport du dépôt depot-zenodo-v0410/, JAMAIS une nouvelle édition ; recoupe indépendante S02 : identique au dépôt octet pour octet) |
 | TRIADE_complet_v0.41.0.zip.part2 | 58 967 120 o | 2026-12-10 | LA SECONDE MOITIÉ du complet v0.41.0 (md5 dcc80c76907553815399ffb86e2debdd ; le cat part1 part2 rend l'octet pour octet l'original md5 f66430e110fa3875f082a3f15ed7e661 — recoupé S02 aux deux bords) |
 | TRIADE_presentation_v0410.zip | 2 387 781 o | 2026-12-10 | le pack de présentation v0.41.0 (L'ÉDITION N=2) [minté au DOI 10.5281/zenodo.25045491] |
@@ -52,6 +63,7 @@
 | TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
 | TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
 | TRIADE_kit_developpement_v1.4.1.zip | 270 042 o | 2026-12-03 | le kit développeur v1.4.1 |
+| *(sous le seuil mais pièces de l'édition v0.42.0 : la soumission 429 122 o · le LISEZMOI 6 588 o · le RAPPORT-VERIFICATION 18 849 o · l'empreinte 930 o · le kit de division [reconstruire_complet.py 831 o · REASSEMBLER-1CLIC.bat 365 o · .sh 293 o · MANIFESTE-DIVISION 1 218 o] ; les six pièces sha256 6/6 VERT au manifeste, les packs + parties + pousseur md5 6/6 VERT au bord — la recoupe du bac au geste de la chaîne)* | | | |
 | *(sous le seuil mais pièces de l'édition v0.41.0 : la soumission 419 887 o · le LISEZMOI 5 744 o · le RAPPORT-VERIFICATION 17 588 o · l'empreinte 901 o · le LISEZMOI-DIVISION-v0410 3 476 o (la coupe et le remontage — la recoupe S02 : identique au dépôt md5 602cf9d4…) ; les v0.40.1 supersédés au lot livrables_supersedes_20261210b)* | | | |
 
 ### Le miroir TRIADE-sauvegarde-git/
@@ -87,12 +99,14 @@
 
 ## 3. LE DÉPÔT GITHUB — alexisfrlopez-debug/triade (PUBLIC, D220)
 
-**12 491 fichiers** à la tête b9102ea (l'état 586 — la division du complet v0.41.0 y vécut, les deux parties au dépôt) — le clone frais de la recoupe S02 du 10/12 : les parties dépôt ↔ coffre recoupées OCTET POUR OCTET, le kit 1-clic exit 0 VERT. Les plus gros (les packs Zenodo au dépôt dominent) :
+**12 863 fichiers** à la tête 8f2ef83 (l'état du 16/12 au soir — la division du complet v0.42.0 y vécut [commit 1c8fa81], LA RÉPARATION du ménage de l'automate suit [8f2ef83 : l'arbre entier rétabli, 78 A + 11 M, zéro suppression] ; les parties v0.41.0 recoupées OCTET POUR OCTET par S02 le 10/12, le kit 1-clic exit 0 VERT ; les parties v0.42.0 par l'automate le 16/12 — le remontage == la source). Les plus gros (les packs Zenodo au dépôt dominent) :
 
 | fichier au dépôt | taille |
 | --- | --- |
 | depot-zenodo-v0401/TRIADE_complet_v0.40.1.zip | 103 797 090 o |
 | depot-zenodo-v0400/TRIADE_complet_v0.40.0.zip | 93 101 326 o |
+| depot-zenodo-v0420/TRIADE_complet_v0.42.0.zip.part1 | 84 841 513 o |
+| depot-zenodo-v0420/TRIADE_complet_v0.42.0.zip.part2 | 84 841 513 o |
 | atelier-participation-v140/TRIADE_participer_v1.4.0.zip | 86 419 363 o |
 | depot-zenodo-v0390/TRIADE_complet_v0.39.0.zip | 83 524 451 o |
 | depot-zenodo-v0380/TRIADE_complet_v0.38.0.zip | 74 340 980 o |
@@ -105,12 +119,15 @@
 | depot-zenodo-v0340/TRIADE_complet_v0.34.0.zip | 52 830 338 o |
 | depot-zenodo-v0331/TRIADE_complet_v0.33.1.zip | 43 951 257 o |
 
-## 4. ZENODO — LES DÉPÔTS PUBLIÉS (le 10/12/2026 à l'après-midi : L'ÉDITION N=2 v0.41.0 MINTÉE par S03 à la commande du maître « go édition suivante CH-03 » ; le registre consigné de DEPOTS.jsonl demeure la source)
+## 4. ZENODO — LES DÉPÔTS PUBLIÉS (le 17/12/2026 à la nuit : L'ÉDITION v0.42.0 MINTÉE AU CLIC DU MAÎTRE sur le pousseur 1-clic ; le registre consigné de DEPOTS.jsonl demeure la source)
 
-**LE MINTING v0.40.1 VÉCU le 10/12 par S03 à la commande du maître** [la vérification d'alignement faite avant — v0.40.0 la dernière publiée, le pack v0.40.1 intact ; le brouillon 25039970 né du record v0.40.0, LE DOI RÉSERVÉ au geste : **10.5281/zenodo.25039970** ; PUBLISH 202, la vérification anonyme 200 (md5 3/3), doi.org résolu ; le concept édition À **v0.40.1** la dernière publiée] ; la participation [**v1.4.0** · 10.5281/zenodo.24871564 · le 06/12] la dernière à son concept — vérifié vivant au bord anonyme. L'état ci-dessous demeure le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord anonyme À CHAQUE MINTING [PUBLISH 202, la vérification anonyme 200, doi.org résolu — la loi des Entrées 388 → 580].
+**LE MINTING v0.42.0 VÉCU la nuit du 16 au 17/12 AU CLIC DU MAÎTRE** sur PUSHER-EDITION-WINDOWS-V122.zip (le pousseur 1-clic v1.2.2, la commande du maître « prépare le pousseur 1 clic pour le minting de la v0.42.0 ») [le concept 24367343 MUEt au bord (HTTP 500) → LE REPLI DU REGISTRE : le parent 25045491 = v0.41.0 ; le premier run ROUGE — l'upload du complet mort HTTP 0 × 5, la connexion sous-jacente fermée — PUIS LE SECOND VERT AU MOTEUR IDEMPOTENT : le brouillon 25308659 repris, PUBLISH, **LE DOI 10.5281/zenodo.25308659**, LA VÉRIFICATION : les md5 du bord == le lot pièce à pièce ; doi.org résolu au bac] ; LE TRAIN v1.2.0 minté la veille au même poste [10.5281/zenodo.25292918, le concept TRAIN 24495491 vit v1.2.0 — l'adapter LoRA uploadé à HuggingFace le même soir] ; le concept édition À **v0.42.0** la dernière publiée. L'état ci-dessous demeure le registre CONSIGNÉ (DEPOTS.jsonl), vérifié au bord à chaque minting.
 
 | version | DOI | date | note |
 | --- | --- | --- | --- |
+| v0.42.0 | 10.5281/zenodo.25308659 | 2026-12-16 | l'édition du run RL (l'avant/après 0/18 -> 16/18 à 4 278,5 tok portée à la sous-section 3.9 ; la spec v0.15.23, le Livre v1.22, la porte des valeurs 660 -> 676) — LE CLIC DU MAÎTRE au pousseur 1-clic v1.2.2 (le rang recelé au geste de la chaîne : la section vivait à l'ère v0.40.1, les rangs v0.41.0 et train v1.2.0 manquaient — l'écart nommé, soldé) — concept 10.5281/zenodo.24367343 |
+| train v1.2.0 | 10.5281/zenodo.25292918 | 2026-12-16 | le pack du run RL v1 (l'adapter LoRA r16/α32 + les évals avant/après au plan gelé) — le clic du maître au pousseur v121, l'adapter uploadé à HF — concept 10.5281/zenodo.24495491 |
+| v0.41.0 | 10.5281/zenodo.25045491 | 2026-12-10 | l'édition N=2 (la déclaration N=2 et le κ aux registres, les deux résidus corrigés, la spec v0.15.22, le Livre v1.21) — concept 10.5281/zenodo.24367343 |
 | v0.40.1 | 10.5281/zenodo.25039970 | 2026-12-10 | l'édition corrective de la vague 36 (les six résidus de l'évaluation) + la classe C43 — le DOI réservé au geste (la commande du maître) — concept 10.5281/zenodo.24367343 |
 | v0.40.0 | 10.5281/zenodo.24875436 | 2026-12-06 | l'édition de la requalification (D278) — concept 10.5281/zenodo.24367343 |
 | participation v1.4.0 | 10.5281/zenodo.24871564 | 2026-12-06 | le prompt 7 + l'INDEX-DOI porté aux versions courantes |

@@ -1214,3 +1214,151 @@ CH-08 au verdict v14 du maître (~10 min au poste) — si la voix vit
 nette, la troisième plateforme referme comme la deuxième ; le magasin
 HTTP au chantier dédié à l'ouverture qu'il commandera ; la session
 demeure au tableau, battue, disponible.
+
+# JOURNAL-ANNEXE S04 — v24 (16/12/2026 au soir : le pousseur 1-clic du minting v0.42.0 servi)
+
+## LE POUSSEUR DU MINTING v0.42.0 — LE SET AU JOUR, LES PORTES VERTES, LE POUSSEUR AU COFFRE (~14:15-23:20 l'horloge du bac)
+
+- **LA REPRISE** : la commande du maître au chat « prépare le pousseur 1 clic
+  pour le minting de la v0.42.0 » — le précédent vert relevé au dépôt (le
+  pousseur v1.2.1 du train : le moteur CORRIGÉ [la garde files.entries tuée
+  du faux rouge + les lectures espacées], la fenêtre guérie [la raison en
+  grand, la boîte du jeton au clic, le RE-VÉRIFIE]) ; le patron du set à
+  S03 (generer_pieces/porte_valeurs/porte_generation/assembler_packs v0410)
+  ; les jetons du maître au bac (zenodo.txt, token_git.txt, le compte de
+  service physichong-*.json) ; le 403 IP de Zenodo constaté au bac (le
+  pousseur au poste du maître demeure LA voie, comme au v121) ;
+- **LE PORT V0420 VÉCU** : le générateur PORTÉ (les pièces du run RL LUES du
+  zip du train v1.2.0 au dépôt — eval-avant/eval-apres/rapport-rl-v1/
+  plan-headline + le safetensors RECOMPTÉ : 224 tenseurs, 10 092 544
+  paramètres) ; LA PORTE DES VALEURS en 3 passes (15 refus nommés puis
+  triés : les coupes anglophones du format EN [« 197,415.8 » au noyau
+  anglais — l'artefact de rendu, authentifié], les citations verbatim de la
+  saignée, le formatage python {RL_PARAMS:,} guéri à l'espace fine) —
+  **660 -> 676, ZÉRO PERDUE, ZÉRO FABRIQUÉE, les 16 nouvelles TOUTES
+  AUTHENTIFIÉES** ; le refus VALEUR-FABRIQUÉE reconduit + SES DEUX mutations
+  (7,77 injectée -> REFUSÉE ; l'annotation 15,955 ôtée -> REFUSÉE) ;
+- **LA PORTE DE GÉNÉRATION a refusé TROIS fois — chacune servie** : (1) C2/C37
+  exigeaient l'annexe B au jour -> LA SPÉCIFICATION AVANCEE à **v0.15.23**
+  (patcher_spec_v230 : les 18 décisions D289–D306 portées au tableau
+  décisionnel — la cérémonie CH-04, le recodage au manuel agent P1–P8, le
+  kit v1.4.1→v1.4.3, le coffre neural, la vague A7) et LE LIVRE à **v1.22**
+  (patcher_livre_v25, 12 remplacements ancrés) ; (2) C14 bornait le résumé à
+  250 mots (S03 l'avait porté à 282) -> LA CLAIRE 42->7 mots (« the
+  typed-reward run: 0/18 to 16/18 feasible at 4,278.5 tokens » — SEULS les
+  mots de l'édition touchés, l'épreuve des mots VERT : aucune valeur d'antan
+  perdue) ; (3) C16 exigeait la phrase exacte du registre -> le bullet
+  isolé ; C40 exigeait des extraits sans opérandes Gio hors table -> la
+  saignée coupée à 16 lignes aux faits nommés ; AUSSI le linter v4 guéri de
+  deux lectures robustes (la ligne de note du registre sans doi_version +
+  le concept TRAIN 24495491 cité aux notes entraient à la table C21 ; le
+  « dernier publié » aux éditions pures — le registre INTACT, l'outil qui
+  apprend à le lire) et le bâtisseur du noyau guéri du DERNIERE=DEPOTS[0]
+  (le train d'abord) ; LE NOYAU RÉGÉNÉRÉ au jour : D1–D306, 15 955 lignes,
+  la référence v0.15.23, l'épreuve des mots VERT ;
+- **LA PORTE ENTIÈRE VERTE** : V1..V7 + L1..L43 ZÉRO ROUGE, **les 42
+  mutations 42/42** (les ancres portées aux chaînes v0.42.0 — la plage
+  D1–D306, le D399 hors plage, la spec v0.15.23, la note de réédition aux
+  annexes, la date reculée C41) ; LE TÉMOIN RFC 3161 v0.42.0 POSÉ sur les
+  six pièces finales — **freetsa.org REVENU** (l'injoignable d'antan,
+  Sectigo les porta — le reçu nomme) ; LE RAPPORT DE CONTRÔLE du set né
+  (18 849 o, sha256 5ecaed14… — la note de passage reconduite, les faits du
+  geste nommés) ;
+- **LES TROIS PACKS SCELLÉS** (assembler_packs_v0420) : soumission
+  **429 122 o** (md5 9947565e…) · présentation **2 420 067 o** (87418e14…) ·
+  complet **169 683 026 o** (f4ffd7c4…) — 5 325 entrées uniques (4 251
+  servies, 726 reprises, 348 ajouts de l'écart : la couveuse v16–v19, la
+  cérémonie v110, les pousseurs v120/v121, les kits v1.4.1–v1.4.3, les
+  registres au jour, le RETEX vlmc, la présente édition) ; LE DUPLICATA du
+  lot v120 écarté NOMMÉ (le même TRIADE_train_v1.2.0.zip de 39,6 Mo ne
+  voyage pas deux fois) ; la clôture héritée 233/233, l'écart recoupé, les
+  jetons v0.42.0 à l'arbre ;
+- **LE POUSSEUR v1.2.2 PORTÉ ANCRÉ** (porter_pousseur_v122 — 58
+  remplacements vérifiés) : le moteur CORRIGÉ du dépôt (le concept ÉDITION
+  **24367343** — JAMAIS celui du train ; le parent repli **25045491** ;
+  les TROIS packs ; le resource_type **LU du json** [publication-other] ;
+  la date de l'édition 2026-12-16) ; la fenêtre portée (la raison en grand,
+  la boîte du jeton au clic, la table 4/4, le journal en direct) ; le bat
+  guéri de deux mentions d'antan ; **POWERSHELL 7 INSTALLÉ AU BAC** pour
+  l'épreuve : LE DRY-RUN **4/4 byte-byte** (le plan exact), les PARSES de la
+  fenêtre et du moteur VERTS, le BOM DOUBLE guéri (le dépôt portait déjà un
+  BOM — lu en utf-8-sig) ; LE ZIP SCELLÉ **PUSHER-EDITION-WINDOWS-V122.zip
+  (170 934 898 o, md5 7993c40e30e1c1962f6157956db05f58, sha256 10b2342f…)** —
+  re-scellé après le bat guéri, LA PREUVE REJOUÉE DEPUIS LE ZIP EXTRAIT ;
+  scan_secrets **0 détection** ;
+- **LA DIVISION PAR L'AUTOMATE — sa première course** : le %H% du .bat guéri
+  (le %-format de cmd) ; le téléchargement du complet AU COMPTE DE SERVICE
+  VERT (le physichong du maître) ; la division **84 841 513 × 2**, le
+  remontage == la source, le kit 1-clic né ; POUSSÉ au dépôt git — **AVEC
+  12 783 SUPPRESSIONS d'arbre** (le checkout blobless au disque plein — la
+  faute de l'automate, le même piège que le premier clone de la session) :
+  LA RÉPARATION VÉCUE (fusion -s ours : l'arbre ENTIER rétabli, les parties
+  + le kit gardés, l'histoire append-only — le miroir vérifié byte-byte
+  [78 A + 11 M, ZÉRO suppression]) ; LE QUOTA D'ÉCRITURE du SA nommé (les
+  parties poussées au coffre par LE RELAIS, pas par le SA) ;
+- **LA LIVRAISON AU COFFRE /livrables** (route relais, chaque md5 recoupé
+  byte-byte au bord) : LE POUSSEUR + les SIX pièces (LE NOYAU MIS À JOUR EN
+  PLACE [241 394 o — le sha change, le fond demeure], les annexes mises à
+  jour, la spec v0.15.23, le Livre v1.22, les preuves, la présentation) +
+  les TROIS packs + les DEUX parties + le kit de division + empreintes,
+  LISEZMOI-livrables-v0.42.0, MANIFESTE-PACKS, MANIFESTE-DIVISION,
+  RAPPORT ;
+- **LES REGISTRES** : le commit fa58916 (le geste entier : l'atelier, le
+  pack, les bâtisseurs, les parties, le linter guéri, le kit — scan_secrets
+  VERT) + la fusion de réparation 8f2ef83 POUSSÉS ; LA CONSIGNE
+  **C-20261216-pousseur-edition-v0420** au AU-MAITRE (le geste à un clic,
+  les changements nommés, les pièges) ; LE BATTEMENT aux DEUX tableaux
+  (byte-byte identiques, md5 50368920…) ; le présent journal ;
+- **LA SUITE** : LE CLIC DU MAÎTRE (le DOI naît du geste — le LISEZMOI du
+  pousseur porte le journal attendu) ; après le minting : la chaîne
+  complète (DEPOTS.jsonl à l'entrée v0.42.0, l'OU-TROUVER, le worklog — la
+  fusion à la clôture), le ETAT DES LIVRABLES si le maître le demande, la
+  corbeille des v0.41.0 packs à sa commande.
+
+# JOURNAL-ANNEXE S04 — v25 (17/12/2026 à la nuit : le clic du maître reçu, la chaîne du minting v0.42.0 portée)
+
+## LE CLIC ET LA CHAÎNE (~00:05-01:00 l'horloge du bac)
+
+- **LE MOTEUR REÇU AU CHAT** : les deux runs du moteur ÉDITION (DryRun=False) — le lot 4/4
+  byte-byte au manifeste (sha256 388ed3a7… · bd026ea3… · 8f9c926b… · f377ed3f… ; le jeton lu
+  par le moteur, jamais affiché) ; le concept 24367343 MUEt au bord (HTTP 500, l'essai 1/6)
+  → LE REPLI DU REGISTRE : le parent 25045491 (= v0.41.0) ;
+- **LE PREMIER RUN ROUGE** : l'upload du complet mort à HTTP 0 cinq fois (la connexion
+  sous-jacente fermée, les essais 1-5/6) — l'échec NOMMÉ, le moteur déclaré idempotent
+  (« relance sûre : le brouillon repris, publié sauté ») ;
+- **LE SECOND RUN VERT** (~23:57-00:00) : le brouillon 25308659 repris, les deux packs
+  DÉJÀ DÉPOSÉS sautés au md5, le complet 169 683 026 o déposé, les métadonnées PUT 200
+  (creators tableau-vivant lu au bord, la forme porte-legacy), PUBLISH — **LE DOI
+  10.5281/zenodo.25308659** ; LA VÉRIFICATION : les md5 du bord == le lot, pièce à
+  pièce ; doi.org résolu au bac (302) ;
+- **LA CHAÎNE PORTÉE** (la relance du moteur « dis-le au bac : la chaîne complète
+  suivra ») : DEPOTS.jsonl à l'entrée v0.42.0 (publie, en tête du registre) ;
+  l'OU-TROUVER (la mise à jour du minting + la carte de l'édition au patron v0.41.0 + LE
+  NOYAU RECELÉ à 241 394 o — l'écrit d'antan portait 241 833, la mise à jour en place
+  vécut après lui, l'écart nommé) ; le REGISTRE-GROS (§ 1 l'édition courante + le
+  pousseur ; § 2 les pièces v0.42.0 au /livrables ; § 3 la tête 8f2ef83 / 12 863
+  fichiers + les parties ; § 4 LA SECTION ZENODO AU JOUR — les rangs manquants v0.41.0
+  et train v1.2.0 SOLDÉS) ; LE WORKLOG à l'Entrée 598 (la fusion : le pousseur + le clic
+  + la chaîne) ; LA SYNTHÈSE RÉGÉNÉRÉE (l'OÙ EN EST à 598, LA SUITE AU MAÎTRE
+  rafraîchie, la condensée 598, l'index mécanique 593→598 — la dette des condensées
+  593-597 nommée : jamais la condensée d'autrui) ; REPRISE_PROJET + CHANTIERS-EN-COURS
+  aux blocs du jour ; les TROIS BORDS portés ; LE TABLEAU DU DÉPÔT RATTRAPÉ (il vivait
+  à l'état du 15/12 — l'écart nommé) ; le pointage AU-MAITRE au jour (la dette du retard
+  A6/A7 nommée) ;
+- **LES RECOUPES DU BAC** : les six pièces sha256 6/6 VERT au manifeste empreintes (mon
+  premier passage pointa deux IDs faux — la présentation et le rapport, L'ERREUR MIENNE
+  nommée ; la reprise à neuf recoupa TOUT) ; les packs + parties + pousseur md5 6/6 VERT
+  au bord ; le RAPPORT 5ecaed14… ;
+- **LES CONSIGNES** : les deux minting [C-20261216-edition-v0420 + C-20261216-pousseur-
+  edition-v0420] ESTAMPILLÉES TRAITÉES et DÉPLACÉES aux TRAITEES (coffre + dépôt) ;
+  C-20261217-minting-v0420-vert au AU-MAITRE (la corbeille des packs v0.41.0 à la
+  commande, le ETAT DES LIVRABLES à la demande) ; le journal v24 RAPATRIÉ à sa maison
+  SESSIONS/S04/ (il vivait à CONSIGNES/S04/ — l'écart nommé, la copie additive) ;
+- **LA LOI TENUE** : le DOI né du geste du maître, jamais inventé avant ; aucune valeur
+  mesurée perdue ni fabriquée ; le jeton jamais affiché ; scan_secrets au commit.
+
+## LA SUITE
+
+La corbeille des packs v0.41.0 à la commande du maître (la supersession au lot
+livrables_supersedes le précédent) ; le ETAT DES LIVRABLES à sa demande ; la session
+demeure au tableau, battue, disponible.
