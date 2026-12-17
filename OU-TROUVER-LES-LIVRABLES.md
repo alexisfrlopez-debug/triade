@@ -1,6 +1,37 @@
 *Mise à jour : 11/12/2026 au soir très tard (~20h15 Paris), LA CÉRÉMONIE DE RE-SIGNATURE VÉCUE (l'Entrée 595, D289 — la seconde du cycle : la liste 594 signée à la clé d'ère, « Signature Verified Successfully » à la commande exacte de la garde, le commit LISTE + SIGNATURE ENSEMBLE d7b19d78 ; l'écart depuis la 555 SOLDÉ — et le piège nommé vécut aussitôt : l'écart premier du cycle neuf né [REPRISE 8110e47d… contre 39085d3a… gelée], la prochaine cérémonie le soldera)*
 
 
+## La mise à jour du 17/12/2026 — LA SUPERSESSION DU SET v0.41.0 + LE ETAT DES LIVRABLES (les quatre commandes du maître — l'Entrée 599)
+
+- **LE LOT livrables_supersedes_20261217** (à l'ARCHIVE du coffre) — le set v0.41.0 ENTIER
+  y déménagea du /livrables à la commande du maître (« supersession ou corbeille, à ta
+  commande » — la supersession ÉLUE PAR LA SESSION, le précédent vert des lots
+  20261210/20261211) : les six PDF (noyau 236 252 o · annexes 180 331 o · spécification
+  v0.15.22 · Livre v1.21 · preuves 161 645 o · présentation 78 324 o), les trois packs
+  (soumission 419 887 o · présentation 2 387 781 o · complet 117 934 241 o), les deux
+  parties (58 967 121 + 58 967 120 o), les manifestes ×2, le LISEZMOI ×2, les empreintes,
+  le rapport, le kit de division ×3 — chaque md5 recoupé au geste (la carte au LISEZMOI
+  du lot même). **Le /livrables porte désormais le set v0.42.0 ENTIER et les pièces
+  vivantes au périmètre courant** (la lignée RL v14–v19, les pousseurs v120/v121, l'état
+  du run, reprise-rl/, les kits vivants). L'archive publiée du v0.41.0 demeure le
+  registre Zenodo 25045491 ; le miroir git porte depot-zenodo-v0410/.
+- **ETAT-DES-LIVRABLES.md** (racine du coffre + dépôt git) — né à la demande du maître :
+  la vue complète datée des livrables (l'édition courante v0.42.0 mintée au DOI
+  10.5281/zenodo.25308659 — les six pièces sha256, les trois packs md5, la division, le
+  pousseur ; les 27 mintings Zenodo au registre DEPOTS.jsonl ; l'upload HuggingFace
+  aleksickx/Qwen2.5-Coder-7B-Instruct-Triade-RL-v1 ; le lot supersedes ; la lignée RL et
+  les kits au périmètre courant).
+- **atelier-p7-pilote-externe/** (dépôt git) — P7 LE PILOTE EXTERNE ouvert au dossier à
+  la commande du maître : le pré-enregistrement à geler (critères, hypothèses, règles
+  d'arrêt, grille, seuil κ ≥ 0,61 sur n ≥ 50 reconduit du N=2, critères d'acceptation,
+  la clause de falsification VERBATIM), la proposition de cibles (Juliet NIST · OWASP
+  Benchmark · LAVA-M · Magma · l'autorisation écrite), la grille de codage de la double
+  annotation, la consigne du codeur au modèle du réplicateur N=2. La sélection des
+  cibles, les deux codeurs et l'outil de référence demeurent LES GESTES DU MAÎTRE.
+- **LE KIT CÉRÉMONIE v110 RECALÉ à l'état 599** — TRIADE_kit_ceremonie_ere_ed25519_v110.zip
+  à la racine du coffre (en place), l'atelier au dépôt ; la liste 599 à signer (l'empreinte
+  à la consigne C-20261217-ceremonie-suivante-599 au AU-MAITRE).
+
 ## La mise à jour du 16/12/2026 — L'ÉDITION v0.42.0 (l'évaluation avant/après du run RL portée au manuscrit — l'Entrée 597)
 
 - **TRIADE_manuscrit_noyau_v0.42.0.pdf** (241 394 o — RECELÉ au geste de la chaîne : la mise à jour

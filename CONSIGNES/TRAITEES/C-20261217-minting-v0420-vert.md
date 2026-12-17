@@ -43,3 +43,18 @@ parties + le kit de remontage). L'Entrée 598 au worklog aux trois bords ; les d
 consignes minting aux TRAITEES.
 
 *Préparé le : 17/12/2026 à la nuit — S04 (Gamma)*
+
+---
+
+**TRAITÉ LE** : 17/12/2026 à ~01:45 Paris (S04-Gamma, à la commande du maître « la
+corbeille des packs v0.41.0 du /livrables (supersession ou corbeille, à ta commande) ;
+le ETAT DES LIVRABLES à ta demande ; la cérémonie CH-04 ; P7 ») — LES QUATRE DÉCISIONS
+SERVIES à l'Entrée 599 : **la supersession VÉCUE** au lot livrables_supersedes_20261217
+(20 pièces + le LISEZMOI du lot, chaque md5 recoupé — la corbeille refusée, jamais une
+pièce détruite) ; **le ETAT DES LIVRABLES LIVRÉ** (ETAT-DES-LIVRABLES.md à la racine du
+coffre + au dépôt) ; **la cérémonie CH-04 MISE AU FRAIS** (la liste 599 régénérée —
+111 sources, TROIS RECALÉES ; le kit v110 recalé 25b20b8f… livré au coffre racine ;
+la consigne C-20261217-ceremonie-suivante-599 au AU-MAITRE — ton geste) ; **P7 OUVERT
+AU DOSSIER** (atelier-p7-pilote-externe/ au dépôt : le pré-enregistrement à geler, la
+proposition de cibles, la grille κ ≥ 0,61, la consigne du codeur ; la consigne
+C-20261217-p7-pilote-externe au AU-MAITRE — tes trois gestes).

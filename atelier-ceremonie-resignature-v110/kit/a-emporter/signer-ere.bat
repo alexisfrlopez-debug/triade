@@ -8,11 +8,11 @@ rem ============================================================================
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-set ATTENDU=32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4
+set ATTENDU=fb68744b1b0abe65364adaf12cf058167af71829fc5ef7366c867a5d28aedbb1
 
 echo ================================================================================
 echo  TRIADE — LA RE-SIGNATURE HORS-LIGNE DE LA LISTE PRESCRIPTIVE
-echo  la liste régénérée (l'état 594) signée à LA MÊME clé d'ère que la 550
+echo  la liste régénérée (l'état 599) signée à LA MÊME clé d'ère que la 550
 echo ================================================================================
 echo.
 
@@ -43,7 +43,7 @@ if errorlevel 1 (
     echo         la liste fut modifiée en route ; l'écart sera nommé au retour.
     pause & exit /b 5
 )
-echo      [VERT] l'empreinte recoupée — c'est la liste régénérée de l'état 594.
+echo      [VERT] l'empreinte recoupée — c'est la liste régénérée de l'état 599.
 echo.
 
 rem -- 2. LA CLÉ D'ÈRE : elle EXISTE DÉJÀ (née à la 550) — elle RESSERT

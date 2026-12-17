@@ -1362,3 +1362,28 @@ demeure au tableau, battue, disponible.
 La corbeille des packs v0.41.0 à la commande du maître (la supersession au lot
 livrables_supersedes le précédent) ; le ETAT DES LIVRABLES à sa demande ; la session
 demeure au tableau, battue, disponible.
+
+## LES QUATRE COMMANDES DU MAÎTRE (~01:15 et suivantes l'horloge du bac — l'Entrée 599)
+
+- **LA COMMANDE REÇUE AU CHAT** : « la corbeille des packs v0.41.0 du /livrables
+  (supersession ou corbeille, à ta commande) ; le ETAT DES LIVRABLES à ta demande ; la
+  cérémonie CH-04 ; P7 » — go ;
+- **[1] LA SUPERSESSION VÉCUE** : le lot livrables_supersedes_20261217 à l'ARCHIVE, le
+  set v0.41.0 ENTIER (20 pièces) DÉPLACÉ, chaque md5 recoupé au geste (la corbeille
+  refusée : jamais une pièce détruite — Zenodo 25045491 + depot-zenodo-v0410/ demeurent
+  l'archive) ;
+- **[2] LE ETAT DES LIVRABLES** composé de l'état réel du /livrables + des registres —
+  ETAT-DES-LIVRABLES.md à la racine + au dépôt ;
+- **[3] LA CÉRÉMONIE MISE AU FRAIS** : la liste régénérée à l'état 599 (fb68744b… — 111
+  sources, TROIS RECALÉES, l'écart exit 5 nommé), le kit recalé [25b20b8f…] + les
+  épreuves (constater 14/14, autotest 3/3, guide), livré au coffre racine en place
+  recoupé ; la consigne C-20261217-ceremonie-suivante-599 au AU-MAITRE ;
+- **[4] P7 OUVERT AU DOSSIER** : atelier-p7-pilote-externe/ (le pré-enregistrement, les
+  cibles proposées, la grille κ ≥ 0,61 sur n ≥ 50, la consigne du codeur) + la consigne
+  C-20261217-p7-pilote-externe au AU-MAITRE (ses trois gestes) ;
+- **LES REGISTRES** : le worklog à l'Entrée 599 ; les trois bords portés.
+
+## LA SUITE (599)
+
+La cérémonie au geste du maître (le kit frais à la racine) ; P7 aux trois gestes du
+maître ; la session demeure au tableau, battue, disponible.
