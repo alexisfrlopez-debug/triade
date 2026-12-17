@@ -1383,7 +1383,29 @@ demeure au tableau, battue, disponible.
   C-20261217-p7-pilote-externe au AU-MAITRE (ses trois gestes) ;
 - **LES REGISTRES** : le worklog à l'Entrée 599 ; les trois bords portés.
 
-## LA SUITE (599)
+## LA CÉRÉMONIE VÉCUE, LA TROISIÈME DU CYCLE (le 17/12 au petit matin — l'Entrée 600)
 
-La cérémonie au geste du maître (le kit frais à la racine) ; P7 aux trois gestes du
-maître ; la session demeure au tableau, battue, disponible.
+- **LE RETOUR DU MAÎTRE AU CHAT** : « cérémonie CH4 faite (voir pj) vérifie si tout ok » —
+  les deux pièces aux pièces jointes à 04:57Z ;
+- **LA VÉRIFICATION** : le kit recoupé byte-byte au coffre racine ; le moteur du kit v110
+  sur extraction vierge [constater 14/14 + l'empreinte fb68744b VERT + LA LIGNÉE
+  ac6be798 VERT] ; « Signature Verified Successfully » à la commande exacte de la
+  garde — la liste 599 (111 sources, TROIS RECALÉES depuis la 594) signée à la clé
+  d'ère D279, LA TROISIÈME re-signature à la même clé ;
+- **LA COMPOSITION AU RETOUR** : le PV [1b4a40ba…] + le zip de preuves
+  [preuves-resignature-ed25519-20261217T050925Z.zip, 9 319 o] par le moteur public —
+  au /archive/test du coffre + dépliés à preuves-resignature-20261217/ (le rapport du
+  labo dedans ; l'écart de texte du gabarit 594 nommé, D307 porte le vrai récit) ;
+- **LA RÈGLE 4 TENUE** : le commit ENSEMBLE ef86ab44 [la liste fb68744b… + .sig
+  3776737b… + .pub.pem ac6be798… inchangée] — NUL OUTREPASSE au geste même, l'écart
+  TROIS-SOURCES de la 594 SOLDÉ NET ;
+- **LES REGISTRES** : D307 au registre des décisions ; la consigne
+  C-20261217-ceremonie-suivante-599 ESTAMPILLÉE TRAITÉE (aux TRAITEES, au coffre et au
+  dépôt) ; le worklog à l'Entrée 600 ; les trois bords portés.
+
+## LA SUITE (600)
+
+La prochaine cérémonie à la commande du maître (l'écart renaît aussitôt les registres
+portés — la nature du cycle, D280) ; P7 aux trois gestes du maître ; la session demeure
+au tableau, battue, disponible.
+

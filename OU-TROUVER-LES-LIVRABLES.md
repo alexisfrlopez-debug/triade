@@ -1,3 +1,24 @@
+## La mise à jour du 17/12/2026 au petit matin — LA CÉRÉMONIE DE RE-SIGNATURE VÉCUE, LA TROISIÈME DU CYCLE (l'Entrée 600)
+
+- **LA LISTE PRESCRIPTIVE SIGNÉE À LA CLÉ D'ÈRE (la 599)** : la racine du dépôt git
+  porte désormais SOURCES-PRESCRIPTIVES.txt [sha256 fb68744b… — 111 sources, l'état
+  599] + SOURCES-PRESCRIPTIVES.sig [3776737b…] + SOURCES-PRESCRIPTIVES.pub.pem
+  [ac6be798… inchangée — LA CLÉ D'ÈRE D279, la TROISIÈME re-signature à la même clé] —
+  le commit ENSEMBLE ef86ab44 (la règle 4 : liste + signature ensemble, la clé
+  publique inchangée byte-byte).
+- **LES PREUVES DE LA CÉRÉMONIE** : au /archive/test du coffre [les deux pièces du
+  maître (.sig 3776737b… + .pub.pem ac6be798… — reçues au chat à 04:57Z, déposées là
+  au retour) + PV-RESIGNATURE-ED25519.txt 1b4a40ba… + preuves-resignature-ed25519-
+  20261217T050925Z.zip 9 319 o] ET À L'ATELIER du dépôt [atelier-ceremonie-
+  resignature-v110/preuves-resignature-20261217/ — les pièces dépliées + le rapport
+  du labo dedans] ; les preuves de la 594 au /Test du coffre + preuves-resignature-
+  20261211/ ; celles de la 555 au /archive/test + preuves-resignature-20261206/ ;
+  D279/D280/D289/D307 au registre des décisions (docs/DECISIONS.md).
+- **LE KIT CÉRÉMONIE v110** [TRIADE_kit_ceremonie_ere_ed25519_v110.zip — 152 799 o,
+  sha256 25b20b8f…] : racine du coffre + l'atelier au dépôt — il demeure le kit vivant
+  (la prochaine cérémonie le recalera à l'état du jour — l'outillage au dépôt :
+  scripts/recaler_kit_ceremonie_599.py, le précédent vert).
+
 *Mise à jour : 11/12/2026 au soir très tard (~20h15 Paris), LA CÉRÉMONIE DE RE-SIGNATURE VÉCUE (l'Entrée 595, D289 — la seconde du cycle : la liste 594 signée à la clé d'ère, « Signature Verified Successfully » à la commande exacte de la garde, le commit LISTE + SIGNATURE ENSEMBLE d7b19d78 ; l'écart depuis la 555 SOLDÉ — et le piège nommé vécut aussitôt : l'écart premier du cycle neuf né [REPRISE 8110e47d… contre 39085d3a… gelée], la prochaine cérémonie le soldera)*
 
 
