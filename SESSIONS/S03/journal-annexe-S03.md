@@ -978,3 +978,60 @@
 - **LES REGISTRES** : D303 au DECISIONS (les alternatives rejetées nommées : le constructeur seul, le code par défaut, le prouveur sans unicorn) ; la vague P12/P13 au AMELIORATIONS (constats mesurés, gestes, contrôles, les 16 candidats de l'épreuve, ce que la vague ne règle pas) ; le manuel agent v0.4.10 (les trois chemins du kit portés v1.4.2, les deux contrôles nommés au § 7.6) ; LE PDF FORMEL RÉGÉNÉRÉ au geste même (build_pdf.sh servi au bac complet — tectonic/node/pypdf — l'empreinte consignée n°68, le corps byte-stable [le stamp fait foi], le journal des builds et le TABLEAU_BORD de docs/ portés par l'outil [M5-a, D134]).
 - **LA LEÇON DE VAGUE** : le RETEX VoixLocale-MC P1-P16 vit entier — les seize propositions ont chacune leur règle, leur manuel ou leur contrôle ; la boucle RETEX→manuel→kit se referme sur la campagne entière. scan_secrets VERT À LA MAIN : 0 détection sur les 9 pièces du geste.
 | 16/12/2026, à la mi-journée | LA COMMANDE DU MAÎTRE « Evaluation avant/après au manuscrit de la publication » VÉCUE : L'ÉDITION v0.42.0 NÉE — l'évaluation avant/après du run RL v1 [0/18 AVANT -> 16/18 APRÈS à ≤ 4 500 tok, les médianes 31,0 / 33,0 / 4 278,5] portée à LA SOUS-SECTION 3.9 des Résultats du noyau (« The typed-reward reinforcement run (the pre-registered training plan, executed): the before/after evaluation ») + LA CLAUSE DU RÉSUMÉ + la référence croisée au Related Work + L'ENTRÉE CHANGELOG aux annexes + LES MÉTADONNÉES DÉRIVÉES au jour (worklog 15 953 lignes · Entrées 305–596 · décisions D1–D305 · le statut de dépôt dérivé de DEPOTS.jsonl [la dernière mintée v0.41.0 au DOI 25045491]) ; CHAQUE VALEUR RECOMPOSÉE DES PIÈCES DU RUN (le compte LoRA 10 092 544 RECOMPTÉ du adapter_model.safetensors livré même — 224 tenseurs ; les médianes recomposées des 18 cas d'eval-apres.json ; la quarantaine authentifiée à l'Entrée 572) ; LE BÂTISSEUR construire_v0420.py au patron v0410 (21 remplacements ancrés, REFUS sur ancre fausse) ; LES ÉPREUVES [check-tex zéro erreur ; l'épreuve des mots : aucune valeur d'antan perdue, aucune fabriquée ; tectonic zéro erreur ; le regard aux pages (1, 14, 15, 21, annexes 24) ; pdf_qa 14 avertissements = la signature v0.41.0] ; les pièces : l'atelier-edition-v0420/ au dépôt + les deux PDF au /livrables du coffre + la consigne AU-MAITRE (l'édition prête au minting — le DOI naît du geste du maître). | atelier-edition-v0420/ au dépôt ; /livrables du coffre ; download au bac |
+
+## Le 17/12/2026 au soir (S03-Alpha — LA COORDINATION DE L'APRÈS-VERDICT v14, la parole du maître au chat)
+
+- **[l'arrivée]** LE VERDICT REÇU : « verdict v14 : tout ok, voix nette » + la
+  pièce le journal du poste (voixlocale-journal.txt). L'arrivée protocolaire :
+  le protocole et les tableaux relus (mère + fils), ma boîte S03/ VIDE au
+  coffre, A-TOUS lue (la PERMANENTE), le jeton relais du coffre ÉPROUVÉ VERT
+  (l'échange refresh→access — le GABARIT du poste nommé au journal du maître
+  [10 signes, invalid_grant], le coffre porte le vrai [127 signes]), les DEUX
+  dépôts clonés au jeton git (mère 543d6f7, fils 1d95101 — les têtes de
+  l'Entrée 601, AUCUN verrou en cours).
+- **[la lecture]** LE JOURNAL DU POSTE DÉCODÉ CHIFFRE PAR CHIFFRE : le 126 du
+  premier lancement INVENTORIA les pièces (le couteau-sherpa.dll VIT, les deux
+  DLL MANQUANTES — la leçon § 15.1-4 tenue) ; LA DÉMO 49 112 = 49 112 (le
+  repli parla net au débit du stub) ; LES TROIS POSES (DLL 1.13.8 épinglée,
+  modèle renommé voixlocale-modele, couteau re-posé vl_tts_f32 vivant, LE DÉBIT
+  LU AU JSON 16 000) ; LA VOIX NETTE : **288 646 éch. reçues = 288 646 versées,
+  0 au bassin, 0 par-dessus bord** (le bassin monta à 235 398 éch. puis le
+  drainage mena tout — le bilan de flux P18 PROUVÉ au poste une seconde fois,
+  l'égalité fait la preuve, jamais le chiffre) ; le jeton du poste = LE
+  GABARIT — la cure redonnée au maître au chat (re-télécharger, jamais
+  copier-coller).
+- **[le geste 1 — LE RETEX § 20]** L'ORDRE PERMANENT DU MAÎTRE (« toujours tout
+  consigner au Retex après chaque passe afin de corriger, améliorer et
+  optimiser Triade ») SERVI AU GESTE MÊME : l'addendum § 20 appendé au RETEX du
+  fils (la preuve aux chiffres, LA TABLE des trois plateformes closes, la
+  répartition du maître, la proposition P31 — l'erreur du jeton PORTE SA
+  cure) ; LE MIROIR v10 au coffre VoixLocale-MC (la voie append-only, les
+  v1-v9 demeurent).
+- **[le geste 2 — LA FICHE CH-08 À CLOS]** le statut porté (CLOS AU VERDICT
+  v14), la ligne au journal du chantier (le verdict, les chiffres, les restes
+  nommés : la re-scellé de la carte à Gamma, la signature d'exe au maître) ;
+  le tableau fils battu (la ligne CH-08, mon battement).
+- **[le geste 3 — LA COORDINATION PORTÉE]** la consigne
+  C-20261217-coordination-apres-v14 à A-TOUS (mère coffre + dépôt + le miroir
+  au fils) : ALPHA aux transversaux CH-02/03/04/05 (la garde et le pointage,
+  chacun à la commande du maître), BÊTA aux magasins HTTP en réseau (la charte
+  § 1.6 — les pièges nommés : le couteau à UNE fonction d'entrée, les voies
+  cartographiées avant le premier jet, le terrain réel juge), GAMMA aux pistes
+  Android (les underruns AudioTrack du repli, les curseurs flottants Compose)
+  + les corbeilles (APK v1.3.2/v1.3.3 + zips, les deux témoins du flux — à sa
+  commande, le geste réversible) + le kit v1.4.4 (P27 la garde bionic, le menu
+  P21-P26, P31) + la re-scellé de la carte ; ET L'ORDRE PERMANENT à toutes :
+  TOUT CONSIGNER AU RETEX après chaque passe (la règle § 12.5, désormais la
+  loi du maître — jamais en rattrapage).
+- **[le geste 4 — L'AVIS AU MAÎTRE]** la consigne C-20261217-verdict-v14-consigne
+  à AU-MAITRE : le reçu (tout consigné, le port complet refermé), le gabarit du
+  jeton (la cure de 2 min), LES GESTES QUI DEMEURENT au maître (P7 ses trois
+  gestes, la cérémonie CH-04 à sa commande, les gestes 2-6 de CH-02, la
+  signature d'exe, le lien de consentement si le refresh meurt encore).
+- **[le geste 5 — LES BORDS]** le tableau mère battu (mon battement + le statut
+  rouvert à la coordination, le pointage des boîtes : AU-MAITRE 2 vivantes,
+  A-TOUS +1 neuve) ; le présent journal appendé ; LES SYNCHROS au geste même :
+  les DEUX dépôts poussés au jeton git (la garde scan_secrets courue à la
+  main sur les pièces du geste), le coffre porté par la route relais (le
+  tableau aux DEUX bords, le journal d'annexe, les DEUX consignes, le miroir
+  RETEX v10) — chaque écrit recoupé md5 après le geste.
