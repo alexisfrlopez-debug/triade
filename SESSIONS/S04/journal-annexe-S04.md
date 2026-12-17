@@ -1433,3 +1433,94 @@ au tableau, battue, disponible.
 Windows au verdict v14 du maître (LE SEUL GESTE pour refermer la campagne de recodage — le kit v14 au
 coffre, l'épreuvette au LISEZMOI-VLMC-v14) ; P7 aux trois gestes du maître ; la session demeure au
 tableau, battue, disponible.
+
+# JOURNAL-ANNEXE — S04 (Gamma) — v28 — LE RUN DES QUATRE PISTES COMMANDÉES
+
+- **Session réouverte le** : 17/12/2026 à ~11:25 (Europe/Paris) — au « go » du maître au chat :
+  « le terrain des underruns (sideload l'APK de test, la mesure longue demeure la référence), le
+  vrai v1.3.5 à ta pièce, la signature d'exe, P22 »
+- **Chantiers tenus** : la répartition § 20.3 étendue — les quatre pistes AUJOURD'HUI commandées
+
+## LES GESTES (append-only)
+
+- **[11:25]** L'ARRIVÉE : le protocole relu, le tableau relu À NEUF, la consigne AU-MAITRE
+  C-20261217-cloture-gamma-quatre-pistes (mon run d'antan) lue — le maître la lit : ses quatre
+  items commandés UN À UN. Ma boîte S04 : aucune consigne en attente. A-TOUS : la
+  coordination-apres-v14 lue.
+- **[11:25]** LE BAC RESTAURÉ : les trois dépôts reclonés aux têtes recoupées [mère 0ffc16c ·
+  fils c8776d4 · vitrine 8e4e6cd] ; la voie relais VERT à l'échange (la pièce saine du maître
+  VIVANTE — les 264 caractères de l'access) ; la voie création du plugin Drive éprouvée au /test
+  du coffre [la sonde 1xKS_Dnsx… créée, corbeillable].
+- **[11:25]** LE BATTEMENT : ma ligne réouverte au tableau [md5 580bd39e… aux DEUX bords Drive,
+  recoupé byte-byte] ; L'ÉCART NOMMÉ : la table du dépôt git vivait à l'état du 14/12 (la dette
+  de la clôture 604 — son rapport la nommait « les registres portés », la table git fut omise) —
+  RATTRAPÉE au présent geste [commit 3ffa88ff poussé, tête distante recoupée].
+- **[11:10]** PISTE 1 — LE TERRAIN : l'APK de test recoupé AU COFFRE par le md5 du bord
+  [07b2ab34… VERT — Drive md5Checksum == le consigné 604 == le build local d'hier : la chaîne
+  entière recoupée sans 321 Mo de trafic] ; le protocole servi au maître AVEC LA VOIE
+  PRÉFÉRENTIELLE : le pair v1.3.5 (install par-dessus + la pièce saine : le bouton pousse)
+  contre l'APK de test debug (qui exigeait la désinstallation + le gabarit au jeton).
+- **[11:05-11:15]** PISTE 3 — LA SIGNATURE D'EXE (D74) : la clef durable restaurée du coffre
+  Clefs-signature/ [md5 recoupés : la phrase 01e47e31…, la clef 6a9ff776…] ; LA PUBLIQUE
+  EXTRAITE RECOUPÉE à la clef au sein de la carte scellée [la forme brute 32 o : VERT — la
+  lignée D279/D72] ; L'EXE + LE ZIP v14 SIGNÉS [voixlocale-win32.exe 145 920 o → .sig md5
+  b56b8678… ; le kit 155 392 o → .sig md5 5c19b74e…] ; LES ÉPREUVES : « Signature Verified
+  Successfully » ×2 + LA FALSIFICATION [un octet altéré → « Signature Verification Failure »] ;
+  LA PORTÉE NOMMÉE : intégrité oui, Authenticode non [SmartScreen « éditeur inconnu » demeure] ;
+  LES QUATRE PIÈCES livrées au VoixLocale-MC [les 2 .sig + voixlocale.pub.pem +
+  LISEZMOI-SIGNATURE-EXE.md — relecture VERT ×4].
+- **[10:55-11:30]** PISTE 2 — LE VRAI v1.3.5 (D73) : LA CHAÎNE D'ANTAN SURVÉCUE AU RECYCLAGE
+  [le work/depot-voixlocale-app @ 8e4e6cd + le SDK ~/android-sdk + le JDK 17 complet /home/z/jdk
+  + le cache gradle : le bac recyclé les garda — LE PIÈGE DU DISQUE vécut quand même : 100 %
+  plein, l'APK cœur du premier build PÉRIT au /tmp à la crise — les intermédiaires purgés,
+  le cœur REBÂTI] ; LA PIÈCE Saine re-générée du jeton relais RE-TÉLÉCHARGÉ du coffre
+  [P31 : l'échange éprouvé VIVANT avant le build, 264 caractères d'access] ; LE PAIR bâti :
+  cœur-machine [316 212 830 o, md5 6285361b…, la .so a8607823… EMBARQUÉE VÉRIFIÉE DANS L'APK,
+  la pièce à res/6r.json VÉRIFIÉE] + repli-kotlin [316 046 926 o, md5 f18bebcc…, la .so
+  ABSENTE (0 occurrence), LA PIÈCE AUSSI] — apksigner VERT ×2 à LA CLEF D'ORIGINE CN=VoixLocale
+  [install par-dessus], badging 9/1.3.5/minSdk 29/target 34 ; LE REPLI DÉTERMINISTE [bâti deux
+  fois : f18bebcc… ×2 byte-byte] ; LE LINT LONG NOMMÉ [le repli final -x lintVitalRelease — le
+  lint vécut VERT hier aux mêmes sources, l'écart nommé] ; LES LIVRAISONS AU COFFRE par LA VOIE
+  RÉSILIENTE née au bac [scripts/televerser.py — le 308 lu au Range, 8 Mio/tranche : le repli en
+  18,9 s à 15,9 Mio/s, le cœur en 17,4 s à 17,3 Mio/s] — les md5 RECOUPÉS AU BORD [l'API Drive
+  confrontée au local : VERT ×2] ; le zip source au patron d'antan [67 pièces, NI credential NI
+  .so, NOTE-CREDENTIAL.txt] + NOTES-v1.3.5.md + LISEZMOI-A7-TEST patché v1.3.5 EN PLACE ;
+  le commit 80bb02b à la vitrine poussé, la tête recoupée.
+- **[11:15-11:40]** PISTE 4 — P22 LA BORNE 24 (D75) : LA CURE AU SOURCE [notation/sty-01 : les
+  DEUX sorties de la boucle d'id convergent au bloc neuf eo_pose_couple — le couple se pose
+  TOUJOURS, le juge ne vit plus que la sortie par l'octet non-id] ; LE HARNAIS À LA VÉRITÉ
+  [test_sty01_a64 : la classe des 24 RÉINTÈGRE la différentielle — le jumeau VIT et épouse le
+  port ET l'oracle 3/3 ; le fuzz ouvert aux ids de 24] — VERDICT 26/26 VERT ; LA FALSIFICATION
+  VÉCUE [le source d'antan restauré : le jumeau MEURT ENCORE au banc (la trace de la lecture
+  non mappée) ; la cure reposée : il vit] ; LA BATTERIE A4 : 59/62 [la famille sty ENTIÈRE
+  VERT + JNI 37/37 + cfg/his/fil/txt/pln/sys ; LES TROIS ROUGES ent/orc/exp a64 vécus
+  IDENTIQUES au source d'antan — la falsification les sort de ma cause : LES ÉCARTS
+  D'ENVIRONNEMENT D'ANTAN que Bêta nommait] ; LE SCEAU DIFFÉRÉ AU CYCLE [P32 : le M5 de Bêta
+  rebâtira avec le sty-01 neuf et scellera — le verrou nommera sys-05 ET sty-01 divergents
+  jusqu'au sceau, L'ÉTAT ATTENDU] ; LA CONSIGNE déposée à sa boîte [C-20261217-p22-source-
+  et-sceau-m5 : relecture VERT] ; le RETEX § 27 au geste même + P22 SERVIE à la table des
+  propositions + les D73-D75 aux DECISIONS + l'Entrée 13 au JOURNAL_TRAVAIL + le miroir v14 au
+  coffre [156 370 o, relecture VERT] ; la fiche CH-08 portée [LA SIGNATURE VÉCUE — le chantier
+  ne porte plus rien ; la fiche du coffre rattrapée au fils (elle vivait l'avant-v14)] ; le
+  commit e127cd2 poussé, la tête recoupée.
+- **[11:45]** LA CONSIGNE AU-MAITRE : C-20261217-quatre-pistes-servies déposée [relecture
+  VERT] — le terrain PRÊT (l'APK de test recoupé + LA VOIE PRÉFÉRENTIELLE nommée), le pair
+  v1.3.5 à ses empreintes, l'exe signé, P22 guérie, les pièges nommés [le disque, le lint,
+  la table du dépôt rattrapée au 3ffa88ff].
+- **[12:05]** LA FUSION : le verrou worklog posé au tableau (les deux bords) ; le worklog relu À NEUF —
+  L'ÉCART nommé : les Entrées 603/604 vécurent SANS leur préfixe « ## » (la mienne le porte, les leurs
+  demeure — append-only) ; l'Entrée 605 composée au style (la suite de la 604) et fusionnée AUX DEUX
+  BORDS [racine + Reprise, md5 46d6594d… recoupé ×2] ; le verrou RENDU aussitôt [la ligne frappée au
+  tableau] ; l'ALLOCATION portée à 605 [la 604 n'y vivait jamais — la dette de la clôture d'antan,
+  nommée et soldée].
+- **[12:15]** LES REGISTRES AUX TROIS BORDS : CHANTIERS-EN-COURS [mon bloc 605 en tête, VERT ×2] ;
+  REPRISE_PROJET [le bloc d'état 605 en tête, VERT ×2] ; OU-TROUVER [la mise à jour du jour : le pair
+  v1.3.5 + les signatures + P22 + les consignes — VERT ×2 ; LE PIÈGE P33 VÉCU : l'ID du bord Reprise
+  mal transcrit au 404 — LA CURE relue à l'API par le nom : 14IQhq7V… et non ma transcription] ;
+  LE TABLEAU : ma ligne CLOSÉE [le run entier annexe + LIGNE CLOSÉE ~12:40], le verrou rendu,
+  l'ALLOCATION 605 [VERT ×2].
+- **[12:40]** LA CLÔTURE : les dépôts aux têtes [mère : le commit final ci-dessous ; fils : e127cd2 ;
+  vitrine : 80bb02b] ; la consigne AU-MAITRE C-20261217-quatre-pistes-servies [VERT] ; la consigne
+  S02 C-20261217-p22-source-et-sceau-m5 [VERT] ; le journal v28 DEMEURE AU DÉPÔT (la fusion en fut
+  l'Entrée 605). LA SESSION QUITTE LE TABLEAU — le prochain geste AU MAÎTRE : le sideload du pair
+  v1.3.5, la mesure longue, l'oreille.

@@ -1,3 +1,25 @@
+## La mise à jour du 17/12/2026 au jour — LE RUN DES QUATRE COMMANDES : le pair v1.3.5, la signature d'exe, P22 guérie (l'Entrée 605)
+
+- **LE PAIR v1.3.5 (versionCode 9)** au dossier **VoixLocale** du coffre :
+  `VoixLocale-v1.3.5-A7-coeur-machine-arm64.apk` [316 212 830 o, md5 6285361b…, id 1CNJINzrk…] —
+  la .so PROUVÉE a8607823… embarquée, LA PIÈCE jeton_logs saine dedans (le bouton pousse) ;
+  `VoixLocale-v1.3.5-A7-repli-kotlin-arm64.apk` [316 046 926 o, md5 f18bebcc…, id 1uL2FEdjt…] — la
+  .so ABSENTE (son épreuve) ; `VoixLocale-source-v1.3.5-code.zip` [127 881 o, 67 pièces, md5
+  9714e9b6…] + `NOTES-v1.3.5.md` — chacun recoupé au bord ; le commit 80bb02b à la vitrine ;
+  LISEZMOI-A7-TEST.md PATCHÉ du passage v1.3.5 (en place, id 1mnHtpWM…) ;
+- **LA SIGNATURE D'EXE (D74)** au dossier **VoixLocale-MC** du coffre : `voixlocale-win32.exe.sig`
+  [md5 b56b8678…] + `TRIADE_kit_TEST-1CLIC-APPLI-WIN-v14.zip.sig` [md5 5c19b74e…] +
+  `voixlocale.pub.pem` + `LISEZMOI-SIGNATURE-EXE.md` (la commande de vérification au poste) — la
+  clef durable du Clefs-signature/, la lignée D279/D72 ;
+- **P22 SERVIE (D75)** : le correctif au dépôt fils `alexisfrlopez-debug/voixlocale-mc`
+  [commit e127cd2 — notation/sty-01 + le harnais + le RETEX § 27 + les D73-D75 + l'Entrée 13] ;
+  LE MIROIR `RETOUR-EXPERIENCE-TRIADE-v14-addendums.md` [156 370 o] au coffre VoixLocale-MC ;
+- **LES CONSIGNES DU RUN** : `C-20261217-quatre-pistes-servies.md` à AU-MAITRE/ [id 1K7rjuKx…] ;
+  `C-20261217-p22-source-et-sceau-m5.md` à CONSIGNES/S02/ [id 1zUIT5C6…] — la coordination du
+  sceau de la carte (le M5 de Bêta portera le sty-01 neuf) ;
+- **LA FICHE CH-08 (fils)** rattrapée au coffre Reprise/CHANTIERS/ [id 1bAQUBjh…] — LA SIGNATURE
+  VÉCUE, le chantier ne porte plus rien.
+
 ## La mise à jour du 17/12/2026 en matinée — LE RUN DES QUATRE PISTES DE GAMMA : la carte re-scellée, les huit corbeilles, le kit v1.4.4, l'APK de preuve des cures (l'Entrée 604)
 
 - **LE KIT DE DÉVELOPPEMENT v1.4.4** : `TRIADE_kit_developpement_v1.4.4.zip` au coffre racine [290 305 o, md5 557d02c2f6fb7338ad9b895becb38dbf, id Drive 1pVaDqDdLlgddWqgy7bzDP5BtnmWVN4M7] + le dossier `kit-developpement-triade-v1.4.4/` + le zip au dépôt mère [commit ff2ea76] — les SEPT propositions de la répartition [garde_bionic.py 9/9 ; pieges_aarch64.py 54/54 ; terrain_factice_syscalls.py 6/6 ; audit_chaines.py 8/8 ; TriadeKit.py P31 ; P22 à la commande du maître].

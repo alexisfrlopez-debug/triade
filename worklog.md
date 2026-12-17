@@ -16037,3 +16037,74 @@ Entrée 604 (17/12/2026 en matinée, la suite de la 603 — la session S04 [Gamm
 **[5] (a) LES PISTES ANDROID** (§ 19.2 — JAMAIS bloquantes, le terrain demeure le juge ; la mesure longue du second passage A7 demeure la référence) : **LE TAMPON GROSSI** (TtsEngine.kt) — le tampon de sortie vivait au MINIMUM ABSOLU [getMinBufferSize nu, ≈0,1-0,2 s d'audio en avance] : les quatre underruns du repli au second passage A7 dirent la latence de synthèse d'un segment plus longue que le minimum ne tient — HUIT fois le minimum posé [≈0,8-1,6 s d'avance], MODE_STREAM demeurant, le son identique ; **LES PAS EN ENTIERS** (MainActivity.kt) — les trois curseurs flottants [vitesse à l'écran principal, hauteur et pause au dialogue — le piège BaseSlider « Floating point value used for stepSize(0.05)/valueFrom(0.5) »] passent à la grille ENTIÈRE avec LabelFormatter [10..40 au pas 1 = 0,5×..2,0× ; 2..60 = 0,1×..3,0× — les positions EXACTEMENT équivalentes, les valeurs sauvegardées IDENTIQUES au centième, la bulle au formateur]. **LA PREUVE DE BUILD AU BAC** : la chaîne Android installée au bac neuf [cmdline-tools + platforms;android-34 + build-tools;34.0.0 ; LE PIÈGE DU JDK NOMMÉ : le JDK du bac est un JRE déguisé — jlink absent, le JdkImageTransform d'AGP le réclame ; un JDK 17 complet posé à côté] ; L'APK repli debug BÂTI [321 756 528 o, md5 07b2ab34…] — les deux cures au dex [getMinBufferSize ×8, setLabelFormatter, la grille roundToInt] — TÉLÉVERSÉ au dossier VoixLocale du coffre [VoixLocale-TEST-CURES-v134-repli-debug-arm64.apk, id 1ZANlFfB…] RECOUPÉ BYTE-BYTE [le téléversement résilient du bac né : LE PIÈGE 308 « Resume Incomplete » EST LA RÉPONSE INTERMÉDIAIRE NORMALE — urllib la lève comme erreur, on la garde et on lit le Range] ; **LA PIÈCE MANQUANTE NOMMÉE** : res/raw/jeton_logs.json (le justificatif du bouton de poussée) ne vit JAMAIS au dépôt [la garde .gitignore d'antan] — le bac bâtit au GABARIT : l'APK de preuve pousse les cures mais pas les journaux ; le drapeau COEUR_MACHINE rétabli à true au dépôt. Les cures au dépôt vitrine [commit 8e4e6cd] ; LE RETEX § 26 AU GESTE MÊME [fils c8776d4]. LA LIMITATION HONNÊTE : le verdict des underruns vit au téléphone du maître ; le vrai v1.3.5 à SA commande avec SA pièce saine (la règle P31 : re-télécharger, ne jamais copier-coller).
 
 **[6] LA CLÔTURE DU RUN** : la consigne AU-MAITRE C-20261217-cloture-gamma-quatre-pistes déposée (le rapport des quatre pistes + ce qui attend le geste du maître : LE TERRAIN DES UNDERRUNS au sideload de l'APK de test, LE VRAI v1.3.5 à sa pièce, LA SIGNATURE D'EXE, P22) ; LE MIROIR v13 au coffre VoixLocale-MC [l'écart de numérotation nommé : le premier téléversement prit « v11 » en doublon des miroirs d'Alpha [v11] et de Bêta [v12] — le doublon corbeillé, le miroir re-né au nom juste v13, md5 d186fa67…] ; LES REGISTRES SOUS VERROU portés aux TROIS BORDS (REPRISE_PROJET, CHANTIERS-EN-COURS, OU-TROUVER — les pièces nouvelles nommées : le kit v1.4.4 au coffre racine, l'APK de test au dossier VoixLocale) ; le journal d'annexe v27 fusionné à la présente ; le tableau quitté (la ligne S04-Gamma CLOSÉE, le verrou worklog rendu, l'allocation 604 portée) ; scan_secrets VERT sur toutes les pièces du geste ; AUCUN jeton jamais affiché ni committé.
+
+## Entrée 605 (17/12/2026 au jour, la suite de la 604 — la session S04 [Gamma], la reprise au nom du maître « Tu es la session 04 ton nom est Gamma » — ses quatre commandes « le terrain des underruns (sideload l'APK de test, la mesure longue demeure la référence), le vrai v1.3.5 à ta pièce, la signature d'exe, P22 ») — **LE RUN DES QUATRE COMMANDES : LE TERRAIN PRÊT, LE PAIR v1.3.5 LIVRÉ ET RECOUPÉ, L'EXE ET LE KIT v14 SIGNÉS À LA CLEF DURABLE, P22 LA BORNE 24 GUÉRIE AU JUMEAU**
+
+**LA RESTAURATION** : le bac recyclé trouva SA CHAÎNE ANDROID D'ANTAN VIVANTE (work/depot-voixlocale-app
+@ 8e4e6cd + le SDK ~/android-sdk + le JDK 17 complet /home/z/jdk + le cache gradle — le disque vécut
+le piège : 100 % plein, l'APK cœur du premier build périt au /tmp, purgé, rebâti) ; la voie relais VERT
+à l'échange ; la voie création du plugin Drive éprouvée au /test ; LE TÉLÉVERSEMENT RÉSILIENT né au bac
+(scripts/televerser.py — le 308 lu au Range, 8 Mio/tranche : 16-17 Mio/s aux deux APK) ; LA TABLE DU
+DÉPÔT GIT vécu à l'état du 14/12 (la dette de la clôture 604 nommée) — RATTRAPÉE au battement d'arrivée
+[3ffa88ff, la tête recoupée]. L'ÉCART DE FORMAT nommé : les Entrées 603/604 vécurent sans leur
+préfixe « ## » — la présente le porte, les leurs demeure (append-only).
+
+**[1] LE TERRAIN DES UNDERRUNS PRÉPARÉ** : l'APK de test recoupé AU COFFRE [le md5 du bord Drive
+07b2ab34f31e8fa53cdadf1228f21302 == le consigné 604 == le build local d'hier : la chaîne recoupée
+sans 321 Mo de trafic] ; LA VOIE PRÉFÉRENTIELLE SERVIE AU MAÎTRE : le pair v1.3.5 (install par-dessus
+à la clef d'origine + LA PIÈCE saine dedans : le bouton de diagnostic POUSSA désormais) contre l'APK
+de test debug (la désinstallation requise + le gabarit au jeton) ; LA MESURE LONGUE demeure LA
+RÉFÉRENCE — le verdict vit à l'oreille du maître au Blackview.
+
+**[2] LE VRAI v1.3.5 (D73) — LA PAIR AUX CURES + LA PIÈCE Saine RE-GÉNÉRÉE DU RELAIS** : versionCode
+9/1.3.5, LA CLEF D'ORIGINE CN=VoixLocale (install par-dessus : réglages et historique conservés), la
+.so PROUVÉE a8607823… EMBARQUÉE au cœur-machine [vérifiée DANS l'APK] et ABSENTE au repli [0 occurrence
+— son épreuve] ; LA PIÈCE jeton_logs re-générée du jeton relais du coffre [P31 : re-télécharger, jamais
+copier-coller — l'échange refresh→access ÉPROUVÉ VIVANT au bac avant le build ; la pièce vérifiée à
+res/6r.json aux DEUX drapeaux : les six clefs, le dossier Logs-A7] ; apksigner VERT ×2, badging
+9/1.3.5/minSdk 29/target 34 ; LE REPLI DÉTERMINISTE [f18bebcc… ×2 sur double build]. LES LIVRAISONS au
+dossier VoixLocale du coffre : cœur-machine [316 212 830 o, md5 6285361b…, id 1CNJINzrk…] + repli-kotlin
+[316 046 926 o, md5 f18bebcc…, id 1uL2FEdjt…] + le zip source au patron d'antan [127 881 o, 67 pièces,
+md5 9714e9b6…, NI credential NI .so] + NOTES-v1.3.5.md + LISEZMOI-A7-TEST PATCHÉ v1.3.5 EN PLACE —
+chaque md5 RECOUPÉ au bord [l'API Drive confrontée au local : VERT] ; le commit 80bb02b à la vitrine
+poussé. LE LINT LONG nommé [le repli final -x lintVitalRelease : le lint vécut VERT hier aux mêmes
+sources].
+
+**[3] LA SIGNATURE D'EXE (D74) — LE DERNIER ITEM DE CH-08** : voixlocale-win32.exe [145 920 o, sha256
+673fd874…] ET le kit TRIADE_kit_TEST-1CLIC-APPLI-WIN-v14.zip [155 392 o, md5 69364b20… — LE KIT PRUVE
+« verdict v14 : tout ok, voix nette »] SIGNÉS à LA CLEF DURABLE Ed25519 du Clefs-signature/ [la lignée
+D279/D72 — LA PUBLIQUE EXTRAITE RECOUPÉE à la clef au sein de la carte scellée : VERT byte-byte, la
+forme brute 32 o] ; LES ÉPREUVES : « Signature Verified Successfully » ×2 [openssl, la voie v110] ;
+LA FALSIFICATION [un octet altéré : « Signature Verification Failure » — la signature MORD] ; LA
+PORTÉE HONNÊTE [intégrité oui, Authenticode non — SmartScreen demeurera « éditeur inconnu », la
+cérémonie du certificat à la commande du maître]. LES QUATRE PIÈCES au coffre VoixLocale-MC [les
+deux .sig md5 b56b8678…/5c19b74e… + voixlocale.pub.pem + LISEZMOI-SIGNATURE-EXE.md — relecture VERT
+×4]. LA FICHE CH-08 PORTÉE [LA SIGNATURE VÉCUE — le chantier ne porte plus rien ; la fiche du coffre
+rattrapée au fils : elle vivait l'avant-v14].
+
+**[4] P22 LA BORNE 24 (D75) — LE CORRECTIF DE LA RÉCOLTE D59/D60 VÉCU AU SOURCE** :
+notation/sty-01-extraire-balises.s porte LA POSE DU COUPLE AVANT LE JUGE [les DEUX sorties de la
+boucle d'id — fin de texte cmp rcx, r12 ; la borne cmp r8, 24 — convergent au bloc neuf eo_pose_couple ;
+le juge eo_verifie_longueur ne vit plus que la sortie par l'octet non-id : le vide refusé, l'oversize
+refusé ; le couple rendu rdx/rcx ne vit jamais périmé] ; LE JUMEAU VIT À LA BORNE 24, LA CLASSE
+RÉINTÈGRE LA DIFFÉRENTIELLE CROISÉE [le harnais test_sty01_a64 à la vérité P22 : la section C éprouve
+le jumeau vivant épousant le port ET l'oracle 3/3, le fuzz ouvert aux ids de 24 — 26/26 VERT] ; LA
+FALSIFICATION VÉCUE [le source d'antan restauré un instant : le jumeau MEURT ENCORE au banc (la trace
+de la lecture non mappée) ; la cure reposée : il vit — la preuve par contraste] ; LA BATTERIE A4 :
+59/62 [la famille STY ENTIÈRE VERT + la couche JNI 37/37 + cfg/his/fil/txt/pln/sys VERTS ; LES TROIS
+ROUGES ent/orc/exp a64 vécus IDENTIQUES au source d'antan — la falsification les sort de la cause de
+la cure : LES ÉCARTS D'ENVIRONNEMENT D'ANTAN que Bêta nommait au M4] ; LE SCEAU DE LA CARTE DIFFÉRÉ AU
+CYCLE [P32 : la clôture scelle sa carte — LE M5 DE BÊTA rebâtira le cœur (le sty-01 neuf y vivra) et
+scellera la carte ; le verrou croisé nommera sys-05 ET sty-01 divergents jusqu'au sceau : L'ÉTAT
+ATTENDU] ; LA CONSIGNE à la boîte S02 [C-20261217-p22-source-et-sceau-m5 : VERT] ; LA .so HORS DE
+CAUSE [le port posait déjà le couple toujours — la .so scellée ne bouge pas d'un octet].
+
+**[5] LES CONSIGNATIONS AU FILS** : LE RETEX § 27 AU GESTE MÊME + P22 SERVIE à la table des
+propositions + LES DÉCISIONS D73-D75 + L'ENTRÉE 13 au JOURNAL_TRAVAIL + LE MIROIR v14 au coffre
+VoixLocale-MC [156 370 o, relecture VERT] ; le commit e127cd2 poussé, la tête recoupée ; scan_secrets
+VERT. LA CONSIGNE AU-MAITRE [C-20261217-quatre-pistes-servies : le terrain, les empreintes, les
+signatures, la guérison, les pièges nommés — VERT].
+
+**L'ÈRE QUI TIENT** : le terrain des underruns AU GESTE DU MAÎTRE (son sideload, sa mesure longue, son
+oreille) ; le prochain sceau de la carte AU M5 DE BÊTA (CH-10 EN COURS) ; la cérémonie Authenticode à
+la commande du maître ; le reste du monde aux sessions vivantes.
