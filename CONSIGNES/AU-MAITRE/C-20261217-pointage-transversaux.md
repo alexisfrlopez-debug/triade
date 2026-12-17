@@ -58,9 +58,10 @@ racine (recoupé byte-byte à la présente garde même).
 ## OÙ VIVENT LES PIÈCES
 
 Le détail vit à l'Entrée 602 du worklog, aux blocs 602 de REPRISE_PROJET et
-CHANTIERS-EN-COURS, au RETEX § 21 du fils (la leçon de la passe + la
-proposition P32 LA GARDE OUTILLÉE — le pointage des maisons se dotera d'un
-script au kit) et au miroir RETOUR-EXPERIENCE-TRIADE-v11-addendums.md au
+CHANTIERS-EN-COURS, au RETEX § 22 du fils (la leçon de la passe + la
+proposition P33 LA GARDE OUTILLÉE — le pointage des maisons se dotera d'un
+script au kit ; le § 21 et la P32 vécurent à LA RE-SCELLÉ de Gamma [D72] —
+l'ordre chronologique fait foi) et au miroir RETOUR-EXPERIENCE-TRIADE-v11-addendums.md au
 coffre VoixLocale-MC.
 
 ---

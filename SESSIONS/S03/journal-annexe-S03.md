@@ -1070,11 +1070,31 @@
   la nature du cycle D280, la cérémonie suivante la solde à sa commande] ;
   LE POINTEUR SERVI [la consigne C-20261217-pointage-transversaux au AU-MAITRE
   : le tableau des quatre chantiers + P7, le vérifié, le reste, TOUT à la
-  commande du maître] ; LE RETEX § 21 AU GESTE MÊME (l'ordre permanent : la
-  garde vécue consignée — trois leçons + LA PROPOSITION P32 LA GARDE
+  commande du maître] ; LE RETEX § 22 AU GESTE MÊME (l'ordre permanent : la
+  garde vécue consignée — trois leçons + LA PROPOSITION P33 LA GARDE
   OUTILLÉE ; le miroir v11 au coffre VoixLocale-MC, la voie append-only) ;
   L'ENTRÉE 602 FUSIONNÉE SOUS VERROU (la chaîne worklog + REPRISE +
   CHANTIERS + tableau) ; LES REGISTRES PORTÉS AUX TROIS BORDS (racine,
   Reprise, dépôt git — chaque écrit recoupé md5 après le geste) ; le tableau
   battu (le battement S03, l'allocation 602, le pointage AU-MAITRE 3 vivantes) ;
   scan_secrets 0 détection sur les pièces du geste.
+- **[le 17/12/2026 au matin (~08:45 Paris), LE RECTIFICATIF DE LA GARDE — LA
+  COLLISION AU RETEX NOMMÉE ET SOLDÉE]** : au push du fils, LE PULL RAPPORTA
+  le commit 32f5012 de S04-Gamma (07:10:34Z) — **SON § 21 VIVAIT DÉJÀ** (LA
+  RE-SCELLÉ DE LA CARTE, D72, la passe concurrente de la mienne) ET SA P32
+  (LA CLÔTURE SCELLE SA CARTE) ; ma première copie du Retex (téléchargée
+  06:55, md5 f35d85e2…) vécut périmée d'un geste — L'ÉCRASEMENT ÉVITÉ AU
+  VOL : la version de Gamma restaurée au clone (git checkout), AUCUN octet
+  d'autrui poussé par-dessus ; l'addendum de la garde RE-COMPOSÉ à **§ 22**
+  et sa proposition à **P33** (l'ordre chronologique fait foi) + LA LEÇON
+  consignée au § 22.4 (le Retex du HEAD se re-télécharge au geste d'écrire) ;
+  LES RENUMÉROTATIONS PORTÉES aux pièces du geste (Entrée 602 [8], la
+  présente ligne, le tableau, REPRISE + CHANTIERS aux blocs 602, la consigne
+  pointage) ; **LA DÉRIVE AU TABLEAU MERGEÉE** : la ligne S02 de Bêta
+  (rouverte ~08:15 Paris au mot du maître « Go sur ce qui t'a été assigné » —
+  BÊTA : LES MAGASINS HTTP EN RÉSEAU, six consignes traitées, le jeton relais
+  éprouvé) lue au re-téléchargement du tableau, mergeée INTACTE octet pour
+  octet — mes renumérotations posées par-dessus, le verrou du rectificatif
+  posé et rendu ; LE MIROIR v11 CORRIGÉ EN PLACE au coffre (il porte les
+  DEUX addendums : le § 21 de Gamma + le § 22 de la garde) ; le worklog, la
+  consigne et les registres re-poussés aux bords ; scan_secrets 0 détection.
