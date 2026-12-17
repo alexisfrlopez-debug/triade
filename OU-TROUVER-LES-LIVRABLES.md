@@ -1,3 +1,12 @@
+## La mise à jour du 17/12/2026 en matinée — LE RUN DES QUATRE PISTES DE GAMMA : la carte re-scellée, les huit corbeilles, le kit v1.4.4, l'APK de preuve des cures (l'Entrée 604)
+
+- **LE KIT DE DÉVELOPPEMENT v1.4.4** : `TRIADE_kit_developpement_v1.4.4.zip` au coffre racine [290 305 o, md5 557d02c2f6fb7338ad9b895becb38dbf, id Drive 1pVaDqDdLlgddWqgy7bzDP5BtnmWVN4M7] + le dossier `kit-developpement-triade-v1.4.4/` + le zip au dépôt mère [commit ff2ea76] — les SEPT propositions de la répartition [garde_bionic.py 9/9 ; pieges_aarch64.py 54/54 ; terrain_factice_syscalls.py 6/6 ; audit_chaines.py 8/8 ; TriadeKit.py P31 ; P22 à la commande du maître].
+- **L'APK DE PREUVE DES CURES ANDROID** : `VoixLocale-TEST-CURES-v134-repli-debug-arm64.apk` au dossier VoixLocale du coffre [321 756 528 o, md5 07b2ab34f31e8fa53cdadf1228f21302, id 1ZANlFfBCLEqlbYBS7JCTLxhQ0NZVpIsf] — le tampon grossi ×8 + les curseurs entiers, les cures au dex ; LA LIMITATION NOMMÉE : le justificatif jeton_logs y est un GABARIT (la poussée de logs n'y vit pas — la pièce saine vit chez le maître seul) ; les cures au dépôt alexisfrlopez-debug/voixlocale [commit 8e4e6cd].
+- **LA CARTE RE-SCELLÉE (D72, la clôture CH-08)** : C/carte.json au dépôt voixlocale-mc [commit 32f5012] — la carte re-signée à la clef durable, verrou croisé 30/30 · 31/31 · 30/30.
+- **LES RETEX § 21/24/25/26 (le fils)** : docs/RETOUR-EXPERIENCE-TRIADE.md au dépôt voixlocale-mc [commits 32f5012 → c8776d4] + LE MIROIR `RETOUR-EXPERIENCE-TRIADE-v13-addendums.md` au dossier VoixLocale-MC du coffre [md5 d186fa67258f129894c09ade63eb62ae, id 1PAQfBGznD-B1tqfVenNqm2yUrJuYRHyw] (v11-Alpha, v12-Bêta demeurent).
+- **LES HUIT CORBEILLES** : la corbeille Drive (GESTE RÉVERSIBLE) porte les 4 APK v1.3.2/v1.3.3 [a66701dd…/16875140…/b0377ba9…/9523ff21…], les 2 zips sources [17d3d946…/21f0cba1…] et les 2 témoins du flux [5ab39d42…/cd817925…] — recouvrables à leur id.
+- **LES CONSIGNES DU GESTE** : `C-20261217-cloture-gamma-quatre-pistes.md` au AU-MAITRE/ (le rapport des quatre pistes) ; `C-20261217-perte-battement-s04.md` à la boîte S03/ (l'écart du tableau écrasé, la relecture à neuf).
+
 ## La mise à jour du 17/12/2026 au petit matin — LA CÉRÉMONIE DE RE-SIGNATURE VÉCUE, LA TROISIÈME DU CYCLE (l'Entrée 600)
 
 - **LA LISTE PRESCRIPTIVE SIGNÉE À LA CLÉ D'ÈRE (la 599)** : la racine du dépôt git
