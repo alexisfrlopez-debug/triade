@@ -1038,3 +1038,43 @@
   main sur les pièces du geste), le coffre porté par la route relais (le
   tableau aux DEUX bords, le journal d'annexe, les DEUX consignes, le miroir
   RETEX v10) — chaque écrit recoupé md5 après le geste.
+
+- **[le 17/12/2026 au matin, LA GARDE DES TRANSVERSAUX — la commande du maître au
+  chat « go sur les transversaux »]** LA REPRISE [le coffre relu à neuf : le
+  protocole, le tableau (allocation à la 601, aucun verrou en cours), mes boîtes
+  — S03 vide, A-TOUS portant la coordination-apres-v14 (la mienne d'hier,
+  traitée par la présente même), /instructions vide] ; LA GARDE VÉCUE AUX
+  QUATRE CHANTIERS + P7, chaque pièce relevée à sa maison nommée par la fiche :
+  [CH-02 : le manifeste v20261211-2 + le DOSSIER-DECISION + PREUVES-STATUTS au
+  racine, le kit w35p5 au /livrables RECOUPÉ à sa taille de fiche (76 845 o),
+  les ateliers w35p5murs + geste1-0clic-v100 + riscv/ au dépôt, la relais
+  cloture-ch02 à sa boîte PRENEUR, les preuves geste1 à l'archive/test — les
+  gestes 2-6 AU MAÎTRE, jamais revendiqués, la réserve D149 demeure] ;
+  [CH-03 : DEPOTS.jsonl relu — v0.42.0 [DOI 10.5281/zenodo.25308659] + train
+  v1.2.0 [DOI 10.5281/zenodo.25292918] en tête, la chaîne vécut au-delà de la
+  clôture au pousseur 1-clic ; depot-zenodo-v0401/ + v0420/ au dépôt, le lot
+  superseded_20261217 à l'ARCHIVE, la relais cloture-ch03 à sa boîte] ;
+  [CH-04 : la liste signée état 599 [fb68744b…] + .sig [3776737b…] + .pub.pem
+  [ac6be798…] au racine du dépôt, LE KIT v110 RECALÉ RECOUPÉ BYTE-BYTE au
+  téléchargement du coffre racine (152 799 o, sha256 25b20b8f…), le PV +
+  le zip de preuves [9 319 o] + les pièces du retour à l'archive/test, les
+  preuves dépliées + le régénérateur à l'atelier resignature-v110] ;
+  [CH-05 : l'erratume ERRATUM-KIT-REPLICATION-v1.0.1.md au racine des DEUX
+  bords, la relais cloture-ch05 à sa boîte, les scellés intouchés — la loi
+  tenue] ; [P7 : l'atelier aux QUATRE pièces (PLAN-P7 6 763 o · CIBLES-P7
+  5 295 o · GRILLE-DE-CODAGE 3 866 o · CONSIGNE-CODEUR-P7 3 128 o), la
+  consigne C-20261217-p7-pilote-externe au AU-MAITRE — ses trois gestes] ;
+  L'ÉCART DE LA LISTE POINTÉ À NEUF [UNE SEULE SOURCE : REPRISE_PROJET.md au
+  83611653… contre d13eabc3… gelée par la 599 — docs/AMELIORATIONS.md
+  [40f1ce58…] et docs/PROTOCOLE_TRIADE.md [0199d2a3…] CONFORMES byte-byte ;
+  la nature du cycle D280, la cérémonie suivante la solde à sa commande] ;
+  LE POINTEUR SERVI [la consigne C-20261217-pointage-transversaux au AU-MAITRE
+  : le tableau des quatre chantiers + P7, le vérifié, le reste, TOUT à la
+  commande du maître] ; LE RETEX § 21 AU GESTE MÊME (l'ordre permanent : la
+  garde vécue consignée — trois leçons + LA PROPOSITION P32 LA GARDE
+  OUTILLÉE ; le miroir v11 au coffre VoixLocale-MC, la voie append-only) ;
+  L'ENTRÉE 602 FUSIONNÉE SOUS VERROU (la chaîne worklog + REPRISE +
+  CHANTIERS + tableau) ; LES REGISTRES PORTÉS AUX TROIS BORDS (racine,
+  Reprise, dépôt git — chaque écrit recoupé md5 après le geste) ; le tableau
+  battu (le battement S03, l'allocation 602, le pointage AU-MAITRE 3 vivantes) ;
+  scan_secrets 0 détection sur les pièces du geste.
