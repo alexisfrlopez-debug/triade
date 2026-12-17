@@ -1,0 +1,90 @@
+LE RAPPORT DE VÉRIFICATION DU LABORATOIRE — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE
+====================================================================================
+Reçu et vérifié le : 17/12/2026 au petit matin (le labo — l'horloge du bac ~05:05 UTC) —
+les deux pièces rapportées par le maître à 04:57 UTC (l'horloge du bac aux pièces
+jointes du message, la voie de retour vécue)
+
+LA PAROLE DU MAÎTRE : « cérémonie CH4 faite (voir pj) vérifie si tout ok »
+
+1. LA RÉCEPTION (AU CHAT — les pièces jointes du message du maître)
+   - SOURCES-PRESCRIPTIVES.pub.pem — 116 octets — sha256
+     ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee
+     [reçue au chat 2026-12-17T04:57:20Z]
+   - SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256
+     3776737b7b4dac4742f56d3de7f6fc021da22044d05f816cb032f446688314eb
+     [reçue au chat 2026-12-17T04:57:20Z]
+   - L'ÉCART DE LIEU NOMMÉ (jamais habillé) : le retour est MINIMAL — les DEUX
+     pièces seules, JAMAIS un zip du maître (la consigne « seuls .sig et .pub.pem
+     reviennent » tenue à la lettre, reconduite de la 555 et de la 594) ; la voie
+     de retour vécut AU CHAT contre le /archive/test que nommait la consigne — la
+     session y déposa les pièces au retour, la lecture vécut aux pièces mêmes,
+     l'écart de lieu nommé, jamais habité.
+
+2. LE RECOUP DE LIGNÉE (LA GARDE DE LIGNÉE DU KIT v110 — D87/D183)
+   - la pièce rapportée .pub.pem : sha256 ac6be798… == LA CLÉ D'ÈRE consignée D279
+     (la cérémonie de la 550) == la clé publique au dépôt byte-byte == la clé au
+     kit — LA CLÉ D'ÈRE DE LA 550 RESSERT (LA TROISIÈME re-signature à la même
+     clé, la lignée tenue de cérémonie en cérémonie) ; une clé neuve eût été
+     refusée nommément (le code 7 du moteur, prouvé au bac à la livraison du kit
+     v110).
+   - LE KIT RECOUPÉ AU RETOUR : celui de la racine du coffre (celui que le maître
+     prit — 152 799 o, sha256 25b20b8f… recoupé byte-byte au re-téléchargement au
+     geste même du retour) == celui de l'atelier du dépôt ; l'extraction vierge au
+     bac : le CONSTATER du moteur — 14/14 pièces recoupées byte-byte, l'empreinte
+     attendue VERT, LA LIGNÉE VERT.
+
+3. LA VÉRIFICATION (LA COMMANDE EXACTE DE LA GARDE — le moteur du kit v110)
+   $ openssl pkeyutl -verify -in SOURCES-PRESCRIPTIVES.txt \
+       -sigfile SOURCES-PRESCRIPTIVES.sig -pubin \
+       -inkey SOURCES-PRESCRIPTIVES.pub.pem -rawin
+   → « Signature Verified Successfully »
+   → [VERT] À LA CLÉ D'ÈRE consignée D279 : le maître a bien signé LA LISTE
+     RÉGÉNÉRÉE (sha256
+     fb68744b1b0abe65364adaf12cf058167af71829fc5ef7366c867a5d28aedbb1 —
+     111 sources, TROIS RECALÉES : REPRISE_PROJET.md de 39085d3a… [l'état 594] à
+     d13eabc3… [l'état 599], docs/AMELIORATIONS.md de f303f0ec… à 40f1ce58… et
+     docs/PROTOCOLE_TRIADE.md de eaee1a73… à 0199d2a3… [les vagues RETEX-VLMC
+     D290–D297 et kit v1.4.2 D303, les Entrées 595–598 — l'écart INATTENDU du
+     régénérateur nommé exit 5, jamais habité]) à LA MÊME clé d'ère.
+   - le fichier signé recoupé AVANT la vérification : la liste du kit (9 711
+     octets, fb68744b…) == la liste régénérée de l'atelier == celle du
+     a-emporter/ — UN SEUL OCTET d'écart eût fait échouer la commande.
+
+4. LA COMPOSITION AU RETOUR (le moteur du kit v110 --consigner)
+   - PV-RESIGNATURE-ED25519.txt [3 687 octets, sha256 1b4a40ba…] — le PV composé
+     par le moteur public du kit, la date et les empreintes lues des pièces ;
+   - preuves-resignature-ed25519-20261217T050925Z.zip [9 319 octets, sha256
+     05740398…] — les CINQ pièces : la liste signée + la signature + la clé
+     publique + le PV + le manifeste du kit ; le zip déposé au coffre
+     /archive/test (la route que nomme le kit) ; les pièces dépliées à
+     preuves-resignature-20261217/ à l'atelier du dépôt [le présent rapport
+     dedans].
+   - L'ÉCART DE TEXTE NOMMÉ (jamais habité) : le bloc prêt-à-coller du PV porte la
+     phrase de l'ère 594 (« REPRISE recalée + UNE AJOUTÉE ») — le moteur public ne
+     fut pas recalé sur cette seule phrase du gabarit ; le VRAI récit de la 599
+     est TROIS RECALÉES, AUCUNE AJOUTÉE (111 sources aux deux ères) — l'entrée
+     D307 au registre des décisions porte le vrai récit, le PV demeure TEL QUEL
+     composé par le moteur (le labo ne réécrit jamais une pièce).
+
+5. LA DISPOSITION AU DÉPÔT (la règle 4 — liste + signature ENSEMBLE)
+   - SOURCES-PRESCRIPTIVES.txt : 32c76413… (l'état 594 signé à la cérémonie
+     d'antan) → fb68744b… (l'état 599 signé — la présente) ;
+   - SOURCES-PRESCRIPTIVES.sig : 8957e41b… (la 594) → 3776737b… (la présente) ;
+   - SOURCES-PRESCRIPTIVES.pub.pem : ac6be798… INCHANGÉE byte-byte (la même clé
+     d'ère — la lignée).
+   - LE RECOUP AU COMMIT : NUL OUTREPASSE au geste même — les sources
+     prescriptives au racine vivent exactement l'état 599 (poussées au commit
+     2acd3786 avant la régénération de la liste : l'écart TROIS-SOURCES de la
+     594 est SOLDÉ NET, le pre-commit redevient vert) ; LE PIÈGE NOMMÉ VIT
+     AUSSIÔT APRÈS : les registres du retour (l'Entrée 600, D307, la fiche
+     CH-04, le bloc d'état 600 à REPRISE_PROJET) referont naître l'écart
+     aussitôt portés — c'est la nature du cycle (D280 : la boucle est un cycle
+     outillé — liste régénérée + signature à la clé d'ère + commit ENSEMBLE),
+     la prochaine cérémonie le soldera ; la garde secrets À LA MAIN : 0
+     détection sur les pièces du geste.
+
+6. LA GARDE (D87/D183) TENUE
+   - le laboratoire ne signe jamais : seuls .sig et .pub.pem quittèrent la
+     machine du maître, la clé privée demeure hors ligne ; aucune clé privée
+     n'entra au kit, au bac, au coffre ni au dépôt ; les pièces du maître ne
+     furent jamais retouchées (dépliées, recoupées, jamais réécrites).

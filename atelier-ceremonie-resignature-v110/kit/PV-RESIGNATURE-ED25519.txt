@@ -1,21 +1,21 @@
 LE PROCÈS-VERBAL DE LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE — TRIADE
 =====================================================================
-Vécu le : 11/12/2026 à 18:58 UTC (composé par le moteur du kit v110 au retour des pièces)
+Vécu le : 17/12/2026 à 05:09 UTC (composé par le moteur du kit v110 au retour des pièces)
 Le geste : le maître signe LA LISTE PRESCRIPTIVE RÉGÉNÉRÉE à SA CLÉ D'ÈRE
 Ed25519 tenue hors ligne — LA MÊME clé que la cérémonie de la 550 (l'entrée
 D279) ; l'écart SOURCE-NON-PRESCRIPTIVE nommé depuis la 555 (la liste
 signée gelait les empreintes à l'état 552, les fichiers avancèrent aux
-Entrées 554-594) est SOLDÉ au commit qui portera liste + signature ENSEMBLE.
+Entrées 554-599) est SOLDÉ au commit qui portera liste + signature ENSEMBLE.
 
 LE FICHIER SIGNÉ
-  SOURCES-PRESCRIPTIVES.txt — 9711 octets — sha256 32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4
-  (la liste RÉGÉNÉRÉE aux empreintes de l'état 594 — l'acte délibéré D262
-   reconduit : 111 sources, REPRISE_PROJET.md recalée de d2b0db6c…
-   [l'état 552 gelé] à 39085d3a… [l'état 594], ET UNE SOURCE AJOUTÉE :
-   PLAN-COORDINATION-CLOTURE.md [la 589 — le plan de coordination de la
-   clôture, l'écart INATTENDU nommé au régénérateur, jamais habillé] ;
+  SOURCES-PRESCRIPTIVES.txt — 9711 octets — sha256 fb68744b1b0abe65364adaf12cf058167af71829fc5ef7366c867a5d28aedbb1
+  (la liste RÉGÉNÉRÉE aux empreintes de l'état 599 — l'acte délibéré D262
+   reconduit : 111 sources, TROIS RECALÉES : REPRISE_PROJET.md de d2b0db6c…
+   [l'état 552 gelé] à d13eabc3… [l'état 599] ;
+   docs/AMELIORATIONS.md et docs/PROTOCOLE_TRIADE.md [les vagues RETEX-VLMC
+   D290–D297 et kit v1.4.2 D303 — l'écart INATTENDU nommé au régénérateur exit 5, jamais habillé] ;
    l'empreinte attendue au kit :
-   32c76413d70b9495… ; la liste signée à la 555 portait
+   fb68744b1b0abe65… ; la liste signée à la 555 portait
    4322ffca16cd67eb…)
 
 LA CLÉ PUBLIQUE D'ÈRE (LA LIGNÉE)
@@ -24,7 +24,7 @@ LA CLÉ PUBLIQUE D'ÈRE (LA LIGNÉE)
    neuve eût été REFUSÉE nommément)
 
 LA SIGNATURE
-  SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256 8957e41b8cff27cb26758bc64ba7927b848de21eb459907666b5c1c59ce6d314
+  SOURCES-PRESCRIPTIVES.sig — 64 octets — sha256 3776737b7b4dac4742f56d3de7f6fc021da22044d05f816cb032f446688314eb
   (PureEdDSA, message brut — 64 octets attendus)
 
 LA VÉRIFICATION (LA COMMANDE EXACTE DE LA GARDE)
@@ -45,8 +45,8 @@ LA DISPOSITION (après le dépôt de ce zip au /archive/test du coffre)
 
 LE BLOC PRÊT-À-COLLER (l'entrée du registre des décisions — le numéro à la
 suite de la numérotation en vigueur)
-  D2xx — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE VÉCUE (le 11/12/2026) : la liste
-  prescriptive RÉGÉNÉRÉE aux empreintes de l'état 594 (sha256 32c76413d70b949598989d5ba085dc3bf4a527c6c9a7817e63a5169f9ecd15b4 —
+  D2xx — LA RE-SIGNATURE DE LA LISTE PRESCRIPTIVE VÉCUE (le 17/12/2026) : la liste
+  prescriptive RÉGÉNÉRÉE aux empreintes de l'état 599 (sha256 fb68744b1b0abe65364adaf12cf058167af71829fc5ef7366c867a5d28aedbb1 —
   111 sources, REPRISE recalée + UNE AJOUTÉE) signée à LA MÊME clé d'ère Ed25519
   tenue hors ligne que la cérémonie de la 550 (clé publique sha256 ac6be798f0526670d4ecfc5db9b1dac713af79c3f23248c0213842ff0aa2e2ee,
   l'entrée D279) — la signature vérifiée à la commande exacte de la garde ;
