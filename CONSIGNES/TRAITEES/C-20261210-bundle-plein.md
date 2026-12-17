@@ -68,3 +68,7 @@ scripts/drive_sync.py (la route vérifiée ce jour — intacte au dépôt).
 
 **TRAITÉ LE** : *(à remplir au retour du geste)* JJ/MM/AAAA à HH:MM — le bundle
 régénéré (la tête …) : …
+
+---
+
+**TRAITÉ LE : 11/12/2026 au soir — LE BUNDLE RÉGÉNÉRÉ** (le run du kit v102 à ta machine PORTABLE, 16:30) : triade-history-20261211-140719.bundle [531 689 486 o, la tête 58d456409f, md5 20c08e55e38c…] livré au TRIADE-sauvegarde-git/ et recoupé VERT aux deux canaux — LA DETTE DE LA 551 SOLDÉE, CH-06 CLOS à l'Entrée 594 ; le module miroir se rallume à ta volonté. La consigne archivée aux TRAITEES/ (S04-Gamma, le 17/12/2026).

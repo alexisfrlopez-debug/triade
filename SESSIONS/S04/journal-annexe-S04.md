@@ -1409,3 +1409,27 @@ La prochaine cérémonie à la commande du maître (l'écart renaît aussitôt l
 portés — la nature du cycle, D280) ; P7 aux trois gestes du maître ; la session demeure
 au tableau, battue, disponible.
 
+# JOURNAL-ANNEXE S04 — v26 (17/12/2026 à la mi-journée : les consignes traitées archivées, le pointage du recodage servi)
+
+## LE GESTE (~13:45-14:30 l'horloge du bac)
+
+- **LE TRIAGE** : la boîte AU-MAITRE relue aux pièces (15 consignes + le LISEZMOI) — QUATORZE TRAITÉES
+  nommées aux preuves, UNE VIVE (la p7, ses trois gestes) ;
+- **AU COFFRE** : les douze estampilles « TRAITÉ LE » posées en place (put au jeton relais), les
+  quatorze DÉPLACÉES aux TRAITEES (move) — la boîte porte la seule p7 + le LISEZMOI ; le doublon a7-2
+  nommé (la seconde copie rejoint la première aux TRAITEES) ;
+- **AU DÉPÔT FILS** : le clone éparse au Reprise/CONSIGNES, les quatorze de la boîte AU-MAITRE du
+  miroir estampillées et déplacées au Reprise/CONSIGNES/TRAITEES/ NÉ — le LISEZMOI de la maison posé,
+  le commit 1d95101 poussé ;
+- **AU DÉPÔT MÈRE** : les six miroirs estampillés (quatre) et déplacés à CONSIGNES/TRAITEES/ ;
+  l'estampille de la 599 (demeurée au bac au recyclage du geste d'avant) portée au présent geste ;
+- **LES REGISTRES** : le worklog à l'Entrée 601 ; le tableau battu (S04, l'allocation 601, le pointage
+  AU-MAITRE) ; REPRISE_PROJET + CHANTIERS-EN-COURS aux blocs 601 ; la synthèse (l'OÙ EN EST, LA SUITE
+  AU MAÎTRE — le verdict v14 du fils porté au point 7 —, la condensée 601, l'index) ; le journal v25 →
+  v26 ; les trois bords portés ; scan_secrets 0 détection.
+
+## LA SUITE (601)
+
+Windows au verdict v14 du maître (LE SEUL GESTE pour refermer la campagne de recodage — le kit v14 au
+coffre, l'épreuvette au LISEZMOI-VLMC-v14) ; P7 aux trois gestes du maître ; la session demeure au
+tableau, battue, disponible.

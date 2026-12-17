@@ -102,3 +102,7 @@ flux (temoin-*.txt au Logs-A7).
 A7 REJOUÉ (v1.3.4, ~10 min) → si le cœur lit, LA CLÔTURE DU CHANTIER
 CH-09 (la consigne de relais, la fiche, la fusion du worklog, le tableau
 quitté) — la campagne de recodage refermée au téléphone qui parle.
+
+---
+
+**TRAITÉ LE : 16/12/2026 au soir — TON TROISIÈME TEST VÉCU** (les deux journaux du bouton : le journal cœur SANS UNE ERREUR, la .so à la table réelle acceptée au premier rejeu ; le repli chargea en 2,8 s, sa troisième preuve) : A7 CLOSE, CH-09 CLOS [ANALYSE-LOGS-A7-3, D71, le RETEX § 19, le miroir v9]. La consigne archivée aux TRAITEES/ (S04-Gamma, le 17/12/2026 — l'écart du doublon nommé : la boîte AU-MAITRE portait une seconde copie de cette consigne depuis le geste du 16/12 au soir, elle rejoint la première aux TRAITEES au présent geste).

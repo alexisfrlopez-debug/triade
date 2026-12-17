@@ -78,3 +78,21 @@ détail près que la liste est neuve (l'état 599).
   au journal — la re-signature le solde.
 
 *Préparé le : 17/12/2026 à la nuit très tard — S04 (Gamma)*
+
+---
+
+**TRAITÉ LE** : 17/12/2026 au petit matin Paris (S04-Gamma) — TON GESTE VÉCU : la liste
+599 [fb68744b…] SIGNÉE à ta clé d'ère D279 (la TROISIÈME re-signature à la même clé), la
+pièce rapportée au chat (« cérémonie CH4 faite (voir pj) vérifie si tout ok ») ; la
+session vérifia à la commande exacte de la garde (« Signature Verified Successfully » —
+le recoup de lignée VERT, le kit recoupé byte-byte au coffre racine), composa le PV et
+le zip de preuves [PV 1b4a40ba… + 9 319 o — au /archive/test du coffre + dépliés à
+preuves-resignature-20261217/], porta LISTE + SIGNATURE au dépôt ENSEMBLE (règle 4 —
+le commit ef86ab44 : .pub.pem ac6be798… inchangée byte-byte) avec l'entrée D307 au
+registre des décisions et l'Entrée 600 au worklog. Les deux écarts nommés, jamais
+habités : le retour vécut AU CHAT contre le /archive/test que nommait la consigne (la
+session y déposa les pièces au retour) ; le bloc prêt-à-coller du PV porte la phrase de
+l'ère 594 (« REPRISE recalée + UNE AJOUTÉE ») — D307 porte le vrai récit (TROIS
+RECALÉES, AUCUNE AJOUTÉE), le PV demeure tel quel composé par le moteur. La prochaine
+cérémonie vit à ta commande (l'écart renaît aussitôt les registres portés — la nature
+du cycle, D280).
