@@ -9,10 +9,17 @@
  * Les onglets sont rattaches a une session ; plusieurs onglets peuvent partager
  * la meme session (meme compte) ou utiliser des sessions distinctes.
  *
+ * v1.1.0 :
+ *   - correction : un onglet vierge peut maintenant changer de session
+ *     (auparavant seul la session 1 s'ouvrait depuis la page de demarrage) ;
+ *   - duplication et suppression reelle (dossier de partition) d'une session ;
+ *   - barre de favoris affichable/masquable, ajout, suppression, import ;
+ *   - import de cookies et favoris depuis Chrome, Edge, Brave, Vivaldi,
+ *     Opera, Firefox et fichiers cookies.txt (voir importers.js).
+ *
  * Optimisations « legerete » :
- *   - une seule fenetre / une seule barre d'onglets (fini les fenetres Chrome multiples) ;
- *   - hibernation automatique des onglets en arriere-plan (le renderer est detruit,
- *     l'URL memorisee, l'onglet se reveille au clic, la connexion est conservee) ;
+ *   - une seule fenetre / une seule barre d'onglets ;
+ *   - hibernation automatique des onglets en arriere-plan ;
  *   - throttling natif des onglets en arriere-plan par Chromium ;
  *   - aucune extension chargee, aucun service additionnel.
  */
@@ -21,36 +28,43 @@ const { app, BrowserWindow, Menu, session, ipcMain, dialog, WebContentsView } = 
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const importers = require('./importers');
 
 const APP_NAME = 'Triade';
 // Hauteur de l'interface locale : titlebar(36) + tabstrip(40) + toolbar(44).
-// A garder en phase avec la variable --chrome-h de renderer/styles.css.
-const CHROME_H = 120;
+// A garder en phase avec le calcul du meme nom dans renderer/app.js (BASE_CHROME_H).
+const BASE_CHROME_H = 120;
+const BOOKMARKS_BAR_H = 36;
 const SESSION_COLORS = ['#4f8cff', '#37c978', '#a78bfa', '#ff9f43', '#f472b6', '#22d3ee', '#f97316', '#84cc16'];
 
 let mainWindow = null;
 let hibernationTimer = null;
 let activeTabId = null;
 
-const tabs = new Map();     // id -> objet onglet
-const sessions = new Map(); // id -> { id, name, color }
+const tabs = new Map();       // id -> objet onglet
+const sessions = new Map();    // id -> { id, name, color }
+const bookmarks = new Map();  // id -> { id, title, url, addedAt }
 const downloadHandled = new Set(); // sessionId -> gestionnaire will-download pose
+let scannedSources = null;     // dernier resultat de listSources() (cache import)
 
 let settings = {
   hardwareAcceleration: true,   // desactiver si le pilote GPU pose probleme (redemarrage requis)
   hibernationEnabled: true,
-  hibernateAfterMin: 10
+  hibernateAfterMin: 10,
+  bookmarksBarVisible: true
 };
 
 app.setName(APP_NAME);
 
 /* ------------------------------------------------------------------ */
-/* Persistance (registre des sessions + reglages)                      */
+/* Persistance (registre des sessions, favoris, reglages)              */
 /* ------------------------------------------------------------------ */
 
 const userDataDir = () => app.getPath('userData');
 const sessionsFile = () => path.join(userDataDir(), 'sessions.json');
 const settingsFile = () => path.join(userDataDir(), 'settings.json');
+const bookmarksFile = () => path.join(userDataDir(), 'bookmarks.json');
+const partitionDir = (id) => path.join(userDataDir(), 'Partitions', 'triade-' + id);
 
 function loadSettings() {
   try {
@@ -67,6 +81,23 @@ function saveSettings() {
     fs.mkdirSync(userDataDir(), { recursive: true });
     fs.writeFileSync(settingsFile(), JSON.stringify(settings, null, 2));
   } catch (err) { /* mieux vaut continuer sans sauvegarder que planter */ }
+}
+
+function loadBookmarks() {
+  try {
+    if (fs.existsSync(bookmarksFile())) {
+      const arr = JSON.parse(fs.readFileSync(bookmarksFile(), 'utf8'));
+      if (Array.isArray(arr)) arr.forEach((b) => { if (b && b.url) bookmarks.set(b.id || b.url, b); });
+      return;
+    }
+  } catch (err) { /* favoris illisibles : barre vide */ }
+}
+
+function saveBookmarks() {
+  try {
+    fs.mkdirSync(userDataDir(), { recursive: true });
+    fs.writeFileSync(bookmarksFile(), JSON.stringify([...bookmarks.values()], null, 2));
+  } catch (err) { /* idem */ }
 }
 
 function loadSessions() {
@@ -258,16 +289,21 @@ function dropView(tab) {
   } catch (err) { /* secours */ }
 }
 
+function chromeHeightNow() {
+  return BASE_CHROME_H + (settings.bookmarksBarVisible ? BOOKMARKS_BAR_H : 0);
+}
+
 function layoutViews() {
   if (!mainWindow) return;
   const size = mainWindow.getContentSize();
   const w = size[0];
-  const h = Math.max(0, size[1] - CHROME_H);
+  const top = chromeHeightNow();
+  const h = Math.max(0, size[1] - top);
   for (const tab of tabs.values()) {
     if (!tab.view) continue;
     const visible = tab.id === activeTabId && !tab.isNewTab;
     tab.view.setVisible(visible);
-    if (visible) tab.view.setBounds({ x: 0, y: CHROME_H, width: w, height: h });
+    if (visible) tab.view.setBounds({ x: 0, y: top, width: w, height: h });
   }
 }
 
@@ -277,7 +313,13 @@ function layoutViews() {
 
 function navigateTab(tab, rawUrl, sessionId) {
   if (!tab) return;
-  if (sessionId && !tab.sessionId) tab.sessionId = sessionId;
+  // CORRECTIF v1.1.0 : un onglet encore en « nouvelle page » peut recevoir
+  // n'importe quelle session. Avant, la session n'etait prise en compte que
+  // si l'onglet n'en avait pas encore : l'onglet initial etait pre-affecte
+  // a la session 1, donc tout s'ouvrait dedans quoi qu'on choisisse.
+  if (sessionId && sessions.has(sessionId) && (tab.isNewTab || !tab.sessionId)) {
+    tab.sessionId = sessionId;
+  }
   if (!tab.sessionId) tab.sessionId = firstSessionId();
   const url = normalizeUrl(rawUrl);
   if (!url) return;
@@ -299,6 +341,7 @@ function newTabAction(sessionId) {
   activeTabId = t.id;
   layoutViews();
   syncState();
+  return t;
 }
 
 function newSessionAction(name) {
@@ -339,6 +382,22 @@ function activateTab(tabId) {
   if (tab.view) { try { tab.view.webContents.focus(); } catch (err) { /* secours */ } }
   layoutViews();
   syncState();
+}
+
+/* Ouvre une URL au meilleur endroit : l'onglet vierge courant s'il y en a
+ * un, sinon un nouvel onglet dans la session active (utilise par les favoris). */
+function openInBestTabAction(rawUrl) {
+  const url = normalizeUrl(rawUrl);
+  const current = tabs.get(activeTabId);
+  if (url && current && current.isNewTab) {
+    navigateTab(current, url, null);
+    return activeTabId;
+  }
+  const t = makeTab(current ? current.sessionId : null);
+  activeTabId = t.id;
+  if (url) navigateTab(t, url, null);
+  else layoutViews();
+  return t.id;
 }
 
 function performTabAction(action, tabId) {
@@ -383,6 +442,225 @@ function aboutAction() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Sessions : duplication et suppression reelle                       */
+/* ------------------------------------------------------------------ */
+
+/* Copie recursive « au meilleur effort » : un fichier verrouille par le
+ * navigateur ne fait pas echouer toute la copie, il est juste compte. */
+async function copyDirBestEffort(src, dst) {
+  let files = 0;
+  let errors = 0;
+  async function walk(from, to) {
+    await fs.promises.mkdir(to, { recursive: true });
+    const entries = await fs.promises.readdir(from, { withFileTypes: true });
+    for (const ent of entries) {
+      const f = path.join(from, ent.name);
+      const t = path.join(to, ent.name);
+      if (ent.isDirectory()) await walk(f, t);
+      else if (ent.isFile()) {
+        try { await fs.promises.copyFile(f, t); files++; } catch (err) { errors++; }
+      }
+    }
+  }
+  try {
+    await walk(src, dst);
+  } catch (err) { errors++; }
+  return { files, errors };
+}
+
+function flushCookies(sessionId) {
+  return new Promise((resolve) => {
+    try {
+      const ses = session.fromPartition('persist:triade-' + sessionId);
+      if (ses.cookies && typeof ses.cookies.flushStore === 'function') {
+        ses.cookies.flushStore(() => resolve());
+        setTimeout(resolve, 1500); // garde-fou : jamais bloque par un flush lent
+        return;
+      }
+    } catch (err) { /* secours */ }
+    resolve();
+  });
+}
+
+async function duplicateSessionAction(id) {
+  const src = sessions.get(id);
+  if (!src) return { ok: false, error: 'session inconnue' };
+
+  const name = (src.name + ' (copie)').slice(0, 40);
+  const created = { id: crypto.randomBytes(4).toString('hex'), name, color: src.color };
+  sessions.set(created.id, created);
+  saveSessions();
+
+  await flushCookies(src.id);
+  const srcDir = partitionDir(src.id);
+  const dstDir = partitionDir(created.id);
+  let copied = { files: 0, errors: 0 };
+  if (fs.existsSync(srcDir)) copied = await copyDirBestEffort(srcDir, dstDir);
+
+  const tab = makeTab(created.id);
+  activeTabId = tab.id;
+  layoutViews();
+  syncState();
+  return { ok: true, sessionId: created.id, tabId: tab.id, copied: copied.files, copyErrors: copied.errors };
+}
+
+async function deleteSessionAction(id) {
+  const s = sessions.get(id);
+  if (!s) return false;
+  for (const t of [...tabs.values()]) {
+    if (t.sessionId === s.id) closeTab(t.id);
+  }
+  const ses = session.fromPartition('persist:triade-' + s.id);
+  try { await ses.clearStorageData({}); } catch (err) { /* secours */ }
+  sessions.delete(s.id);
+  downloadHandled.delete(s.id);
+  // v1.1.0 : suppression reelle du dossier de partition (la v1.0.0 ne vidait
+  // que les donnees, le dossier restait sur disque).
+  try {
+    fs.rmSync(partitionDir(s.id), { recursive: true, force: true, maxRetries: 3, retryDelay: 400 });
+  } catch (err) { /* fichiers encore ouverts par Chromium : nettoyage au prochain demarrage */ }
+  if (!tabs.size) {
+    const fresh = makeTab(firstSessionId());
+    activeTabId = fresh.id;
+  }
+  saveSessions();
+  syncState();
+  return true;
+}
+
+/* ------------------------------------------------------------------ */
+/* Favoris                                                            */
+/* ------------------------------------------------------------------ */
+
+function bookmarkByUrl(url) {
+  for (const b of bookmarks.values()) if (b.url === url) return b;
+  return null;
+}
+
+function addBookmarkAction(title, url) {
+  const clean = String(url || '').trim();
+  if (!/^https?:\/\//i.test(clean)) return { ok: false, existed: false };
+  const existing = bookmarkByUrl(clean);
+  if (existing) {
+    if (title) existing.title = String(title).slice(0, 120);
+    saveBookmarks();
+    syncState();
+    return { ok: true, existed: true };
+  }
+  const b = {
+    id: crypto.randomBytes(4).toString('hex'),
+    title: String(title || clean).slice(0, 120),
+    url: clean,
+    addedAt: Date.now()
+  };
+  bookmarks.set(b.id, b);
+  saveBookmarks();
+  syncState();
+  return { ok: true, existed: false };
+}
+
+function addBookmarkCurrentAction() {
+  const t = tabs.get(activeTabId);
+  if (!t || t.isNewTab || !t.url) return { ok: false, reason: 'no-page' };
+  return addBookmarkAction(t.title, t.url);
+}
+
+function removeBookmarkAction(id) {
+  const existed = bookmarks.delete(id);
+  if (existed) { saveBookmarks(); syncState(); }
+  return existed;
+}
+
+function importBookmarksAction(items) {
+  const list = Array.isArray(items) ? items : [];
+  let added = 0;
+  for (const item of list) {
+    const url = item && typeof item.url === 'string' ? item.url.trim() : '';
+    if (!/^https?:\/\//i.test(url)) continue;
+    if (bookmarkByUrl(url)) continue;
+    const b = {
+      id: crypto.randomBytes(4).toString('hex'),
+      title: String((item && item.title) || url).slice(0, 120),
+      url,
+      addedAt: Date.now()
+    };
+    bookmarks.set(b.id, b);
+    added++;
+  }
+  if (added) { saveBookmarks(); syncState(); }
+  return { added, total: list.length };
+}
+
+function toggleBookmarksBarAction() {
+  settings.bookmarksBarVisible = !settings.bookmarksBarVisible;
+  saveSettings();
+  layoutViews();
+  syncState();
+  return settings.bookmarksBarVisible;
+}
+
+/* ------------------------------------------------------------------ */
+/* Import depuis d'autres navigateurs                                  */
+/* ------------------------------------------------------------------ */
+
+function findSource(sourceId) {
+  if (!scannedSources) scannedSources = importers.listSources();
+  return scannedSources.find((s) => s.id === sourceId) || null;
+}
+
+async function importCookiesAction(sessionId, sourceId) {
+  if (!sessions.has(sessionId)) return { ok: false, error: 'session cible inconnue' };
+  const source = findSource(sourceId);
+  if (!source) return { ok: false, error: 'source introuvable (relancez l\'analyse)' };
+  let read;
+  if (source.kind === 'chromium') read = await importers.readChromiumCookies(source);
+  else read = await importers.readFirefoxCookies(source);
+  const ses = session.fromPartition('persist:triade-' + sessionId);
+  const { ok, fail } = await importers.applyCookies(ses, read.cookies);
+  const appBound = read.appBound || 0;
+  const parts = [];
+  parts.push(ok + ' cookie' + (ok > 1 ? 's' : '') + ' importes');
+  if (fail) parts.push(fail + ' en echec');
+  if (appBound) parts.push(appBound + ' ignores (chiffrement renforce du navigateur : passez par un export cookies.txt)');
+  if (read.note) parts.push('note : ' + read.note);
+  return {
+    ok: true,
+    imported: ok,
+    failed: fail,
+    appBound,
+    note: parts.join(' - ')
+  };
+}
+
+async function importCookiesFileAction(sessionId) {
+  if (!sessions.has(sessionId)) return { ok: false, error: 'session cible inconnue' };
+  const res = await dialog.showOpenDialog(mainWindow, {
+    title: 'Choisir un fichier cookies.txt exporte',
+    filters: [{ name: 'cookies.txt', extensions: ['txt'] }],
+    properties: ['openFile']
+  });
+  if (res.canceled || !res.filePaths.length) return { canceled: true };
+  let content;
+  try { content = fs.readFileSync(res.filePaths[0], 'utf8'); }
+  catch (err) { return { ok: false, error: 'fichier illisible' }; }
+  const cookies = importers.parseCookiesTxt(content);
+  if (!cookies.length) return { ok: false, error: 'aucun cookie reconnu dans le fichier' };
+  const ses = session.fromPartition('persist:triade-' + sessionId);
+  const { ok, fail } = await importers.applyCookies(ses, cookies);
+  return { ok: true, imported: ok, failed: fail, note: ok + ' cookies importes depuis ' + path.basename(res.filePaths[0]) };
+}
+
+async function importBookmarksFromSource(sourceId) {
+  const source = findSource(sourceId);
+  if (!source) return { ok: false, error: 'source introuvable (relancez l\'analyse)' };
+  let items = [];
+  if (source.kind === 'chromium') items = importers.readChromiumBookmarks(source);
+  else items = await importers.readFirefoxBookmarks(source);
+  const result = importBookmarksAction(items);
+  return { ok: true, added: result.added, total: result.total };
+}
+
+/* ------------------------------------------------------------------ */
 /* Hibernation des onglets en arriere-plan                             */
 /* ------------------------------------------------------------------ */
 
@@ -418,6 +696,7 @@ function statePayload() {
     activeTabId,
     settings: Object.assign({}, settings),
     sessions: [...sessions.values()].map((s) => ({ id: s.id, name: s.name, color: s.color })),
+    bookmarks: [...bookmarks.values()].map((b) => ({ id: b.id, title: b.title, url: b.url, addedAt: b.addedAt })),
     tabs: [...tabs.values()].map((t) => ({
       id: t.id,
       sessionId: t.sessionId,
@@ -444,7 +723,10 @@ function syncState() {
 /* IPC                                                                 */
 /* ------------------------------------------------------------------ */
 
-ipcMain.handle('state:get', () => statePayload());
+ipcMain.handle('state:get', () => {
+  scannedSources = null; // l'interface vient de demarrer : prochaine analyse a neuf
+  return statePayload();
+});
 
 ipcMain.handle('tab:new', (_e, payload) => {
   newTabAction(payload && payload.sessionId);
@@ -459,6 +741,8 @@ ipcMain.handle('tab:navigate', (_e, payload) => {
   if (tab) navigateTab(tab, payload.url, payload.sessionId);
   return true;
 });
+
+ipcMain.handle('tab:open', (_e, payload) => openInBestTabAction(payload && payload.url));
 
 ipcMain.handle('tab:action', (_e, payload) => {
   performTabAction(payload && payload.action, payload && payload.tabId);
@@ -480,6 +764,8 @@ ipcMain.handle('session:rename', (_e, payload) => {
   return true;
 });
 
+ipcMain.handle('session:duplicate', (_e, payload) => duplicateSessionAction(payload && payload.id));
+
 ipcMain.handle('session:clear', async (_e, payload) => {
   const s = sessions.get(payload && payload.id);
   if (s) {
@@ -491,30 +777,34 @@ ipcMain.handle('session:clear', async (_e, payload) => {
   return true;
 });
 
-ipcMain.handle('session:delete', async (_e, payload) => {
-  const s = sessions.get(payload && payload.id);
-  if (!s) return false;
-  for (const t of [...tabs.values()]) {
-    if (t.sessionId === s.id) closeTab(t.id);
-  }
-  const ses = session.fromPartition('persist:triade-' + s.id);
-  try { await ses.clearStorageData({}); } catch (err) { /* secours */ }
-  sessions.delete(s.id);
-  downloadHandled.delete(s.id);
-  if (!tabs.size) {
-    const fresh = makeTab(firstSessionId());
-    activeTabId = fresh.id;
-  }
-  saveSessions();
-  syncState();
-  return true;
+ipcMain.handle('session:delete', (_e, payload) => deleteSessionAction(payload && payload.id));
+
+ipcMain.handle('bookmarks:add-current', () => addBookmarkCurrentAction());
+ipcMain.handle('bookmarks:add', (_e, payload) => addBookmarkAction(payload && payload.title, payload && payload.url));
+ipcMain.handle('bookmarks:remove', (_e, payload) => ({ removed: removeBookmarkAction(payload && payload.id) }));
+ipcMain.handle('bookmarks:toggle-bar', () => ({ visible: toggleBookmarksBarAction() }));
+
+ipcMain.handle('import:sources', () => {
+  scannedSources = importers.listSources();
+  return scannedSources;
 });
+
+ipcMain.handle('import:cookies', (_e, payload) =>
+  importCookiesAction(payload && payload.sessionId, payload && payload.sourceId));
+
+ipcMain.handle('import:cookies-file', (_e, payload) => importCookiesFileAction(payload && payload.sessionId));
+
+ipcMain.handle('import:bookmarks', (_e, payload) => importBookmarksFromSource(payload && payload.sourceId));
 
 ipcMain.handle('settings:set', (_e, payload) => {
   const patch = payload || {};
   if (typeof patch.hibernationEnabled === 'boolean') settings.hibernationEnabled = patch.hibernationEnabled;
   if (typeof patch.hibernateAfterMin === 'number') {
     settings.hibernateAfterMin = Math.min(240, Math.max(1, Math.round(patch.hibernateAfterMin)));
+  }
+  if (typeof patch.bookmarksBarVisible === 'boolean') {
+    settings.bookmarksBarVisible = patch.bookmarksBarVisible;
+    layoutViews();
   }
   saveSettings();
   syncState();
@@ -606,6 +896,19 @@ function buildMenu() {
   });
 
   template.push({
+    label: 'Favoris',
+    submenu: [
+      { label: 'Ajouter cette page aux favoris', accelerator: 'CmdOrCtrl+D', click: () => { addBookmarkCurrentAction(); } },
+      { label: 'Afficher / masquer la barre de favoris', accelerator: 'CmdOrCtrl+B', click: () => { toggleBookmarksBarAction(); } },
+      { type: 'separator' },
+      {
+        label: 'Importer depuis un autre navigateur...',
+        click: () => { if (mainWindow) mainWindow.webContents.send('ui:open-import'); }
+      }
+    ]
+  });
+
+  template.push({
     label: 'Onglet',
     submenu: [
       { label: 'Onglet suivant', accelerator: 'Ctrl+Tab', click: () => cycleTab(1) },
@@ -672,7 +975,93 @@ function createWindow() {
   // Mode test sans intervention humaine : TRIADE_SMOKE=1 npm run smoke
   if (process.env.TRIADE_SMOKE === '1') {
     setTimeout(() => { console.log('TRIADE_SMOKE_OK'); app.exit(0); }, 4000);
+  } else if (process.env.TRIADE_SMOKE === '2') {
+    runSelfTest().catch((err) => {
+      console.error('TRIADE_SMOKE2_FAIL: ' + ((err && err.message) || err));
+      try { app.exit(1); } catch (e2) { process.exit(1); }
+    });
   }
+}
+
+/* Autotest interne (TRIADE_SMOKE=2) : verifie en conditions reelles les
+ * points sensibles de la v1.1.0 — regression « seule la session 1
+ * s'ouvre », favoris, cookies, duplication et suppression. */
+async function runSelfTest() {
+  const assert = require('assert');
+  const steps = [];
+  const NO_NET = 'https://127.0.0.1:9/'; // URL locale sans reseau
+
+  // 1. Regression v1.1.0 : un onglet vierge doit accepter la session choisie.
+  const s2 = createSession('Autotest-2', true);
+  const t = makeTab(null);
+  activeTabId = t.id;
+  navigateTab(t, NO_NET, s2.id);
+  assert.strictEqual(t.sessionId, s2.id, 'onglet vierge => session choisie');
+  assert.strictEqual(t.isNewTab, false, 'navigation effective');
+  steps.push('navigate-change-session');
+
+  // 2. Un onglet deja charge ne change PAS de session (ses cookies vivent dedans).
+  const s3 = createSession('Autotest-3', true);
+  navigateTab(t, NO_NET + 'encore', s3.id);
+  assert.strictEqual(t.sessionId, s2.id, 'onglet charge => session conservee');
+  steps.push('navigate-keep-session-loaded');
+
+  // 3. Favoris : ajout, dedoublonnage par URL, mise a jour du titre.
+  const add1 = addBookmarkAction('Z', 'https://chat.z.ai/');
+  assert.ok(add1.ok && !add1.existed, 'premier ajout');
+  const add2 = addBookmarkAction('Z-bis', 'https://chat.z.ai/');
+  assert.ok(add2.existed, 'URL existante => pas de doublon');
+  assert.strictEqual(bookmarkByUrl('https://chat.z.ai/').title, 'Z-bis', 'titre mis a jour');
+  const imp = importBookmarksAction([
+    { title: 'D', url: 'https://drive.google.com/' },
+    { title: 'Z', url: 'https://chat.z.ai/' },
+    { title: 'mauvais', url: 'pas-une-url' }
+  ]);
+  assert.strictEqual(imp.added, 1, 'import favoris dedoublonne');
+  steps.push('bookmarks-add-dedupe-import');
+
+  // 4. Bascule de la barre de favoris : la hauteur du chrome suit.
+  const hWith = chromeHeightNow();
+  settings.bookmarksBarVisible = false;
+  const hWithout = chromeHeightNow();
+  assert.strictEqual(hWith - hWithout, BOOKMARKS_BAR_H, 'hauteur reduite quand la barre est masquee');
+  settings.bookmarksBarVisible = true;
+  steps.push('bookmarks-bar-toggle');
+
+  // 5. cookies.txt : analyse puis ecriture relue via l'API cookies.
+  const parsed = importers.parseCookiesTxt('# commentaire\n.z.ai\tTRUE\t/\tTRUE\t2000000000\ttok\tv1\n');
+  assert.strictEqual(parsed.length, 1, '1 cookie reconnu');
+  const sesObj = session.fromPartition('persist:triade-' + s2.id);
+  const applied = await importers.applyCookies(sesObj, parsed);
+  assert.strictEqual(applied.ok, 1, 'ecriture cookie reussie');
+  const stored = await sesObj.cookies.get({ name: 'tok' });
+  assert.strictEqual(stored.length, 1, 'cookie relu depuis la partition');
+  assert.strictEqual(stored[0].value, 'v1', 'valeur coherente');
+  steps.push('cookies-parse-apply-readback');
+
+  // 6. Duplication de session : nouvelle session, dossier copie, onglet ouvert.
+  const dup = await duplicateSessionAction(s2.id);
+  assert.ok(dup.ok, 'duplication reussie');
+  assert.ok(sessions.has(dup.sessionId), 'session dupliquee enregistree');
+  assert.ok(fs.existsSync(partitionDir(dup.sessionId)), 'dossier partition copie');
+  steps.push('session-duplicate');
+
+  // 7. Suppression : session ET dossier de partition effaces.
+  await flushCookies(dup.sessionId);
+  const deleted = await deleteSessionAction(dup.sessionId);
+  assert.ok(deleted, 'suppression reussie');
+  assert.ok(!sessions.has(dup.sessionId), 'session retiree du registre');
+  assert.ok(!fs.existsSync(partitionDir(dup.sessionId)), 'dossier partition supprime');
+  steps.push('session-delete-folder');
+
+  // 8. Nettoyage.
+  closeTab(t.id);
+  for (const id of [s2.id, s3.id]) if (sessions.has(id)) await deleteSessionAction(id);
+  removeBookmarkAction(bookmarkByUrl('https://chat.z.ai/').id);
+  removeBookmarkAction(bookmarkByUrl('https://drive.google.com/').id);
+
+  console.log('TRIADE_SMOKE2_OK ' + steps.join(' | '));
+  app.exit(0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -680,6 +1069,7 @@ function createWindow() {
 /* ------------------------------------------------------------------ */
 
 loadSettings();
+loadBookmarks();
 
 app.whenReady().then(() => {
   loadSessions();
