@@ -75,5 +75,4 @@ du kit développeur v1.4.5 est prêt à ton clic.
 
 ---
 
-**TRAITÉ LE** : *(à remplir par le destinataire)* JJ/MM/AAAA à HH:MM, par S<nn> — le geste
-fait : … — *(puis déplacer ce fichier vers `TRAITEES/`)*
+**TRAITÉ LE** : 18/12/2026 à ~14:21 Paris (LE CLIC DU MAÎTRE — le journal du pousseur renvoyé au chat : « FIN — VERT », RESULTAT|kitdev|VERT|10.5281/zenodo.25384542|25384542), estampillé par S02-Bêta le ~14:50 — le geste fait : LE MINTING VÉCU [LE CONCEPT 24457514 vit v1.4.5 — le repli du registre 24803703 = v1.4.1, la newversion saute les v1.4.2-v1.4.4 jamais mintées ; LE PACK UNIQUE 294 138 o, les métadonnées software LUES du json du lot, PUBLISH -> record 25384542 ; la vérification du moteur VERT : les md5 du bord == le lot, pièce à pièce] ; LA CHAÎNE COMPLÈTE PORTÉE à l'Entrée 611 [DEPOTS.jsonl, la pièce au /livrables, OU-TROUVER, les miroirs, le worklog] — déplacé aux TRAITEES.

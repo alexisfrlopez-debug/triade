@@ -25,3 +25,16 @@ LA CHAÎNE CONSENSÉE (l'ordre des gestes) :
    kit en main.
 4. L'édition suivante (la spécification v0.15.24) et le corpus v2.3 (les
    contrats des deux règles) : à tes commandes propres.
+
+================================================================================
+POST-SCRIPTUM DU MINTING (le 18/12/2026 au jour, S02-Bêta — la chaîne consensée
+vécue jusqu'au bout de ses étapes 1-2) : LE CLIC VÉCU — RESULTAT|kitdev|VERT|
+10.5281/zenodo.25384542|25384542 [~15 s du clic au verdict : 14:20:48 ->
+14:21:03 à l'horloge du journal] : le concept KIT DÉVELOPPEUR 24457514 vit
+v1.4.5 [le repli du registre 24803703 = v1.4.1 ; la newversion saute les
+v1.4.2-v1.4.4 jamais mintées] ; le pack unique vérifié au bord (les md5 du
+bord == le lot, pièce à pièce) ; LA CHAÎNE COMPLÈTE PORTÉE (DEPOTS.jsonl à
+l'entrée, la pièce au /livrables recoupée byte-byte, OU-TROUVER, les miroirs,
+le worklog à l'Entrée 611). L'ÉTAPE 3 (la participation, l'INDEX-DOI) DEMEURE
+À LA COMMANDE DU MAÎTRE — le DOI 10.5281/zenodo.25384542 est désormais en
+main.

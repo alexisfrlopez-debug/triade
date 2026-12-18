@@ -62,6 +62,7 @@
 | TRIADE_kit_replication_v1.0.1.zip | 483 883 o | 2026-12-04 | le kit de réplication v1.0.1 (la version corrigée du v1.0.0) |
 | TRIADE_kit_replication_N2.zip | 466 651 o | 2026-12-05 | le kit du réplicateur N=2 [195 entrées] |
 | TRIADE_train_v1.1.0.zip | 343 598 o | 2026-12-01 | le pack d'entraînement v1.1.0 |
+| TRIADE_kit_developpement_v1.4.5.zip | 294 138 o | 2026-12-18 | le kit développeur v1.4.5 MINTÉ au DOI 10.5281/zenodo.25384542 (l'Entrée 611 — le clic du maître sur le pousseur v1.2.3) : à la racine [id 1VEgA3A…] ET au /livrables [id 1tL1El7…], recoupé byte-byte au bac [md5 f10865a4…] ; les v1.4.4/v1.4.3/v1.4.2 à la racine demeurent non mintées (la doctrine : aucune version creuse) |
 | TRIADE_kit_developpement_v1.4.1.zip | 270 042 o | 2026-12-03 | le kit développeur v1.4.1 |
 | *(sous le seuil mais pièces de l'édition v0.42.0 : la soumission 429 122 o · le LISEZMOI 6 588 o · le RAPPORT-VERIFICATION 18 849 o · l'empreinte 930 o · le kit de division [reconstruire_complet.py 831 o · REASSEMBLER-1CLIC.bat 365 o · .sh 293 o · MANIFESTE-DIVISION 1 218 o] ; les six pièces sha256 6/6 VERT au manifeste, les packs + parties + pousseur md5 6/6 VERT au bord — la recoupe du bac au geste de la chaîne)* | | | |
 | *(sous le seuil mais pièces de l'édition v0.41.0 : la soumission 419 887 o · le LISEZMOI 5 744 o · le RAPPORT-VERIFICATION 17 588 o · l'empreinte 901 o · le LISEZMOI-DIVISION-v0410 3 476 o (la coupe et le remontage — la recoupe S02 : identique au dépôt md5 602cf9d4…) ; les v0.40.1 supersédés au lot livrables_supersedes_20261210b)* | | | |
