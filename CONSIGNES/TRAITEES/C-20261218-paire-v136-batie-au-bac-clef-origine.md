@@ -118,4 +118,7 @@ coffre survit, la lignée tient.*
 
 ---
 
-**TRAITÉ LE** : *(le maître lit — son geste à lui : le terrain)*
+**TRAITÉ LE 18/12/2026** : *le terrain vécut — l'install PAR-DESSUS, les
+sept gestes, la mesure longue (53 minutes), le verdict « tout semble ok
+pour moi » rendu au chat ; la relève vit à
+C-20261218-verdict-mesure-longue-v136-close (AU-MAITRE).*
