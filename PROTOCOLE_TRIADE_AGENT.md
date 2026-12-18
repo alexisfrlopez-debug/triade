@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.12 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.13 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -62,6 +62,25 @@
 > retour vers le coffre du banc — le bouton de journaux d'états techniques, jamais de
 > contenu privé). Le port de la garde bionic au kit v1.4.4 attend la commande du
 > maître (P23 vit la même attente ; P27 sa sœur).
+
+> v0.4.13 (18 déc. 2026, D308) : à la commande du maître (« n'oublie pas de tout consigner
+> dans le RETEX et vérifier que tout y est, et ensuite de te servir du RETEX pour corriger,
+> améliorer et optimiser Triade »), l'audit de complétude du RETEX (fils § 30 : le dépôt
+> rattrapé au miroir, la recoupe byte-byte) et le service des propositions en attente —
+> P30/P32 : le § 7.8 gagne la règle 6 — LA CLÔTURE BALAIE SES REGISTRES DE SYNTHÈSE ET
+> SCELLE SA CARTE (fiche, tableau, worklog, OU-TROUVER, et la carte re-signée au geste de
+> clôture : l'état clos vit signé) ; P33 : la règle 7 — L'ID EST COPIÉ PAR LA MACHINE,
+> JAMAIS PAR LA MAIN (le 404 d'un ID recopié accuse la transcription — l'ID est sensible
+> à la casse) ; P34 (P15 étendue) : LA RECOUPE DE L'IMPORT VIT AU GESTE MÊME — importer
+> n'est pas recopier, c'est recouper (§ 6) ; les pièges **39-41** (la clef se prouve AU
+> CERTIFICAT, jamais à l'hypothèse ; LE SILENCE EST UNE PREUVE quand on connaît le cri
+> d'antan — le verdict concordant seul referme, jamais une faute sans son moment ; LES
+> TROIS HORLOGES d'une pièce d'analyse) ; le § 11 gagne LA CHAÎNE DE BUILD PERSISTANTE
+> (survit au recyclage du bac), LA RÉGÉNÉRATION MÉCANIQUE des pièces (régénérer n'est pas
+> copier) et LA DETTE D'UN RUN PRESSÉ soldée à la première clôture ; les références du kit
+> rattrapées à **v1.4.4** (la garde bionic P27, le terrain factice des syscalls P23b,
+> l'audit des chaînes P25, le TriadeKit greffé P31 — la table des pièges aux
+> QUARANTE-ET-UN).
 
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
@@ -268,7 +287,7 @@ couverture intégrale de la longueur fait foi. Le **déterminisme de l'outillage
 exigé au même titre : un moteur de notation qui fuit de l'état entre assemblages ou
 tolère par intermittence des opérandes invalides est écarté — assemble deux fois avec des moteurs
 neufs et compare : la stabilité s'exige, jamais la chance. Le contrôle livré :
-`kit-developpement-triade-v1.4.3/scripts/roundtrip_notation.py` (complétude +
+`kit-developpement-triade-v1.4.4/scripts/roundtrip_notation.py` (complétude +
 double-assemblage ; référence vécue : `voixlocale-mc/outils/moteur_notation.py`).
 
 **Le recodage comme audit** (D293) : un recodage TRIADE d'une application existante est
@@ -298,6 +317,17 @@ source unique. Réécrire un oracle pour l'occasion est le moyen d'écrire le d�
 DANS l'oracle ; la différentielle du port vit au MÊME oracle que l'original — jamais un
 neuf (référence vécue : `voixlocale-mc/outils/test_his01_a64.py`, important
 `test_his01`).
+
+**La recoupe de l'import vit au geste même** (D308, P34 — P15 étendue, née de l'ouverture
+du magasin HTTP) : importer n'est pas recopier, c'est RECOUPER — toute donnée importée
+(table, catalogue, constantes d'un source externe) se recoupe MÉCANIQUEMENT au source,
+champ par champ, AVANT la première notation (le parseur du source confronté à l'oracle,
+la recoupe scriptée au harnais ou à l'atelier) ; l'oracle importé se PROUVE, jamais il
+ne se croit. Vécu : la table des 13 téléchargements du catalogue recoupée 13/13 au geste
+même — réécrire de mémoire eût écrit le défaut DANS l'oracle. Et la règle s'étend aux
+pièces régénérées d'une source : régénérer n'est pas copier non plus — la pièce neuve
+prouve son identité BYTE-IDENTIQUE à la pièce saine (les clefs d'identité LUES de la
+source, jamais retapées).
 
 **Verrou croisé avant chaque édition** : vérifier la signature (algorithme de l'en-tête)
 sur les quatre fragments, recalculer les empreintes des blocs visés et de leurs dépendances
@@ -425,7 +455,9 @@ nommait pas**. La table s'étend à chaque vague vécue (la numérotation contin
 la référence croisée avec le RETEX du projet-fils) : 7-21 (la vague v0.2.0 et la
 campagne, D298-D301), **22-33 (la campagne W7 au vrai terrain du maître, D305 —
 frontières, livraison, banc : les conventions du métier, pas de l'ISA)**, 34-36 (la
-clôture : le scellé, le déléguant aarch64, le harnais). Les nommer les transforme en
+clôture : le scellé, le déléguant aarch64, le harnais), 37-38 (la vague A7 au
+téléphone, D306), **39-41 (la paire au bac et la mesure longue, D308 — la clef, le
+silence, les horloges)**. Les nommer les transforme en
 contrôle de rédaction : relis ce tableau avant d'écrire un bloc ou un kit, et passe
 les linters du kit après.
 
@@ -470,15 +502,18 @@ les linters du kit après.
 | 36 | **Le count hérité du harnais** : emu_start(count=400) tuait l'émulation aux entrées longues | CH-09 D58 (le banc txt) : x0 gardait le pointeur d'entrée | emu_start SANS count ; tout paramètre de harnais hérité d'un banc d'antan SE RELIT (§ 6) |
 | 37 | **La règle du gardien se lit À SA SOURCE, jamais au folklore** : DEUX défauts d'affilée au header ELF (e_shentsize, puis e_shstrndx) — la note « bionic ne lit jamais la table des sections » était VRAIE d'un linker d'avant, FAUSSE d'Android 16 (ElfReader::Read : VerifyElfHeader → ReadSectionHeaders → ReadDynamicSection) | CH-09 A7-1 puis A7-2 (le téléphone nomma ; le banc ne passait jamais par dlopen) | la règle du gardien logiciel à source ouverte se lit À SA SOURCE ; la cure porte l'exigence ENTIÈRE (LA TABLE DES SECTIONS RÉELLE), pas un champ ; le banc se dote d'une garde qui rejoue LA CHAÎNE DU GARDIEN avec la falsification d'antan refusée (`garde_bionic.py`, P27) |
 | 38 | **Le repli qui requiert ce qu'il remplace** : lire `VoixLocaleCore.actif` INITIALISAIT l'objet — System.loadLibrary courait même sous drapeau false, les DEUX APK mouraient de la faute du cœur | CH-09 A7-1 : les deux stacks IDENTIQUES au verdict des journaux | le drapeau court-circuite AVANT l'objet (`if (BuildConfig.COEUR_MACHINE && VoixLocaleCore.actif)`) ; l'artefact repli NE PORTE PLUS la pièce remplacée — l'absence est la preuve (P28) |
+| 39 | **La clef se prouve au certificat, jamais à l'hypothèse** : la clef d'origine vivait à la vitrine même (`app/voixlocale.keystore`, documentée « clé fournie » au guide) — l'épreuve (keytool vs apksigner : SHA-256 du certificat IDENTIQUE au signataire de la paire livrée) la fit foi AVANT la build | v1.3.6 (18/12) : la commande du maître « ta build de la paire à ta clef / je veux que tu le fasses toi » | jamais une hypothèse sur une clef sans L'ÉPREUVE DU CERTIFICAT qu'elle signe ; la build au bac à la clef d'origine referme la boucle : plus aucun geste de build n'est dû, de personne (P35) |
+| 40 | **Le silence est une preuve QUAND ON CONNAÎT LE CRI D'ANTAN** : l'absence des quatre underruns du A7-2 sur une fenêtre de 53 minutes (cinq fois le seuil, la plus longue jamais lue) est la preuve négative la plus forte qu'un logcat offre | v1.3.6 (18/12) : la série close au verdict du maître « tout semble ok pour moi » + le journal poussé « pour que tu vérifies de ton côté » | l'épreuve par l'absence exige L'ARCHIVE DU CRI ; jamais une piste ne se referme sur l'oreille seule ni sur le journal seul — LE VERDICT CONCORDANT SEUL REFERME ; ET JAMAIS UNE FAUTE SANS SON MOMENT (le « Skipped 36 frames » une seconde après le retour du maître : un artefact de réveil, hors de sa fenêtre d'activité) (P36) |
+| 41 | **Les trois horloges d'une pièce d'analyse** : l'entête du journal (l'étiquette fautive — l'heure locale moins une heure, écrite « UTC »), le nom du fichier (l'heure locale, juste), la métadonnée Drive (l'UTC réel, souveraine) | v1.3.6 (18/12) : les trois réconciliées avant de dater un geste — le même écart vivait aux A7 d'antan sans être nommé | une pièce d'analyse réconcilie les TROIS horloges AVANT de dater un geste ; les heures du LOGCAT des journaux A7 sont l'heure LOCALE du téléphone (P37) |
 
-Le contrôle exécutable : `kit-developpement-triade-v1.4.3/scripts/pieges_convention.py`
+Le contrôle exécutable : `kit-developpement-triade-v1.4.4/scripts/pieges_convention.py`
 (balaye les notations, détecte 1, 2, 3, 4 et 5 par motifs — et depuis v1.4.1 les motifs
 des pièges 7, 9 et 19 : le `mov rXX, [reg]` sur champ déclaré u32, l'octet partiel
 après un movzx vivant, le chargement 32 bits dans une boucle de comparaison ; le 6 et
 les pièges de contexte restent des règles de rédaction — l'outillage ne peut pas
 deviner ce qu'est « la borne »).
 La référence vécue : `voixlocale-mc/docs/RETOUR-EXPERIENCE-TRIADE.md` § 1.1 et ses
-addendums (§ 6-§ 15) — la source unique des trente-six pièges.
+addendums (§ 6-§ 30) — la source unique des quarante-et-un pièges.
 
 Deux contrôles de plus au kit v1.4.2 (D303 — les deux restes du retour d'expérience,
 P12 et P13), le tout porté et étendu à la v1.4.3 (D305) :
@@ -505,6 +540,32 @@ P12 et P13), le tout porté et étendu à la v1.4.3 (D305) :
   et une troisième fois DANS le kit même : LANCEUR-WINDOWS.bat vivait en fins
   LF, détecté et recousu à la v1.4.3) ; les fins MIXTES sont une odeur nommée
   partout ; `--corriger` recoud, `--self-test` 6/6.
+
+Le kit v1.4.4 (la répartition du maître du 17/12, D308) sert les sept propositions du
+menu — les références du manuel rattrapées :
+
+- **`garde_bionic.py` (P27, le piège 37 outillé)** : LA CHAÎNE EXACTE du linker lue à
+  SA SOURCE AOSP, les DEUX falsifications du téléphone (e_shentsize du premier A7,
+  e_shstrndx du second) reconstituées à l'octet REFUSÉES des messages exacts du
+  terrain, `--self-test` 9/9 ; L'ÉPREUVE DU RÉEL : la .so scellée acceptée par le
+  téléphone franchit la chaîne VERT.
+- **`terrain_factice_syscalls.py` (P23b)** : LE JOURNAL SÉMANTIQUE pour oracle — la
+  différentielle croisée synthétique vit aux DEUX faces ISA à l'émulateur, les
+  journaux confrontés IDENTIQUES événement par événement (l'ISA change les numéros,
+  JAMAIS le comportement).
+- **`audit_chaines.py` (P25)** : les constantes larges des noms RECONSTRUITES DU
+  DÉSASSEMBLAGE et confrontées aux chaînes attendues (le couple 16 bits = octets
+  mémoire, le PREMIER caractère au byte BAS : « gt » = 0x7467, jamais 0x7476 qui lit
+  « vt ») ; `--self-test` 8/8 + `--scan FICHIER` pour l'audit réel des notations.
+- **`pieges_aarch64.py` étendu (P21/P23/P24/P26)** : l'épreuve du questionneur (le bl
+  imbriqué sans refuge REBOUCLE dans son propre corps), du tampon (la constante
+  décomposée recoupée À LA VALEUR POSÉE au registre de l'émulateur), de la chaîne de
+  cadre (l'orpheline sous le cadre ne décale pas le ret), du clobber w-moitié (le
+  w-registre n'est jamais libre : l'écriture au w1 ZÉRO LE HAUT de x1) — 54/54.
+- **`TriadeKit.py` greffé (P31)** : le refus du jeton porte SA CURE — le gabarit ~10
+  signes nommé (« un vrai jeton Google porte >100 signes »), invalid_grant nommé, ET
+  la cure au message même : re-télécharger la pièce saine du coffre, ne copier-coller
+  JAMAIS.
 
 ### 7.7 Le patron de l'interface externe — quand le cœur appelle du code C/C++ (D301)
 
@@ -612,6 +673,19 @@ autopsie — le terrain devint le rail le plus fin de la campagne. Cinq règles 
    rejoue. LA PREUVE DE PRIVÉE se tient à la conception : aucun texte lu, aucun
    contenu utilisateur ne quitte l'appareil — des états techniques, jamais des
    données.
+6. **LA CLÔTURE BALAIE SES REGISTRES DE SYNTHÈSE ET SCELLE SA CARTE** (P30/P32, D308 —
+   vécus aux clôtures CH-09 et CH-08) : les registres de synthèse (fiche chantier,
+   tableau, worklog, OU-TROUVER) se portent à la vérité AU GESTE DE CLÔTURE — jamais au
+   fil des vagues pressées (c'est leur nature : ils se régénèrent aux points d'arrêt) ;
+   une clôture ne vit que si les QUATRE sont balayés. ET LA CARTE est le cinquième
+   registre : cristallisation + re-signature à la clef durable + verrou croisé AU
+   geste de clôture — l'état clos vit SIGNÉ, la carte fait foi de l'état final.
+7. **L'ID EST COPIÉ PAR LA MACHINE, JAMAIS PAR LA MAIN** (P33, D308 — vécu aux
+   corbeilles du coffre) : le 404 d'un ID recopié accuse la TRANSCRIPTION, jamais
+   l'index ni le fichier — l'ID Drive est SENSIBLE À LA CASSE (une lettre suffit) ; on
+   re-lit l'ID à l'API (la recherche par nom rend l'ID exact), jamais on ne le
+   transcrit à la main ; et la recoupe md5 AVANT tout geste réversible demeure la loi
+   (la pièce corbeillée reste prouvable : son md5 vit au registre).
 
 ## 8. Priorités et arbitrages
 
@@ -677,6 +751,15 @@ sur GitHub privé. Exigences qui te sont propres :
   messages (le piège 33, vécu deux fois) ; tout artefact signé (kit, preuve, journal) vit
   AU COFFRE dès son premier scellé, jamais « à la fin de séance », et la reprise se
   prouve byte-identique à la pièce livrée.
+- **La chaîne de build persistante, la régénération mécanique, la dette soldée**
+  (D308) : la chaîne d'outillage (JDK, SDK, gradle) remontée sous `work/tooling/` du
+  bac y SURVIT AU RECYCLAGE — le bac recyclé d'hier coûta la chaîne entière, celui de
+  demain ne coûtera rien (le précédent vert précède l'invention : LA PERSISTANCE EST LA
+  CURE DU RECYCLAGE) ; les pièces régénérables se RÉGÈNÈRENT MÉCANIQUEMENT et prouvent
+  leur identité BYTE-IDENTIQUE (régénérer n'est pas copier — les clefs d'identité LUES
+  de la pièce saine, jamais retapées) ; ET LA DETTE D'UN RUN PRESSÉ (un miroir git en
+  retard, un registre non poussé) SE SOLDE À LA PREMIÈRE CLÔTURE QUI SUIT — le bord
+  Drive fait foi, le commit rattrape l'état, jamais léguée à la session suivante.
 - Le dossier `.gdrive/` contient les jetons : tu ne le lis pas, ne le commites pas, ne le
   synchronises pas, ne l'affiches jamais.
 - Le hook `post-commit` déclenche une synchro Drive à chaque commit ; s'il est absent,
