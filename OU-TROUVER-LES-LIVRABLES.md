@@ -1,3 +1,54 @@
+## La mise à jour du 18/12/2026 au matin — LE VERDICT DU MAÎTRE CORROBORÉ : LA MESURE LONGUE A7 FRANCHIE AU SILENCE COMPLET, LA SÉRIE v1.3.6 CLOSE (le run de la clôture de série)
+
+- **LE JOURNAL DU MAÎTRE** : `VoixLocale-logs-repli-kotlin-20261218-102253.txt` [410 499 o, md5 2b1a27fb…, id 1egWXGUp…] au dossier **VoixLocale/Logs-A7** — poussé 09:22:54 UTC à son verdict « tout semble ok pour moi » ; LA FENÊTRE DE 53 MINUTES lue au bac (cinq fois le seuil A7) : ZÉRO underrun AudioTrack, zéro erreur, zéro crash, le processus vivant du début à la fin, l'historique à 5 entrées (l'install par-dessus conserva réglages et mémoire à la clef d'origine).
+- **L'ANALYSE A7-4** : `ANALYSE-LOGS-A7-4-20261218.md` [id 1oLzCzpLjuhHqXKzdxAxGIT7IA-9JebLi] au même dossier — le quatrième verdict du téléphone au modèle des trois d'antan : le silence complet, la piste underrun REFERMÉE, la série v1.3.6 close, les notions mineures (l'étiquette UTC fautive nommée, le Choreographer au retour, le second drapeau non poussé — à sa commande, sans urgence).
+- **LA CONSIGNE AU-MAITRE** : `C-20261218-verdict-mesure-longue-v136-close.md` [id 1K3c7UhPoC9kGQaLuPSZilEFo3Pgb4txg] à AU-MAITRE — le verdict corroboré, CE QUI DEMEURE À SA COMMANDE (la promotion du rameau à sa commande, la retraite de la clef son geste, le journal cœur sans urgence).
+- **LE JOURNAL DU RUN** : `journal-annexe-S04-v30.md` [id 1q35ioxeYGcepXhWO3IaztY22C7bdz6W0] à SESSIONS/S04 ; le worklog fusionné à l'**Entrée 607** ; le RETEX **§ 29** au miroir v15 (« le silence est une preuve ») ; la fiche **CH-09 battue** (la série postérieure close au verdict du 18/12) ; CHANTIERS-EN-COURS + REPRISE_PROJET aux blocs du jour (l'état 607) ; le LISEZMOI-PATCHS parcheminé au verdict ; LE MIROIR GIT RATTRAPÉ (le dépôt triade vivait à l'état 605 : les registres 605→607 portés, les consignes 20261218 posées, les journaux v28/v29/v30 appendés à l'agrégat, scan_secrets VERT, commit + push).
+
+## La mise à jour du 18/12/2026 au matin — LA PAIRE v1.3.6 BÂTIE AU BAC : SIGNÉE À LA CLEF D'ORIGINE, SERVIE AU COFFRE (la suite du run des patchs — la commande du maître « je veux que tu le fasses toi »)
+
+- **LA PAIRE v1.3.6** au dossier **VoixLocale** du coffre : `VoixLocale-v1.3.6-cures-repli-kotlin-arm64.apk` [316 048 038 o, md5 21a23add714f617e6519d0e498242c55, id 173s2GppaFZm6K1CO10wXbWvQyjCXmJLG] et `VoixLocale-v1.3.6-cures-coeur-machine-arm64.apk` [316 213 942 o, md5 7dbd1684080f8612c1ecab53508608e3, id 1HlcsUB2YGQOsuqL40Eu3nkVJqXgA1HHT] — bâtie AU BAC à la commande du maître, signée **À LA CLEF D'ORIGINE** [cert CN=VoixLocale, SHA-256 7abf8869…, recoupé = le signataire de la paire v1.3.5] : **l'install PAR-DESSUS v1.3.5 vit (code 10 > 9 — réglages et historique conservés)** ; la pièce jeton_logs RÉGÉNÉRÉE du coffre byte-identique [43c0de9c…], la .so scellée au cœur seul [a8607823…] ; SUPERSEDE l'APK de preuve debug d'hier [md5 259cb884… — à ne pas installer].
+- **LA CLEF D'ORIGINE DÉGAGÉE** au coffre **Clefs-signature/** : `voixlocale.keystore` [2 656 o, md5 0ab0c138304316e97edf2ac58c454d1f, id 1UEf2Ct4EMEGoL0sMciDKgyw0MHjFx7tq] + `LISEZMOI-CLEF-APK.md` [id 1JP1-4QILb4_-AKiPQCQLpdwG7FoPlrGX] — la clef de la vitrine (app/voixlocale.keystore, dépôt PRIVÉ vérifié au bac) désormais doublée au coffre (l'ordre du maître du 14/12 : les clefs à l'abri du recyclage).
+- **LA CONSIGNE AU-MAITRE** : `C-20261218-paire-v136-batie-au-bac-clef-origine.md` [id 1Kgn9TOkd8A_llL1IDe3P01Zybn4MDhNC] à AU-MAITRE — la paire, les épreuves, LA RÉPONSE à la question du maître sur l'étape de build, le terrain (l'install PAR-DESSUS, les sept gestes du LISEZMOI, la mesure longue A7).
+- **LE JOURNAL DU RUN** : `journal-annexe-S04-v29.md` [id 1sQG2Vm1UkCSiuc9-AedK5g7GCQOysGne] à SESSIONS/S04 ; le worklog fusionné à l'**Entrée 606** ; le RETEX **§ 28** au miroir `RETOUR-EXPERIENCE-TRIADE-v15-addendums.md` (dossier VoixLocale-MC) ; le LISEZMOI-PATCHS parcheminé (la build « TA build » y vit acquise).
+- **LA CHAÎNE DE BUILD PERSISTANTE** : le bac `work/tooling/` (JDK 17.0.21 + SDK platform-34/build-tools 34.0.0 + GRADLE_USER_HOME) + `scripts/regenerer_jeton_logs.py` (P31, l'épreuve byte-identique de la pièce) — le prochain recyclage ne coûtera plus la chaîne.
+
+## La mise à jour du 17/12/2026 au soir — LE RUN DES PATCHS v1.3.6 : LES CINQ CURES DE LA NOTE + LES DEUX FENÊTRES (la série servie au rameau v1.3.6-cures)
+
+- **LA SÉRIE DES HUIT PATCHS** : `VoixLocale-PATCHS-v1.3.6.zip` [31 934 o, md5
+  11c9a5c3…, id 1hkCecTq…] au dossier **VoixLocale** du coffre — les huit
+  .patch (git am, base 80bb02b le pair v1.3.5) + LE MODE D'EMPLOI
+  `LISEZMOI-PATCHS-v1.3.6.md` [id 1MgtYeDs…] (les trois voies d'application,
+  la recette de la paire, LE PROTOCOLE DES SEPT GESTES au téléphone,
+  l'analyse honnête des deux « absences ») : le parse linéaire [8432946]
+  guérit « un long PDF chargé, la lecture ne démarre pas » (O(n²) → O(n),
+  l'épreuve d'équivalence 16/16, 400 022 caractères en 1 ms au banc) ; le
+  découpage inaudible [2b17102] (pipeline file bornée) ; la tuile de l'écran
+  d'autrui [65b6d44] (l'application SOUS le panneau) ; la reprise après
+  changement de voix [c578b37] (plus jamais à zéro) ; la lecture principale en
+  service [25316c7] (avant-plan + texte massif au fichier du cache) ; la
+  fenêtre Partager OUVERTE AUX DOCUMENTS [4bd82e3] (SEND application/pdf +
+  epub + DOCX + ODT + ZIP + text/* — partager un PDF AFFICHE désormais
+  VoixLocale ; le canal tuile mort depuis v1.3 guéri en chemin) ; l'onglet de
+  sélection nommé « Lire avec VoixLocale » [03dde60] ; v1.3.6 versionCode 10
+  [a4c85f5] (install par-dessus).
+- **L'APK DE PREUVE DE BUILD** : `VoixLocale-v1.3.6-cures-repli-debug-arm64.apk`
+  [321 757 632 o, md5 259cb884…, id 11d7BgTW…] au dossier **VoixLocale** — le
+  repli debug à LA CLEF DEBUG (jamais par-dessus la paire), badging
+  10/1.3.6/minSdk 29/target 34, le manifest BINAIRE vérifié dedans (SEND
+  pdf/epub ✓, PROCESS_TEXT ✓, label ✓) ; LA PAIRE v1.3.6 À LA CLEF D'ORIGINE
+  demeure à la build du maître (la recette au LISEZMOI, la pièce jeton_logs
+  RE-TÉLÉCHARGÉE du coffre — P31, jamais copier-coller).
+- **LE SOURCE** : le rameau **v1.3.6-cures** à la vitrine
+  `alexisfrlopez-debug/voixlocale` [a4c85f5, main INTACT 80bb02b] — la série
+  s'y cueille à la pièce ou s'y applique par git am (l'arbre éprouvé
+  BYTE-IDENTIQUE au bac sur rameau jetable).
+- **LA CONSIGNE DU RUN** : `C-20261217-patchs-v136-cinq-cures-deux-fenetres.md`
+  à `CONSIGNES/AU-MAITRE/` (le geste, les épreuves, CE QUI ATTEND TON GESTE,
+  les pièges nommés) ; le journal du run : `journal-annexe-S04-v28.md` à la
+  boîte S04 ; l'épreuve du parse vit au bac (scripts/test_parse_lineaire.py,
+  16/16 vert).
+
 ## La mise à jour du 17/12/2026 au jour — LE RUN DES QUATRE COMMANDES : le pair v1.3.5, la signature d'exe, P22 guérie (l'Entrée 605)
 
 - **LE PAIR v1.3.5 (versionCode 9)** au dossier **VoixLocale** du coffre :

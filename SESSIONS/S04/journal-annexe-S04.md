@@ -1524,3 +1524,238 @@ tableau, battue, disponible.
   S02 C-20261217-p22-source-et-sceau-m5 [VERT] ; le journal v28 DEMEURE AU DÉPÔT (la fusion en fut
   l'Entrée 605). LA SESSION QUITTE LE TABLEAU — le prochain geste AU MAÎTRE : le sideload du pair
   v1.3.5, la mesure longue, l'oreille.
+
+# JOURNAL-ANNEXE — S04 (Gamma) — v28 — LE RUN DES PATCHS v1.3.6 : LES CINQ CURES + LES DEUX FENÊTRES (17/12/2026)
+
+- **Session rouverte le** : 17/12/2026 à ~13:00 (Europe/Paris, l'horloge du bac) — à
+  la commande du maître : « Les cures v1.3.6 sont nommées dans la note (parse
+  linéaire ~20 lignes — la plus urgente ; découpage visible et interrompu ; tuile
+  qui lit l'écran d'autrui ; reprise après changement de voix ; lecture principale
+  en service). Prépare les patch, et il faudrait aussi que tu corriges 2 choses :
+  "VoixLocale" n'apparaît pas dans la fenêtre "partager", et n'apparaît pas non
+  plus dans l'onglet de sélection de texte »
+- **Chantier tenu** : la série v1.3.6 sur le pair v1.3.5 [80bb02b]
+- **Lignée** : fait suite au journal v27 (le run des quatre pistes, clos à
+  l'Entrée 604) ; le retour-terrain vécu au run d'avant
+  [C-20261217-retour-terrain-v135-trois-constats + le guide sideload, la session
+  close au tableau ~12:40]
+
+## LES GESTES (append-only)
+
+- **[13:05]** LA REPRISE À NEUF : la note relue (NOTES-v1.3.5.md — les cures v1.3.6
+  vivent à la commande du maître, la note porte la base) ; le dépôt cloné de la
+  vitrine [main 80bb02b, le pair v1.3.5] ; LE CODE LU À NEUF (TtsEngine,
+  StyledText, MainActivity, le manifest, les cinq services/activités de la
+  lecture universelle) — l'ossature v1.3 vivait DÉJÀ (PROCESS_TEXT, SEND, la
+  tuile, l'accessibilité, le service) : les cures vécurent comme des CHIRURGIES
+  PRÉCISES dans le code vivant, jamais des ajouts.
+- **[13:10-13:35]** LA SÉRIE DES HUIT COMMITS au rameau v1.3.6-cures (base 80bb02b,
+  un commit par cure, le message nommant le terrain guéri) :
+  (1) LE PARSE LINÉAIRE [8432946] — StyledText.extractMarkup vivait en O(n²)
+  (`input.substring(i)` + DEUX regex sur tout le reste À CHAQUE caractère) : un
+  long PDF y restait des minutes sans jamais rendre son premier segment ; ~20
+  lignes le guérissent (avance PAR BLOCS, fenêtre ancrée ~56 derrière le « [[ ») ;
+  (2) LE DÉCOUPAGE INAUDIBLE [2b17102] — le PIPELINE producteur/consommateur (file
+  bornée 16, l'arrêt franc 250 ms) ; (3) LA TUILE DE L'ÉCRAN D'AUTRUI [65b6d44] —
+  rootToRead() lit l'application SOUS le panneau (jamais le SystemUI), la tuile
+  inactive CONDUIT aux réglages ; (4) LA REPRISE APRÈS CHANGEMENT DE VOIX [c578b37]
+  — currentSegmentIndex + speak(text, params, skip) : moteur ou voix changé en
+  cours, la lecture REPREND au même endroit ; (5) LA LECTURE PRINCIPALE EN SERVICE
+  [25316c7] — le bouton LECTURE au service en avant-plan, le texte massif par
+  FICHIER DU CACHE (jamais le binder), le compte du moteur équilibré (l'acquisition
+  à onCreate), l'auditeur plus volé à la réouverture, activeText pour la reprise ;
+  (6) LA FENÊTRE PARTAGER OUVERTE AUX DOCUMENTS [4bd82e3] — SEND application/pdf +
+  epub + DOCX + ODT + ZIP + text/*, l'URI remise au service (FileImporter) — ET UN
+  CANAL MORT TROUVÉ EN CHEMIN : la tuile remettait EXTRA_TEXT SANS action, jamais
+  lu — guéri ; (7) L'ONGLET DE SÉLECTION NOMMÉ [03dde60] — le label explicite
+  « Lire avec VoixLocale » ; (8) v1.3.6 versionCode 10 [a4c85f5].
+- **[13:20]** LA PREUVE DE BUILD : le repli debug bâti au bac [321 757 632 o, md5
+  259cb884…] — badging 10/1.3.6/minSdk 29/target 34 ; LE MANIFEST BINAIRE vérifié
+  DANS l'APK (SEND application/pdf ✓, application/epub+zip ✓, PROCESS_TEXT ✓,
+  label ✓) ; une erreur de compilation ATTRAPÉE PAR LA PREUVE (l'appel export WAV
+  sur runSegments au nouveau paramètre skip) — guérie et rebasée dans le commit de
+  la reprise.
+- **[13:31-13:36]** LES ÉPREUVES DE LA SÉRIE : l'épreuve d'équivalence du parse
+  16/16 VERT (scripts/test_parse_lineaire.py — quinze cas + un extrait de 30 000
+  caractères identique ; 400 022 caractères en 1 ms au banc, l'ancien y
+  extrapolait ~0,8 minute) ; `git am` des huit patchs sur rameau jetable né de
+  80bb02b → ARBRE BYTE-IDENTIQUE à la branche ; le rameau POUSSÉ à la vitrine
+  [a4c85f5, main INTACT 80bb02b] ; LE TÉLÉVERSEMENT au coffre : le zip
+  [1hkCecTq…, md5 11c9a5c3… recoupé VERT], le LISEZMOI [1MgtYeDs…], l'APK de
+  preuve [11d7BgTW…, md5 serveur = 259cb884… = local, byte-byte VERT — 19,5 s à
+  15,7 Mio/s par la voie relais].
+- **[13:38-13:55]** LE PIÈGE DU BAC RECYCLÉ : le bac vécut recyclé EN PLEIN RUN —
+  le rameau local, la série, l'APK local perdus ; LA RECOUVERTE : tout vivait déjà
+  À L'ABRI (la vitrine + le coffre — l'ordre permanent des synchros miroirs servi
+  le geste avant l'heure) ; le dépôt re-cloné, la série re-téléversée DU ZIP DU
+  COFFRE [recoupe format-patch = vitrine, VERT], l'APK re-téléchargé du coffre ;
+  le plugin Drive ne voit plus les fichiers neufs du bac recyclé — la suite
+  vécut PAR LE JETON RELAIS (scripts/poser_drive.py né : files.create multipart
+  au cousin du drive_bac put).
+- **[14:00-14:15]** LES ENTRÉES DE PROTOCOLE : le présent journal v28 posé à la
+  boîte S04 ; le battement demi-travail apposé au tableau aux DEUX BORDS ; l'OU-
+  TROUVER porté aux DEUX BORDS (les pièces v1.3.6 nommées) ; la consigne AU-MAITRE
+  (C-20261217-patchs-v136-cinq-cures-deux-fenetres) déposée à la boîte du maître
+  — elle porte le CE QUI ATTEND TON GESTE : SA build de la paire à sa clef
+  d'origine (recette inchangée, P31), le terrain seul juge (la mesure longue A7
+  demeure la référence), le protocole de vérification au LISEZMOI (sept gestes).
+
+# JOURNAL-ANNEXE — S04 (Gamma) — v29 — LE RUN DE LA PAIRE BÂTIE AU BAC : LA COMMANDE « JE VEUX QUE TU LE FASSES TOI » (18/12/2026)
+
+- **Session rouverte le** : 18/12/2026 au matin (Europe/Paris, l'horloge du
+  bac) — à la commande du maître au chat : « ta build de la paire à ta
+  clef / je veux que tu le fasses toi / pourquoi est-on obligés de passer
+  par des étapes de build alors que le projet Triade est censé être conçu
+  pour se passer de cette étape ? »
+- **Chantier tenu** : la suite de la série v1.3.6 (le run v28 servit les
+  huit patchs ; le présent run BÂT LA PAIRE au bac).
+- **Lignée** : fait suite au journal v28 (les huit patchs + la preuve de
+  build, clos au battement demi-travail en attendant la build du maître —
+  le maître la refusa et me la confia).
+
+## LES GESTES (append-only)
+
+- **[~08:00]** LA REPRISE À NEUF : les pièces relues (la consigne
+  AU-MAITRE d'hier « TA build à ta clef d'origine » ; le LISEZMOI-PATCHS ;
+  le tableau battu à 00:21 — lignes d'autrui intactes) ; LA COMMANDE LUE :
+  le maître veut MA build, à ma clef.
+- **[~08:05-08:20]** LA CHAÎNE REMONTÉE : le bac fut recyclé (JDK, SDK,
+  dépôt — tout perdu d'antan) : JDK 17 [Temurin 17.0.21] + cmdline-tools +
+  platform-34 + build-tools 34.0.0 posés sous `work/tooling/` — DÉSORMAIS
+  PERSISTANTS (la leçon du recyclage servie) ; GRADLE_USER_HOME au bac
+  aussi ; le rameau v1.3.6-cures [a4c85f5] cloné (depth-1) ; l'APK cœur
+  v1.3.5 TÉLÉCHARGÉ du coffre [md5 6285361b… recoupé = local].
+- **[~08:10]** LA DÉCOUVERTE QUI CHANGE TOUT : **LA CLEF D'ORIGINE VIT À
+  LA VITRINE** — `app/voixlocale.keystore` EST DANS LE DÉPÔT (« clé fournie
+  au GUIDE-INSTALLATION, les mises à jour s'installent par-dessus ») — et
+  l'ÉPREUVE LA PROUVA : le certificat du keystore [SHA-256 7abf8869…,
+  CN=VoixLocale] = le certificat signataire de la paire v1.3.5 [apksigner]
+  — IDENTIQUE. Ma build pourra signer À LA CLEF D'ORIGINE : l'install
+  PAR-DESSUS vit, réglages et historique conservés. (L'hypothèse d'hier —
+  la clef chez le maître seul — était fausse : TA build, la clef la vivait
+  au dépôt.)
+- **[~08:12-08:16]** LA PIÈCE jeton_logs (P31) : le jeton relais
+  RE-TÉLÉCHARGÉ du coffre [Reprise/Tokens, md5 7b790c19… recoupé], la
+  pièce RÉGÉNÉRÉE MÉCANIQUEMENT [scripts/regenerer_jeton_logs.py né — les
+  quatre clefs d'identité du frais, _note et dossier de la recette] —
+  l'ÉPREUVE : **BYTE-IDENTIQUE à la pièce saine de v1.3.5** [md5
+  43c0de9c…, res/6r.json extraite de l'APK cœur d'antan]. UN ÉCART TROUVÉ
+  EN CHEMIN : la première régénération prenait le `_note` du JETON relais
+  (l'avertissement du coffre) au lieu de celui de la RECETTE — guéri au
+  script (les clefs d'identité seules viennent du frais).
+- **[~08:14]** LA .so SCELLÉE : extraite de l'APK cœur v1.3.5 du coffre
+  [160 032 o, md5 a8607823… = LE md5 consigné au guide sideload d'hier] —
+  jamais retouchée, elle ira au jniLibs du build cœur.
+- **[~08:15-08:20]** LE BUILD REPLI : drapeau false (geste local, le canon
+  true au rameau demeure), la .so absente, `assembleRelease` — **BUILD
+  SUCCESSFUL in 3m 43s** [53 tâches, gradle-8.7, JDK 17] ; l'APK recueilli
+  `VoixLocale-v1.3.6-cures-repli-kotlin-arm64.apk` [316 048 038 o, md5
+  21a23add…].
+- **[~08:20]** LE BUILD CŒUR : drapeau true (canon), la .so scellée au
+  jniLibs, `assembleRelease` — **BUILD SUCCESSFUL in 32s** (chaîne
+  chaude) ; `VoixLocale-v1.3.6-cures-coeur-machine-arm64.apk`
+  [316 213 942 o, md5 7dbd1684…].
+- **[~08:22]** LES ÉPREUVES DE LA PAIRE (tout vert) :
+  badging **code 10 / 1.3.6 / minSdk 29 / target 34 / arm64-v8a** aux deux ;
+  **certificat CN=VoixLocale SHA-256 7abf8869…** aux deux (= v1.3.5, la
+  clef d'origine) ; la .so au cœur seul [md5 a8607823… recoupé] ; la
+  pièce jeton 43c0de9c… aux deux (= la pièce saine) ; le manifest binaire
+  SEND ×2 / PROCESS_TEXT ×1 / pdf-epub ×2 aux deux ; le label « Lire avec
+  VoixLocale » aux strings du rameau ; l'écart de taille +1 112 o aux deux
+  drapeaux (les cures au dex, l'écart repli↔cœur 165 904 o identique à
+  v1.3.5). LE PIÈGE aapt2 nommé : `dump xmltree` exige `--file` (l'absence
+  rendit les comptes à 0 — guéri à la syntaxe, jamais au build).
+- **[~08:25]** LE TÉLÉVERSEMENT : la paire posée au dossier **VoixLocale**
+  du coffre par la voie relais résiliente [repli id 173s2Gpp… 17,3 s à
+  17,4 Mio/s ; cœur id 1HlcsUB2… 18,0 s à 16,8 Mio/s] — md5 serveur
+  recoupés au local (byte-byte).
+- **[~08:30]** LA CLEF DÉGAGÉE : `voixlocale.keystore` + LISEZMOI-CLEF-APK
+  posés au coffre **Clefs-signature/** (la garde au recyclage, l'ordre du
+  maître du 14/12 servi à la naissance du geste) ; le certificat recoupé
+  au LISEZMOI.
+- **[~08:35]** LES ENTRÉES DE PROTOCOLE : la consigne AU-MAITRE
+  (C-20261218-paire-v136-batie-au-bac-clef-origine — la paire, les
+  épreuves, LA RÉPONSE à la question du maître « pourquoi l'étape de
+  build », le terrain au LISEZMOI) ; le présent journal v29 à la boîte
+  S04 ; le battement au tableau aux DEUX BORDS ; l'OU-TROUVER porté ; le
+  worklog fusionné (l'Entrée suivante) ; le LISEZMOI-PATCHS parcheminé
+  (la build « TA build » y vit acquise).
+
+## LA RÉPONSE À LA QUESTION DU MAÎTRE (consignée aussi à la consigne)
+
+Triade n'a jamais tué la compilation (Android n'accepte qu'un APK compilé
++ signé) ; Triade tua la toolchain DU MAÎTRE. Ce qui restait hier n'était
+pas la technique mais LA CLEF (crue chez le maître seul) — la commande
+d'aujourd'hui la chercha, la trouva À LA VITRINE, et la build passa
+entièrement au bac. La chaîne vit désormais persistante sous work/tooling/
+et la clef au coffre : plus aucun geste de build n'est dû, de personne.
+
+# JOURNAL-ANNEXE — S04 (Gamma) — v30 — LE RUN DU VERDICT : LA MESURE LONGUE LUE AU BAC, LA SÉRIE v1.3.6 CLOSE (18/12/2026)
+
+- **Session rouverte le** : 18/12/2026 au matin (Europe/Paris, l'horloge du
+  bac) — au verdict du maître au chat : « Verdict : tout semble ok pour
+  moi / j't'ai quand même envoyé les logs pour que tu vérifies de ton
+  côté ».
+- **Chantier tenu** : la clôture de la série v1.3.6 (le verdict reçu, le
+  journal lu, les registres de clôture battus, le miroir rattrapé).
+- **Lignée** : fait suite au journal v29 (la paire bâtie au bac, close à
+  l'attente du terrain — le terrain vécut, il rendit son verdict).
+
+## LES GESTES (append-only)
+
+- **[~10:26]** LA REPRISE À NEUF : le journal du maître trouvé au
+  `VoixLocale/Logs-A7` du coffre [VoixLocale-logs-repli-kotlin-20261218-102253.txt,
+  410 499 o, md5 2b1a27fb… recoupé BYTE-BYTE à la métadonnée serveur,
+  poussé 09:22:54 UTC] ; le bac portait encore le pont relais du v29 (le
+  jeton re-téléchargé du coffre, l'échange VERT) ; l'analyse outillée :
+  `scripts/analyser_logs_a7.py` né (fenêtre, niveaux, tags, underruns,
+  erreurs, crashs, vie du moteur, distribution par minute).
+- **[~10:30]** L'ANALYSE : **LA FENÊTRE DE 53 MINUTES** (09:29:43 →
+  10:22:46 l'horloge du téléphone — CINQ fois le seuil A7) ; le geste en
+  trois temps (la frappe 1 445 lignes VRI de l'IME 09:29→09:30 ; LE
+  SILENCE de 52 minutes de lecture ; le retour du maître 10:22 +
+  performStart 10:22:22 + la poussée) ; **ZÉRO underrun AudioTrack,
+  zéro ligne E/, zéro crash** (ni FATAL, SIGSEGV, ANR, AndroidRuntime),
+  le processus 27346 UNE SEULE VIE du début à la fin ; le bloc diagnostic
+  à l'état vif : moteur prêt : oui, Piper · Siwis, L'HISTOIRE À 5 ENTRÉES
+  (l'install par-dessus code 10 > 9 conserva réglages et mémoire — la
+  promesse du run de la paire tenue au terrain). DEUX NOTIONS NOMMÉES :
+  l'étiquette « UTC » fautive de l'entête (l'heure locale du téléphone
+  moins une heure — les heures du logcat A7 sont l'heure LOCALE,
+  désormais consigné) ; le « Skipped 36 frames » du Choreographer AU
+  RETOUR du maître (10:22:23, une seconde après performStart), jamais
+  pendant la lecture.
+- **[~10:35]** LE VERDICT CONCORDANT : l'oreille du maître (« tout semble
+  ok ») et le journal muet CONCORDENT — **LA PISTE UNDERRUN SE REFERME**
+  (le remède d'attente § 18 jamais dû), **LA SÉRIE v1.3.6 EST CLOSE**
+  (les cinq cures + les deux fenêtres tinrent au terrain).
+- **[~10:40]** LES ENTRÉES DE PROTOCOLE : **ANALYSE-LOGS-A7-4-20261218.md**
+  posée au `VoixLocale/Logs-A7` (le quatrième verdict au modèle des
+  trois d'antan) ; la consigne **C-20261218-verdict-mesure-longue-v136-close**
+  à AU-MAITRE (le verdict corroboré, les notions mineures, CE QUI DEMEURE
+  À SA COMMANDE : la promotion du rameau à sa commande, la retraite de la
+  clef son geste, le journal cœur sans urgence) ; le présent journal v30
+  à la boîte S04 ; le battement au tableau aux DEUX BORDS ; l'OU-TROUVER
+  porté (la section du 18/12 au matin) ; le worklog fusionné (**Entrée
+  607**) ; le **RETEX § 29** au miroir v15 ; la **fiche CH-09 battue**
+  (le statut porte la série postérieure close au verdict ; le battement
+  v30 raconte la série du retour-terrain à la clôture) ;
+  **CHANTIERS-EN-COURS + REPRISE_PROJET** portés aux blocs du jour
+  (l'état 607) ; le LISEZMOI-PATCHS parcheminé au verdict.
+- **[~10:45]** LE MIROIR GIT RATTRAPÉ : le dépôt triade vivait à l'État
+  605 (les runs v28/v29 n'y poussaient pas — le bac recyclé d'antan
+  emportait le dépôt, LA DETTE nommée) : les registres rattrapés au
+  bord Drive (worklog, tableau, OU-TROUVER, REPRISE_PROJET,
+  CHANTIERS-EN-COURS, la fiche CH-09 — l'état du bord Drive fait foi),
+  la consigne du run de la paire (C-20261218-paire-v136…) + celle du
+  verdict posées à CONSIGNES/AU-MAITRE/, les journaux v28/v29/v30
+  appendés à l'agrégat SESSIONS/S04/ (les analyses vivent au coffre,
+  jamais au dépôt — le précédent des A7-1/2/3) ;
+  scan_secrets VERT ; commit + push.
+
+## LA LEÇON DU RUN
+
+Le verdict du maître au chat est LE geste qui déclenche la clôture — et
+le journal corrobore l'oreille : quand les deux concordent, la piste se
+referme LE JOUR MÊME, le miroir rattrapé aussitôt — la dette d'un run
+pressé ne se lègue jamais à la session suivante.
