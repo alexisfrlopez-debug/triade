@@ -1098,3 +1098,21 @@
   posé et rendu ; LE MIROIR v11 CORRIGÉ EN PLACE au coffre (il porte les
   DEUX addendums : le § 21 de Gamma + le § 22 de la garde) ; le worklog, la
   consigne et les registres re-poussés aux bords ; scan_secrets 0 détection.
+- **[le 18/12/2026 au matin (~13:10 Paris), L'ÉPREUVE DU NAVIGATEUR MULTI-SESSIONS — la
+  commande du maître « tu peux me coder ça directement en langage machine pour enrichir le
+  RETEX ? Go »]** : LE CADRAGE VÉCU (l'impossibilité nommée sans refus — le langage machine
+  n'est pas le levier, l'architecture l'est ; le besoin servi : une fenêtre, une identité par
+  onglet, la mémoire rendue ; consigné au Retex § 31, P40) ; **TRIADE BROWSER v1.0.0 LIVRÉ**
+  [atelier-navigateur-multisessions-s03alpha/ au dépôt mère : main.js, preload.js,
+  renderer/index.html + styles.css + app.js, package.json, README] — partitions persistantes
+  `persist:triade-<id>` par session, hibernation automatique des onglets en arrière-plan
+  (10 min par défaut), pages web sandbox sans Node, téléchargements posés au will-download
+  (P39 : l'échec silencieux nommé), menu français, accès rapides chat.z.ai / Drive / Docs /
+  Gmail ; LES ÉPREUVES : node --check VERT aux trois sources + **TRIADE_SMOKE_OK** au bac
+  sous Xvfb (sortie 0 — la fenêtre, l'onglet, le menu et l'IPC éprouvés réels ; les SIGSEGV
+  d'antan sous ozone-headless nommés bruit du conteneur) ; LES PIÈCES : le zip au coffre
+  racine [atelier-navigateur-multisessions-s03alpha/triade-browser-v1.0.0.zip + README] ;
+  LE RETEX § 31 au dépôt fils + LE MIROIR v17 au coffre VoixLocale-MC (né du dépôt même,
+  P30 tenue) ; L'ENTRÉE 608 FUSIONNÉE au worklog ; le tableau battu (battement + statut S03,
+  L'ALLOCATION 608 — les 606/607 de Gamma rattrapées à la même passe) ; scan_secrets 0
+  détection aux pièces du geste.
