@@ -1759,3 +1759,85 @@ Le verdict du maître au chat est LE geste qui déclenche la clôture — et
 le journal corrobore l'oreille : quand les deux concordent, la piste se
 referme LE JOUR MÊME, le miroir rattrapé aussitôt — la dette d'un run
 pressé ne se lègue jamais à la session suivante.
+# JOURNAL-ANNEXE — S04 (Gamma) — v31 — LE RUN DES TROIS COMMANDES : LA PROMOTION DU RAMEAU, LA RETRAITE DE LA CLEF, LE JOURNAL CŒUR (18/12/2026)
+
+- **Session rouverte le** : 18/12/2026 à ~12:20 Paris (Europe/Paris, l'horloge
+  du bac) — à la commande du maître au chat : « la promotion du rameau, la
+  retraite de la clef, le journal cœur » puis « ok go ».
+- **Chantier tenu** : les trois commandes demeurées à son geste (nommées à la
+  consigne C-20261218-verdict-mesure-longue-v136-close) — servies au geste
+  même.
+- **Lignée** : fait suite au journal v30 (la série v1.3.6 close au verdict
+  concordant) — le présent run vit la suite des trois commandes.
+
+## LES GESTES (append-only)
+
+- **[~12:25]** LA REPRISE À NEUF : le protocole relu, le tableau recoupé aux
+  deux bords [md5 386a8f05… identique dépôt TABLEAU-DE-BORD.md ==
+  Drive tableau-vivant.md], les boîtes A-TOUS et S04 pointées (aucune
+  consigne en attente pour S04 — la coordination-apres-v14 demeure traitée
+  d'antan), le worklog lu à neuf [l'Entrée 607 la dernière], le RETEX du
+  moment lu à neuf [le miroir v17 == le dépôt fils d663af8, md5 879ac92d…
+  aux deux bords — S03-Alpha vécut son § 31 entre-temps : l'append se fera
+  SUR LE HEAD DU MOMENT, la leçon § 22.4 tenue] ; la vitrine clonée au bac
+  [main 80bb02b, rameau v1.3.6-cures a4c85f5].
+- **[~12:30]** PREMIÈRE COMMANDE — LA PROMOTION DU RAMEAU VÉCUE : l'épreuve
+  d'abord [merge-base --is-ancestor 80bb02b a4c85f5 : OUI — le rameau est
+  FILS DIRECT de main, la promotion se vit en FAST-FORWARD pur, jamais un
+  commit de merge] ; LE GESTE : `git push origin a4c85f5:refs/heads/main`
+  [80bb02b..a4c85f5 — mise à jour de réf SEULE, l'arbre du rameau devient
+  l'arbre de main OCTET POUR OCTET, aucune empreinte réécrite] ; LA
+  RECOUPE DOUBLE : l'API GitHub relue [main = a4c85f5 = v1.3.6-cures] —
+  la vitrine porte la version courante (v1.3.6, code 10) sur sa branche
+  principale.
+- **[~12:40]** DEUXIÈME COMMANDE — LA RETRAITE DE LA CLEF VÉCUE (commit
+  8d5e54f sur main, par-dessus la promotion) : LA RECOUPE AVANT LE GESTE
+  [la garde du coffre Clefs-signature/ : voixlocale.keystore, Drive md5
+  0ab0c138304316e97edf2ac58c454d1f, 2 656 o == le fichier du dépôt
+  BYTE-BYTE — la pièce au coffre survit seule, la lignée tient : un
+  keystore ne se régénère JAMAIS] ; `git rm app/voixlocale.keystore` [l'arbre
+  net] ; LE GARDE POSÉ au .gitignore [app/voixlocale.keystore — le précédent
+  vécut à la .so scellée du kit A6 et à la pièce jeton_logs : les secrets de
+  build vivent au coffre, jamais au repos] ; LE GUIDE-INSTALLATION CORRIGÉ
+  [la clef n'est plus « fournie » : elle se RESTAURE du coffre à
+  app/voixlocale.keystore avant assembleRelease — le guide dit le geste] ;
+  le README à l'arborescence véridique ; L'HONNÊTETÉ NOMMÉE AU COMMIT MÊME :
+  l'historique du dépôt [privé] garde les blobs d'antan — l'arbre est net
+  au-delà du présent commit, la purge de l'historique demeure au geste du
+  maître si commandée (elle réécrirait les empreintes de toute la lignée —
+  le coût nommé, jamais pressé) ; LE RAMEAU D'ANTAN garde la clef dans SON
+  arbre [le ref v1.3.6-cures vit à a4c85f5 — historique immuable, main seul
+  vit net] ; LA RECOUPE DOUBLE : l'API GitHub relue [main : le chemin
+  app/voixlocale.keystore N'EXISTE PLUS ; v1.3.6-cures : il y vit — l'état
+  exact nommé].
+- **[~12:50]** TROISIÈME COMMANDE — LE JOURNAL CŒUR SERVI (le guide, jamais
+  la pression) : le protocole de la corroboration du second drapeau servi à
+  la consigne AU-MAITRE du run [l'APK cœur au dossier VoixLocale du coffre
+  — VoixLocale-v1.3.6-cures-coeur-machine-arm64.apk, md5 7dbd1684…, id
+  1HlcsUB2…, la .so scellée a8607823… EMBARQUÉE ; l'install PAR-DESSUS le
+  repli vit (même clef, même code 10 — la passe repli↔cœur vécut à la paire)
+  ; dix minutes au moins, l'oreille juge, le bouton Diagnostic pousse le
+  journal au VoixLocale/Logs-A7] ; ce que la lecture du journal vérifiera
+  [le dlopen de la .so à la table réelle, « moteur prêt : oui » au drapeau
+  cœur, zéro underrun, zéro E/, zéro crash, une seule vie du processus] ;
+  SANS URGENCE demeurée — le verdict d'oreille du maître suffit à la série
+  (la consigne d'antan le nommait : le journal cœur est la corroboration
+  UN JOUR voulue, jamais une dette).
+- **[~13:05]** LES ENTRÉES DE PROTOCOLE : le RETEX § 32 au dépôt fils (sur
+  le HEAD d663af8 — le § 22.4 tenu) + le miroir v18 au coffre VoixLocale-MC
+  (byte-byte recoupé) ; le présent journal v31 à la boîte S04 + l'agrégat
+  SESSIONS/S04/ ; la consigne C-20261218-trois-commandes-servies à
+  AU-MAITRE ; l'Entrée 608 fusionnée sous verrou ; REPRISE_PROJET +
+  CHANTIERS-EN-COURS + OU-TROUVER + le tableau aux TROIS BORDS ;
+  scan_secrets VERT au dépôt mère ; commit + push.
+
+## LA LEÇON DU RUN
+
+Trois commandes, un seul souffle : la promotion vécut en FAST-FORWARD pur
+(l'arbre byte-identique, aucune empreinte réécrite — la vitrine porte la
+version courante SANS perdre une ligne de son histoire) ; la retraite vécut
+APRÈS la recoupe de la garde (jamais un retrait sans la preuve préalable que
+l'autre bord tient la pièce byte-byte) — et l'honnêteté s'écrit au commit
+même : l'historique garde les blobs d'antan, le coût d'une purge se nomme,
+jamais ne se presse. Le journal cœur demeure ce qu'il fut : une
+corroboration à la commande, jamais une dette.
