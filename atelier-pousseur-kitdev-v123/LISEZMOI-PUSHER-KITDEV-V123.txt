@@ -1,0 +1,150 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.3 — LE MINTING DU KIT DÉVELOPPEUR v1.4.5
+(L'ÉDITION DES DEUX PORTES DU DÉMARRAGE — la commande du maître du 18/12/2026)
+====================================================================================
+Le 18/12/2026, à la commande du maître : « Prépare les packs mis à jour ainsi
+que le pousseur pour Zenodo (vérifie quels packs nécessitent une mise à
+jour) ». L'inventaire des packs fut vérifié (voir la consigne AU-MAITRE) : LE
+SEUL PACK QUI NÉCESSITE UNE MISE À JOUR AUJOURD'HUI EST LE KIT DÉVELOPPEUR —
+la v1.4.5 porte LES DEUX RÈGLES PERMANENTES nées à la même commande du maître
+(l'arbitrage du chemin d'implémentation D309 · le niveau de sécurité du
+coffre-fort suggéré/décidé D310), le manuel agent vit à v0.4.14, le set est
+ASSEMBLÉ, la porte est VERTE aux contrôles du kit même, le pack est SCELLÉ
+au manifeste.
+
+POURQUOI v1.2.3 (le portage du v1.2.2 guéri — le précédent vert précède l'invention)
+--------------------------------------------------------------------------------
+Le v1.2.2 de l'édition fut le minting VÉCU AU CLIC de la v0.42.0 : sa fenêtre
+(la raison en grand, la boîte du jeton au clic, le RE-VÉRIFIE) marcha à ton
+poste la nuit du 16 au 17/12 ; son moteur (la voie des quatre formes de
+creators, l'idempotence entière, le nettoyage, le parent résolu au bord, la
+garde corrigée du faux rouge + les lectures espacées) est porté ANCRÉ trait
+pour trait. SEULS changent : la cible (LE CONCEPT KIT DÉVELOPPEUR
+24457514 — JAMAIS celui du manuscrit ni du train), le lot (LE PACK UNIQUE du
+kit v1.4.5 + les métadonnées), la date (2026-12-18) et le resource_type
+(software, LU du json du lot). Épreuves du bac : le lot 2/2 empreintes OK au
+manifeste, les json PARSES VERTS, l'équilibre du moteur IDENTIQUE à sa
+source (le portage est chirurgical), le .bat porte son CRLF intégral (le
+piège 34 — le v1.2.2 vivait en LF, toléré mais non conforme au kit même : le
+port le rectifie d'office).
+
+TON GESTE — TOUJOURS UN CLIC
+--------------------------------------------------------------------------------
+1. TÉLÉCHARGE PUSHER-KITDEV-WINDOWS-V123.zip au /livrables du coffre Drive,
+   détruis l'ancien dossier extrait s'il vit, dézippe, double-clique
+   PUSHER-KITDEV-V123.bat.
+2. Clique le bouton vert. Si la boîte du jeton s'ouvre : COLLE ton jeton
+   Zenodo (le même que les pousseurs d'antan — v0340, la suite), « POSER LE
+   JETON » — c'est tout. (Ou, avant de cliquer : pose token-zenodo.txt à
+   côté du moteur, et RE-VÉRIFIE.)
+3. RIEN À ATTENDRE CÔTÉ DATE : publication_date = 2026-12-18 (la date de
+   naissance du kit v1.4.5) — le bord la vit déjà ou la vivra hier au pire :
+   le PUBLISH passe d'emblée (la garde demeure pour une relance après minuit
+   Paris).
+4. L'ENVOI LE PLUS LONG : le KIT (294 Kio) — quelques secondes selon ta
+   liaison. Le journal vit en direct à la fenêtre.
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent — le moteur v1.2.2 porté)
+--------------------------------------------------------------------------------
+LE KIT DÉVELOPPEUR v1.4.5 — le concept 10.5281/zenodo.24457514 [LE CONCEPT
+DU KIT — celui des kits de développement, JAMAIS celui du manuscrit, du
+train ni du corpus] par newversion du PARENT RÉSOLU AU BORD (le concept
+relu, son record le plus récent ; le repli consigné = 24803703, le record
+v1.4.1 du registre DEPOTS.jsonl — la newversion saute DIRECTEMENT au v1.4.5 :
+les v1.4.2-v1.4.4 n'étaient pas mintées, la doctrine d'antdemeure) :
+LE PACK UNIQUE —
+  lot-kitdev-v123\TRIADE_kit_developpement_v1.4.5.zip ... 294 138 o
+      (la v1.4.4 du 17/12 reconduite + LES DEUX RÈGLES DU DÉMARRAGE :
+      AGENTS.md § 3 « Les deux portes » + checklist § 4 ; SECURITE.md § 12
+      la table des niveaux ALLÉGÉ/STANDARD/RENFORCÉ ; C0 Fondation étape 8 ;
+      templates/config.example.json le bloc coffre.niveau ; README et
+      CHANGELOG — les ONZE contrôles de la v1.4.4 INCHANGÉS)
+— les anciennes pièces du parent (le kit v1.4.1 au record 24803703) RETIRÉES
+  au nettoyage (la voie du navigateur « Retirer l'ancien fichier »), les
+  métadonnées LUES du json du lot (aucune transcription à la main, la source
+  unique — le resource_type SOFTWARE y vit, le type du kit depuis le minting
+  v1.4.0), la licence busl-1.1 reconduite, le créateur Lopez, Alexis. LA VOIE
+  DES QUATRE FORMES de creators, l'idempotence entière, les reprises 5xx à
+  six essais, TLS 1.2, le nettoyage, le parent résolu au bord, LA GARDE
+  CORRIGÉE du faux rouge + les lectures espacées : TOUT reconduit.
+
+CE QUE ÇA NE TOUCHE PAS : le manuscrit (l'édition v0.42.0 mintée hier — la
+spécification v0.15.24 future portera les D309/D310 à SA commande), le train
+v1.2.0, la participation v1.4.0, le corpus — INCHANGÉS, non republiés (la
+doctrine : aucune version creuse, jamais un DOI minté sans la commande
+explicite).
+
+LE CONTENU DU PACK
+--------------------------------------------------------------------------------
+PUSHER-KITDEV-V123.bat ... le clic unique (double-cliquer, la fenêtre
+                             s'ouvre)
+gui_kitdev.ps1 ............ la fenêtre (le v1.2.2 porté : la raison en
+                             grand, la boîte du jeton au clic, la table du
+                             lot aux empreintes, le journal en direct, le
+                             RE-VÉRIFIE)
+moteur_kitdev.ps1 ......... le moteur v1.2.2 porté ancré (le concept du kit,
+                             le pack unique, la date du kit)
+MANIFESTE-LOT-KITDEV-V123.json — les DEUX empreintes (vérifiées au
+                             chargement : 2/2)
+LISEZMOI-PUSHER-KITDEV-V123.txt — le présent texte
+lot-kitdev-v123\ : TRIADE_kit_developpement_v1.4.5.zip ·
+                    zenodo-metadata-kitdev-v1.4.5.json ·
+                    EMPREINTES-LOT-KITDEV-V123.json
+[TON JETON] token-zenodo.txt — posé par la boîte au clic (ou par toi) —
+                             donnée sensible, jamais copiée par le labo
+
+BON À SAVOIR
+--------------------------------------------------------------------------------
+- Les deux scripts vivent en UTF-8 AVEC BOM (Windows PowerShell 5.1 lit
+  alors correctement les accents — reconduit) ; le .bat porte son CRLF
+  intégral (le piège 34 du kit même).
+- Idempotent, ENTIÈREMENT : interrompu ? RELANCE (un clic) — le moteur
+  reprend le brouillon vivant, saute la pièce déjà déposée conforme,
+  RE-POSE les métadonnées puis, creators tenu, tente le PUBLISH. Une
+  version déjà publiée est sautée (DEJA). Le journal :
+  PUSHER-KITDEV-V123-JOURNAL.log, à côté du moteur.
+- Le bac éprouva le lot au manifeste (2/2 empreintes OK) et les json au
+  parseur ; la fenêtre ne peut être montrée que sous Windows (Forms) : si
+  l'apparence coince, le MOTEUR SEUL marche : powershell -NoProfile
+  -ExecutionPolicy Bypass -File moteur_kitdev.ps1 (avec -DryRun pour tout
+  voir sans toucher au bord ; -BrouillonKitDev <id> pour reprendre un
+  brouillon par son numéro).
+- Si un 403 «unusual traffic» apparaît CHEZ TOI (improbable : c'est l'IP
+  du bac qui est bloquée — documenté) : attends une heure ou change de
+  réseau, puis relance.
+
+LE JOURNAL ATTENDU (si le bord tient creators — une des quatre formes) :
+  [lot] les deux pièces — empreintes OK (2/2)
+  [concept 24457514] le parent résolu au bord : record <id>
+  [newversion] brouillon …
+  [nettoyage] TRIADE_kit_developpement_v1.4.1.zip retiré du brouillon (pièce hors du lot — l'ancienne du parent)
+  [fichier] TRIADE_kit_developpement_v1.4.5.zip déposé (294 138 o)
+  [metadata] posées — creators VIVANT au bord (forme <la gagnante>, PUT HTTP 200)
+  [lecture] brouillon relu — version v1.4.5 ; creators : tableau-vivant au bord
+  [garde UTC] (rien — le bord vit déjà le 18/12 UTC ou mieux : la fenêtre est ouverte)
+  [PUBLISH] record … — DOI 10.5281/…
+  RESULTAT|kitdev|VERT|<doi>|<record>
+  [vérification] VERT — les md5 du bord == le lot, pièce à pièce (les lectures espacées)
+SI LE BORD REFUSE LES QUATRE FORMES :
+  RESULTAT|kitdev|ROUGE|creators-non-posables|—
+→ RENVOIE-MOI LE JOURNAL TEL QUEL (PUSHER-KITDEV-V123-JOURNAL.log, à côté
+  du moteur) : les diagnostiques porteront les métadonnées des deux portes —
+  le geste suivant se décidera sur des faits.
+
+LE SET POUSSÉ — CE QUE LE BAC VÉRIFIA AVANT LE SCELLAGE
+--------------------------------------------------------------------------------
+Le kit v1.4.5 assemblé de la v1.4.4 du 17/12 (les ONZE contrôles P21-P27+P31
+demeurent byte-byte) + les DEUX règles du démarrage (la commande du maître du
+18/12 : l'arbitrage du chemin D309, le niveau du coffre D310) ; l'hygiène du
+kit VERT (34 fichiers scannés — aucun jeton, aucune valeur) ; le contrôle des
+fins de lignes TOUT VERT (30 fichiers) ; le zip dégonflé byte-byte au bac ;
+le manuel agent v0.4.14 (les § 13/§ 14) vit au dépôt et au coffre — le kit
+porte les règles à l'échelle des projets d'adoption. LE DOI DE LA v1.4.5
+N'EST PAS RÉSERVÉ — il naît de TON geste (la règle du projet : jamais
+inventé avant).
+
+APRÈS LE MINTING — DIS-LE AU BAC : la chaîne complète suivra (DEPOTS.jsonl à
+l'entrée kit dev v1.4.5, le zip au /livrables et à la racine du coffre,
+OU-TROUVER, les miroirs, le worklog). La PARTICIPATION (l'INDEX-DOI) suivra
+à SA COMMANDE : son INDEX porte aujourd'hui le kit v1.4.1 — la mise à jour
+v1.4.1 vit après TON DOI (les pièces à jour au coffre, la commande
+d'ouverture au bac).

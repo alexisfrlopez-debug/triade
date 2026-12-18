@@ -1,0 +1,11 @@
+{
+ "lot": "LE KIT DÉVELOPPEUR v1.4.5 — le pack unique au minting (la commande du maître du 18/12/2026 : « Prépare les packs mis à jour ainsi que le pousseur pour Zenodo »)",
+ "recoupe": "chaque md5 et sha256 recalculé à la lecture au bac (le 18/12/2026) ; le zip recoupé au dossier-miroir du dépôt git à la copie (byte-byte) ; le kit éprouvé à ses propres contrôles avant scellage : triade_hygiene VERT (34 fichiers), fins_de_lignes TOUT VERT (30 fichiers), le dégonflage du zip byte-byte VERT",
+ "pieces": {
+  "TRIADE_kit_developpement_v1.4.5.zip": {
+   "octets": 294138,
+   "md5": "f10865a4de0398ded59a65d7828c0d86",
+   "sha256": "5d48fa37418511fe8a8d988976fa07f20d658019a10fe1f697e0c679ba5d54c8"
+  }
+ }
+}

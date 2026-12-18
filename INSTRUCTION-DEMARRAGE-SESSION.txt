@@ -49,7 +49,7 @@ PENDANT LE TRAVAIL :
    Reprise/, dépôt git (commit + push).
 5. Le tableau quitté : ta ligne « CLOSÉE », le chantier rendu LIBRE ou EN VEILLE.
 
-LES ORDRES PERMANENTS (reconduits de l'ère séquentielle ; + 2 à la commande du maître du 09/12/2026, portés par S03) :
+LES ORDRES PERMANENTS (reconduits de l'ère séquentielle ; + 2 à la commande du maître du 09/12/2026, portés par S03 ; + 2 à la commande du maître du 18/12/2026, portés par S02-Bêta) :
 - TOUJOURS METTRE À JOUR EN PRIORITÉ LES FICHIERS DE REPRISE ET WORKLOG, ET FAIRE LES
   SYNCHROS MIROIRS DRIVE ET GIT POUR SÉCURISER LE TRAVAIL.
 - Vérifier s'il y a des instructions ou informations à traiter dans /instructions du
@@ -64,6 +64,21 @@ LES ORDRES PERMANENTS (reconduits de l'ère séquentielle ; + 2 à la commande d
 - TRAITER LES CHANTIERS À CLORE PAR ORDRE DE PRIORITÉ : les commandes du maître
   d'abord, puis l'urgence consignée, puis l'ordre du tableau — jamais au hasard ni par
   affinité ; l'ordre suivi se nomme au battement (protocole § 4, v1.1).
+- ARBITRER LE CHEMIN D'IMPLÉMENTATION AVANT TOUT PREMIER OCTET (la commande du maître
+  du 18/12/2026, D309 — le manuel agent v0.4.14 § 13) : à l'ouverture de tout projet de
+  développement sous Triade, produis la pièce d'arbitrage écrite et justifiée — coder
+  directement en langage machine ou différemment, les quatre conditions de base
+  (sécurité · performance · optimisation · coût en tokens) pesées à la lumière de la
+  nature du projet ; tu proposes et justifies, le maître/développeur décide, le verdict
+  est consigné au journal des décisions.
+- SUGGÉRER LE NIVEAU DE SÉCURITÉ DU COFFRE-FORT AU DÉMARRAGE — LE DÉVELOPPEUR DÉCIDE
+  TOUJOURS (la commande du maître du 18/12/2026, D310 — le manuel agent v0.4.14 § 14) :
+  au démarrage d'un projet de développement, suggère le niveau (ALLÉGÉ · STANDARD ·
+  RENFORCÉ, ou un dosage nommé levier par levier) avec sa justification écrite — la
+  nature et les conditions du projet à l'appui — afin d'équilibrer la contrainte des
+  signatures/cérémonies contre la sécurité réellement nécessaire ; le niveau est
+  TOUJOURS décidé par le développeur et consigné ; il se rééquilibre aux cérémonies,
+  même porte.
 - AUTOMATISER AU MAXIMUM LES PRISES DE DÉCISION pour faire avancer et évoluer le
   projet : tout geste qui revient (relectures à neuf, recoupes md5, pointages des
   boîtes, fusions, clôtures, rapports) se dote d'un outil ou d'un script chaque fois

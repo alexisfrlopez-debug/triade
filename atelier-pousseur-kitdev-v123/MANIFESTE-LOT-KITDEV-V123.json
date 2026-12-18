@@ -1,0 +1,17 @@
+{
+ "lot": "LE KIT DÉVELOPPEUR v1.4.5 — le minting du kit au pousseur 1-clic (la commande du maître du 18/12/2026)",
+ "lots": {
+  "lot-kitdev-v123": {
+   "fichiers": {
+    "TRIADE_kit_developpement_v1.4.5.zip": {
+     "octets": 294138,
+     "sha256": "5d48fa37418511fe8a8d988976fa07f20d658019a10fe1f697e0c679ba5d54c8"
+    },
+    "zenodo-metadata-kitdev-v1.4.5.json": {
+     "octets": 3577,
+     "sha256": "b30136a2477119769acbaf3c7770ee39cb4d31b6e8c489ebd5228456b58ed257"
+    }
+   }
+  }
+ }
+}

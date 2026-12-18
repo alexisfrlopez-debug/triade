@@ -1,0 +1,27 @@
+INVENTAIRE DES PACKS ZENODO — LE VÉRIFICATIF DE LA COMMANDE DU 18/12/2026
+(« Prépare les packs mis à jour ainsi que le pousseur pour Zenodo (vérifie
+quels packs nécessitent une mise à jour) » — S02-Bêta, la commande au chat)
+================================================================================
+Méthode : les CINQ concepts du registre DEPOTS.jsonl confrontés à l'état local
+(dépôt git + coffre Drive au 18/12/2026 au matin), chacun pesé contre la
+matière neuve du jour (les DEUX règles du démarrage, D309/D310 — le manuel
+agent v0.4.14, le kit v1.4.5) et contre la doctrine (aucune version creuse,
+jamais un DOI minté sans la commande explicite).
+
+| Concept | Dernier minté | État local au jour | VERDICT |
+|---|---|---|---|
+| ÉDITION (manuscrit) 24367343 | v0.42.0 (record 25308659, la nuit du 16-17/12) | le manuel v0.4.14 + D309/D310 changent les sources prescriptives ; la spécification vit à v0.15.23, le Livre à v1.22 | NON AUJOURD'HUI — la matière de la prochaine édition (la spécification v0.15.24, le Livre v1.23, l'annexe B à D310) vit À LA COMMANDE du maître (« go édition suivante ») : l'édition est un geste éditorial entier (portes V1..V7, porte des valeurs, manuscrit), jamais un rattrapage |
+| KIT DÉVELOPPEUR 24457514 | v1.4.1 (record 24803703, le 04/12) | v1.4.5 ASSEMBLÉE (la v1.4.4 du 17/12 + LES DEUX RÈGLES du démarrage) | **OUI — LE PACK DU JOUR** : la seule mise à jour nécessaire ; LE POUSSEUR 1-CLIC v1.2.3 EST PRÊT (PUSHER-KITDEV-WINDOWS-V123.zip au /livrables, l'atelier au dépôt) — la newversion saute v1.4.1 → v1.4.5 (les v1.4.2-v1.4.4 ne furent jamais mintées : la doctrine d'antdemeure, le minting à la commande) |
+| PARTICIPATION 24497299 | v1.4.0 (record 24871564, le 06/12) | l'INDEX-DOI porte le kit dev v1.4.1 | À LA SUITE du minting du kit : l'INDEX doit porter le DOI du kit v1.4.5 — or ce DOI NAÎT du geste du maître (jamais inventé avant) ; la mise à jour de la participation ne peut donc pas être assemblée avant le clic. La commande d'ouverture suivra au bac dès le DOI né (le précédent : la participation v1.4.0 assemblée après le minting v0.39.0) |
+| TRAIN RL 24495491 | v1.2.0 (record 25292918, le 16/12) | — | NON — les deux règles du démarrage ne touchent ni l'adapter ni les sorties du run (aucune version creuse) |
+| CORPUS 24457524 | v2.1 (record 24457525, le 23/11) ; la v2.2 arbitrée vit au dépôt (corpus-v22-arbitre) | — | NON AUJOURD'HUI — la voie FINE-TUNING des deux règles (des contrats « arbitrage du chemin » et « niveau du coffre » au corpus d'entraînement) est CANDIDATE À LA COMMANDE du maître : la discipline du corpus (dérivation mécanique, rejeu, arbitrage à la chaîne du juge) ne s'improvise pas — la commande du maître dit « via instructions OU entrainement/fine tuning » : la voie instructions est SERVIE (manuel + kit), la voie corpus attend sa commande |
+
+LA CHAÎNE CONSENSÉE (l'ordre des gestes) :
+1. TON CLIC sur PUSHER-KITDEV-WINDOWS-V123.zip → le kit v1.4.5 minté, le DOI
+   né du geste.
+2. Dis-le au bac : la chaîne complète suit (DEPOTS.jsonl, livrables,
+   OU-TROUVER, miroirs, worklog).
+3. La participation (l'INDEX-DOI) s'ouvre à ta commande suivante, le DOI du
+   kit en main.
+4. L'édition suivante (la spécification v0.15.24) et le corpus v2.3 (les
+   contrats des deux règles) : à tes commandes propres.

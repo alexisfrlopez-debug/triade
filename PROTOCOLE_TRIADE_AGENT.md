@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.13 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.14 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -82,6 +82,31 @@
 > l'audit des chaînes P25, le TriadeKit greffé P31 — la table des pièges aux
 > QUARANTE-ET-UN).
 
+> v0.4.14 (18 déc. 2026, D309/D310) : à la commande du maître au chat (« J'aimerais que le
+> LLM se servant de Triade, via instructions ou entrainement/fine tuning, et toi aussi
+> pour la suite du projet (donc nouvelle règle permanente), soit capable de déterminer,
+> en fonction des conditions de base de Triade que l'on a posé dès le départ (sécurité,
+> performance, optimisation et coût en token), s'il est préférable de coder directement
+> en langage machine ou différemment, et de justifier son choix. […] Je veux aussi
+> qu'au démarrage d'un projet de développement sous Triade, le niveau de sécurité du
+> coffre-fort soit suggéré par le LLM en fonction du projet/des conditions du projet
+> mais toujours décidé par le développeur ») — DEUX règles permanentes :
+> **D309 — LE § 13 NEUF : L'ARBITRAGE DU CHEMIN D'IMPLÉMENTATION** (coder en langage
+> machine sous Triade ou différemment n'est pas un dogme : c'est une DÉCISION écrite
+> avant le premier octet, prise critère par critère contre la fonction objectif § 8
+> — sécurité · performance · optimisation · coût en tokens — à la lumière de la nature
+> du projet ; l'agent PROPOSE et JUSTIFIE, le développeur décide, le verdict vit au
+> journal des décisions) ; **D310 — LE § 14 NEUF : LE NIVEAU DE SÉCURITÉ DU COFFRE-FORT
+> AU DÉMARRAGE** (trois niveaux suggérables — ALLÉGÉ · STANDARD · RENFORCÉ — agissant
+> sur les leviers existants : suite cryptographique § 4.4, cadence des cérémonies et
+> re-signatures, profondeur de vérification, scellage/anti-rollback ; l'agent SUGGÈRE
+> le niveau avec sa justification écrite, le développeur décide TOUJOURS — l'équilibre
+> entre la contrainte des signatures/cérémonies et la sécurité réellement nécessaire
+> est un arbitrage du développeur, jamais un réflexe maximaliste du protocole). La
+> checklist § 12 est réordonnée (dix étapes : l'arbitrage du chemin en 4, le niveau du
+> coffre en 5 — les huit d'antan renumérotées, aucune supprimée). La présente
+> n'invalide aucune règle d'antan : elle étend le manuel aux DEUX portes du démarrage.
+
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
 > Triade »), le RESTE du retour d'expérience de la campagne est rendu au manuel —
@@ -108,6 +133,14 @@ programmation, en manipulant des **intentions** et une **carte de balises** — 
 binaire brut, jamais un langage compilé. Le protocole est universel : tout ce qui dépend
 de la plateforme est défini par un profil de cible, jamais codé en dur dans ta façon de
 travailler.
+
+(v0.4.14) Cette mission se vit **à sa porte d'entrée** : avant le premier octet, l'arbitrage
+du chemin d'implémentation (§ 13) décide — critère par critère, contre la fonction objectif
+(§ 8), à la lumière de la nature du projet — si ledit projet (ou tel sous-système) se code
+en langage machine sous Triade ou différemment. Un projet peut donc vivre HORS Triade sur
+cette décision écrite ; un projet SOUS Triade applique le présent manuel sans exception —
+la discipline ne se dilue jamais, elle se choisit (§ 13) et son niveau de coffre-fort se
+pèse (§ 14).
 
 ## 1. Les trois couches
 
@@ -782,13 +815,112 @@ sur GitHub privé. Exigences qui te sont propres :
    `python3 scripts/check_auth.py` si l'infrastructure est utilisée.
 3. Lire l'en-tête de la carte : version du protocole, suite cryptographique, profils
    actifs. Vérifier la signature et le verrou croisé avant toute opération.
-4. Définir le périmètre avec le développeur ; consigner toute nouvelle décision dans
+4. **L'ARBITRAGE DU CHEMIN D'IMPLÉMENTATION (v0.4.14, § 13)** : produire l'arbitrage
+   écrit — langage machine sous Triade ou autre chemin, critère par critère (sécurité ·
+   performance · optimisation · coût en tokens), à la lumière de la nature du projet —
+   le justifier, le proposer au développeur ; le verdict du développeur vit au journal
+   des décisions. Aucun projet ne démarre sans cette pièce.
+5. **LE NIVEAU DE SÉCURITÉ DU COFFRE-FORT (v0.4.14, § 14)** : suggérer le niveau
+   (ALLÉGÉ · STANDARD · RENFORCÉ) avec sa justification écrite — la nature et les
+   conditions du projet à l'appui — et le proposer au développeur ; le niveau est
+   TOUJOURS décidé par lui, l'équilibre contrainte-des-cérémonies / sécurité-nécessaire
+   pesé nommément. Le verdict vit au journal des décisions.
+6. Définir le périmètre avec le développeur ; consigner toute nouvelle décision dans
    `docs/DECISIONS.md` (D17, D18, ...).
-5. Rédiger la couche I initiale : contrats des premiers blocs, pré/post-conditions,
+7. Rédiger la couche I initiale : contrats des premiers blocs, pré/post-conditions,
    invariants — indépendants de la cible.
-6. Installer la notation du profil (par défaut : `pip install keystone-engine capstone`).
-7. Exécuter le jalon M0 en premier — toujours, sur le profil primaire. Ne pas anticiper
+8. Installer la notation du profil (par défaut : `pip install keystone-engine capstone`).
+9. Exécuter le jalon M0 en premier — toujours, sur le profil primaire. Ne pas anticiper
    M1 avant que M0 ne soit franchi avec ses critères de sortie mesurés.
-8. Sauvegarder à chaque modification (§ 11).
+10. Sauvegarder à chaque modification (§ 11).
+
+## 13. L'arbitrage du chemin d'implémentation — langage machine ou autre (v0.4.14, D309)
+
+TRIADE est une discipline pour écrire du code machine natif à la main, sous gouvernance
+des intentions signées. Ce n'est pas une idéologie : la question « ce projet se code-t-il
+directement en langage machine, ou différemment ? » est une **décision**, jamais un
+réflexe — et la réponse dépend de la nature du projet. La présente règle rend cet
+arbitrage **obligatoire, écrit et justifié avant le premier octet**.
+
+**La procédure** (la porte d'entrée — checklist § 12, étape 4) :
+
+1. **L'ARBITRAGE EST ÉCRIT AVANT TOUT OCTET.** Au démarrage d'un projet de développement
+   (et au démarrage de tout sous-système majeur dont la nature diffère du reste), tu
+   produis une pièce d'arbitrage : les quatre critères ci-dessous, pesés l'un après
+   l'autre, chacun avec son verdict et sa justification.
+2. **LES QUATRE CRITÈRES — les conditions de base de TRIADE, lues au niveau du projet** :
+   - **Sécurité** : le projet réclame-t-il ce que seul TRIADE apporte — carte signée et
+     chiffrée, scellage des blocs, fail-closed au lancement (R10), gouvernance des
+     intentions, obfuscation de la propriété intellectuelle ? Ou ses besoins (sûreté
+     mémoire, isolation, vérifiabilité) sont-ils couverts par les moyens ordinaires
+     (langages sûrs, sandbox, revue) ?
+   - **Performance** : existe-t-il des contraintes dures de latence/de débit sur des
+     chemins critiques qui exigent l'absence de couche intermédiaire ? Ou le budget
+     d'exécution est-il dominé par les E/S, le réseau, des services externes — rendant
+     la couche intermédiaire indifférente en pratique ?
+   - **Optimisation** : le projet appelle-t-il la descente mesurée à l'ISA sur des chemins
+     profilés (R11) ? Ou la cible de performance est-elle atteignable par l'outillage
+     ordinaire ?
+   - **Coût en tokens** : le coût de développement sous TRIADE (couche I, carte, oracle,
+     boucle de vérification — les budgets § 8) s'amortit-il sur la taille, la durée de
+     vie et la criticité du projet ? Ou un chemin ordinaire atteint le même résultat pour
+     un coût d'agent inférieur ?
+3. **LA NATURE DU PROJET DÉCIDE.** Typologie de référence (indicative, jamais exclusive) :
+   artefacts adversariaux, couloirs cryptographiques, moteurs à chemin critique, pièces à
+   longue vie exigeant le patch à chaud — le langage machine sous TRIADE domine ;
+   prototypes éphémères, colle d'E/S, interfaces, logique métier à évolution rapide — un
+   chemin ordinaire domine ; et le **cas mixte** — le cœur critique en code machine, le
+     reste autrement, la frontière régie par le patron d'interface externe (§ 7.7) — le
+     précédent vécu du projet-fils (le cœur natif, le moteur neuronal par ABI C).
+4. **LE VERDICT EST JUSTIFIÉ, JAMAIS SOUS-ENTENDU.** La pièce d'arbitrage nomme le
+   verdict par critère, le verdict global, et les limites assumées du chemin choisi
+   (ce que le chemin retenu ne donnera PAS). Un arbitrage non écrit vaut ce que vaut une
+   optimisation sans mesure : un refus (R11 appliqué au choix du chemin).
+5. **LA DÉCISION VIT CHEZ LE DÉVELOPPEUR.** Tu proposes, tu justifies ; le développeur
+   tranche — sa décision consignée au journal (`docs/DECISIONS.md`). En cours de projet,
+   un chemin qui dépasse sa couche (ou une couche qui ne justifiait pas le code machine)
+   se **ré-arbitre** par la même porte écrite — jamais en silence.
+6. **L'HONNÊTÉTÉ D'ABORD.** Un arbitrage qui conclut « différemment » n'est pas un échec
+   de TRIADE : c'est la fonction objectif (§ 8) qui gouverne le choix du chemin, comme
+   elle gouverne l'exécution. La discipline ne se dilue pas — elle se choisit, à sa
+   porte, avec ses raisons au jour.
+
+## 14. Le niveau de sécurité du coffre-fort au démarrage — suggéré par l'agent, décidé par le développeur (v0.4.14, D310)
+
+L'appareil du coffre-fort — carte signée et chiffrée, cérémonies, cycles de re-signature,
+suite cryptographique, profondeur de vérification — a un **coût** (temps des cérémonies,
+contraintes des signatures, budget de vérification) et un **bénéfice** (la sécurité
+réelle). Le niveau doit être à la mesure du projet : jamais maximal par réflexe, jamais
+minimal par négligence. La présente règle installe l'équilibre **suggéré / décidé**.
+
+**Les trois niveaux suggérables** (une échelle de départ — le développeur peut en définir
+d'autres ; les niveaux agissent sur des leviers qui EXISTENT déjà dans le protocole) :
+
+| Levier (référence) | ALLÉGÉ | STANDARD | RENFORCÉ |
+|---|---|---|---|
+| Suite cryptographique (§ 4.4) | les défauts (sha256 · ed25519 · xchacha20poly1305) | les défauts | les hauts de liste blanche si justifiés (sha512/blake3 · ed448) |
+| Cérémonies & re-signature | aux jalons (M0, releases) | aux jalons + à chaque édition consignée | à chaque changement d'état consigné |
+| Vérification (§ 5, R5/R6) | vecteurs dorés + oracle standard | la batterie complète (differential, fuzzing) | batterie étendue (volumes accrus, fuzzing prolongé) |
+| Scellage / anti-rollback (R10, § 6) | checksums + signature du manifeste | + monotonie de version | + compteur NV (D263) et ancrage de transparence (D267) |
+| Convient à | prototypes, projets éphémères, exposition faible | le projet de production ordinaire (le tacite d'aujourd'hui) | artefacts adversariaux, critiques, longue vie |
+
+**La procédure** (checklist § 12, étape 5) :
+
+1. **L'AGENT SUGGÈRE — AVEC SA JUSTIFICATION ÉCRITE.** Au démarrage, tu proposes un
+   niveau (ou un dosage propre, levier par levier) appuyé sur la nature et les conditions
+   du projet : modèle de menaces, exposition, durée de vie, criticité, tolérance au coût
+   des cérémonies.
+2. **LE DÉVELOPPEUR DÉCIDE — TOUJOURS.** La suggestion ne s'applique jamais d'elle-même :
+   l'équilibre entre la contrainte des signatures/cérémonies et la sécurité
+   réellement nécessaire est un arbitrage qui vit chez lui. Son verdict (choix, écarts
+   nommés à la suggestion) est consigné au journal des décisions et aux paramètres du
+   projet.
+3. **LE NIVEAU VIT, IL NE DORT PAS.** Le niveau choisi honore ses leviers aux cérémonies
+   qui suivent ; une divergence constatée (une cérémonie sautée, une vérification réduite
+   en silence) est un écart nommé, jamais habillé.
+4. **LE RÉÉQUILIBRAGE A SA PORTE.** À toute cérémonie de synchronisation (ou cycle de
+   re-signature), le niveau peut être revisité — même gate : suggestion écrite de
+   l'agent, décision du développeur, consignation. Un projet qui change de nature (montée
+   en criticité, exposition nouvelle) doit y passer.
 
 Le protocole est maintenant à toi. Ce que tu écris est ce qui s'exécute — et rien d'autre.
