@@ -1,0 +1,26 @@
+{
+ "nom": "TRIADE-CORPUS-v2.4",
+ "provenance": "le corpus v2.3 REPARE + LA VOIE FINE-TUNING DES DEUX REGLES (D309/D310) : six exemplaires canoniques au TRAIN, quatre contrats NUS aux DEV/TEST — derives mecaniquement des registres (le manuel, le kit, la decision, le vecu), la porte de scrub fail-closed vecue au controle negatif, la cristallisation 10 rebuilds bit-identiques",
+ "licence": "BSL-1.1 (le depot) ; le sous-ensemble permissif CC-BY-4.0 separe",
+ "splits_en_contrats": {
+  "TRAIN": 16,
+  "DEV": 4,
+  "TEST": 4
+ },
+ "splits_en_lignes": {
+  "TRAIN": 132,
+  "DEV": 26,
+  "TEST": 21
+ },
+ "paires_dpo": 44,
+ "continuite": "le TEST est NU (validateurs seuls) et AUCUN contrat du TEST ne vit au TRAIN — l etancheite PAR CONTRAT preservee ; les splits de l ere d ajouter INTACTS (le v2.3 reconduit octet pour octet : ne re-tire jamais les splits)",
+ "canari": "la phrase unique au TRAIN (la sonde du v2.3 reconduite)",
+ "cible_headline": "l ere regles : la regle D309 (arbitrage du chemin d implementation) et la regle D310 (niveau de securite du coffre) ENSEIGNEES par leurs textes canoniques",
+ "gaps_nommes": [
+  "les lignes TRAIN de l ere regles sont des EXEMPLAIRES CANONIQUES derives des registres (la regle, le vecu, le kit) — PAS des completions jugees d une campagne : les arbitrations interactives (le modele appele, la reponse jugee) suivront aux campagnes a venir",
+  "aucune paire DPO neuve a l ere regles (la paire exige un vert ET un refuse au meme contrat : aucun refuse vecu)",
+  "les DEV/TEST de l ere regles sont NUS (le contrat seul — les validateurs decident, la doctrine du corpus)",
+  "l API Zenodo du bac au 403 IP : le minting de la v2.4 attend le geste du maitre",
+  "le canari du v2.3 reconduit (une seule sonde au corpus, la doctrine) ; la phrase candidate de l ere regles vit au registre de derivation"
+ ]
+}

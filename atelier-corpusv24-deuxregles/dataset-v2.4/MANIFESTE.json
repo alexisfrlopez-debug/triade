@@ -1,0 +1,49 @@
+{
+ "schema": "TRIADE-CORPUS-v2.4",
+ "correction": "l extension FINE-TUNING des deux regles (la commande du maitre du 19/12/2026 « go pour la suite + edition et corpus ») : les contrats « arbitrage » (D309) et « niveau » (D310) derives MECANIQUEMENT des registres canoniques — le manuel agent v0.4.14 § 13/§ 14, le kit v1.4.5 [AGENTS.md § 3, SECURITE.md § 12], la decision D310, le vecu P40 de l Entree 608 ; jamais retape ; les splits de l ere d ajouter INTACTS (v2.3 reconduit octet pour octet)",
+ "graine": 20261126,
+ "fichiers": {
+  "train.jsonl": "7df02ea03bf934298bd5765c366fe8438cb0cf88132b07c62ea44a9308ed3709",
+  "dev.jsonl": "cbdf74dc536d50b772985a5fcce7395a724283523c823d7b3e7208d367a8bfe4",
+  "test.jsonl": "c836a56e8bb369cc1f2117ba25954cc9ca8f877046f05fdc7a4ab8fa489f5a7d",
+  "permissif-ccby.jsonl": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "sonde-contamination.json": "a483c08394a362944080aba8d44887c429cac6063008560a94c7aaa253b2d2c0",
+  "dpo-paires.jsonl": "27df66af34047d4015f2ba01b876800ee4f42af38f77b42b9b6b5fe678083fbb"
+ },
+ "lignes": {
+  "train": 132,
+  "dev": 26,
+  "test": 21,
+  "dpo_paires": 44
+ },
+ "lignes_neuves": {
+  "train": 6,
+  "dev": 2,
+  "test": 2,
+  "familles": [
+   "regle-arbitrage",
+   "regle-niveau"
+  ]
+ },
+ "vecteur_de_versions": {
+  "protocole": "v0.15.24 (la matiere preparee le 19/12)",
+  "campagnes": [
+   "v3",
+   "v4",
+   "v6",
+   "v6.1",
+   "regles"
+  ],
+  "graine": 20261126,
+  "arbitrage": "rejeu local kit v1 + orphelins v6 + reparation v6.1 (q7f3mz8wk) + derivation reglees v2.4 (l extraction par ancre, les sources nommees ligne a ligne)"
+ },
+ "canari": "UNIQUE au TRAIN (la sonde du v2.3 reconduite octet pour octet)",
+ "paires_dpo": "44 reconduites byte-identiques du v2.3 — la presente n offre AUCUNE paire neuve (aucune completion refusee a confronter : les lignes neuves sont des exemplaires canoniques)",
+ "gaps_nommes": [
+  "les lignes TRAIN de l ere regles sont des EXEMPLAIRES CANONIQUES derives des registres (la regle, le vecu, le kit) — PAS des completions jugees d une campagne : les arbitrations interactives (le modele appele, la reponse jugee) suivront aux campagnes a venir",
+  "aucune paire DPO neuve a l ere regles (la paire exige un vert ET un refuse au meme contrat : aucun refuse vecu)",
+  "les DEV/TEST de l ere regles sont NUS (le contrat seul — les validateurs decident, la doctrine du corpus)",
+  "l API Zenodo du bac au 403 IP : le minting de la v2.4 attend le geste du maitre",
+  "le canari du v2.3 reconduit (une seule sonde au corpus, la doctrine) ; la phrase candidate de l ere regles vit au registre de derivation"
+ ]
+}

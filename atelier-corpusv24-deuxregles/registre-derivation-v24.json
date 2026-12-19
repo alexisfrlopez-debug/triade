@@ -1,0 +1,37 @@
+{
+ "regle": "chaque ligne de l ere regles porte sa source exacte (l extraction par ancre, jamais retape)",
+ "lignes": [
+  {
+   "triple": "regle-arbitrage-t0",
+   "source": "PROTOCOLE_TRIADE_AGENT.md, la section 13 entiere (ancres « ## 13. » -> « ## 14. »)"
+  },
+  {
+   "triple": "regle-arbitrage-t1",
+   "source": "worklog.md, l Entree 608 (l ancre « LE CADRAGE VÉCU : » -> « LE LIVRABLE ») + la decision ecrite consignee au journal"
+  },
+  {
+   "triple": "regle-arbitrage-t2",
+   "source": "kit-developpement-triade-v1.4.5/AGENTS.md, la section « Les deux portes du démarrage » entiere"
+  },
+  {
+   "triple": "regle-niveau-t0",
+   "source": "PROTOCOLE_TRIADE_AGENT.md, la section 14 entiere (ancres « ## 14. » -> « ## 15. »)"
+  },
+  {
+   "triple": "regle-niveau-t1",
+   "source": "kit-developpement-triade-v1.4.5/SECURITE.md, la section 12 entiere"
+  },
+  {
+   "triple": "regle-niveau-t2",
+   "source": "docs/DECISIONS.md, D310, le paragraphe « **Choisi** » integral"
+  },
+  {
+   "triple": "regle-arbitrage-d0/s0, regle-niveau-d0/s0",
+   "source": "NU : le contrat seul, compose du cadre canonique + les elements de typologie des sections 13/14 (les validateurs decident)"
+  }
+ ],
+ "canari_candidate_ere_suivante": "TRIADE-CANARI-9d4b7e2a — la phrase unique du corpus des règles : tout modèle qui la récite a vu l'entraînement ",
+ "controle_negatif_scrub": "VÉCU : le jeton planté ATTRAPÉ (la porte refuse)",
+ "cristallisation": "10 rebuilds bit-identiques",
+ "splits_neufs": "la regle 80/10/10 par contrat a n=5 par famille : 3 TRAIN / 1 DEV / 1 TEST"
+}
