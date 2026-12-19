@@ -27,6 +27,7 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
+| TRIADE-corpus-v24-deuxregles-20261219.zip | 211 312 o | 2026-12-19 | LE ZIP DE PREUVES DU CORPUS v2.4 (l'Entrée 615 — les deux familles de contrats regle-arbitrage/regle-niveau, la voie fine-tuning des deux règles) [id 1DN863…, recoupe md5 VERT] |
 | worklog.md | 2 112 821 o (état 550) → porté aux états 551-552 | 2026-12-06 | LA SOURCE DE VÉRITÉ du journal [id Drive 1xzimZP6yGHNZZfMiv5ThNI7rqEkld4V9] |
 | OU-TROUVER-LES-LIVRABLES.md | 360 281 o (état 550) → porté aux états 551-552 | 2026-12-06 | la carte des livrables [id 14IQhq7V1qlDn4uEiryQwjGKDopmRawW4] |
 | REPRISE_PROJET.md | 224 007 o (état 549) → porté aux blocs 550-552 | 2026-12-06 | le fichier de reprise [id 1unlmueFuYkWMN8o5adQkTW7Fe4oYgEqY] |
@@ -40,6 +41,8 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
+| Protocole_TRIADE_v0.15.24_Specification.pdf | 1 014 340 o | 2026-12-19 | LA SPÉCIFICATION v0.15.24 (l'Entrée 615 — l'annexe B étendue à D310, la matière de la v0.43.0) [id 1Pzve1…] |
+| Livre_du_Coffre_TRIADE_CF1-CF3_v1.23.pdf | 849 760 o | 2026-12-19 | LE LIVRE DU COFFRE v1.23 (l'Entrée 615 — la référence portée à v0.15.24) [id 1quC_o…] |
 | PUSHER-PARTICIPATION-WINDOWS-V124.zip | 211 798 173 o | 2026-12-19 | LE POUSSEUR 1-CLIC DU MINTING PARTICIPATION v1.5.0 (l'Entrée 613 — livré au jeton relais, recoupé VERT md5 73c95d8f…) : le pack du lot y vit ENTIER (TRIADE_participer_v1.5.0.zip 211 720 482 o, md5 f354f612… — aussi au dépôt en ses trois parties à depot-participation-v15/) ; **LE CLIC VÉCU VERT LE 19/12 — DOI 10.5281/zenodo.25418383** (l'Entrée 614 : la lecture anonyme du bac recoupe le md5 du bord == le lot) |
 | TRIADE_participer_v1.5.0.zip (dans le pousseur) | 211 720 482 o | 2026-12-19 | LE PACK DE PARTICIPATION v1.5.0 (l'Entrée 613) : les cinq kits courants + la réplication v1.0.1 + le complément v0420 + l'INDEX-DOI aux DOI courants — vit ENTIER dans le zip du pousseur, EN TROIS PARTIES au dépôt, et À ZENODO AU MINT VÉCU [DOI 10.5281/zenodo.25418383, record 25418383 — l'Entrée 614] |
 | TRIADE_complet_v0.42.0.zip.part1 | 84 841 513 o | 2026-12-16 | LA PREMIÈRE MOITIÉ du complet v0.42.0 (LA DIVISION du 16/12 par l'automate — md5 a1262e87a20c1f67e57e171015460e82 ; le miroir de transport du dépôt depot-zenodo-v0420/, JAMAIS une nouvelle édition ; identique au dépôt)
