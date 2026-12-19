@@ -1,7 +1,0 @@
-node_modules/
-dist/
-*.log
-error.log
-proxy-list.json
-.git
-git-askpass.sh
