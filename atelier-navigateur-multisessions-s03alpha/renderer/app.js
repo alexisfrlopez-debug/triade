@@ -4,6 +4,8 @@
  * Triade Browser - interface (processus de rendu)
  * Toutes les actions passent par window.triade (voir preload.js) ;
  * l'etat complet est pousse par le processus principal (state:sync).
+ * v1.2.0 : renommage rapide des sessions (crayon au survol des puces de la
+ * page de demarrage, badge de session cliquable, dialogue dedie).
  */
 
 const $ = (sel) => document.querySelector(sel);
@@ -25,6 +27,7 @@ let state = {
 let settingsOpen = false;
 let importOpen = false;
 let renamingSessionId = null;
+let renameTargetId = null;       // v1.2.0 : session visee par le dialogue de renommage
 let lastActiveTabId = null;
 let importSourcesCache = null;   // [{ id, kind, browser, name, hasCookies, hasBookmarks }]
 let importBusy = {};             // sourceId -> true pendant un import
@@ -55,6 +58,9 @@ function hostOf(url) {
 }
 function svgX() {
   return '<svg width="9" height="9" viewBox="0 0 10 10"><path d="M1 1 L9 9 M9 1 L1 9" stroke="currentColor" stroke-width="1.4"/></svg>';
+}
+function pencilSvg() {
+  return '<svg width="11" height="11" viewBox="0 0 16 16"><path d="M2.6 13.4 l0.5 -2.5 8 -8 2 2 -8 8 z M10.4 3.4 l1.6 -1.6 2 2 -1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 }
 
 /* ------------------------------------------------------------------ */
@@ -138,6 +144,7 @@ function renderToolbar() {
     badge.classList.remove('hidden');
     badge.querySelector('.dot').style.background = ses.color;
     badge.querySelector('.name').textContent = ses.name;
+    badge.title = 'Session "' + ses.name + '" - cliquer pour renommer';
   } else {
     badge.classList.add('hidden');
   }
@@ -196,12 +203,30 @@ function renderNewtab() {
   chips.innerHTML = '';
   for (const s of state.sessions) {
     const selected = at.sessionId === s.id;
-    const chip = document.createElement('button');
-    chip.type = 'button';
+    // v1.2.0 : la puce devient une capsule a deux zones — ouvrir (zone
+    // principale) et renommer (crayon au survol ; double-clic et clic droit aussi).
+    const chip = document.createElement('div');
     chip.className = 'chip' + (selected ? ' selected' : '');
-    chip.title = 'Rouvrir "' + s.name + '" dans un nouvel onglet';
-    chip.innerHTML = '<span class="dot" style="background:' + s.color + '"></span>' + escapeHtml(s.name);
-    chip.addEventListener('click', () => { window.triade.newTab(s.id); });
+
+    const main = document.createElement('button');
+    main.type = 'button';
+    main.className = 'chip-main';
+    main.title = 'Rouvrir "' + s.name + '" dans un nouvel onglet';
+    main.innerHTML = '<span class="dot" style="background:' + s.color + '"></span>' +
+      '<span class="chip-name">' + escapeHtml(s.name) + '</span>';
+    main.addEventListener('click', () => { window.triade.newTab(s.id); });
+
+    const ren = document.createElement('button');
+    ren.type = 'button';
+    ren.className = 'chip-rename';
+    ren.title = 'Renommer la session "' + s.name + '"';
+    ren.innerHTML = pencilSvg();
+    ren.addEventListener('click', (e) => { e.stopPropagation(); openRenameDialog(s.id); });
+
+    chip.addEventListener('dblclick', () => { openRenameDialog(s.id); });
+    chip.addEventListener('contextmenu', (e) => { e.preventDefault(); openRenameDialog(s.id); });
+    chip.appendChild(main);
+    chip.appendChild(ren);
     chips.appendChild(chip);
   }
   const addChip = document.createElement('button');
@@ -283,7 +308,7 @@ function renderSettings() {
   }
 
   $('#about-line').textContent =
-    'Triade Browser ' + (state.appVersion || '1.1.0') +
+    'Triade Browser ' + (state.appVersion || '1.2.0') +
     ' - navigateur leger multi-sessions optimise pour z.ai et Google Drive.';
 }
 
@@ -313,6 +338,27 @@ async function sessionAction(s, act) {
       window.triade.deleteSession(s.id);
     }
   }
+}
+
+/* ---------------- Renommage rapide d'une session (v1.2.0) ---------------- */
+
+function openRenameDialog(sessionId) {
+  const s = sessionById(sessionId);
+  if (!s) return;
+  renameTargetId = s.id;
+  $('#rename-current').textContent = s.name;
+  $('#rename-dot').style.background = s.color;
+  const input = $('#rename-input');
+  input.value = s.name;
+  input.maxLength = 40;
+  $('#rename-overlay').classList.remove('hidden');
+  input.focus();
+  input.select();
+}
+
+function closeRenameDialog() {
+  renameTargetId = null;
+  $('#rename-overlay').classList.add('hidden');
 }
 
 /* ---------------- Page d'import ---------------- */
@@ -517,6 +563,24 @@ async function init() {
   });
   $('#btn-add-session').addEventListener('click', () => { window.triade.newSession(); });
 
+  // v1.2.0 : renommage rapide — badge de session cliquable + dialogue dedie.
+  $('#session-badge').addEventListener('click', () => {
+    const at = activeTab();
+    if (at && at.sessionId) openRenameDialog(at.sessionId);
+  });
+  $('#btn-close-rename').addEventListener('click', () => { closeRenameDialog(); });
+  $('#btn-rename-cancel').addEventListener('click', () => { closeRenameDialog(); });
+  $('#rename-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'rename-overlay') closeRenameDialog();
+  });
+  $('#rename-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = sessionById(renameTargetId);
+    const name = $('#rename-input').value.trim();
+    if (s && name) window.triade.renameSession(s.id, name);
+    closeRenameDialog();
+  });
+
   $('#btn-retry').addEventListener('click', () => {
     const at = activeTab(); if (at) window.triade.tabAction(at.id, 'reload');
   });
@@ -529,6 +593,7 @@ async function init() {
     if (e.key === 'Escape') {
       if (importOpen) { importOpen = false; render(); }
       else if (settingsOpen) { settingsOpen = false; render(); }
+      else if (renameTargetId) { closeRenameDialog(); }
     }
   });
 }

@@ -40,7 +40,7 @@ def build_image():
     mdraw.rounded_rectangle([pad, pad, CANVAS - pad, CANVAS - pad], radius=corner, fill=255)
     img.paste(grad, (0, 0), mask)
 
-    # lisere discret
+    # liseré discret
     draw.rounded_rectangle(
         [pad, pad, CANVAS - pad, CANVAS - pad],
         radius=corner, outline=BORDER + (255,), width=10

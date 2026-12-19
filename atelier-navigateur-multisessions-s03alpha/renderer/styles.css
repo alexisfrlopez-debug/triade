@@ -146,7 +146,11 @@ body.mac #titlebar { padding-left: 84px; }
   border: 1px solid var(--border); border-radius: 13px;
   font-size: 12px; color: var(--text-dim);
   flex: 0 0 auto;
+  cursor: pointer;
 }
+#session-badge:hover { border-color: var(--accent); color: var(--text); }
+.badge-pencil { display: inline-flex; opacity: 0; }
+#session-badge:hover .badge-pencil { opacity: .8; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
 
 /* ---------------- Barre de favoris ---------------- */
@@ -201,14 +205,20 @@ body.mac #titlebar { padding-left: 84px; }
 .nt-sub { color: var(--text-dim); margin-top: 10px; line-height: 1.6; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 28px; }
+/* v1.2.0 : la puce est une capsule (ouvrir + crayon de renommage au survol). */
 .chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 14px; border-radius: 16px;
+  display: inline-flex; align-items: stretch;
+  border-radius: 16px; overflow: hidden;
   border: 1px solid var(--border); background: #1a212b; color: var(--text);
 }
 .chip:hover { border-color: var(--accent); }
 .chip.selected { border-color: var(--accent); background: #1f2a3d; box-shadow: inset 0 0 0 1px var(--accent); }
-.chip.add { color: var(--accent); border-style: dashed; }
+.chip.add { color: var(--accent); border-style: dashed; padding: 7px 14px; }
+.chip-main { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px 7px 14px; color: var(--text); }
+.chip-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-rename { display: flex; align-items: center; padding: 0 10px; color: var(--text-dim); opacity: 0; }
+.chip:hover .chip-rename, .chip:focus-within .chip-rename { opacity: 1; }
+.chip-rename:hover { color: var(--accent); }
 
 .qlinks { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 30px; }
 .qlink {
@@ -321,3 +331,19 @@ body.mac #titlebar { padding-left: 84px; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #2a323e; border-radius: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------- Renommage rapide d'une session (v1.2.0) ---------------- */
+
+#rename-overlay {
+  background: rgba(10, 13, 18, .84);
+  display: flex; justify-content: center; align-items: flex-start;
+  padding-top: 16vh;
+}
+.rename-panel { width: 430px; }
+#rename-input {
+  flex: 1; height: 32px; min-width: 0;
+  background: #0e1116; border: 1px solid var(--accent); border-radius: 8px;
+  color: var(--text); padding: 0 12px; outline: none; user-select: text;
+}
+.rename-preview { font-size: 13px; color: var(--text); }
+.rename-preview .dot { width: 10px; height: 10px; }

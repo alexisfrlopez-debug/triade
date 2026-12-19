@@ -17,6 +17,14 @@
  *   - import de cookies et favoris depuis Chrome, Edge, Brave, Vivaldi,
  *     Opera, Firefox et fichiers cookies.txt (voir importers.js).
  *
+ * v1.2.0 :
+ *   - restauration au demarrage : les onglets ouverts a la fermeture, l'onglet
+ *     actif et la position/taille de la fenetre reviennent au prochain lancement
+ *     (onglets d'arriere-plan restaures en veille, reveilles au clic) ;
+ *   - renommage des sessions plus accessible : crayon au survol des puces de la
+ *     page de demarrage, double-clic, badge de session cliquable, dialogue dedie ;
+ *   - configuration electron-builder : exe d'installation (NSIS) + exe portable.
+ *
  * Optimisations « legerete » :
  *   - une seule fenetre / une seule barre d'onglets ;
  *   - hibernation automatique des onglets en arriere-plan ;
@@ -24,7 +32,7 @@
  *   - aucune extension chargee, aucun service additionnel.
  */
 
-const { app, BrowserWindow, Menu, session, ipcMain, dialog, WebContentsView } = require('electron');
+const { app, BrowserWindow, Menu, session, ipcMain, dialog, WebContentsView, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -128,6 +136,112 @@ function createSession(name, silent) {
   saveSessions();
   if (!silent) syncState();
   return s;
+}
+
+/* ------------------------------------------------------------------ */
+/* Persistance de la session de travail : onglets + fenetre (v1.2.0)  */
+/* ------------------------------------------------------------------ */
+
+const tabsStateFile = () => path.join(userDataDir(), 'tabs-state.json');
+let windowBounds = null;        // { x, y, width, height, maximized }
+let tabsSaveTimer = null;
+
+function readTabsState() {
+  try {
+    if (!fs.existsSync(tabsStateFile())) return null;
+    const raw = JSON.parse(fs.readFileSync(tabsStateFile(), 'utf8'));
+    return (raw && typeof raw === 'object') ? raw : null;
+  } catch (err) { return null; }   // fichier illisible : demarrage vierge
+}
+
+function tabsSnapshot() {
+  if (mainWindow && !mainWindow.isDestroyed()) windowBounds = currentBounds();
+  return {
+    version: 2,
+    savedAt: Date.now(),
+    window: windowBounds,
+    tabs: [...tabs.values()].map((t) => ({
+      sessionId: t.sessionId,
+      url: t.isNewTab ? '' : (t.url || t.hibernatedUrl || ''),
+      isNewTab: !!t.isNewTab,
+      active: t.id === activeTabId,
+      title: t.isNewTab ? '' : (t.title || ''),
+      favicon: t.isNewTab ? '' : (t.favicon || '')
+    }))
+  };
+}
+
+function saveTabsState() {
+  try {
+    fs.mkdirSync(userDataDir(), { recursive: true });
+    fs.writeFileSync(tabsStateFile(), JSON.stringify(tabsSnapshot(), null, 2));
+  } catch (err) { /* persistance best effort, jamais bloquante */ }
+}
+
+function scheduleTabsSave() {
+  if (tabsSaveTimer) clearTimeout(tabsSaveTimer);
+  tabsSaveTimer = setTimeout(() => { tabsSaveTimer = null; saveTabsState(); }, 600);
+}
+
+function currentBounds() {
+  if (!mainWindow || mainWindow.isDestroyed()) return windowBounds;
+  try {
+    // getNormalBounds : taille « normale » meme quand la fenetre est maximisee.
+    const b = mainWindow.getNormalBounds();
+    return { x: b.x, y: b.y, width: b.width, height: b.height, maximized: mainWindow.isMaximized() };
+  } catch (err) { return windowBounds; }
+}
+
+/* Position sauvegardee refusee si la fenetre serait invisible (ecran
+ * debranche) ou de taille absurde : on retombe sur la taille par defaut. */
+function sanitizeWindowBounds(b) {
+  if (!b || typeof b !== 'object') return null;
+  const x = Math.round(Number(b.x));
+  const y = Math.round(Number(b.y));
+  const width = Math.round(Number(b.width));
+  const height = Math.round(Number(b.height));
+  if (![x, y, width, height].every(Number.isFinite)) return null;
+  if (width < 820 || height < 560) return null;
+  try {
+    const displays = screen.getAllDisplays();
+    if (displays && displays.length) {
+      const visible = displays.some((d) => {
+        const a = d.workArea;
+        return x < a.x + a.width && x + width > a.x && y < a.y + a.height && y + height > a.y;
+      });
+      if (!visible) return null;
+    }
+  } catch (err) { /* pas d'info ecran : on tente la position quand meme */ }
+  return { x, y, width, height, maximized: !!b.maximized };
+}
+
+/* Rejoue la session de travail sauvegardee. Les onglets d'arriere-plan sont
+ * recres en veille (aucune vue, aucune memoire) et se rechargent au clic ;
+ * seul l'onglet actif charge sa page immediatement.
+ * Renvoie le nombre d'onglets restaures (0 = rien a restaurer). */
+function applyTabsState(saved) {
+  const list = (saved && Array.isArray(saved.tabs))
+    ? saved.tabs.filter((st) => st && st.sessionId && sessions.has(st.sessionId))
+    : [];
+  if (!list.length) return 0;
+  const ids = [];
+  let activeIdx = -1;
+  list.forEach((st, i) => {
+    const t = makeTab(st.sessionId);
+    ids.push(t.id);
+    if (st.active) activeIdx = i;
+    const url = (typeof st.url === 'string') ? st.url.trim() : '';
+    if (st.isNewTab || !url) return;      // onglet « nouvelle page » : restaure vierge
+    t.isNewTab = false;
+    t.url = url;
+    t.hibernatedUrl = url;
+    t.title = (typeof st.title === 'string' && st.title) || url;
+    if (typeof st.favicon === 'string' && st.favicon) t.favicon = st.favicon;
+    t.hibernated = true;                  // en veille jusqu'au premier clic
+  });
+  const pick = (activeIdx >= 0 && activeIdx < ids.length) ? ids[activeIdx] : ids[ids.length - 1];
+  activateTab(pick);                      // reveille et charge l'onglet actif
+  return ids.length;
 }
 
 /* Journal d'erreurs local (diagnostic) */
@@ -324,6 +438,7 @@ function navigateTab(tab, rawUrl, sessionId) {
   const url = normalizeUrl(rawUrl);
   if (!url) return;
   tab.isNewTab = false;
+  tab.url = url;   // pose l'URL tout de suite : la sauvegarde v1.2.0 n'attend pas l'evenement asynchrone
   tab.hibernated = false;
   tab.hibernatedUrl = null;
   tab.lastError = null;
@@ -717,6 +832,9 @@ function syncState() {
   if (mainWindow && !mainWindow.isDestroyed()) {
     try { mainWindow.webContents.send('state:sync', statePayload()); } catch (err) { /* secours */ }
   }
+  // v1.2.0 : chaque changement d'etat rafraichit la sauvegarde debouclee
+  // (ecrite aussi immediatement a la fermeture de la fenetre).
+  scheduleTabsSave();
 }
 
 /* ------------------------------------------------------------------ */
@@ -938,9 +1056,13 @@ function buildMenu() {
 
 function createWindow() {
   const isMac = process.platform === 'darwin';
-  mainWindow = new BrowserWindow({
-    width: 1400,
-    height: 900,
+  // v1.2.0 : on reprend la position/taille de la fermeture precedente.
+  const saved = readTabsState();
+  const bounds = sanitizeWindowBounds(saved && saved.window);
+
+  const options = {
+    width: bounds ? bounds.width : 1400,
+    height: bounds ? bounds.height : 900,
     minWidth: 820,
     minHeight: 560,
     frame: !isMac,
@@ -954,12 +1076,26 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false
     }
+  };
+  if (bounds) { options.x = bounds.x; options.y = bounds.y; }
+  const iconPath = path.join(__dirname, 'build', 'icon.ico');
+  try { if (fs.existsSync(iconPath)) options.icon = iconPath; } catch (err) { /* icone facultative */ }
+
+  mainWindow = new BrowserWindow(options);
+  mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+    if (bounds && bounds.maximized) mainWindow.maximize();
   });
 
-  mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-  mainWindow.once('ready-to-show', () => mainWindow.show());
-
-  mainWindow.on('resize', () => layoutViews());
+  mainWindow.on('resize', () => { layoutViews(); windowBounds = currentBounds(); scheduleTabsSave(); });
+  mainWindow.on('move', () => { windowBounds = currentBounds(); scheduleTabsSave(); });
+  // v1.2.0 : sauvegarde immediate a la fermeture (onglets + position/taille).
+  mainWindow.on('close', () => {
+    if (tabsSaveTimer) { clearTimeout(tabsSaveTimer); tabsSaveTimer = null; }
+    windowBounds = currentBounds();
+    saveTabsState();
+  });
   mainWindow.on('closed', () => {
     mainWindow = null;
     tabs.forEach((t) => { t.view = null; });
@@ -967,9 +1103,12 @@ function createWindow() {
     activeTabId = null;
   });
 
-  // Onglet initial (etat « nouvelle page »)
-  const initial = makeTab(firstSessionId());
-  activeTabId = initial.id;
+  // v1.2.0 : restauration de la session de travail precedente ;
+  // a defaut (premier lancement, fichier illisible), onglet vierge comme avant.
+  if (!applyTabsState(saved)) {
+    const initial = makeTab(firstSessionId());
+    activeTabId = initial.id;
+  }
   layoutViews();
 
   // Mode test sans intervention humaine : TRIADE_SMOKE=1 npm run smoke
@@ -984,8 +1123,9 @@ function createWindow() {
 }
 
 /* Autotest interne (TRIADE_SMOKE=2) : verifie en conditions reelles les
- * points sensibles de la v1.1.0 — regression « seule la session 1
- * s'ouvre », favoris, cookies, duplication et suppression. */
+ * points sensibles — regression « seule la session 1 s'ouvre », favoris,
+ * cookies, duplication, suppression, et depuis la v1.2.0 la persistance
+ * de la session de travail (onglets + fenetre). */
 async function runSelfTest() {
   const assert = require('assert');
   const steps = [];
@@ -1059,6 +1199,39 @@ async function runSelfTest() {
   for (const id of [s2.id, s3.id]) if (sessions.has(id)) await deleteSessionAction(id);
   removeBookmarkAction(bookmarkByUrl('https://chat.z.ai/').id);
   removeBookmarkAction(bookmarkByUrl('https://drive.google.com/').id);
+
+  // 9. v1.2.0 : persistance de la session de travail (onglets + fenetre).
+  const s9 = createSession('Autotest-9', true);
+  const t9 = makeTab(s9.id);
+  activeTabId = t9.id;
+  navigateTab(t9, NO_NET + 'persist', s9.id);
+  saveTabsState();
+  const saved = readTabsState();
+  assert.ok(saved && Array.isArray(saved.tabs), 'etat onglets sauvegarde sur disque');
+  assert.ok(saved.tabs.some((st) => st.sessionId === s9.id && st.url === NO_NET + 'persist' && st.active === true),
+    'onglet actif marque dans l\'etat sauvegarde');
+  assert.ok(saved.window && Number.isFinite(saved.window.width), 'bornes fenetre sauvegardees');
+  const restoredCount = applyTabsState({
+    tabs: [
+      { sessionId: s9.id, url: NO_NET + 'persist', active: true },
+      { sessionId: s9.id, url: NO_NET + 'veille' }
+    ]
+  });
+  assert.strictEqual(restoredCount, 2, 'deux onglets restaures');
+  const activeRestored = tabs.get(activeTabId);
+  assert.ok(activeRestored && activeRestored.id !== t9.id, 'onglet actif restaure distinct');
+  assert.strictEqual(activeRestored.hibernated, false, 'onglet actif sorti de veille');
+  assert.ok(activeRestored.view, 'vue creee pour l\'onglet actif');
+  assert.strictEqual(activeRestored.url, NO_NET + 'persist', 'url de l\'onglet actif restauree');
+  const other = [...tabs.values()].find((x) => x.id !== activeRestored.id && x.sessionId === s9.id && x.hibernated);
+  assert.ok(other && other.hibernatedUrl === NO_NET + 'veille' && !other.view,
+    'onglet d\'arriere-plan garde en veille, sans vue ni memoire');
+  for (const id of [...tabs.keys()]) {
+    const x = tabs.get(id);
+    if (x && x.sessionId === s9.id) closeTab(id);
+  }
+  await deleteSessionAction(s9.id);
+  steps.push('tabs-state-persist-restore');
 
   console.log('TRIADE_SMOKE2_OK ' + steps.join(' | '));
   app.exit(0);
