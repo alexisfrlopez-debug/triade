@@ -1,1 +1,28 @@
-PLACEHOLDER_PACKAGE
+{
+  "name": "triade-browser",
+  "productName": "Triade Browser",
+  "version": "1.1.0",
+  "description": "Navigateur leger multi-sessions optimise pour z.ai et Google Drive - chaque onglet peut utiliser une session (compte) differente, avec import de cookies et favoris depuis vos autres navigateurs.",
+  "main": "main.js",
+  "author": "Projet Triade",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=headless"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "build": {
+    "appId": "fr.triade.browser",
+    "productName": "Triade Browser",
+    "files": ["main.js", "preload.js", "importers.js", "renderer/**/*", "node_modules/sql.js/**/*", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "mac": { "target": "dmg", "category": "public.app-category.productivity" },
+    "linux": { "target": "AppImage" }
+  }
+}
