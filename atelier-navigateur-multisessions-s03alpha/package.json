@@ -1,8 +1,8 @@
 {
-  "name": "triade-browser",
-  "productName": "Triade",
-  "version": "1.2.0",
-  "description": "Navigateur leger multi-sessions optimise pour z.ai et Google Drive - restauration des onglets au demarrage, renommage des sessions, exe d'installation et exe portable.",
+  "name": "zeta-browser",
+  "productName": "Zeta",
+  "version": "2.0.0",
+  "description": "Navigateur leger multi-sessions Zeta : sessions isolees par onglet, veille/privee/proxy-TOR par session, fenetres externes integrees en onglets, coffre de mots de passe par session.",
   "main": "main.js",
   "author": "Projet Triade",
   "license": "MIT",
@@ -10,9 +10,11 @@
     "start": "electron .",
     "smoke": "electron . --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=headless",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder --win"
+    "dist": "electron-builder --win",
+    "test:modules": "node test-modules.js"
   },
   "dependencies": {
+    "koffi": "^2.9.0",
     "sql.js": "^1.13.0"
   },
   "devDependencies": {
@@ -20,8 +22,11 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "fr.triade.browser",
-    "productName": "Triade",
+    "appId": "fr.triade.zeta",
+    "productName": "Zeta",
+    "toolsets": {
+      "wine": "1.0.1"
+    },
     "directories": {
       "output": "dist"
     },
@@ -29,8 +34,14 @@
       "main.js",
       "preload.js",
       "importers.js",
+      "embed.js",
+      "vault.js",
+      "proxylist.js",
       "renderer/**/*",
       "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**"
     ],
     "win": {
       "icon": "build/icon.ico",
@@ -38,7 +49,7 @@
         { "target": "nsis", "arch": ["x64"] },
         { "target": "portable", "arch": ["x64"] }
       ],
-      "artifactName": "Triade-Setup-${version}.${ext}"
+      "artifactName": "Zeta-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -46,11 +57,12 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Triade",
-      "deleteAppDataOnUninstall": false
+      "shortcutName": "Zeta",
+      "deleteAppDataOnUninstall": false,
+      "packElevateHelper": false
     },
     "portable": {
-      "artifactName": "Triade-${version}-portable.${ext}"
+      "artifactName": "Zeta-${version}-portable.${ext}"
     },
     "mac": { "target": "dmg", "category": "public.app-category.productivity" },
     "linux": { "target": "AppImage" }

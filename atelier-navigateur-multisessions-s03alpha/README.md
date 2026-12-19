@@ -1,142 +1,127 @@
-# Triade Browser v1.2.0
+# Zeta v2.0.0 — l'ere Zeta (ex-Triade Browser)
 
 Navigateur leger multi-sessions, optimise pour z.ai et Google Drive.
-Chaque session possede ses propres cookies et son stockage isole : vous pouvez
-ouvrir plusieurs comptes du meme site en parallele, sans contamination.
+L'application devient **Zeta** (le nom prevu a la base), vit dans son
+**propre depot git** (alexisfrlopez-debug/zeta, prive) et ses
+**executables sont produits par la session elle-meme** : plus besoin de
+fabriquer quoi que ce soit — double-cliquez.
 
-## Nouveautes de la v1.2.0
+## Les pieces v2.0.0 (a l'atelier meme)
 
-1. **Exe d'installation + exe portable** : `npm run dist` produit deux fichiers
-   dans `dist\` — `Triade-Setup-1.2.0.exe` (installateur classique : dossier au
-   choix, raccourci bureau et menu Demarrer) et `Triade-1.2.0-portable.exe`
-   (autonome, aucune installation, se lance ou vous voulez). Voir ci-dessous
-   « Fabriquer l'exe ».
-2. **Restauration au demarrage** : au prochain lancement, Triade rouvre les
-   onglets qui etaient ouverts a la fermeture, sur l'onglet actif, a la meme
-   position et taille de fenetre (y compris si elle etait maximisee). Les
-   onglets d'arriere-plan reviennent en veille — comme l'hibernation existante :
-   la page se recharge au clic, connexion conservee, memoire non gaspillee.
-3. **Renommage des sessions plus accessible** : sur la page de demarrage,
-   survolez une puce et cliquez sur le crayon (ou double-cliquez / clic droit
-   sur la puce) ; dans la barre d'outils, cliquez sur le badge de session
-   (pastille coloree) ; et toujours Parametres > Sessions > Renommer.
-   Le nouveau nom s'affiche partout immediatement, les connexions ne changent pas.
+- **`Zeta-Setup-2.0.0.exe`** (~98 Mo) : installateur — assistant en francais,
+  dossier au choix, raccourcis bureau + menu Demarrer, donnees conservees a
+  la desinstallation.
+- **`Zeta-2.0.0-portable.exe`** (~85 Mo) : version autonome, aucune
+  installation, se lance ou vous voulez (cle USB comprise).
+- **`zeta-browser-v2.0.0.zip`** (484 Ko) : les sources completes (sans
+  node_modules, avec sql.js embarque).
+- Le code vit desormais aussi au depot dedie : `alexisfrlopez-debug/zeta`
+  (GitHub, prive) — le git du coffre garde les registres du projet comme
+  toujours, le navigateur a le sien.
 
-## Fabriquer l'exe (Windows)
+**Premiere ouverture** : Zeta migre tout seul `%APPDATA%\Triade` vers
+`%APPDATA%\Zeta` (sessions, connexions, favoris, onglets). Le dossier Triade
+n'est pas touche — retour en arriere possible en relançant l'ancienne app.
 
-Prerequis : Node.js LTS (https://nodejs.org) et le dossier du projet decompresse.
+**SmartScreen** : l'exe n'est pas signe (pas de certificat, usage personnel) —
+« Windows a protege votre PC » > Informations complementaires > Executer
+quand meme. Antivirus : excluez le dossier si besoin.
+
+## Nouveautes v2.0.0
+
+1. **Reglages PAR SESSION** (clic droit sur l'onglet ou le badge de session) :
+   - **veille automatique** ON/OFF pour cette session seulement ;
+   - **navigation privee** : partition en memoire, rien sur le disque ;
+   - **connexion TOR ou proxy** : SOCKS du service TOR local, **proxy libre
+     pris dans une liste de proxys gratuits auto-actualisee en fond de
+     tache** (toutes les 6 h, multi-sources), ou regles personnalisees ;
+   - **bascule automatique** : 2 echecs de chargement -> passage au prochain
+     proxy repute sain.
+2. **Fenetres d'applications en onglets** (Windows) : glissez un `.exe`,
+   `.lnk`, `.bat`, `.cmd` sur la barre d'onglets ; ou choisissez une fenetre
+   ouverte ; ou capturer au clic — `cmd`, PowerShell, Anaconda Prompt,
+   WhatsApp... deviennent des onglets. Fermer l'onglet rend la fenetre a son
+   independance. Limites honnetes : les applications du Store (UWP) refusent
+   generalement.
+3. **Coffre de mots de passe PAR SESSION**, verrouillable ou non :
+   - sans mot de passe : acces direct, entrees chiffrees sur le disque
+     (isolation entre sessions) ;
+   - avec mot de passe maitre : coffre verrouille au demarrage, cle derivee
+     scrypt + AES-256-GCM, auto-verrouillage reglable (15 min par defaut) ;
+   - remplissage des formulaires en un clic, copie identifiant/mot de passe
+     (presse-papiers vide apres 15 s), affichage ponctuel 10 s, generateur.
+   - cas d'usage du maitre : le financier verrouille, les reseaux sociaux
+     sans verrou.
+4. **Renommage de la session depuis chaque onglet** : clic droit sur
+   l'onglet > « Renommer la session » (plus le crayon, double-clic, badge et
+   dialogue existants).
+5. **L'application devient Zeta** : nom, icone (Z bleu, triade de cercles en
+   heritage), `%APPDATA%\Zeta`, menu « Session » dedie, raccourcis
+   Ctrl+Maj+R (renommer) et Ctrl+Maj+P (coffre).
+
+## Utilisation express
+
+- Ouvrez `Zeta-Setup-2.0.0.exe`, installez (ou lancez le portable).
+- Vos anciennes sessions reviennent toutes seules (migration automatique).
+- Ctrl+Maj+N : nouvelle session ; renommez-la (clic droit sur l'onglet).
+- Clic droit sur l'onglet > **Reglages de la session** : veille, privee,
+  TOR/proxy (la liste libre se rafraichit et se teste en un clic).
+- Badge de session (ou clic droit) > **Coffre de mots de passe** : ajoutez
+  vos identifiants, remplissez les formulaires en un clic.
+- Glissez un raccourci sur la barre d'onglets : l'application devient un
+  onglet (Windows).
+
+## Rappel des acquis v1.1 / v1.2 (tout est conserve)
+
+- Restauration au demarrage : onglets + fenetre reviennent (arriere-plan en
+  veille, recharge au clic).
+- Import cookies/favoris depuis Chrome, Edge, Brave, Vivaldi, Opera,
+  Firefox + cookies.txt ; duplication et suppression reelle des sessions ;
+  barre de favoris ; hibernation reglable (2-60 min).
+- Autotest embarque : `ZETA_SMOKE=2` — 13 etapes vertes (regression session,
+  favoris, cookies, options, privee, coffre, analyseurs proxys, gardes
+  d'integration, restauration), eprouve au bac ET sur l'application
+  empaquetee.
+
+## Fabriquer depuis les sources (optionnel)
 
 ```powershell
-cd C:\Users\Alek\Downloads\triade-browser-v1.1.0\triade-browser   # ou votre dossier
-npm install          # installe electron, sql.js et electron-builder
-npm run dist         # fabrique les deux exe dans dist\
-```
-
-Resultat dans `dist\` :
-- `Triade-Setup-1.2.0.exe` : installateur (assistant, dossier modifiable,
-  raccourcis bureau + menu Demarrer, donnees conservees a la desinstallation) ;
-- `Triade-1.2.0-portable.exe` : version autonome, aucun fichier copie ailleurs.
-
-### Si le telechargement echoue pendant la fabrication
-
-electron-builder recupere des archives (electron, NSIS...) depuis GitHub ; si
-GitHub est lent ou bloque, forcez les miroirs avant `npm run dist` :
-
-```powershell
-$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
-$env:ELECTRON_BUILDER_BINARIES_MIRROR = "https://npmmirror.com/mirrors/electron-builder-binaries/"
-npm run dist
-```
-
-### Avertissements attendus
-
-- **SmartScreen** : l'exe n'est pas signe (pas de certificat), Windows affiche
-  « Windows a protege votre PC ». Cliquez sur Informations complementaires puis
-  Executer quand meme. Signer l'exe coute un certificat ; pour un usage
-  personnel, ce message est normal et sans risque.
-- **Antivirus** : certains antivirus n'aiment pas les installecteurs non signes.
-  Si la fabrication est interrompue ou l'exe supprime, ajoutez le dossier du
-  projet et `dist\` aux exclusions, puis relancez `npm run dist`.
-- Vos **sessions et connexions sont conservees** entre le mode developpeur
-  (`npm start`) et l'exe installe : les donnees vivent dans `%APPDATA%\Triade`,
-  independamment du mode de lancement. La desinstallation ne les supprime pas ;
-  pour repartir de zero, supprimez ce dossier.
-
-## Lancement rapide sans fabriquer l'exe
-
-```powershell
+cd zeta
 npm install
-node node_modules\electron\install.js   # seulement si npm barre le postinstall
-npm start
+npm start        # lancement direct
+npm run dist     # fabrique Zeta-Setup-2.0.0.exe + Zeta-2.0.0-portable.exe dans dist\
 ```
 
-Note : les npm recents bloquent par defaut les scripts d'installation des
-dependances. Si apres `npm install` la commande `npm start` echoue avec
-« Electron failed to install correctly », lancez
-`node node_modules\electron\install.js` (telecharge le binaire ~130 Mo),
-eventuellement avec le miroir `$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"`.
-
-## Utilisation
-
-- **Sessions** : chaque puce de la page de demarrage est une session isolee
-  (partition Chromium persistante `persist:triade-<id>`). Cliquez pour la rouvrir.
-  Ctrl+Maj+N cree une session neuve. Les sessions survivent aux redemarrages.
-- **Isolement** : ouvrez la meme session dans plusieurs onglets (meme compte),
-  ou des sessions differentes cote a cote (comptes differents) — zero melange.
-- **Restauration** : fermez Triade, relancez-le : onglets, onglet actif,
-  position et taille de fenetre reviennent. Un onglet d'arriere-plan restaure
-  se recharge au premier clic (marque « en veille »).
-- **Renommage** : crayon au survol d'une puce, double-clic, clic droit, badge
-  de session dans la barre d'outils, ou Parametres > Sessions > Renommer.
-- **Hibernation** : les onglets en arriere-plan sont mis en veille apres le delai
-  choisi (Parametres) ; au clic, la page se recharge a l'identique, connexion conservee.
-- **Import** : menu Favoris > Importer depuis un autre navigateur. Choisissez la
-  session cible, puis importez cookies et/ou favoris de chaque profil detecte.
-  Fermez le navigateur source pour un import complet.
-- **Raccourcis** : Ctrl+T onglet, Ctrl+Maj+N session, Ctrl+D favori, Ctrl+B barre,
-  Ctrl+L adresse, Ctrl+Tab change d'onglet, F12 outils de developpement.
-
-## Rappel des nouveautes v1.1.0
-
-1. Correctif « seule la session 1 s'ouvrait » : un onglet vierge accepte la
-   session choisie sur la page de demarrage.
-2. Barre de favoris (etoile Ctrl+D, affichage Ctrl+B, import).
-3. Import favoris/cookies depuis Chrome, Edge, Brave, Vivaldi, Opera, Firefox
-   et fichiers cookies.txt ; secours cookies.txt pour le chiffrement renforce
-   « v20 » de Chrome/Edge.
-4. Duplication et suppression reelle (dossier de partition) d'une session.
-5. Autotest embarque : `TRIADE_SMOKE=2` verifie a chaque evolution les points
-   sensibles (regression session, favoris, cookies, duplication, suppression,
-   et depuis la v1.2.0 la restauration des onglets).
-
-## Mise a jour depuis la v1.1.0 / v1.0.0
-
-Remplacez le contenu de votre dossier par la v1.2.0 (ou dezipsez dans un
-NOUVEAU dossier), puis `npm install`. Vos sessions, favoris, reglages — et
-desormais vos onglets ouverts — sont conserves : tout vit dans le dossier de
-profil de Triade (`%APPDATA%\Triade` sous Windows), pas dans le dossier de
-l'application.
+Depuis Linux/macOS, la fabrication Windows marche aussi : apres `npm install`,
+lancez `node scripts/patch-electron-builder.js` (extraction de l'uninstaller
+NSIS sans wine — le toolset wine embarque d'electron-builder etant incomplet),
+puis `npm run dist`.
 
 ## Structure
 
 ```
-main.js        processus principal : fenetre, onglets, sessions, favoris, import,
-               restauration des onglets et de la fenetre (tabs-state.json)
-importers.js   lecture des profils Chrome/Edge/Brave/Vivaldi/Opera/Firefox (sans Electron)
-preload.js     pont securise vers l'interface (contextBridge)
-renderer/      interface locale (onglets, barre d'outils, favoris, import, renommage)
-build/         icon.ico (icone de l'exe et de la fenetre) + make_icon.py (regenerer l'icone)
-dist/          sortie de electron-builder (cree par npm run dist)
+main.js        processus principal : fenetre, onglets, sessions, options par
+               session, hibernation, proxys, menu, IPC, autotest 13 etapes
+preload.js     pont securise (contextBridge + webUtils pour les glisser-deposer)
+renderer/      interface locale : onglets, menus contextuels, coffre, reglages
+importers.js   import cookies/favoris (Chromium DPAPI, Firefox, cookies.txt)
+vault.js       coffre de mots de passe par session (scrypt + AES-256-GCM)
+proxylist.js   liste de proxys libres multi-sources + test de latence + rotation
+embed.js       fenetres externes en onglets (koffi/user32, Windows seul)
+build/         icon.ico (Z bleu) + make_icon.py
 ```
 
 ## Securite et confidentialite
 
-- Les pages web sont chargees en `sandbox` avec `contextIsolation`, sans Node.
-- L'import lit les profils localement ; aucune valeur de cookie n'est journalisee.
-- Les mots de passe enregistres dans les autres navigateurs ne sont jamais lus :
-  c'est le cookie qui porte la connexion, c'est lui qui est importe.
-- Les donnees des sessions (et l'etat des onglets) restent sur votre machine.
+- Pages web en sandbox, sans Node ni preload ; l'interface locale seule
+  parle au processus principal.
+- Le coffre sans mot de passe maitre chiffre mais ne protege pas d'un acces
+  direct au disque — c'est dit honnetement dans l'interface.
+- Les proxys libres sont publics : ne faites pas passer d'identifiants en
+  clair par eux (preferez HTTPS ; TOR pour l'anonymat, pas pour la
+  confidentialite des mots de passe).
+- Aucune donnee ne quitte la machine (sauf les pages web elles-memes).
 
 ## Licence
 
-MIT - Projet Triade.
+MIT - Projet Triade (l'atelier S03-Alpha).

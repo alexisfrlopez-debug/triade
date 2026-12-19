@@ -165,3 +165,154 @@ et pouvoir renommer les sessions.
 - remediation canGoBack/canGoForward deprecies ;
 - import localStorage (LevelDB) pour les sites qui y stockent leur jeton ;
 - drag-and-drop des favoris ; favoris par dossier.
+
+## v2.0.0 - 2026-12-19 (Europe/Paris) - L'ÈRE ZETA - LIVRÉE
+
+La commande du maître au chat (19/12 au matin) : « l'application s'appellera
+désormais Zeta et il lui faut son propre repo git. Je veux que tu produises
+toi-même les exe. Pour chaque session : activer/désactiver la veille
+automatique d'arrière-plan, la navigation privée, et une connexion TOR ou
+proxy via une liste de proxys gratuits qui se met à jour en arrière-plan.
+Faire glisser n'importe quelle fenêtre d'application dans un onglet
+(cmd, PowerShell, Anaconda Prompt, WhatsApp...). Un gestionnaire de mots de
+passe par onglet, verrouillable ou non, pour séparer le financier du risqué.
+Pouvoir renommer les sessions depuis chaque onglet. »
+
+### Livré dans cette version (tout l'acquis v1.1/v1.2 conservé)
+
+1. **LE RENOMMAGE TRIADE -> ZETA** : nom, produit, appId (fr.triade.zeta),
+   icône (Z bleu, triade de cercles en héritage, make_icon.py redessiné),
+   titlebar « ZETA », menu « Session » dédié. **MIGRATION AUTOMATIQUE**
+   %APPDATA%\Triade -> %APPDATA%\Zeta au premier lancement (sessions, favoris,
+   onglets, Partitions — le dossier Triade intact, marqueur MIGRÉ-DEPUIS-
+   TRIADE.txt). Prefixe de partition « triade-<id> » CONSERVÉ : les
+   connexions des sessions existantes survivent au renommage.
+2. **LE DÉPÔT DÉDIÉ** : alexisfrlopez-debug/zeta (privé), créé à l'API au
+   jeton du bac (le plugin GitHub manque du droit de création — l'écart
+   nommé), poussé par vrai git (GIT_ASKPASS, jeton jamais affiché), recoupe
+   octet/octet 18/18 fichiers VERTS au distant.
+3. **LES EXE PRODUITS PAR LA SESSION ELLE-MÊME** (la demande réitérée) :
+   electron-builder 26.18 --win --x64 depuis le bac Linux. NSIS + portable
+   construits SANS WINE SYSTÈME : après deux échecs (wine absent, puis le
+   toolset wine@1.0.1 d'electron-builder dont l'archive ne porte QUE 31 .so
+   — kernel32 absent, c0000135 nommé), LE DÉTOUR VERTUEUX : la branche
+   « Catalina » d'electron-builder contient UninstallerReader, un
+   extracteur d'uninstaller NSIS EN JS PUR (PE+zlib) — patch scripté
+   (scripts/patch-electron-builder.js, idempotent, repli wine conservé) qui
+   l'essaie d'abord sur Linux. Zeta-Setup-2.0.0.exe (102 510 546 o) et
+   Zeta-2.0.0-portable.exe (88 751 159 o) construits, scannés (PE NSIS/PE32+),
+   asar vérifié pièce à pièce (main/preload/importers/embed/vault/proxylist/
+   renderer + koffi win32_x64 déballé).
+4. **RÉGLAGES PAR SESSION** (clic droit sur l'onglet ou le badge) : veille
+   auto ON/OFF (la boucle respecte le réglage de chaque session en plus du
+   réglage global), **navigation privée** (partition SANS persist: = en RAM,
+   bascule en douceur : les vues partent en veille, le clic rouvre dans la
+   nouvelle partition, l'ancienne partition disque conservée), **connexion**
+   Directe / TOR (socks5://127.0.0.1:port, 9050 par défaut) / **proxy libre**
+   / personnalisé (proxyRules). Options normalisées defensivement
+   (normalizeOptions : modes, ports 1-65535, format proxy libre validé).
+5. **LA LISTE DE PROXYS LIBRES AUTO-ACTUALISÉE** (proxylist.js) : 7 sources
+   (TheSpeedX, monosans, proxyscrape, proxifly), rafraîchissement de fond
+   toutes les 6 h (vérif toutes les 30 min), entrelacement équitable + 
+   dédoublonnage (cap 3000), stockée proxy-list.json ; **TEST DE LATENCE**
+   par net.request sur des partitions dédiées (http://gstatic/generate_204,
+   9 s de timeout, concurrence 6) ; **BASCULE AUTOMATIQUE** : 2 échecs de
+   chargement « proxy » en 5 min -> passage au prochain proxy réputé sain.
+6. **FENÊTRES EXTERNES EN ONGLETS** (embed.js, Windows) : koffi (FFI sans
+   compilation, prébuilds win32_x64 embarqués) — EnumWindows/SetParent/
+   SetWindowLongPtrW/SetWindowPos/GetCursorPos+WindowFromPoint/GetAsyncKeyState.
+   Trois voies : glisser-déposer .exe/.lnk/.bat/.cmd (webUtils.getPathForFile,
+   File.path étant mort depuis Electron 32), liste des fenêtres ouvertes
+   (résolution .lnk par PowerShell WScript.Shell + attente de fenêtre par
+   diff tid), **capture au clic** (sondage 150 ms, titre sous curseur,
+   Echap annule). Identité par tid (les pointeurs koffi ne traversent pas
+   l'IPC). Fermer l'onglet DÉTACHE (styles restaurés, fenêtre rendue
+   indépendante) ; before-quit détache tout ; au redémarrage l'onglet
+   d'application revient en « relancer ? ».
+7. **LE COFFRE DE MOTS DE PASSE PAR SESSION** (vault.js) : Vaults/<id>.json,
+   AES-256-GCM, sans mot de passe (clé aléatoire stockée — isolation honnête
+   entre sessions) OU verrouillé (scrypt N=16384, clé en mémoire seule,
+   auto-verrouillage balayé toutes les 30 s, réglable 5-240 min), pose/
+   changement/échanges À FROID du mot de passe (dérivation par mot de passe
+   actuel si coffre fermé — les entrées suivent), remplissage de formulaire
+   par executeJavaScript ciblé, copie identifiant/mot de passe avec vidage
+   du presse-papiers à 15 s, affichage 10 s, générateur 16 caractères,
+   suppression du coffre avec la session. Le mot de passe ne s'affiche
+   JAMAIS en clair dans l'UI autrement que 10 s.
+8. **RENOMMAGE DEPUIS CHAQUE ONGLET** : menu contextuel par onglet (clic
+   droit) — Renommer la session / Réglages / Coffre / Fermer ; badge de
+   session -> menu ; puces d'accueil crayon+roue dentée ; Ctrl+Maj+R,
+   Ctrl+Maj+P au clavier.
+
+### Vérifications (bac à sable Linux + Xvfb)
+
+- node --check sur les 7 fichiers JS : OK.
+- test-modules.js (node pur) : 16 assertions OK (coffre aller-retour complet,
+  changement de mot de passe à froid, parseurs proxys, gardes embed).
+- ZETA_SMOKE=1 : démarrage headless OK (ZETA_SMOKE_OK).
+- **ZETA_SMOKE=2 : 13 ÉTAPES VERTES** (les 8 de la v1.2 + options par session
+  [normalisation, partitions, veille par session], bascule privée [vue
+  détruite, onglet en veille, partition mémoire], coffre [chiffré,
+  verrouillé, déverrouillé, déchiffré, verrou retiré, supprimé], parseurs
+  proxys, gardes embed hors Windows, restauration onglet embed).
+- L'autotest rejoué **SUR L'APPLICATION EMPAQUETÉE** (electron-builder
+  --linux dir, asar + koffi déballé) : 13 étapes vertes pareil.
+- Profil VIERGE forcé en mode smoke (app.setPath userData temporaire par
+  PID) — leçon des restes de passage raté polluant le suivant.
+- Garde scan_secrets.py avant commit : 0 détection sur 238 pièces.
+
+### Incidents nommés et détours (pour le RETEX)
+
+- **Le toolset wine@1.0.1 d'electron-builder est INCOMPLET sur Linux** :
+  l'archive (wine-11.0-linux-x86_64.tar.xz, xz intègre) ne porte que 31 .so
+  dans x86_64-unix (ntdll, win32u, msvcrt...) — pas de kernel32.so, pas de
+  fakedlls : wineboot meurt c0000135. Le même toolset darwin sert la
+  branche macOS ; sur Linux il est inutilisable en l'état. DÉTOUR :
+  UninstallerReader (JS pur) de la branche Catalina, patché en repli
+  avant-wine (scripts/patch-electron-builder.js — idempotent, à relancer
+  après chaque npm install sous Linux).
+- **Les comptes de service Google n'ont plus de quota Drive** : « Service
+  Accounts do not have storage quota » à la CRÉATION de fichiers (la
+  MODIFICATION de fichiers existants marche). Le SA lit et écrit en place ;
+  la création de grosses pièces passe par LE JETON RELAIS (oauth_token_
+  relais.json + client_secret au coffre, échange refresh->access en mémoire,
+  upload resumable 16 Mo de morceaux — scripts/drive_push_oauth.py). Les
+  EXE (102 Mo + 89 Mo) poussés ainsi au coffre, recoupés md5 VERTS.
+- **Le plugin GitHub (intégration) ne peut pas créer de dépôt** (403
+  Resource not accessible by integration) : création à l'API REST au jeton
+  du bac, push par git+askpass. Écart consigné pour les sessions futures.
+- npm barre toujours les postinstall dans le bac (node install.js d'electron
+  au secours) ; les dépréciations canGoBack/canGoForward (Electron 33)
+  demeurent non bloquantes (candidats v2.1).
+
+### Consigne de relais
+
+- FAIT : Zeta v2.0.0 complète — renommage+migration, repo dédié poussé
+  (alexisfrlopez-debug/zeta), EXE Setup + portable PRODUITS au bac,
+  réglages par session (veille/privée/TOR/proxy), liste de proxys libres
+  de fond + test + bascule auto, fenêtres externes en onglets, coffre de
+  mots de passe par session verrouillable, renommage par onglet, autotest
+  13 étapes (bac + app empaquetée), pièces au coffre (atelier) : les deux
+  EXE + le zip des sources + README v2.0.0, recoupes md5 VERTES.
+- RESTE : **L'ÉPREUVE DU MAÎTRE SOUS WINDOWS** — installer Zeta-Setup-
+  2.0.0.exe (SmartScreen attendu : Informations complémentaires > Exécuter
+  quand même), vérifier la MIGRATION (sessions/onglets/favoris Triade
+  revenus), la veille par session, la privée, TOR (nécessite le Navigateur
+  TOR actif) et le proxy libre (liste + test), glisser cmd.exe et un
+  raccourci sur la barre d'onglets, le coffre (poser un mot de passe maître
+  sur la session financière, remplir un formulaire), le renommage par clic
+  droit. Puis itérer sur ses retours.
+- PROCHAIN GESTE : au retour du maître, corriger ce qu'il nomme ; candidats
+  v2.1 : barre de progression des téléchargements, remédiation
+  canGoBack/canGoForward, drag-and-drop des favoris, localStorage LevelDB.
+- PIÈGES NOMMÉS : UWP/Store (dont certaines install WhatsApp) refuse
+  l'intégration de fenêtre ; les proxys publics ne portent pas d'identifiants
+  (HTTPS obligatoire, TOR pour l'anonymat) ; le coffre sans mot de passe ne
+  protège pas d'un accès direct au disque (dit dans l'UI) ; sous Linux la
+  construction Windows exige node scripts/patch-electron-builder.js après
+  npm install ; SmartScreen/antivirus sur l'exe non signé.
+- OÙ VIVENT LES PIÈCES : au bac de session (download/) — Zeta-Setup-2.0.0.exe,
+  Zeta-2.0.0-portable.exe, zeta-browser-v2.0.0.zip ; au coffre (atelier
+  navigateur multisessions) — les mêmes trois pièces + README ; au dépôt
+  dédié github.com/alexisfrlopez-debug/zeta (privé) — les sources ; ici même
+  le code de l'atelier ; le journal d'annexe complet à Reprise/SESSIONS/S03.

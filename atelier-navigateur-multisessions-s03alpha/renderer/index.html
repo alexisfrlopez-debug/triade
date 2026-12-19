@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:">
-  <title>Triade</title>
+  <title>Zeta</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header id="chrome">
     <div id="titlebar">
-      <div class="app-name">TRIADE</div>
+      <div class="app-name">ZETA</div>
       <div id="win-controls">
         <button id="wc-min" class="wc-btn" title="Reduire"><svg width="11" height="11" viewBox="0 0 11 11"><rect y="5" width="11" height="1" fill="currentColor"/></svg></button>
         <button id="wc-max" class="wc-btn" title="Agrandir / Restaurer"><svg width="11" height="11" viewBox="0 0 11 11"><rect x="0.5" y="0.5" width="10" height="10" fill="none" stroke="currentColor"/></svg></button>
@@ -27,7 +27,9 @@
       <button id="btn-fwd" class="icon-btn" title="Suivant (Alt+Droite)"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M6 2 L12 8 L6 14" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
       <button id="btn-reload" class="icon-btn" title="Recharger (Ctrl+R)"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M13 8 A5 5 0 1 1 11.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.2 1.6 v3.2 h-3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <input id="address" type="text" placeholder="Adresse ou recherche..." spellcheck="false" autocomplete="off" autocapitalize="off">
-      <div id="session-badge" class="hidden" title="Cliquer pour renommer la session"><span class="dot"></span><span class="name"></span><span class="badge-pencil"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M2.6 13.4 l0.5 -2.5 8 -8 2 2 -8 8 z M10.4 3.4 l1.6 -1.6 2 2 -1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></div>
+      <div id="session-badge" class="hidden" title="Menu de la session de cet onglet"><span class="dot"></span><span class="name"></span><span class="badge-caret">&#9662;</span></div>
+      <button id="btn-vault" class="icon-btn hidden" title="Coffre de mots de passe de la session (Ctrl+Maj+P)"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9 v4 M6 13 h4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button id="btn-embed" class="icon-btn hidden" title="Integrer une fenetre d'application en onglet"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 14 h8" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button id="btn-bm-add" class="icon-btn" title="Ajouter cette page aux favoris (Ctrl+D)"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 1.6 L10 5.8 L14.4 6.4 L11.2 9.5 L12 14 L8 11.6 L4 14 L4.8 9.5 L1.6 6.4 L6 5.8 Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
       <button id="btn-bm-toggle" class="icon-btn" title="Afficher / masquer la barre de favoris (Ctrl+B)"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="2.2" rx="1" fill="currentColor"/><rect x="1.5" y="7" width="13" height="2.2" rx="1" fill="currentColor"/><rect x="1.5" y="11" width="9" height="2.2" rx="1" fill="currentColor"/></svg></button>
       <button id="btn-newsession" class="icon-btn" title="Nouvelle session isolee (Ctrl+Maj+N)"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5 v6 M5 8 h6" stroke="currentColor" stroke-width="1.4"/></svg></button>
@@ -43,16 +45,24 @@
   </header>
 
   <main id="content">
+    <div id="pick-banner" class="hidden">
+      <span id="pick-text">Cliquez sur la fenetre a integrer...</span>
+      <button id="btn-pick-cancel" class="btn small">Annuler (Echap)</button>
+    </div>
+
     <div id="error-banner" class="hidden">
       <span>Echec de chargement.</span>
       <span id="err-msg"></span>
       <button id="btn-retry" class="btn small">Reessayer</button>
     </div>
 
+    <div id="ctx-menu" class="hidden"></div>
+
     <div id="newtab" class="overlay hidden">
       <div class="nt-inner">
         <h1>Nouvel onglet</h1>
-        <p class="nt-sub">Chaque session garde ses propres connexions (cookies et stockage isole).
+        <p class="nt-sub">Chaque session garde ses propres connexions (cookies et stockage isole),
+          ses reglages (veille, navigation privee, TOR/proxy) et son coffre de mots de passe.
           Cliquez sur une session ci-dessous pour la rouvrir dans un nouvel onglet,
           puis ouvrez z.ai ou Google Drive : le compte enregistre dans cette session revient tout seul.
           Survolez une puce et cliquez sur le crayon pour renommer la session.</p>
@@ -62,6 +72,17 @@
           <input id="nt-address" type="text" placeholder="Adresse (chat.z.ai, drive.google.com...) ou mots-cles de recherche" spellcheck="false">
           <button type="submit" class="btn primary">Ouvrir</button>
         </form>
+      </div>
+    </div>
+
+    <div id="embed-startpage" class="overlay hidden">
+      <div class="nt-inner">
+        <h1 id="emb-sp-title">Fenetre d'application</h1>
+        <p class="nt-sub" id="emb-sp-sub">La fenetre integree n'est pas ouverte pour le moment.</p>
+        <div class="row emb-sp-actions">
+          <button id="btn-emb-sp-relaunch" class="btn primary">Relancer et integrer</button>
+          <button id="btn-emb-sp-close" class="btn small">Fermer cet onglet</button>
+        </div>
       </div>
     </div>
 
@@ -85,7 +106,23 @@
             </select>
           </label>
           <p class="hint">Un onglet en veille est decharge de la memoire ; la page est restauree a l'identique
-            (connexion conservee) quand vous cliquez dessus.</p>
+            (connexion conservee) quand vous cliquez dessus. Chaque session peut desactiver sa propre
+            veille dans ses reglages.</p>
+        </section>
+        <section>
+          <h3>Coffres de mots de passe</h3>
+          <label class="row">Auto-verrouillage d'un coffre apres :
+            <select id="set-vault-autolock">
+              <option value="5">5 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">1 heure</option>
+              <option value="240">jamais</option>
+            </select> d'inactivite
+          </label>
+          <p class="hint">Le coffre de chaque session vit dans ses reglages (badge de session > Coffre de
+            mots de passe). Un coffre verrouille ne peut plus lister, remplir ni copier sans son mot de
+            passe.</p>
         </section>
         <section>
           <h3>Sessions (comptes isoles)</h3>
@@ -104,8 +141,153 @@
         <section>
           <h3>A propos</h3>
           <p class="hint" id="about-line"></p>
-          <p class="hint">Les donnees des sessions vivent dans le dossier de profil de Triade.
-            Effacer les donnees d'une session la deconnecte sans toucher aux autres.</p>
+          <p class="hint">Les donnees des sessions vivent dans %APPDATA%\Zeta (migrees automatiquement
+            depuis %APPDATA%\Triade a la premiere ouverture). Effacer les donnees d'une session la
+            deconnecte sans toucher aux autres.</p>
+        </section>
+      </div>
+    </div>
+
+    <div id="session-settings" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="ss-title">Reglages de la session</h2>
+          <button id="btn-close-session-settings" class="icon-btn" title="Fermer (Echap)"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <section>
+          <label class="row ss-head"><span class="dot" id="ss-dot"></span><span id="ss-name"></span></label>
+        </section>
+        <section>
+          <h3>Comportement</h3>
+          <label class="row"><input type="checkbox" id="ss-hibernate"> Mise en veille automatique des onglets de cette session</label>
+          <p class="hint">Desactivez pour garder cette session toujours en memoire (ex. musique, notifications).</p>
+          <label class="row"><input type="checkbox" id="ss-private"> Navigation privee (partition en memoire, rien sur le disque)</label>
+          <p class="hint">En privee, les cookies et le stockage vivent en RAM et disparaissent a la fermeture
+            de Zeta. Repasser en normal rouvre les onglets sur l'ancienne partition conservee sur le disque.</p>
+        </section>
+        <section>
+          <h3>Connexion de la session</h3>
+          <label class="row"><input type="radio" name="ss-proxy" value="none" id="ss-proxy-none"> Directe (comme le navigateur du systeme)</label>
+          <label class="row"><input type="radio" name="ss-proxy" value="tor" id="ss-proxy-tor"> TOR (service SOCKS local) — port
+            <input type="text" id="ss-tor-port" class="mini-input" placeholder="9050"></label>
+          <p class="hint">Demande le Navigateur TOR (ou le service tor) actif en arriere-plan. Sans lui, les
+            pages de cette session ne chargeront pas.</p>
+          <label class="row"><input type="radio" name="ss-proxy" value="free" id="ss-proxy-free"> Proxy libre de la liste auto-actualisee</label>
+          <div class="proxy-picker">
+            <select id="ss-free-proxy"></select>
+            <button id="btn-ss-proxies-refresh" class="btn small">Rafraichir la liste</button>
+            <button id="btn-ss-proxies-test" class="btn small">Tester</button>
+          </div>
+          <label class="row"><input type="checkbox" id="ss-rotate"> Bascule automatique au prochain proxy si celui-ci tombe</label>
+          <label class="row"><input type="radio" name="ss-proxy" value="custom" id="ss-proxy-custom"> Personnalise :
+            <input type="text" id="ss-custom-proxy" class="mini-input wide" placeholder="socks5://hote:port ou http=h:port;https=h:port"></label>
+          <p class="hint" id="ss-proxy-info"></p>
+        </section>
+        <section>
+          <h3>Coffre de mots de passe de la session</h3>
+          <div id="ss-vault-state" class="hint"></div>
+          <button id="btn-ss-open-vault" class="btn secondary">Ouvrir le coffre de cette session...</button>
+        </section>
+      </div>
+    </div>
+
+    <div id="vault" class="overlay hidden">
+      <div class="panel vault-panel">
+        <div class="panel-head">
+          <h2 id="v-title">Coffre de mots de passe</h2>
+          <button id="btn-close-vault" class="icon-btn" title="Fermer (Echap)"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <div id="v-locked-view" class="hidden">
+          <section>
+            <p class="hint" id="v-locked-msg"></p>
+            <form id="v-unlock-form" class="row">
+              <input id="v-unlock-input" type="password" placeholder="Mot de passe maitre du coffre" autocomplete="off">
+              <button type="submit" class="btn small">Deverrouiller</button>
+            </form>
+          </section>
+        </div>
+        <div id="v-open-view">
+          <section>
+            <div class="row v-lockrow">
+              <span id="v-lock-state" class="muted"></span>
+              <span class="flexpad"></span>
+              <button id="btn-v-lock" class="btn small">Verrouiller</button>
+              <button id="btn-v-mana-lock" class="btn small">Mot de passe maitre...</button>
+            </div>
+          </section>
+          <section>
+            <h3>Entrees</h3>
+            <div id="v-entries"></div>
+          </section>
+          <section>
+            <h3 id="v-form-title">Ajouter une entree</h3>
+            <form id="v-entry-form">
+              <input type="hidden" id="v-entry-id">
+              <div class="row"><input id="v-entry-title" type="text" placeholder="Nom (ex. Banque, z.ai pro...)" maxlength="120"></div>
+              <div class="row"><input id="v-entry-url" type="text" placeholder="Adresse du site (https://...)" maxlength="500"></div>
+              <div class="row"><input id="v-entry-login" type="text" placeholder="Identifiant" autocomplete="off" maxlength="200"></div>
+              <div class="row"><input id="v-entry-password" type="password" placeholder="Mot de passe" autocomplete="new-password" maxlength="2000">
+                <button type="button" id="btn-v-generate" class="btn small" title="Generer un mot de passe aleatoire">Generer</button></div>
+              <div class="row"><input id="v-entry-notes" type="text" placeholder="Note (facultatif)" maxlength="2000"></div>
+              <div class="row">
+                <button type="submit" class="btn small" id="btn-v-save">Enregistrer</button>
+                <button type="button" class="btn small" id="btn-v-cancel-edit">Annuler la modification</button>
+              </div>
+            </form>
+          </section>
+          <div id="v-mana-view" class="hidden">
+            <section>
+              <h3>Mot de passe maitre du coffre</h3>
+              <p class="hint">Avec un mot de passe maitre, le coffre est verrouille au demarrage : les entrees
+                sont chiffrees (scrypt + AES-256-GCM) et la cle ne vit qu'en memoire apres deverrouillage.
+                Sans mot de passe, les entrees restent chiffrees mais accessibles directement (isolation
+                entre sessions, pas de protection contre un acces au disque).</p>
+              <form id="v-mana-form">
+                <div class="row"><input id="v-mana-current" type="password" placeholder="Mot de passe actuel (si un existe)" autocomplete="off"></div>
+                <div class="row"><input id="v-mana-new" type="password" placeholder="Nouveau mot de passe (vide = retirer)" autocomplete="new-password"></div>
+                <div class="row"><input id="v-mana-new2" type="password" placeholder="Repeter le nouveau mot de passe" autocomplete="new-password"></div>
+                <div class="row">
+                  <button type="submit" class="btn small" id="btn-v-mana-save">Appliquer</button>
+                  <button type="button" class="btn small" id="btn-v-mana-cancel">Annuler</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="embed" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Integrer une application en onglet</h2>
+          <button id="btn-close-embed" class="icon-btn" title="Fermer (Echap)"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <section>
+          <h3>Lancer un programme et l'integrer</h3>
+          <p class="hint">Glissez un .exe, .bat, .cmd ou un raccourci .lnk sur la barre d'onglets, ou choisissez-le :</p>
+          <label class="file-pick btn secondary">Parcourir...
+            <input type="file" id="emb-file" accept=".exe,.lnk,.bat,.cmd,.pif" hidden>
+          </label>
+        </section>
+        <section>
+          <h3>Ou integrer une fenetre deja ouverte</h3>
+          <div class="row"><span id="emb-list-status" class="muted"></span><span class="flexpad"></span>
+            <button id="btn-emb-refresh" class="btn small">Rafraichir</button></div>
+          <div id="emb-windows"></div>
+        </section>
+        <section>
+          <h3>Capture au clic</h3>
+          <p class="hint">Cliquez, visez n'importe quelle fenetre d'une autre application, re-cliquez dessus :
+            elle devient un onglet. Echap pour renoncer.</p>
+          <button id="btn-emb-pick" class="btn secondary">Capturer la fenetre au clic</button>
+        </section>
+        <section>
+          <h3>Limites honnetes</h3>
+          <p class="hint">Fonction Windows. Les applications du Store (UWP), dont certaines installations de
+            WhatsApp, hebergent leurs fenetres ailleurs et refusent generalement l'integration. Fermer
+            l'onglet rend la fenetre a son independance ; Zeta les detachera toutes a sa fermeture.
+            Au redemarrage, les onglets d'application proposes de relancer le programme.</p>
         </section>
       </div>
     </div>
@@ -136,7 +318,7 @@
         <section>
           <h3>Secours fiable a 100 % : export cookies.txt</h3>
           <p class="hint">Les cookies recents de Chrome et Edge (chiffrement renforce dit « app-bound »)
-            ne sont pas lisibles directement par un autre programme, Triade inclus. Contournement simple :
+            ne sont pas lisibles directement par un autre programme, Zeta inclus. Contournement simple :
             dans le navigateur source, installez une extension d'export (par ex. « Get cookies.txt LOCALLY »),
             exportez les cookies du site qui vous interesse, puis importez le fichier ici.
             Methode valable pour n'importe quel navigateur.</p>

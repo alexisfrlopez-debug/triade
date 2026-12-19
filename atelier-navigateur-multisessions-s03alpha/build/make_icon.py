@@ -1,75 +1,70 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Genere l'icone Triade (triade de cercles) : build/icon.ico multi-tailles.
+"""Genere l'icone Zeta (lettre Z + triade de cercles en herItage) : build/icon.ico multi-tailles.
 
 Usage : python3 make_icon.py
 Produit icon.ico (16 a 256 px) a cote du script, plus un apercu PNG 256 px.
+La triade de cercles (Triade) demeure en petit au pied du Z : l'herItage nomme.
 """
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 CANVAS = 1024
-BG_TOP = (19, 27, 40)      # #131b28
-BG_BOTTOM = (13, 20, 32)   # #0d1420
-BORDER = (42, 50, 62)      # #2a323e
+BG_TOP = (19, 27, 40)        # #131b28
+BG_BOTTOM = (13, 20, 32)     # #0d1420
+BORDER = (42, 50, 62)        # #2a323e
+Z_COLOR = (79, 140, 255)     # #4f8cff (bleu session 1, accent de l'UI)
+Z_SHADOW = (10, 16, 26)      # ombre du Z
 CIRCLES = [
-    ((512, 385), (79, 140, 255, 205)),  # bleu   #4f8cff
-    ((417, 640), (255, 159, 67, 205)),  # orange #ff9f43
-    ((607, 640), (55, 201, 120, 205)),  # vert   #37c978
+    ((128, 234), (79, 140, 255, 235)),   # bleu   #4f8cff
+    ((94, 234), (255, 159, 67, 235)),   # orange #ff9f43
+    ((162, 234), (55, 201, 120, 235)),   # vert   #37c978
 ]
-RADIUS = 230
+RADIUS = 9
 
 
-def build_image():
-    img = Image.new('RGBA', (CANVAS, CANVAS), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
+def build(size):
+    """Rend l'icone a la taille demandee (dessin vectoriel redimensionne)."""
+    scale = size / 256.0
+    img = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
 
-    # fond : carre arrondi en degrade vertical discret
-    pad = 24
-    corner = 200
-    grad = Image.new('RGBA', (CANVAS, CANVAS))
-    gdraw = ImageDraw.Draw(grad)
-    for y in range(CANVAS):
-        t = y / CANVAS
-        r = int(BG_TOP[0] + (BG_BOTTOM[0] - BG_TOP[0]) * t)
-        g = int(BG_TOP[1] + (BG_BOTTOM[1] - BG_TOP[1]) * t)
-        b = int(BG_TOP[2] + (BG_BOTTOM[2] - BG_TOP[2]) * t)
-        gdraw.line([(0, y), (CANVAS, y)], fill=(r, g, b, 255))
-    mask = Image.new('L', (CANVAS, CANVAS), 0)
-    mdraw = ImageDraw.Draw(mask)
-    mdraw.rounded_rectangle([pad, pad, CANVAS - pad, CANVAS - pad], radius=corner, fill=255)
-    img.paste(grad, (0, 0), mask)
+    # Fond arrondi en degrade vertical
+    for y in range(256):
+        t = y / 255.0
+        col = tuple(int(BG_TOP[i] + (BG_BOTTOM[i] - BG_TOP[i]) * t) for i in range(3)) + (255,)
+        d.line([(0, y), (256, y)], fill=col)
+    mask = Image.new('L', (256, 256), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 255, 255], radius=max(6, int(46 * scale)), fill=255)
+    img.putalpha(mask)
 
-    # liseré discret
-    draw.rounded_rectangle(
-        [pad, pad, CANVAS - pad, CANVAS - pad],
-        radius=corner, outline=BORDER + (255,), width=10
-    )
+    # Le Z (dessine en polygones pour rester net a toutes les tailles)
+    z = Z_COLOR + (255,)
+    sh = Z_SHADOW + (160,)
+    # Le Z en un seul contour ferme : barre haute, diagonale, barre basse.
+    d.polygon([(62, 40), (198, 40), (198, 66), (108, 180), (198, 180), (198, 210), (62, 210), (62, 184), (152, 70), (62, 70)], fill=z)
+    # Ombre portee discrete sous la barre basse
+    d.rectangle([64, 214, 196, 218], fill=sh)
 
-    # triade de cercles (memes couleurs que les sessions de l'application)
-    overlay = Image.new('RGBA', (CANVAS, CANVAS), (0, 0, 0, 0))
-    odraw = ImageDraw.Draw(overlay)
-    for (cx, cy), color in CIRCLES:
-        odraw.ellipse([cx - RADIUS, cy - RADIUS, cx + RADIUS, cy + RADIUS], fill=color)
-    img = Image.alpha_composite(img, overlay)
+    # Triade de cercles en petit (l'heritage Triade), bandeau bas
+    for (cx, cy), col in CIRCLES:
+        r = RADIUS
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
 
-    # contour blanc tres discret au centre pour le relief
-    d2 = ImageDraw.Draw(img)
-    for (cx, cy), _ in CIRCLES:
-        d2.ellipse(
-            [cx - RADIUS, cy - RADIUS, cx + RADIUS, cy + RADIUS],
-            outline=(255, 255, 255, 46), width=8
-        )
+    # Liseré interieur discret
+    d.rounded_rectangle([3, 3, 252, 252], radius=max(6, int(44 * scale)), outline=BORDER + (255,), width=2)
 
+    if size != 256:
+        img = img.resize((size, size), Image.LANCZOS)
     return img
 
 
 def main():
-    big = build_image()
-    icon256 = big.resize((256, 256), Image.LANCZOS)
-    icon256.save('icon.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    icon256.save('icon_preview.png')
-    print('icon.ico + icon_preview.png generes (256 px, 7 tailles embarquees)')
+    sizes = [16, 24, 32, 48, 64, 128, 256]
+    frames = [build(s) for s in sizes]
+    frames[-1].save('icon.ico', format='ICO', sizes=[(s, s) for s in sizes], append_images=frames[:-1])
+    frames[-1].save('icon_preview.png')
+    print('icon.ico genere (' + ', '.join(str(s) for s in sizes) + ' px)')
 
 
 if __name__ == '__main__':
