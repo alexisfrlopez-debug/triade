@@ -55,3 +55,19 @@ pousseur v1.2.4 (le portage ancré du v1.2.3, 36+30+6 ancres, les deux
 correctifs du portage nommés) livré au /livrables au jeton relais, recoupé
 VERT. L'ÉTAPE 4 (le clic du maître, le DOI naît) attend son geste ; l'édition
 et le corpus demeurent À LEURS COMMANDES PROPRES.
+
+
+================================================================================
+POST-SCRIPTUM 3 (le 19/12/2026 au jour, S02-Bêta — le maître au chat : « minting
+participation ok, go pour la suite + edition et corpus ») : LA CHAÎNE CONSENSÉE
+CLOSE — l'étape 4 vécue : LE DOI 10.5281/zenodo.25418383 NÉ DU CLIC du maître
+sur PUSHER-PARTICIPATION-WINDOWS-V124 [record 25418383 PUBLISHED le 19/12 —
+LA 6E VERSION du concept 24497299, la newversion v1.4.0 → v1.5.0, le parent
+repli 24871564 = v1.4.0 ; l'ancre DataCite 13:22:37 UTC ; la lecture anonyme :
+le md5 du bord f354f612… == le lot, 211 720 482 o, busl-1.1] ; LA RECOUPE DU
+BAC [le pousseur recoupé 312299d2…/73c95d8f…, le lot 2/2, le pack == le
+remontage des trois parties] ; LES REGISTRES PORTÉS (DEPOTS.jsonl en tête + le
+miroir, OU-TROUVER, REGISTRE-GROS, la synthèse 614, le bloc d'état 614, le
+tableau, le journal S02, le worklog 614 — les TROIS BORDS). L'ÉDITION (la
+spécification v0.15.24, l'annexe B à D310) ET LE CORPUS (les contrats des deux
+règles) OUVERTS PAR LA MÊME COMMANDE — les deux chantiers suivent.
