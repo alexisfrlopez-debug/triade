@@ -1,0 +1,39 @@
+{
+ "edition": "v0.43.0",
+ "division": {
+  "cause": "le complet excede le plafond GitHub des 100 Mo par fichier",
+  "source": {
+   "fichier": "TRIADE_complet_v0.43.0.zip",
+   "octets": 393902588,
+   "md5": "407c15300be4888c07ea951d92d457f1",
+   "sha256": "b59ca1eff1451b4b139f685b12fa49ecd97977ceb863e2951ef49f69551ac815"
+  },
+  "parties": [
+   {
+    "fichier": "TRIADE_complet_v0.43.0.zip.part1",
+    "octets": 98475647,
+    "md5": "65a794814d8a8ff95889306a8f89ee89",
+    "sha256": "9c0e1cedf7a8be8f3b6036fb1e11d219f30ad63327c1a0e8b12abf801bd703fb"
+   },
+   {
+    "fichier": "TRIADE_complet_v0.43.0.zip.part2",
+    "octets": 98475647,
+    "md5": "c04a5dd57ff1d8d54880cdf733516370",
+    "sha256": "e143309bb75b3c4c7812ee4092f59a32efd1b01c6222ce0bebccbf42d019a622"
+   },
+   {
+    "fichier": "TRIADE_complet_v0.43.0.zip.part3",
+    "octets": 98475647,
+    "md5": "876b3101d5268f0adb6e9a908bf2bbb7",
+    "sha256": "daccfb36988ba43bd494566a8208813bd2b9d3dbd2f3cd722512342812ee201e"
+   },
+   {
+    "fichier": "TRIADE_complet_v0.43.0.zip.part4",
+    "octets": 98475647,
+    "md5": "a367be920494504f08d03ffe3a1ce8a7",
+    "sha256": "898e3750679aec4f5d55e6059e44ac55fa038f05e32abc43ff082257dced61c8"
+   }
+  ],
+  "remontage": "le cat des parties rend l'octet pour octet l'original (reconstruire_complet.py au meme dossier — le kit 1-clic)"
+ }
+}

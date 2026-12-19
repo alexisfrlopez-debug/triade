@@ -1,0 +1,24 @@
+{
+ "titre": "TRIADE-CORPUS v2.4: the two-rule contracts (implementation-path arbitration and vault security level) — the mechanically derived fine-tuning corpus",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE-CORPUS v2.4 — the two-rule contracts: the fine-tuning path of the two rules born of the project's own decisions (D309/D310), built mechanically, never retyped.</strong> THE TWO FAMILIES: regle-arbitrage (D309, the implementation-path arbitration — whether a project is coded in machine language under TRIADE or differently is a written, justified decision made before the first byte, the four base conditions weighed against the objective function; the agent proposes and justifies, the developer decides) and regle-niveau (D310, the vault security level — three suggestible levels acting on existing levers; the agent suggests with its written justification, the developer always decides). THE MECHANICAL DERIVATION: the TRAIN lines are canonical exemplars EXTRACTED BY ANCHOR from the canonical registries — the agent manual's sections 13 and 14 (v0.4.14), the lived P40 arbitration (the worklog's Entry 608), the development kit v1.4.5's AGENTS and SECURITE sections, the D310 decision's own paragraph — never retyped; the derivation registry names the exact source of every line. THE SPLITS: the corpus v2.3's splits preserved byte-for-byte (the prefix of every file verified identical — never re-drawn), the new families following the 80/10/10 rule per contract (three TRAIN exemplars, one bare DEV and one bare TEST contract each) — the counts now TRAIN 132 / DEV 26 / TEST 21 lines; the v2.3 canary reconducted byte-for-byte; the 44 DPO pairs reconducted byte-identical (no new pair — no refused completion to confront). THE DISCIPLINE: the scrub gate fail-closed (the negative control lived — the planted token caught); the crystallisation at ten bit-identical rebuilds; the manifest (every file's sha256) and the dataset card carrying the NAMED GAPS: the rule-era TRAIN lines are canonical exemplars derived from the registries, not judged completions of a campaign; the interactive arbitrations follow at the campaigns to come. The archive carries the dataset (train/dev/test/permissive/canary-sound/DPO pairs/repair registry/manifest/card), the derivation registry, the builder script and the atelier's README. License: Business Source License 1.1 (the canary line CC-BY-4.0). The DOI of this version is born of the master's minting gesture, never invented before — the project's rule.</p>",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence du corpus reconduite ; le canari CC-BY-4.0)",
+ "type": "dataset",
+ "version": "v2.4",
+ "fichiers": [
+  {
+   "nom": "TRIADE-corpus-v24-deuxregles-20261219.zip",
+   "sha256": "d3beeccd5eb6c4d1144f42cd228e2cf6ca5ba85215484d7fe6b5820dba894aec"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24457524",
+ "record_parent": "10.5281/zenodo.24479882",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Corpus PRÉPARÉ à la session S02-Bêta du 19/12/2026 (la commande du maître « go pour la suite + edition et corpus » — l'Entrée 615 servit la matière, « la production v0.43.0, le pousseur corpus — go pour ça » servit le pousseur) : le corpus v2.4 aux deux familles de contrats (regle-arbitrage D309 + regle-niveau D310), la dérivation mécanique par ancre (le registre nomme chaque source), les splits du v2.3 intacts octet pour octet, la porte de scrub au contrôle négatif vécu, la cristallisation 10 rebuilds bit-identiques, le manifeste + la carte aux gaps nommés. LE MINTING AU POSTE DU MAÎTRE AU CONCEPT 24457524 par le pousseur 1-clic (atelier-pousseur-corpus-v24/). Le concept résout aujourd'hui au v2.1 (record 24479882) : la newversion saute directement au v2.4 — les v2.2/v2.3 n'étaient pas mintées (la doctrine d'antan : aucune version creuse, le minting à la commande). L'API Zenodo frappée au 403 IP depuis le bac (le bloc est l'IP, pas le jeton — documenté aux pousseurs d'antan)."
+}

@@ -1,0 +1,17 @@
+{
+ "lot": "LE CORPUS v2.4 des deux règles — le minting au pousseur 1-clic (la commande du maître du 19/12/2026)",
+ "lots": {
+  "lot-corpus-v24": {
+   "fichiers": {
+    "TRIADE-corpus-v24-deuxregles-20261219.zip": {
+     "octets": 211312,
+     "sha256": "d3beeccd5eb6c4d1144f42cd228e2cf6ca5ba85215484d7fe6b5820dba894aec"
+    },
+    "zenodo-metadata-corpus-v2.4.json": {
+     "octets": 4155,
+     "sha256": "74f8f667b46508eeb15a6142d3392b331f10af43dddb5d82bc783cd9324a5655"
+    }
+   }
+  }
+ }
+}

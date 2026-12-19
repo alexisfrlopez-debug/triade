@@ -1,0 +1,128 @@
+LISEZMOI — LES LIVRABLES DE L'ÉDITION v0.43.0 — L'ÉDITION DES DEUX RÈGLES
+========================================================================
+(la commande du maître au chat « la production v0.43.0, le pousseur corpus
+— go pour ça » : la production complète de l'édition dont la matière fut
+servie à l'Entrée 615 — le corpus v2.4 des deux familles de contrats, la
+chaîne de participation mintée au clic, la spécification v0.15.24 et le
+Livre v1.23 ; le minting préparé au POUSSEUR 1-CLIC v1.2.3 à sa commande —
+le DOI naît du geste, jamais inventé avant : la règle du projet)
+
+LES SIX PIÈCES
+--------------
+1. TRIADE_manuscrit_noyau_v0.43.0.pdf — le cœur IMRAD portant LE PARAGRAPHE
+   DES DEUX RÈGLES à la fin du §3.9 des Résultats (« The corpus's next
+   revision: the two-rule contracts » — le corpus v2.4 aux familles
+   regle-arbitrage D309 et regle-niveau D310, la dérivation par ancre, les
+   splits du v2.3 intacts, les gaps nommés — un chemin fine-tuning ouvert,
+   jamais un résultat entraîné), LES MÉTADONNÉES DÉRIVÉES au jour de la
+   génération (le worklog 16 185 lignes, Entrée 615 ; le journal des
+   décisions 5 417 lignes, D1–D310 ; la plage des Entrées 305–615 ; le
+   statut de dépôt honnête : la dernière mintée est v0.42.0 au DOI
+   10.5281/zenodo.25308659 — DÉRIVÉ du registre), le résumé INTACT à la loi
+   C14 des 250 mots (aucune revendication quantifiée neuve), la boucle xr
+   des références croisées fermée (aucune séquence ?? au rendu).
+2. TRIADE_annexes_v0.43.0.pdf — la pièce compagne : le changelog gelé
+   append-only avec L'ENTRÉE v0.43.0 (l'édition des deux règles), les
+   annexes A–D, les notes D.11/D.12.
+3. Protocole_TRIADE_v0.15.24_Specification.pdf — L'AVANCÉE DU GESTE (la
+   porte C2/C37 l'exigeait : le journal vit à D310) : l'annexe B étendue à
+   D75–D310 — les décisions D307–D310 portées au tableau décisionnel (la
+   cérémonie de re-signature la troisième du cycle — la même clé d'ère
+   D279 ressert ; le RETEX servant Triade — la mère v0.4.13 aux propositions
+   P30–P38 ; D309 l'arbitrage du chemin d'implémentation ; D310 le niveau de
+   sécurité du coffre-fort) ; le patcher ancré 7 remplacements, la
+   compilation tectonic vécue au bac ; aucune règle touchée, aucune
+   cérémonie changée.
+4. Livre_du_Coffre_TRIADE_CF1-CF3_v1.23.pdf — l'avancée compagnon (la
+   référence de spécification portée à v0.15.24, l'annexe B à D75–D310 ; le
+   patcher ancré 12 remplacements, la chaîne tectonic + weasyprint + pypdf).
+5. TRIADE_preuves_et_calculs_v0.43.0.pdf — l'écart des deux règles depuis
+   v0.42.0 : LE CORPUS v2.4 (les deux familles de contrats, la dérivation
+   mécanique par ancre — le registre nomme chaque source, les splits du
+   v2.3 intacts octet pour octet, TRAIN 132 · DEV 26 · TEST 21, le scrub au
+   contrôle négatif vécu, la cristallisation 10 rebuilds, le manifeste + la
+   carte aux gaps nommés), LA CHAÎNE DE PARTICIPATION MINTÉE AU CLIC (le
+   kit dev v1.4.5 au DOI 10.5281/zenodo.25384542 le 18/12 — les deux portes
+   du démarrage D309/D310 au kit ; la participation v1.5.0 au DOI
+   10.5281/zenodo.25418383 le 19/12 — l'INDEX-DOI aux versions courantes, la
+   sixième version du concept 24497299), la campagne de recodage du fils
+   close aux trois plateformes (le verdict v14 du maître), la cure Zeta,
+   les registres multi-sessions au jour, le socle demeuré (le run RL 16/18
+   à 4 278,5, OPT-16 à trois lectures, la réplication N=2), les rapports
+   lus verbatim.
+6. TRIADE_presentation_v0430.pdf — la présentation (la chaîne de
+   participation, le corpus des deux règles, l'édition, le socle demeuré,
+   ce qui reste au maître : le minting de la v0.43.0 au clic du pousseur
+   v1.2.3 + le minting du corpus v2.4 au clic du pousseur corpus).
+
+LES TROIS PACKS
+---------------
+- TRIADE_soumission_v0.43.0.zip — les cinq pièces au patron (le manuscrit
+  en deux fichiers, le manifeste des empreintes, le rapport de
+  vérification du set).
+- TRIADE_presentation_v0430.zip — le pack-v430 entier (les six pièces
+  + le manifeste + le rapport).
+- TRIADE_complet_v0.43.0.zip — chaque entrée du complet v0.42.0 servie de
+  l'arbre courant ou reprise telle quelle, PLUS les ajouts de l'écart :
+  LA MATIÈRE DES TRAVAUX DEPUIS v0.42.0 (le corpus v2.4 des deux règles
+  [l'atelier + le zip de preuves] ; la participation v1.5.0 [l'assemblage,
+  la pré-vérification aux dix commandes, le pousseur 1-clic v1.2.4, la
+  division en trois parties] ; le kit développeur v1.4.5 [le pousseur
+  v1.2.3 — le minting vécu au clic, le zip au dépôt] ; les registres
+  multi-sessions au jour ; l'inventaire des packs), LA PRÉSENTE ÉDITION
+  (pack-v430 + atelier-edition-v0430 + scripts/editionv0430), le présent
+  LISEZMOI.
+
+LA CHAÎNE (la loi tenue à chaque geste)
+---------------------------------------
+- LE DOI NAÎT DU GESTE (jamais inventé avant : la règle du projet) — le
+  brouillon de nouvelle version naîtra du record v0.42.0 (25308659) au
+  CLIC DU MAÎTRE sur LE POUSSEUR 1-CLIC (PUSHER-EDITION-WINDOWS-V123 au
+  /livrables du coffre) ; le registre (DEPOTS.jsonl), le record et le
+  concept s'accorderont à la publication.
+- LA PROVENANCE : les six pièces recoupées au manifeste
+  empreintes_livrables_v0.43.0.txt (chaque sha256 RECALCULÉ du fichier
+  même — 6/6 VERT).
+- LES PORTES : la génération V1..V7 + L1..L43 ZÉRO ROUGE ; les contrôles
+  négatifs 42/42 (les mutations linter, ancrées aux chaînes v0.43.0) ; LA
+  PORTE DES VALEURS : l'union des six pièces v0.42.0 → v0.43.0 — ZÉRO
+  PERDUE, ZÉRO FABRIQUÉE (la seule neuve : « 1.32 » le numéro de section du
+  sommaire de la spécification v0.15.24, l'éditorial — jamais une mesure ;
+  les comptes 16 185 / 5 417 ANNOTÉS à la liste d'exclusion, des comptes de
+  lignes, JAMAIS des valeurs mesurées) ; LE REFUS VALEUR-FABRIQUÉE
+  RECONDUIT (l'édition N=2 le posa — il demeure la loi) et SES DEUX
+  mutations propres (une valeur fabriquée injectée -> REFUSÉE ; l'annotation
+  ôtée -> REFUSÉE) — toutes deux PROUVÉES.
+- L'ÉPREUVE DES MOTS au bâtisseur : aucune valeur d'antan perdue (les
+  écarts couverts par les paires de remplacement nommées) ; la boucle xr
+  fermée (aucune référence non résolue au rendu).
+- LE RESOURCE_TYPE HONNÊTE reconduit : publication-other (le type de la
+  v0.42.0) ; la licence BUSL-1.1 et la langue demeurent les choix du
+  maître, consignés.
+- L'ANCRE RFC 3161 : le témoin v0.43.0 posé sur les six pièces finales —
+  freetsa.org servit les DEUX poses de la présente (la première au
+  quatre-pièces, la finale aux six finales) ; la vérification hors ligne
+  openssl ts -verify : OK ; les fichiers jetons consignés au même geste que
+  le journal.
+- AUCUNE valeur mesurée perdue, aucune fabriquée, aucun statut habillé :
+  INCOMPLETE demeure INCOMPLETE ; une cible manquée demeure MANQUÉE,
+  jamais habillée ; la frontière demeure LE RÉSULTAT, au périmètre
+  éprouvé.
+- LA DISCIPLINE TENUE : pré-enregistrer, mesurer, recomposer, ne jamais
+  habiller.
+
+LA DIVISION DU COMPLET (le miroir de transport)
+-----------------------------------------------
+(le complet v0.43.0 excède le plafond GitHub des 100 Mo par fichier — la
+coupe binaire pure en parties égales, comme la v0.42.0 : l'original ENTIER
+demeure au coffre /livrables et à Zenodo ; les parties vivent au
+depot-zenodo-v0430/ du dépôt git ; le remontage 1-clic aux côtés des
+parties ; le cat des parties rend l'octet pour octet le md5 du manifeste)
+
+LA SECONDE PORTE — LE POUSSEUR CORPUS
+-------------------------------------
+LE POUSSEUR 1-CLIC CORPUS (PUSHER-CORPUS-WINDOWS-V24 au /livrables du
+coffre, l'atelier-pousseur-corpus-v24/ au dépôt) : le minting du corpus
+v2.4 AU GESTE DU MAÎTRE (newversion du concept du corpus — le parent résolu
+au bord [v2.1], la newversion saute à v2.4 : aucune version creuse) ; le
+DOI naîtra du clic, jamais inventé avant.

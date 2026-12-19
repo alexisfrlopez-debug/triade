@@ -1,0 +1,162 @@
+LE RAPPORT DE CONTRÔLE DE L'ÉDITION v0.43.0 — L'ÉDITION DES DEUX RÈGLES (la commande du maître
+au chat « la production v0.43.0, le pousseur corpus — go pour ça » — la production complète)
+==============================================================================
+(le corpus v2.4 des deux familles de contrats ; la chaîne de participation mintée au clic ; la
+spécification v0.15.24 et le Livre v1.23 ; le 19 décembre 2026 au bac, S02-Bêta)
+
+1. LES PIÈCES — les sha256 au manifeste (chaque empreinte RECALCULÉE du fichier)
+------------------------------------------------------------------------------
+5e7b388a2dc9487c487259a1fddab98834aa612642da286ca8d034adc91d266e  TRIADE_annexes_v0.43.0.pdf  (185,904 o)
+763b892d24f8c88002d4b861d1ba161042eefeff779f65a4a29bd68e0727bd98  TRIADE_manuscrit_noyau_v0.43.0.pdf  (242,603 o)
+27c701657b4fa6f3dda63c3399d588dbdb18c4922b9df90cf6d9970288b9baa8  Protocole_TRIADE_v0.15.24_Specification.pdf  (1,014,340 o)
+dac431d7d82325c4eaef5ab167a714b5061df8fdc5a48a5c5f5ded3aa60f5fd5  Livre_du_Coffre_TRIADE_CF1-CF3_v1.23.pdf  (849,760 o)
+d8afa833fa5ed61ec3edb817132c6d93637e3480450d5cf8eb2c6b7fd4a21db2  TRIADE_preuves_et_calculs_v0.43.0.pdf  (172,688 o)
+b1e18c6140dfaa0f0d05d8cb98c16263cc2cac8a7c0601d2c4a8d41191849fc1  TRIADE_presentation_v0430.pdf  (78,924 o)
+
+2. LA PORTE DE GÉNÉRATION — V1..V7 + L1..L43 (le linter est la porte)
+------------------------------------------------------------------------------
+[V6] ancrage vérifié — témoin RFC 3161 v0.43.0 recoupé (l'autorité joignable au geste — freetsa.org servit les DEUX poses de la présente ; la vérification hors ligne multi-CA, les fichiers jetons consignés au même geste que le journal)
+==============================================================================
+PORTE DE GÉNÉRATION v0.43.0 — V1..V7 + L1..L43 (le linter est la porte)
+==============================================================================
+[VERT] manuscrit      TRIADE_manuscrit_noyau_v0.43.0.pdf
+[VERT] annexes        TRIADE_annexes_v0.43.0.pdf
+[VERT] specification  Protocole_TRIADE_v0.15.24_Specification.pdf
+[VERT] livre          Livre_du_Coffre_TRIADE_CF1-CF3_v1.23.pdf
+[VERT] preuves        TRIADE_preuves_et_calculs_v0.43.0.pdf
+[VERT] presentation   TRIADE_presentation_v0430.pdf
+------------------------------------------------------------------------------
+[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · V5 aucun secret · V6 ancrage v0.43.0 · V7 tableau
+[VERT] L1..L43 — QUARANTE-TROIS classes, zéro résidu (C37 STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE · C40 CLAIM-SCALE · C41 CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE · C43 CLAIM-SECURITY reconduites TELLES QUELLES à l'édition des deux règles)
+
+3. LES CONTRÔLES NÉGATIFS — QUARANTE-DEUX mutations linter, QUARANTE-DEUX refus nommés
+------------------------------------------------------------------------------
+==============================================================================
+CONTRÔLES NÉGATIFS — QUARANTE-DEUX MUTATIONS, QUARANTE-DEUX REFUS NOMMÉS (les 35 reconduites + les 4 de la vague 36 + les 3 de la vague 37 — aux chaînes v0.43.0 ; LA PORTE DES VALEURS porte ses deux mutations propres à son script)
+==============================================================================
+[VERT] l'inversion du changelog — la date reculée (C41) → attendu C41 : [('C41', 'manuscrit', "changelog hors ordre CHRONOLOGIQUE à l'entrée 27 (v0.42.0 après v0.41.0) — CHANGELOG-ÉGAL-DATE")]
+[VERT] la note replacée hors rang (C41) → attendu C41 : [('C41', 'manuscrit', "les notes d'édition HORS ORDRE : la note D.8 (v0.33.0) après D.7 (v0.38.5) — les versions et les numéros croissent strictement (le résidu n° 2 de l'évaluation vague 36)")]
+[VERT] la mesure métal retirée de la ligne CIB-AES-512 (C42) → attendu C42 : [('C42', 'manuscrit', 'la mesure 495,7 publiée au noyau (CIB-AES-512, la vague 32 au métal) est ABSENTE de la ligne intégrale du registre — REGISTRE-COUVERTURE (la tête doit se recomposer de la ligne)')]
+[VERT] le ratio de fenêtre absent de la ligne (C42) → attendu C42 : [('C42', 'manuscrit', "la mesure 3.93 publiée au noyau à la fenêtre de CIB-EDIT-AMORTI est ABSENTE de la ligne intégrale du registre (le registre précède la prose — le résidu n° 4 de l'évaluation vague 36) — REGISTRE-COUVERTURE")]
+[VERT] le qualificatif de sécurité banni (C43) → attendu C43 : [('C43', 'preuves', "le qualificatif de sécurité banni vit hors citation : 'inattaquable' — CLAIM-SECURITY (la vague débusquage P8)")]
+[VERT] l'audit complet sans périmètre (C43) → attendu C43 : [('C43', 'specification', "« audit complet » SANS périmètre (le complément qui nomme l'objet audité) — CLAIM-SECURITY")]
+[VERT] le compte de crashes sans couverture (C43) → attendu C43 : [('C43', 'preuves', "le compte « 0 crash » sans sa mesure de couverture — CLAIM-SECURITY (un crash d'émulation n'est pas une mort terrain)")]
+[VERT] le qualificatif banni ressuscité (C40) → attendu C40 : [('C40', 'preuves', "le qualificatif d'échelle banni vit hors citation : 'superlinéarité démontrée' — CLAIM-SCALE (la requalification D278)")]
+[VERT] « ×10 » publié (C40) → attendu C40 : [('C40', 'preuves', "« ×10 » ne se recompose d'AUCUN opérande de la courbe (l'ordre de grandeur banni) — CLAIM-SCALE")]
+[VERT] l'opérande 14,3 ressuscité hors guillemets (C40) → attendu C40 : [('C40', 'manuscrit', "l'opérande 14.3 Gio/GiB ne se recompose pas de la table consignée — CLAIM-SCALE")]
+[VERT] l'exposant muté (C40) → attendu C40 : [('C40', 'preuves', "l'exposant publié (M^0,60) ne se recompose pas (0.47 / 0.25) — CLAIM-SCALE")]
+[VERT] le DOI de l'édition muté (C37) → attendu C37 : [('C37', 'manuscrit', '« latest MINTED v0.31.0 » diverge du registre (v0.42.0) — STATUT-DÉRIVÉ')]
+[VERT] la plage D tronquée au manuscrit (C37) → attendu C37 : [('C37', 'manuscrit', 'la plage D1–D269 diverge du journal (D1–D310) — STATUT-DÉRIVÉ')]
+[VERT] la tête de CIB-HARNAIS-200 mutée à 95/235 (C38) → attendu C38 : [('C38', 'preuves', 'la tête recomposée absente ou divergente : CIB-HARNAIS-200 — TENUE · mesuré 229/235 · périmètre : 235 exécutables sur 320 p…')]
+[VERT] la médiane OPT-16 sans sa faisabilité (C39) → attendu C39 : [('C39', 'presentation', 'la médiane OPT-16 sans sa faisabilité (9/18) à la fenêtre — LECTURE-TRIPLE')]
+[VERT] le ratio 3.22 retiré de l'union noyau ∪ annexes → attendu C5 : [('C5', 'manuscrit', 'le ratio corrigé 3.22 est absent')]
+[VERT] libellé de version muté → attendu C6 : [('C6', 'presentation', '§10 Manuscrit = v0.24.0 ≠ manifeste v0.43.0')]
+[VERT] ID hors plage → attendu C7 : [('C7', 'preuves', 'ID hors plage : D399 > D310')]
+[VERT] ligne de menace non qualifiée → attendu C11 : [('C11', 'specification', 'ligne « détecté » non qualifiée : détecté — session bloquée (classe')]
+[VERT] compte de banc muté → attendu C10 : [('C10', 'presentation', "le compte recomposé 16/16 n'est pas publié")]
+[VERT] version de prose mutée (Livre) → attendu C12 : [('C12', 'livre', 'version périmée v1.9 dans le Livre')]
+[VERT] résumé trop long → attendu C14 : [('C14', 'manuscrit', 'résumé 547 mots > 250')]
+[VERT] compte de registre muté → attendu C16 : [('C16', 'presentation', 'annonce 11 entrées ≠ registre 10')]
+[VERT] compte oracle muté → attendu C17 : [('C17', 'presentation', "l'annonce ne porte pas « 95 exécutés au contexte standard »")]
+[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 43')]
+[VERT] vague de titre injectée → attendu C19 : [('C19', 'presentation', 'titre « vague 36 » ≠ édition vague 0')]
+[VERT] DOI inconnu du registre → attendu C21 : [('C21', 'manuscrit', 'DOI inconnu du registre : 10.5281/zenodo.99999999')]
+[VERT] version anglaise périmée → attendu C22 : [('C22', 'manuscrit', '« specification v0.15.2 … accompanies » ≠ v0.15.24')]
+[VERT] statut Tamarin contredit → attendu C23 : [('C23', 'presentation', 'statut Tamarin contradictoire avec le registre')]
+[VERT] opérandes inversés → attendu C24 : [('C24', 'preuves', 'opérandes inversés (19,66/63,39) — ordre canonique attendu')]
+[VERT] verdict retourné (à la ligne du registre) → attendu C25 : [('C25', 'preuves', 'CIB-ADD-COUT-4500 : mesure « 4 604 (médiane) » absente de sa ligne')]
+[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « NON DÉPLOYÉ » alors que le journal dit DÉPLOYÉ')]
+[VERT] statut partagé contredit (C26) → attendu C26 : [('C26', 'livre', "statut d'ancrage contredit le journal (DÉPLOYÉ) : « déploiement n'est pas fait »")]
+[VERT] compte d'arbres muté (C27) → attendu C27 : [('C27', 'specification', '« verifier 13 arbres » ≠ le sceau (14 arbres)')]
+[VERT] fragment français ressuscité (C29) → attendu C29 : [('C29', 'manuscrit', 'mot français dans le corps anglais : « rejoués »')]
+[VERT] le n= retiré d'une médiane publiée (C30) → attendu C30 : [('C30', 'manuscrit', 'la médiane « median 27.5 native tokens » publiée sans son n= à la portée de la phrase')]
+[VERT] la revendication sans scope (C31) → attendu C31 : [('C31', 'manuscrit', 'la revendication « presents the first system » sans scope ni source à la fenêtre')]
+[VERT] le ratio volontairement faux (C32) → attendu C32 : [('C32', 'preuves', "le ratio vitesse committé→généralisé (13.6) recomposé des registres n'est pas publié en ses formes ['13,6 ×'] — RATIO-RECOMPOSE")]
+[VERT] la médiane de session fautive ressuscitée (C33) → attendu C33 : [('C33', 'preuves', "la médiane v2 publiée (610,5) n'est pas la médiane recomposée de la session dédiée (609.5) — GAIN-RECOMPOSE")]
+[VERT] l'unité « c/octet » ressuscitée (C34) → attendu C34 : [('C34', 'preuves', "l'unité « c/octet » sans fréquence de référence nommée — la valeur recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE")]
+[VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
+[VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
+42/42
+
+4. LA PORTE DES VALEURS — zéro perte, zéro fabrication ; LE REFUS RECONDUIT ; LA NOTE DE PASSAGE
+------------------------------------------------------------------------------
+==============================================================================
+LA PORTE DES VALEURS v0.43.0 — zéro perte, zéro fabrication
+==============================================================================
+l'inventaire v0.42.0 : 674 valeurs numériques à décimale (les métadonnées dérivées exclues, le séparateur unifié)
+l'inventaire v0.43.0 : 675 valeurs numériques à décimale
+les valeurs nouvelles : 1 — authentifiées : 1
+   + 1.32         <- —
+------------------------------------------------------------------------------
+LA NOTE DE PASSAGE DES COMPTES (le résidu (a) de l'évaluation externe — la loi reconduite) :
+  la divergence des rapports d'antan EXPLIQUÉE à l'édition N=2 (le rapport
+  v0.40.0 publia « 538 » à la méthode d'antan, le rapport v0.40.1 recompta
+  le même corpus à 639 à la méthode neuve) — les comptes de la présente
+  porte suivent la méthode neuve, reconduite : métadonnées dérivées exclues
+  d'avance, séparateur unifié, la liste d'exclusion maintenue à chaque
+  consignation.
+« 16.185 » et « 5.417 » ANNOTÉS : les comptes de lignes des journaux cités au noyau v0.43.0 et à son rapport de contrôle (le worklog 16 185 lignes, l'Entrée 615 ; le journal des décisions 5 417 lignes, D1–D310 — les métadonnées dérivées régénérées au jour de la génération, elles avancent à chaque consignation) — des comptes de lignes, JAMAIS des valeurs mesurées ; la liste d'exclusion maintenue à chaque consignation (la loi posée à l'édition N=2). « 0.43 » : le fragment du numéro de version pur v0.43.0 rendu par pdftotext ; « 1.4 » : le fragment du kit v1.4.x cité verbatim au preuves §7.
+------------------------------------------------------------------------------
+[VERT] ZÉRO PERDUE — toute valeur mesurée de v0.42.0 vit à v0.43.0
+[VERT] ZÉRO FABRICATION — toute valeur nouvelle est authentifiée à sa pièce consignée (la liste blanche relit chaque source) ; LE REFUS RECONDUIT : toute non authentifiée serait REFUSÉE (exit 2)
+
+4 bis. LES DEUX MUTATIONS DU REFUS (la preuve que la faute d'antan ne repasse plus la porte)
+------------------------------------------------------------------------------
+==============================================================================
+CONTRÔLES NÉGATIFS DE LA PORTE DES VALEURS v0.43.0 — LES DEUX MUTATIONS DU REFUS (le résidu (b) de l'évaluation externe, PROUVÉ)
+==============================================================================
+[VERT] la valeur fabriquée injectée à la lecture de laboratoire (7,77) -> VALEUR-FABRIQUÉE REFUSÉE (exit 2)
+[VERT] l'annotation ôtée (le compte 16,185 hors liste d'exclusion) -> VALEUR-FABRIQUÉE REFUSÉE
+
+5. L'ANCRE DE TRANSPARENCE (D267)
+------------------------------------------------------------------------------
+le témoin temoin-epoch-v0.43.0.json — sha256 487f238a83b2815a487189a72d4c410a…
+le jeton temoin-epoch-v0.43.0.tsr — sha256 0784b5c7b2c4c9afce933730dff9596d… — TSA https://freetsa.org/tsr
+la vérification hors ligne : openssl ts -verify : OK (le 2026-12-19T16:03:43Z)
+l'autorité joignable au geste : freetsa.org servit les DEUX poses de la présente (la
+première au quatre-pièces, la finale aux six pièces finales — le reçu le NOMME :
+l'horodatage qualifié demeure la règle, l'autorité n'est pas prescrite ; la vérification
+hors ligne multi-CA, les fichiers jetons consignés au même geste que le journal)
+
+6. CE QUE PORTE L'ÉDITION DES DEUX RÈGLES v0.43.0 — CHACUN NOMMÉ
+------------------------------------------------------------------------------
+(1) LE CORPUS v2.4 DES DEUX RÈGLES : les deux familles nées des décisions du projet —
+    regle-arbitrage (D309, l'arbitrage du chemin d'implémentation) et regle-niveau
+    (D310, le niveau de sécurité du coffre-fort) ; LA DÉRIVATION MÉCANIQUE PAR ANCRE (les
+    réponses TRAIN extraites des registres canoniques — les sections 13/14 du manuel
+    agent v0.4.14, le vécu P40 de l'Entrée 608, les sections du kit v1.4.5, la décision
+    D310 même — jamais retapées, le registre de dérivation nomme chaque source) ; les
+    splits du v2.3 INTACTS octet pour octet → TRAIN 132 · DEV 26 · TEST 21 (6 lignes
+    neuves au TRAIN, 4 contrats NUS aux DEV/TEST — les validateurs seuls décident) ; le
+    canari reconduit ; la porte de scrub au contrôle négatif vécu ; la cristallisation
+    10 rebuilds bit-identiques ; les 44 paires DPO reconduites byte-identiques ; LES GAPS
+    NOMMÉS (les exemplaires canoniques, pas des complétions jugées ; le minting au geste
+    du maître — le pousseur 1-clic corpus préparé à la présente production).
+(2) LA CHAÎNE DE PARTICIPATION MINTÉE AU CLIC DU MAÎTRE : le kit dev v1.4.5 au DOI
+    10.5281/zenodo.25384542 (le 18/12 — les deux portes du démarrage D309/D310 au kit, la
+    newversion v1.4.1 → v1.4.5, aucune version creuse) ; la participation v1.5.0
+    (L'INDEX-DOI) au DOI 10.5281/zenodo.25418383 (le 19/12 — la sixième version du concept
+    24497299, le pack 211 720 482 o, la pré-vérification aux dix commandes, le pousseur
+    1-clic v1.2.4, la division en trois parties ; l'ancre DataCite lue à 13:22:37 UTC).
+(3) LA SPÉCIFICATION v0.15.24 + LE LIVRE v1.23 : l'annexe B étendue à D310 — les décisions
+    D307–D310 portées au tableau décisionnel (la cérémonie de re-signature la troisième du
+    cycle — la même clé d'ère D279 ressert ; le RETEX servant Triade — la mère v0.4.13 aux
+    propositions P30–P38 ; D309 l'arbitrage du chemin ; D310 le niveau du coffre-fort) ; le
+    patcher ancré 7 remplacements (spec) + 12 (Livre), les compilations vécues au bac.
+    AUCUNE règle touchée, aucune cérémonie changée, aucune valeur mesurée modifiée.
+(4) L'ÉDITION v0.43.0 NÉE : le paragraphe des deux règles à la fin du §3.9 des Résultats (le
+    résumé INTACT à la loi C14 — aucune revendication quantifiée neuve), l'entrée changelog
+    append-only, les métadonnées dérivées au jour (16 185 lignes, Entrée 615 ; 5 417
+    lignes, D1–D310), L'ÉPREUVE DES MOTS au bâtisseur (aucune valeur d'antan perdue), la
+    boucle xr des références croisées fermée (aucune séquence ?? au rendu).
+(5) LA CAMPAGNE DE RECODAGE DU FILS CLOSE aux trois plateformes (le verdict v14 du maître —
+    « tout ok, voix nette » — le même cœur scellé v0.2.0 : LINUX · ANDROID · WINDOWS ; ses
+    pièces à leurs miroirs propres, nommées à l'écart) ; LA CURE ZETA (l'ère excisée du
+    miroir de la mère — l'ère vit à son dossier Drive propre et au dépôt zeta).
+(6) LE SOCLE DEMEURÉ reconduit TEL QUEL : le run RL v1 (16/18 à 4 278,5 ≤ 4 500 — la lecture
+    N=1 nommée), CIB-VOL-REGIME 4,56 × C (le quotient 13,6 × aux non-arrondis), OPT-16 à
+    trois lectures (79,5 · 9/18 · 1 896), le harnais 229/235, CIB-E2E-COMPOSE 14,90 × C, la
+    baseline trois bras, la forensique D278 recomposée, les plans P2–P6 pré-enregistrés, la
+    réplication N=2 (κ = +0,7971 à n = 52).
+
+LA DISCIPLINE TENUE : pré-enregistrer, mesurer, recomposer, ne jamais habiller.

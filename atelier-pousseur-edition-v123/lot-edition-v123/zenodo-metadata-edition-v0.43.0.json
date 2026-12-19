@@ -1,0 +1,32 @@
+{
+ "titre": "TRIADE: Enabling LLM Agents to Write Native Code by Hand Under Signed-Intent Governance (Academic Edition v0.43.0) — manuscript, data tables, complete sources and verification evidence",
+ "auteurs": [
+  {
+   "nom": "Lopez",
+   "prénom": "Alexis",
+   "affiliation": "Independent researcher"
+  }
+ ],
+ "description": "<p><strong>TRIADE v0.43.0 — the two-rule edition: the corpus's two rule families born of the project's own decisions, the participation chain minted at the master's clicks, carried to the registries.</strong> THE CORPUS v2.4 (the fine-tuning path of the two rules): regle-arbitrage (D309, the implementation-path arbitration) and regle-niveau (D310, the vault-security level) — their TRAIN lines canonical exemplars DERIVED BY ANCHOR from the canonical registries (the agent manual's sections 13 and 14, the lived P40 arbitration, the development kit's startup and security sections, the D310 decision's own text — never retyped, the derivation registry naming each source), the v2.3 splits preserved byte-for-byte (TRAIN 132 / DEV 26 / TEST 21; six new TRAIN exemplars, four bare contracts at DEV/TEST — the validators alone judging), the canary reconducted, the scrub gate's negative control lived, ten rebuilds bit-identical, the manifest and the dataset card carrying the named gaps (canonical exemplars, not judged completions; the minting of v2.4 reserved at the master's gesture — the one-click corpus pusher prepared at the same production). THE PARTICIPATION CHAIN MINTED AT THE MASTER'S CLICKS: the development kit v1.4.5 at 10.5281/zenodo.25384542 (18 December — the two startup rules D309/D310 carried to the kit, the newversion v1.4.1 to v1.4.5, no empty version) and the participation index v1.5.0 at 10.5281/zenodo.25418383 (19 December — the sixth version of concept 24497299, the 211,720,482-byte pack, the ten-command pre-verification replayed at the participant's tree, the one-click pusher v1.2.4, the three-part division). THE SPECIFICATION ADVANCES TO v0.15.24 and the Book to v1.23 (the decision annex extended to D310 — the third-cycle re-signature ceremony at the same era key, the RETEX serving Triade, the D309/D310 rules); no rule touched, no ceremony changed. THE EDITION ITSELF: the two-rule paragraph closing the Results subsection 3.9 (the abstract intact at the 250-word law — no new quantified claim), the append-only changelog entry, the derived metadata regenerated at the day (the worklog at 16,185 lines, the decision log through D310), the word-for-word proof holding (no old value lost), the xr loop closed (no unresolved reference). THE GATES: the generation gate V1..V7 + L1..L43 zero red; 42/42 negative controls; the values gate — zero lost, zero fabricated, every new value authenticated at its consigned piece (the fabricated-value refusal remains the law, its two own mutations proving it); the RFC 3161 anchor posed on the final six pieces (freetsa.org served both poses of the day). THE WORKS SINCE v0.42.0 carried to the compendium: the corpus v2.4 atelier, the participation v1.5.0 chain (assembly, pre-verification, pusher, division), the kit dev v1.4.5 minting, the son project's recoding campaign closed at all three platforms (the master's v14 verdict — the same sealed core on LINUX, ANDROID, WINDOWS), the Zeta cure (the era excised from the mother's mirror), the multi-session registries at the day. The pieces: manuscript core v0.43.0, annexes v0.43.0, specification v0.15.24, the Book v1.23, proofs and presentation regenerated. The DOI of this version is born of the master's minting gesture, never invented before — the project's rule. The three packs — submission, presentation, complete.</p>",
+ "licence": "BSL-1.1 (busl-1.1 au record — la licence des éditions, reconduite)",
+ "type": "publication-other",
+ "version": "v0.43.0",
+ "fichiers": [
+  {
+   "nom": "TRIADE_soumission_v0.43.0.zip",
+   "sha256": "ca3805bf603539a0247ad8c78a696799a03dff2713de47f8c73edb5886c4bec3"
+  },
+  {
+   "nom": "TRIADE_presentation_v0430.zip",
+   "sha256": "20986e13120dbfd1a36115db760a847a7245be8bc430142590b5dccd10f516c5"
+  },
+  {
+   "nom": "TRIADE_complet_v0.43.0.zip",
+   "sha256": "b59ca1eff1451b4b139f685b12fa49ecd97977ceb863e2951ef49f69551ac815"
+  }
+ ],
+ "record_concept": "10.5281/zenodo.24367343",
+ "record_parent": "10.5281/zenodo.25308659",
+ "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+ "note_depot": "Métadonnées et packs PRÉPARÉS à la session du 19/12/2026 au soir (la commande du maître « la production v0.43.0, le pousseur corpus — go pour ça ») : le set assemblé au bac (la porte de génération V1..V7 + L1..L43 VERTE, la porte des valeurs VERTE — zéro perdue, zéro fabriquée, les 42 mutations + les 2 du refus), les trois packs au MANIFESTE-PACKS-v0.43.0.json (chaque md5/sha256 recalculé), le témoin RFC 3161 posé sur les six pièces finales (freetsa.org servit les deux poses du jour). LE MINTING AU POSTE DU MAÎTRE par le pousseur 1-clic v1.2.3 (atelier-pousseur-edition-v123/) — le DOI naît du geste, jamais inventé avant. Le corpus v2.4 aux deux familles de contrats (D309/D310) porté aux registres ; la chaîne de participation mintée au clic ; la spécification avança à v0.15.24 et le Livre à v1.23 (l'annexe B à D310) ; les métadonnées dérivées régénérées au jour."
+}

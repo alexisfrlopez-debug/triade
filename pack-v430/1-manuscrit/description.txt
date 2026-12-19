@@ -1,0 +1,1 @@
+TRIADE édition v0.43.0 — l'édition des deux règles : le manuscrit en deux pièces (le noyau IMRAD portant le paragraphe des deux règles à la fin du §3.9 et sa pièce compagne les annexes historiques), le corpus v2.4 aux deux familles de contrats, la chaîne de participation mintée, la spécification v0.15.24 et le Livre v1.23.

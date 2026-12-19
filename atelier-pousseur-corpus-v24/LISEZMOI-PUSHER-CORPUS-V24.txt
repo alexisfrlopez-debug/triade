@@ -1,0 +1,77 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.5 — LE MINTING DU CORPUS v2.4
+(LE CORPUS DES DEUX RÈGLES — les familles D309/D310)
+====================================================================================
+Le 19/12/2026 au soir, à la commande du maître : « la production v0.43.0, le
+pousseur corpus — go pour ça ». Le corpus v2.4 est NÉ (l'Entrée 615 : les
+deux familles de contrats regle-arbitrage D309 + regle-niveau D310, la
+dérivation mécanique par ancre — le registre nomme chaque source, jamais
+retapé), le zip de preuves est SCELLÉ (sha256 d3beeccd…), le pousseur est
+prêt.
+
+POURQUOI v1.2.5 (le portage du kitdev v1.2.3 — le précédent vert précède l'invention)
+--------------------------------------------------------------------------------
+Le v1.2.3 du kit développeur fut le minting VÉCU AU CLIC du 18/12 (~15 s du
+clic au verdict : 14:20:48 → 14:21:03 au journal du poste) : la voie des
+quatre formes (les créateurs VIVANTS au bord, la relecture du brouillon),
+les lectures espacées, la vérification pièce à pièce. Le portage est ANCRÉ
+trait pour trait : SEULS la cible (le concept CORPUS 24457524 — JAMAIS celu
+du kit), le lot (le zip de preuves + les métadonnées), la date et le
+resource_type (dataset — le type du corpus depuis le minting v2.1) changent.
+
+TON GESTE — TOUJOURS UN CLIC
+--------------------------------------------------------------------------------
+1. TÉLÉCHARGE PUSHER-CORPUS-WINDOWS-V24.zip au /livrables du coffre Drive,
+   détruis l'ancien dossier extrait s'il vit, dézippe, double-clique
+   PUSHER-CORPUS-V24.bat.
+2. Clique le bouton vert. Si la boîte du jeton s'ouvre : COLLE ton jeton
+   Zenodo (le même que les pousseurs d'antan — v0340, la suite), « POSER LE
+   JETON » — c'est tout. (Ou, avant de cliquer : pose token-zenodo.txt à
+   côté du moteur, et RE-VÉRIFIE.)
+3. RIEN À ATTENDRE CÔTÉ DATE : publication_date = 2026-12-19 (la date de
+   naissance du corpus v2.4) — le PUBLISH passe d'emblée (la garde demeure
+   pour une relance après minuit Paris).
+4. L'ENVOI EST COURT : le zip de preuves (211 312 o) — quelques secondes.
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent — le moteur du précédent vert porté)
+--------------------------------------------------------------------------------
+LE CORPUS v2.4 — le concept 10.5281/zenodo.24457524 [LE CONCEPT DU CORPUS
+DES DEUX RÈGLES] : la newversion v2.1 → v2.4 — le parent résolu au bord (le
+repli : 24479882, le record v2.1 — les v2.2/v2.3 jamais mintées, la doctrine
+d'antan : aucune version creuse) ; LE ZIP DE PREUVES UNIQUE v2.4 (le corpus
+des deux règles 211 312 o — le dataset [train 132 · dev 26 · test 21 ·
+permissif · sonde · DPO 44 · registre de réparation · manifeste · carte] +
+le registre de dérivation + le bâtisseur + le LISEZMOI de l'atelier) ; les
+métadonnées LUES de lot-corpus-v24/zenodo-metadata-corpus-v2.4.json (la
+source unique : titre, version v2.4, description des deux règles, type
+dataset, licence busl-1.1, publication_date 2026-12-19).
+
+LE FLUX DU MOTEUR (idempotent — le précédent vert du kitdev porté) :
+1. le lot VÉRIFIÉ au MANIFESTE-LOT-CORPUS-V24.json (les 2 pièces du flux,
+   chaque sha256 RECALCULÉ — un écart ferme tout, RIEN n'est envoyé) ;
+2. le concept lu au bord (les liens muets → le repli : 24479882 = v2.1) ;
+3. le brouillon de newversion créé (la réserve du DOI) ;
+4. le zip envoyé (le md5 du bord == le lot) ;
+5. les métadonnées posées (la voie des quatre formes, les créateurs au
+   bord) ;
+6. PUBLISH ; la vérification finale : le md5 du bord == le lot — le
+   RESULTAT VERT s'écrit au journal (PUSHER-CORPUS-V24-JOURNAL.log).
+
+LA SŒUR AU MÊME GESTE — LE POUSSEUR ÉDITION v1.2.3
+--------------------------------------------------------------------------------
+Le POUSSEUR 1-CLIC ÉDITION (PUSHER-EDITION-WINDOWS-V123 au /livrables,
+l'atelier-pousseur-edition-v123/ au dépôt) vit au même souffle : le minting
+de l'édition v0.43.0 des deux règles (le concept 24367343, le parent
+25308659 = v0.42.0). UN CLIC sur chacun des deux pousseurs, les deux DOI
+naissent de tes gestes.
+
+PIÈGES NOMMÉS (les d'antan, reconduits)
+--------------------------------------------------------------------------------
+- La boîte du jeton est MASQUÉE : le jeton ne s'affiche jamais, il se pose.
+- Le journal (PUSHER-CORPUS-V24-JOURNAL.log) vit à côté du moteur — c'est
+  lui qui fait foi au registre ; la phrase RESULTAT y est écrite par le
+  moteur même.
+- Rien ne se mint deux fois : si le record v2.4 vit déjà au concept (le
+  relancement après un F5), le moteur le DIT et ne refait rien.
+- L'API directe du bac vit au 403 IP (le bloc est l'IP, pas le jeton —
+  documenté aux pousseurs d'antan) : le minting passe par TON poste, c'est
+  le geste même.

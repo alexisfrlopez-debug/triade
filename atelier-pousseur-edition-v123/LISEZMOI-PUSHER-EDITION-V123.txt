@@ -1,0 +1,85 @@
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.3 — LE MINTING DE L'ÉDITION v0.43.0
+(LE MANUSCRIT — l'édition des deux règles)
+====================================================================================
+Le 19/12/2026 au soir, à la commande du maître : « la production v0.43.0, le
+pousseur corpus — go pour ça ». L'édition v0.43.0 est NÉE (le paragraphe des
+deux règles à la fin du §3.9 : le corpus v2.4 des deux familles D309/D310,
+la chaîne de participation mintée au clic), le set est ASSEMBLÉ, la porte
+est VERTE, les trois packs sont SCELLÉS au manifeste.
+
+POURQUOI v1.2.3 (le portage du v1.2.2 — le précédent vert précède l'invention)
+--------------------------------------------------------------------------------
+Le v1.2.2 de l'édition du run RL fut le minting VÉCU AU CLIC du 16/12 : sa
+fenêtre (la raison en grand, la boîte du jeton au clic, le RE-VÉRIFIE) marcha
+au poste du maître — le premier run mort à l'upload du complet fut REPRIS
+VERT au second (le moteur idempotent : le brouillon repris, les packs déjà
+posés sautés au md5, PUBLISH, la vérification pièce à pièce). Le portage est
+ANCRÉ trait pour trait : SEULS la cible (le parent repli 25308659 = le record
+v0.42.0 du registre DEPOTS.jsonl), le lot (les TROIS packs v0.43.0 + les
+métadonnées), la date et le narratif changent. La syntaxe de la fenêtre et
+du moteur demeurera celle du précédent vert.
+
+TON GESTE — TOUJOURS UN CLIC
+--------------------------------------------------------------------------------
+1. TÉLÉCHARGE PUSHER-EDITION-WINDOWS-V123.zip au /livrables du coffre Drive,
+   détruis l'ancien dossier extrait s'il vit, dézippe, double-clique
+   PUSHER-EDITION-V123.bat.
+2. Clique le bouton vert. Si la boîte du jeton s'ouvre : COLLE ton jeton
+   Zenodo (le même que les pousseurs d'antan — v0340, la suite), « POSER LE
+   JETON » — c'est tout. (Ou, avant de cliquer : pose token-zenodo.txt à
+   côté du moteur, et RE-VÉRIFIE.)
+3. RIEN À ATTENDRE CÔTÉ DATE : publication_date = 2026-12-19 (la date de
+   naissance de l'édition) — le bord la vit déjà ou la vivra hier au pire :
+   le PUBLISH passe d'emblée (la garde demeure pour une relance après minuit
+   Paris).
+4. L'ENVOI LE PLUS LONG : le COMPLET (394 Mo) — quelques minutes selon ta
+   liaison ; les deux autres packs sont petits. Le journal vit en direct à
+   la fenêtre. (Le premier run peut mourir à l'upload du complet — la
+   connexion qui se ferme ; RELANCE : le moteur idempotent reprend le
+   brouillon là où il était, les packs déjà posés sautent au md5 — le
+   précédent vécu au v1.2.2.)
+
+CE QUE ÇA PUBLIE (le flux unique, idempotent — le moteur du précédent vert porté)
+--------------------------------------------------------------------------------
+L'ÉDITION v0.43.0 — le concept 10.5281/zenodo.24367343 [LE CONCEPT DU
+MANUSCRIT, les éditions] : la newversion v0.42.0 → v0.43.0 — le parent résolu
+au bord (le repli : 25308659, le record v0.42.0 du registre) ; les TROIS
+packs v0.43.0 (soumission 432 869 o · présentation 2 418 013 o · complet
+393 902 588 o) ; les métadonnées LUES de
+lot-edition-v123/zenodo-metadata-edition-v0.43.0.json (la source unique :
+titre, version v0.43.0, description des deux règles, type publication-other,
+licence busl-1.1, publication_date 2026-12-19).
+
+LE FLUX DU MOTEUR (idempotent, le correctif du v1.2.1 reconduit) :
+1. le lot VÉRIFIÉ au MANIFESTE-LOT-EDITION-V123.json (les 4 pièces du flux,
+   chaque sha256 RECALCULÉ — un écart ferme tout, RIEN n'est envoyé) ;
+2. le concept lu au bord (les liens muets → le repli du registre :
+   25308659) ;
+3. le brouillon de newversion créé (la réserve du DOI) ;
+4. les packs envoyés (les md5 du bord == le lot, pièce à pièce ; les
+   lectures espacées) ;
+5. les métadonnées posées (la voie des quatre formes, les créateurs au
+   bord) ;
+6. PUBLISH ; la vérification finale : les md5 du bord == le lot — le
+   RESULTAT VERT s'écrit au journal (PUSHER-EDITION-V123-JOURNAL.log).
+
+LA SECONDE PORTE AU MÊME GESTE — LE POUSSEUR CORPUS v2.4
+--------------------------------------------------------------------------------
+Le POUSSEUR 1-CLIC CORPUS (PUSHER-CORPUS-WINDOWS-V24 au /livrables,
+l'atelier-pousseur-corpus-v24/ au dépôt) vit au même souffle : le minting du
+corpus v2.4 des deux règles (newversion du concept du corpus — le parent
+résolu au bord [v2.1], la newversion saute à v2.4 : aucune version creuse).
+UN CLIC sur chacun des deux pousseurs, les deux DOI naissent de tes gestes.
+
+PIÈGES NOMMÉS (les d'antan, reconduits)
+--------------------------------------------------------------------------------
+- Le premier run peut mourir à l'upload du complet (la connexion sous-jacente
+  fermée, le HTTP 0) : RELANCE — l'idempotence reprend le brouillon, les packs
+  déjà posés sautent au md5. (Le vécu du v1.2.2 : premier run ROUGE, second
+  VERT au même lot.)
+- La boîte du jeton est MASQUÉE : le jeton ne s'affiche jamais, il se pose.
+- Le journal (PUSHER-EDITION-V123-JOURNAL.log) vit à côté du moteur — c'est
+  lui qui fait foi au registre ; la phrase RESULTAT y est écrite par le
+  moteur même.
+- Rien ne se mint deux fois : si le record v0.43.0 vit déjà au concept (le
+  relancement après un F5), le moteur le DIT et ne refait rien.

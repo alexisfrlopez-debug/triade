@@ -1,0 +1,51 @@
+{
+ "lot": "L'ÉDITION v0.43.0 — les trois packs au minting (la commande du maître du 19/12/2026)",
+ "recoupe": "chaque md5 et sha256 recalculé à la lecture au bac (le 19/12/2026 au soir) ; les packs recoupés au MANIFESTE-PACKS-v0.43.0.json à la copie ; la set elle-même recoupée à empreintes_livrables_v0.43.0.txt (6/6 pièces VERT à la porte)",
+ "pieces": {
+  "TRIADE_complet_v0.43.0.zip": {
+   "octets": 393902588,
+   "md5": "407c15300be4888c07ea951d92d457f1",
+   "sha256": "b59ca1eff1451b4b139f685b12fa49ecd97977ceb863e2951ef49f69551ac815"
+  },
+  "TRIADE_presentation_v0430.zip": {
+   "octets": 2418013,
+   "md5": "3291a157eb6f971f9032d84bed1dd7e6",
+   "sha256": "20986e13120dbfd1a36115db760a847a7245be8bc430142590b5dccd10f516c5"
+  },
+  "TRIADE_soumission_v0.43.0.zip": {
+   "octets": 432869,
+   "md5": "d97a1785b5e0cdc04fc86c16dff88edc",
+   "sha256": "ca3805bf603539a0247ad8c78a696799a03dff2713de47f8c73edb5886c4bec3"
+  },
+  "soumission/LISEZMOI-livrables-v0.43.0.txt": {
+   "octets": 8070,
+   "md5": "0d3cc61c5a2eab1db1612e247cb93576",
+   "sha256": "a6601785933b10c3ff7c0a439f4cad411c076590c54dffe8c6c87cad6cc7f890"
+  },
+  "soumission/RAPPORT-VERIFICATION-v0430.txt": {
+   "octets": 17823,
+   "md5": "cfd766d00623714e8033d87e3a88ff92",
+   "sha256": "4013bf320944d45ac55ac0e1eb2b36b80ad151a646e1ac8a454baff0ce17b6bc"
+  },
+  "soumission/TRIADE_annexes_v0.43.0.pdf": {
+   "octets": 185904,
+   "md5": "17c72bdc84db022163bfd89f6eb09d86",
+   "sha256": "5e7b388a2dc9487c487259a1fddab98834aa612642da286ca8d034adc91d266e"
+  },
+  "soumission/TRIADE_manuscrit_noyau_v0.43.0.pdf": {
+   "octets": 242603,
+   "md5": "23112d758fe3a5558ca6a8183f8ef537",
+   "sha256": "763b892d24f8c88002d4b861d1ba161042eefeff779f65a4a29bd68e0727bd98"
+  },
+  "soumission/empreintes_livrables_v0.43.0.txt": {
+   "octets": 921,
+   "md5": "6c69611bdc032872c3988f63f3311b01",
+   "sha256": "ad849910544401943412ecb4c5a80aa493a9114f4f8dce9224da65bff18017bd"
+  },
+  "zenodo-metadata-edition-v0.43.0.json": {
+   "octets": 5373,
+   "md5": "0d6e24ca2e4e687415a23f019ccb6075",
+   "sha256": "a429b73edcea1e769f1d0865648df97eab3a73fe0750bfcbcfa529242b46986f"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "edition": "v0.43.0",
+ "cree_le": "2026-12-19T16:03:42Z",
+ "pieces": {
+  "specification": "27c701657b4fa6f3dda63c3399d588dbdb18c4922b9df90cf6d9970288b9baa8",
+  "livre": "dac431d7d82325c4eaef5ab167a714b5061df8fdc5a48a5c5f5ded3aa60f5fd5",
+  "preuves": "d8afa833fa5ed61ec3edb817132c6d93637e3480450d5cf8eb2c6b7fd4a21db2",
+  "presentation": "b1e18c6140dfaa0f0d05d8cb98c16263cc2cac8a7c0601d2c4a8d41191849fc1",
+  "manuscrit_noyau": "763b892d24f8c88002d4b861d1ba161042eefeff779f65a4a29bd68e0727bd98",
+  "manuscrit_annexes": "5e7b388a2dc9487c487259a1fddab98834aa612642da286ca8d034adc91d266e"
+ },
+ "etat_sha256": "7449242d1e2c3e84a4ecf28ceeaf824942e9c4a776d526f26ded9736f92202e2"
+}

@@ -1,0 +1,9 @@
+EMPREINTES DES LIVRABLES — L'ÉDITION v0.43.0 (L'ÉDITION DES DEUX RÈGLES : LE CORPUS v2.4 ET LA CHAÎNE DE PARTICIPATION ; la génération au bac, 19 décembre 2026)
+(chaque empreinte RECALCULÉE du fichier même — le manifeste de l'édition ; le DOI naîtra du geste du maître, jamais inventé avant)
+
+763b892d24f8c88002d4b861d1ba161042eefeff779f65a4a29bd68e0727bd98  TRIADE_manuscrit_noyau_v0.43.0.pdf
+5e7b388a2dc9487c487259a1fddab98834aa612642da286ca8d034adc91d266e  TRIADE_annexes_v0.43.0.pdf
+27c701657b4fa6f3dda63c3399d588dbdb18c4922b9df90cf6d9970288b9baa8  Protocole_TRIADE_v0.15.24_Specification.pdf
+dac431d7d82325c4eaef5ab167a714b5061df8fdc5a48a5c5f5ded3aa60f5fd5  Livre_du_Coffre_TRIADE_CF1-CF3_v1.23.pdf
+d8afa833fa5ed61ec3edb817132c6d93637e3480450d5cf8eb2c6b7fd4a21db2  TRIADE_preuves_et_calculs_v0.43.0.pdf
+b1e18c6140dfaa0f0d05d8cb98c16263cc2cac8a7c0601d2c4a8d41191849fc1  TRIADE_presentation_v0430.pdf

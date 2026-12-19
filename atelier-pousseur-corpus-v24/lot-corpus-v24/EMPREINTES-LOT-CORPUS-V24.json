@@ -1,0 +1,16 @@
+{
+ "lot": "LE CORPUS v2.4 des deux règles — le zip de preuves au minting (la commande du maître du 19/12/2026)",
+ "recoupe": "chaque md5 et sha256 recalculé à la lecture au bac (le 19/12/2026 au soir) ; le zip recoupé à l'atelier corpus (l'Entrée 615 : sha256 d3beeccd…) à la copie ; le dataset recoupé à son MANIFESTE (chaque fichier, les splits)",
+ "pieces": {
+  "TRIADE-corpus-v24-deuxregles-20261219.zip": {
+   "octets": 211312,
+   "md5": "c20c24b24e4463645bc13a5ac5cd5a42",
+   "sha256": "d3beeccd5eb6c4d1144f42cd228e2cf6ca5ba85215484d7fe6b5820dba894aec"
+  },
+  "zenodo-metadata-corpus-v2.4.json": {
+   "octets": 4155,
+   "md5": "401552a1c6fab86a31695072c2e9e39b",
+   "sha256": "74f8f667b46508eeb15a6142d3392b331f10af43dddb5d82bc783cd9324a5655"
+  }
+ }
+}

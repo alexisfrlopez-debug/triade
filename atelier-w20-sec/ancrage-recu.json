@@ -1,12 +1,12 @@
 {
  "tsa": "https://freetsa.org/tsr",
- "tsr": "temoin-epoch-v0.42.0.tsr",
- "tsr_sha256": "5db791214e24625080f12625dd92cd061573df6716cd4f7ee5a67072fd4ad765",
- "tsq": "temoin-epoch-v0.42.0.tsq",
- "temoin": "temoin-epoch-v0.42.0.json",
- "temoin_sha256": "0a5ab6e2cf5c71deb169b2fac3d5a2cb8a351cbe4fde2eb4aa2e592eb3664010",
- "edition": "v0.42.0",
- "verifie_le": "2026-12-16T21:56:02Z",
+ "tsr": "temoin-epoch-v0.43.0.tsr",
+ "tsr_sha256": "0784b5c7b2c4c9afce933730dff9596d13b6e96c8a29ef54d2c7a2f4fe6e28d3",
+ "tsq": "temoin-epoch-v0.43.0.tsq",
+ "temoin": "temoin-epoch-v0.43.0.json",
+ "temoin_sha256": "487f238a83b2815a487189a72d4c410ad353fc854b599acae5213fa9a76251d0",
+ "edition": "v0.43.0",
+ "verifie_le": "2026-12-19T16:03:43Z",
  "verification": "openssl ts -verify : OK",
- "imprint_sha256": "0a5ab6e2cf5c71deb169b2fac3d5a2cb8a351cbe4fde2eb4aa2e592eb3664010"
+ "imprint_sha256": "487f238a83b2815a487189a72d4c410ad353fc854b599acae5213fa9a76251d0"
 }
