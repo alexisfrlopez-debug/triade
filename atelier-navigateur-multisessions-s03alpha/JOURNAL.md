@@ -21,11 +21,11 @@ vivent dans sa partition). Regression protegee par l'autotest TRIADE_SMOKE=2.
   cookies v20 (app-bound, Chrome 127+) non lisibles : comptes et signales,
   contournement documente (export cookies.txt) ; ecriture via session.cookies.set.
 - Duplication de session : flush cookies puis copie « au meilleur effort » du
-dossier de partition ; ouverture d'un onglet dans la copie.
+  dossier de partition ; ouverture d'un onglet dans la copie.
 - Suppression : efface desormais le dossier de partition sur le disque.
 - Barre de favoris : ajout/retrait (etoile, Ctrl+D), montrer/masquer (Ctrl+B),
   ouverture au meilleur endroit, import dedoublonne par URL, hauteur du chrome
-dynamique (BASE_CHROME_H + 36 px si barre visible).
+  dynamique (BASE_CHROME_H + 36 px si barre visible).
 - Puce de session de la page de demarrage : cliquer ROUVRE la session dans un
   nouvel onglet (le geste attendu par le maitre).
 - sql.js (SQLite WASM) embarque dans le zip, aminci a ~760 Ko : aucun module
@@ -85,3 +85,83 @@ deja repare, seuls electron+sql.js s'installent ; si npm barre le postinstall :
 - import localStorage (LevelDB) pour les sites qui y stockent leur jeton ;
 - drag-and-drop des favoris ; favoris par dossier ;
 - remediation a chaud des avertissements Electron 33 (canGoBack deprecie).
+
+## v1.2.0 - 2026-12-19 (Europe/Paris) - LIVREE
+
+Retour du maitre apres epreuve de la v1.1.0 sous Windows : « ca fonctionne, tout
+semble ok » + trois demandes : un exe autonome pour l'installation, que
+l'application se reouvre au lancement avec les memes onglets qu'a la fermeture,
+et pouvoir renommer les sessions.
+
+### Livre dans cette version
+- Persistance de la session de travail : nouveau tabs-state.json dans
+  %APPDATA%\Triade (onglets, onglet actif, bornes de la fenetre), sauvegarde
+  debouclee (600 ms) a chaque changement d'etat + sauvegarde immediate a la
+  fermeture de la fenetre.
+- Restauration au demarrage : onglets recrees dans l'ordre ; l'onglet actif
+  charge sa page immediatement, les autres reviennent EN VEILLE (zero vue,
+  zero memoire, recharge au clic, comme l'hibernation existante). Position et
+  taille restaurees (getNormalBounds + drapeau maximise), refusees si l'ecran
+  a disparu (sanitisation via screen.getAllDisplays). Onglets orphelins
+  (session supprimee depuis) silencieusement ignores.
+- navigateTab pose l'URL immediatement (tab.url) : une sauvegarde juste apres
+  la saisie ne perd plus l'URL (l'evenement de navigation est asynchrone).
+- Renommage des sessions plus accessible : la puce de la page de demarrage
+  devient une capsule « ouvrir + crayon » (crayon visible au survol ; double-clic
+  et clic droit egalement), badge de session cliquable dans la barre d'outils,
+  dialogue dedie (Entree valide, Echap annule) ; Parametres > Sessions >
+  Renommer reste en place. Renommer ne touche pas aux donnees : les partitions
+  sont indexees par id, pas par nom.
+- electron-builder 26.18.0 en devDependency, cibles Windows : NSIS (assistant,
+  dossier modifiable, raccourcis bureau + menu Demarrer, donnees conservees a
+  la desinstallation) et portable (exe autonome sans installation) ;
+  artifactName Triade-Setup-${version}.exe et Triade-${version}-portable.exe ;
+  icone build/icon.ico (triade de cercles aux couleurs des sessions, generee
+  par build/make_icon.py, Pillow, 7 tailles embarquees) ; files epuree
+  (sql.js entre par dependencies).
+
+### Verifications (bac a sable Linux + Xvfb)
+- node --check sur main.js, preload.js, importers.js, renderer/app.js : OK.
+- TRIADE_SMOKE=2 : 8 etapes OK, dont la nouvelle « tabs-state-persist-restore »
+  (sauvegarde sur disque, onglet actif reveille avec vue et URL, arriere-plan
+  garde en veille sans vue).
+- Cycle de restauration reel : tabs-state.json ecrit puis application relancee
+  (TRIADE_SMOKE=1) : demarrage sans crash, onglet orphelin ignore proprement.
+- electron-builder --linux dir dans le bac : configuration chargee, asar
+  complet (sql.js inclus), executable empaquete relance sous Xvfb avec
+  TRIADE_SMOKE=2 : 8 etapes OK. Les etapes NSIS (rcedit via wine) restent
+  natives a Windows chez le maitre, non reproductibles ici.
+
+### Constats pour RETEX
+- --ozone-platform=headless segfaulte dans le bac sans dbus ; Xvfb direct reste
+  la voie fiable (xauth absent : lancer Xvfb a la main, DISPLAY=:99).
+- npm >= 11 barre AUSSI le postinstall electron dans le bac : la meme guerison
+  que chez le maitre (node node_modules/electron/install.js + ELECTRON_MIRROR).
+- Deux deprecations Electron 33 (canGoBack/canGoForward) : non bloquantes,
+  reportees aux candidats v1.3.
+
+### Consigne de relais
+- FAIT : persistance et restauration (onglets + fenetre), renommage rapide
+  (crayon, double-clic, badge, dialogue), electron-builder configure, icone,
+  README guide de fabrication (miroirs, SmartScreen, antivirus), autotest
+  etendu, zip v1.2.0 au bac (456 Ko, 25 fichiers, sql.js emonte 764 Ko repris
+  de la v1.1.0).
+- RESTE : l'epreuve du maitre sous Windows — mettre a jour le dossier EXISTANT
+  (copier les fichiers v1.2.0 par-dessus, electron deja repare n'est pas
+  reinstalle), puis npm install (n'ajoute qu'electron-builder) et npm run dist.
+- PIEGES NOMMES : SmartScreen affichera « Windows a protege votre PC » (exe non
+  signe) : Informations complementaires > Executer quand meme ; antivirus
+  possible sur electron-builder : exclure le dossier projet et dist\ ; les
+  donnees vivent dans %APPDATA%\Triade, ni l'installation ni la desinstallation
+  ne les touchent ; NE PAS dezipper dans un dossier vierge sans penser au
+  postinstall electron (la mise a jour sur place evite le probleme).
+- PROCHAIN GESTE : au retour du maitre, verifier l'installation par l'exe, la
+  reouverture des onglets apres fermeture, le renommage, puis iterer.
+- OU VIVENT LES PIECES : zip et sources au bac de session (download/), code
+  ici meme, journal d'annexe a Reprise/SESSIONS/S03/ au coffre. icon.ico est
+  binaire : il vit dans le zip et se regenere par build/make_icon.py.
+
+### Candidats v1.3
+- remediation canGoBack/canGoForward deprecies ;
+- import localStorage (LevelDB) pour les sites qui y stockent leur jeton ;
+- drag-and-drop des favoris ; favoris par dossier.

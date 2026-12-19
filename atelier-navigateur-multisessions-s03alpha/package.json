@@ -1,27 +1,57 @@
 {
   "name": "triade-browser",
-  "productName": "Triade Browser",
-  "version": "1.1.0",
-  "description": "Navigateur leger multi-sessions optimise pour z.ai et Google Drive - chaque onglet peut utiliser une session (compte) differente, avec import de cookies et favoris depuis vos autres navigateurs.",
+  "productName": "Triade",
+  "version": "1.2.0",
+  "description": "Navigateur leger multi-sessions optimise pour z.ai et Google Drive - restauration des onglets au demarrage, renommage des sessions, exe d'installation et exe portable.",
   "main": "main.js",
   "author": "Projet Triade",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "smoke": "electron . --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=headless"
+    "smoke": "electron . --no-sandbox --disable-gpu --disable-dev-shm-usage --ozone-platform=headless",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win"
   },
   "dependencies": {
     "sql.js": "^1.13.0"
   },
   "devDependencies": {
-    "electron": "^33.2.0"
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "fr.triade.browser",
-    "productName": "Triade Browser",
-    "files": ["main.js", "preload.js", "importers.js", "renderer/**/*", "node_modules/sql.js/**/*", "package.json"],
-    "win": { "target": "nsis" },
-    "nsis": { "oneClick": true, "perMachine": false },
+    "productName": "Triade",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "importers.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "Triade-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Triade",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Triade-${version}-portable.${ext}"
+    },
     "mac": { "target": "dmg", "category": "public.app-category.productivity" },
     "linux": { "target": "AppImage" }
   }
