@@ -3,7 +3,21 @@
 # CORRIGÉ du dépôt (la garde files.entries tuée du faux rouge + les lectures espacées)
 # porté trait pour trait ; SEULS la cible (le concept CORPUS DES DEUX RÈGLES 24457524, le parent
 # repli 24479882), le lot (le zip de preuves + les métadonnées), la date et le
-# resource_type (software, LU du json du lot) changent.
+# resource_type (dataset, LU du json du lot) changent.
+# CORRECTIF v1.2.5-c1 (le 19/12 au soir, S02-Bêta — APRÈS les deux clics ROUGES du maître,
+# 19:30:05 puis 19:30:21) : le portage du kitdev laissa le NOM DU PACK KITDEV à la ligne $f
+# du flux ('TRIADE_kit_developpement_v2.4.zip' — un fichier qui n'existe pas au lot corpus) :
+# la pièce introuvable rendait Get-FileHash null et le moteur mourait au « .Hash.ToLower() »
+# juste après la newversion — le ROUGE « Impossible d'appeler une méthode dans une expression
+# Null. LE BORD N'A RIEN REÇU (aucune pièce, aucune métadonnée, rien publié) et le brouillon
+# 25426253 créé par la newversion est SAIN — repris tel quel à la relance (le moteur est
+# idempotent). DEUX TRAITS SEULS : (1) la ligne $f LIT DÉSORMAIS la vraie pièce du manifeste
+# (TRIADE-corpus-v24-deuxregles-20261219.zip, l'unique pack du lot) ; (2) LA GARDE
+# PIÈCE-MANQUANTE — Test-Path AVANT Get-Item : un fichier absent meurt désormais ROUGE NOMMÉ
+# (RESULTAT|…|ROUGE|piece-manquante-…), jamais en null-method muet. Les vestiges de portage
+# relus corpus (le mot software → dataset ci-dessus, le titre de section « kit dev » →
+# « corpus »). AUCUN AUTRE trait touché : la publication_date 2026-12-19 demeure, le jeton
+# demeure lu de token-zenodo.txt jamais affiché, le lot inchangé aux empreintes du manifeste.
 # CORRECTIF (le 16/12 au soir, S03 — APRÈS le minting v1.2.0, le clic vécu du maître) :
 # le bloc « 5. la vérification md5 » seul change — la garde « files.entries » y tuée
 # (le faux ROUGE « md5-ecarts » du journal du maître : la vérification relisait le
@@ -219,7 +233,7 @@ function Les-Entrees { param($Donnees)
 }
 
 # ------------------------------------------------------- 0. le journal ouvre
-Ecrire ("`n===== {0} — démarrage du moteur CORPUS (DryRun = {1}) =====" -f `
+Ecrire ("`n===== {0} — démarrage du moteur CORPUS v1.2.5-c1 (DryRun = {1}) =====" -f `
     (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), [bool]$DryRun)
 
 # ------------------------------- 1. le lot : verification byte-byte d'abord
@@ -376,6 +390,10 @@ function Publier-Flux {
     #    déposée.
     foreach ($chemin in $Chemins) {
         $nom = [System.IO.Path]::GetFileName($chemin)
+        if (-not (Test-Path -LiteralPath $chemin)) {
+            Ecrire ('RESULTAT|{0}|ROUGE|piece-manquante-{1}|—' -f $NomFlux, $nom)
+            throw "pièce du lot introuvable : $chemin — le moteur s'arrête AVANT le bord (retélécharge le lot)"
+        }
         $taille = (Get-Item -LiteralPath $chemin).Length
         $attendu = (Get-FileHash -LiteralPath $chemin -Algorithm MD5).Hash.ToLower()
         $entree = $null
@@ -631,12 +649,12 @@ if ($rc.Code -eq 200 -and $rc.Donnees) {
     Ecrire ("  [concept 24457524] HTTP {0} — le repli du registre : record {1}" -f $rc.Code, $ParentCorpus)
 }
 
-# ------------------------------------------------- le flux visé : kit dev
+# ------------------------------------------------- le flux visé : corpus
 $KitDevMeta = Get-Content -LiteralPath (Join-Path $LotCorpusDir 'zenodo-metadata-corpus-v2.4.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $sortie = @{}
 if ($AFaire['corpus']) {
-    $f = @((Join-Path $LotCorpusDir 'TRIADE_kit_developpement_v2.4.zip'))
+    $f = @((Join-Path $LotCorpusDir 'TRIADE-corpus-v24-deuxregles-20261219.zip'))
     try {
         $sortie['corpus'] = Publier-Flux -NomFlux 'corpus' -Ancien $ParentCorpus `
             -BrouillonId $BrouillonKitDev -Titre ([string]$KitDevMeta.titre) `

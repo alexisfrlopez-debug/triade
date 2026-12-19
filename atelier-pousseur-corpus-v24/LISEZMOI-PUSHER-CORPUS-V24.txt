@@ -1,4 +1,4 @@
-LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.5 — LE MINTING DU CORPUS v2.4
+LE POUSSEUR ZENODO 1-CLIC WINDOWS, v1.2.5-c1 — LE MINTING DU CORPUS v2.4
 (LE CORPUS DES DEUX RÈGLES — les familles D309/D310)
 ====================================================================================
 Le 19/12/2026 au soir, à la commande du maître : « la production v0.43.0, le
@@ -7,6 +7,30 @@ deux familles de contrats regle-arbitrage D309 + regle-niveau D310, la
 dérivation mécanique par ancre — le registre nomme chaque source, jamais
 retapé), le zip de preuves est SCELLÉ (sha256 d3beeccd…), le pousseur est
 prêt.
+
+CORRECTIF v1.2.5-c1 (le 19/12 au soir — tes deux clics ROUGES, la cause nommée)
+--------------------------------------------------------------------------------
+Le portage du kitdev laissa au moteur le NOM DU PACK DU KITDEV (la ligne $f :
+'TRIADE_kit_developpement_v2.4.zip', un fichier absent du lot corpus) : la pièce
+introuvable rendait Get-FileHash null, le moteur mourut au « .Hash.ToLower() » juste
+après la newversion — ton ROUGE « Impossible d'appeler une méthode dans une expression
+Null » (19:30:05, puis 19:30:21). LE BORD N'A RIEN REÇU : aucune pièce partie, aucune
+métadonnée posée, rien publié ; le brouillon 25426253 créé par ta newversion est SAIN
+et sera REPRIS TEL QUEL à la relance (le moteur est idempotent).
+LE CORRECTIF (deux traits, rien d'autre) : le moteur lit désormais le VRAI nom du pack
+(TRIADE-corpus-v24-deuxregles-20261219.zip, l'unique pièce au manifeste) ; la garde
+pièce-manquante (un fichier absent meurt désormais ROUGE NOMMÉ, jamais en null-method
+muet).
+TON GESTE (l'un ou l'autre) :
+- LE MINIMAL : télécharge moteur_corpus.ps1 (le corrigé, v1.2.5-c1) au /livrables,
+  remplace SEUL ce fichier dans le dossier déjà dézippé à ton poste (ton
+  token-zenodo.txt posé demeure), re-double-clique PUSHER-CORPUS-V24.bat, re-clique
+  le bouton vert.
+- L'ENTIER : télécharge PUSHER-CORPUS-WINDOWS-V24-CORRECTIF1.zip au /livrables,
+  détruis l'ancien dossier extrait, dézippe, double-clique PUSHER-CORPUS-V24.bat (la
+  boîte du jeton s'ouvrira — colle ton jeton, il se pose).
+Le journal du poste (PUSHER-CORPUS-V24-JOURNAL.log) garde les lignes des clics
+d'antan : c'est lui qui fait foi ; les lignes v1.2.5-c1 suivront.
 
 POURQUOI v1.2.5 (le portage du kitdev v1.2.3 — le précédent vert précède l'invention)
 --------------------------------------------------------------------------------
