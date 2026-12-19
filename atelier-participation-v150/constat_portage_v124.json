@@ -1,0 +1,11 @@
+{
+ "ancres": {
+  "moteur": 36,
+  "gui": 30,
+  "bat": 6
+ },
+ "correctifs": [
+  "-LotEditionDir -> -LotParticipationDir (la ligne du clic)",
+  "le compte du lot 4/4 -> 2/2 (le manifeste porte deux pi\u00e8ces)"
+ ]
+}

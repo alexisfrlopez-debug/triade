@@ -1,0 +1,22 @@
+LE LOT AU MIROIR GIT — OÙ VIT LE PACK (v1.2.4)
+====================================================
+(le plafond GitHub des 100 Mo par fichier : le pack du lot ne vit pas ici —
+seuls les DEUX json du lot sont portés au miroir, le précédent vert v122)
+
+OÙ TROUVER CHAQUE PIÈCE DU LOT :
+- TRIADE_participer_v1.5.0.zip ...... EN TROIS PARTIES binaires ici :
+                                      depot-participation-v15/TRIADE_participer_v1.5.0.zip.part1
+                                      depot-participation-v15/TRIADE_participer_v1.5.0.zip.part2
+                                      depot-participation-v15/TRIADE_participer_v1.5.0.zip.part3
+                                      (le remontage 1-clic : REASSEMBLER-1CLIC.bat/.sh au même
+                                      dossier ; le cat des trois rend l'octet pour octet le md5)
+                                      + L'ORIGINAL ENTIER DANS LE ZIP DU POUSSEUR au coffre
+                                      /livrables (md5 f354f612…) et à Zenodo au mint
+- zenodo-metadata-participation-v1.5.0.json ... ICI (ce dossier) — la source
+                                      unique que le moteur LIT (titre, version, description,
+                                      type publication-other)
+- EMPREINTES-LOT-PARTICIPATION-V124.json ..... ICI (ce dossier) — la table de recoup
+- LE ZIP OPÉRATIONNEL ENTIER (le pousseur avec son lot complet, 202 Mo) :
+  PUSHER-PARTICIPATION-WINDOWS-V124.zip au coffre /livrables — md5 73c95d8f4047b372…,
+  sha256 312299d2eb900b6e….
+  C'EST LUI que le maître télécharge pour le geste à un clic.

@@ -1,0 +1,60 @@
+{
+ "taille": 211720482,
+ "sha256": "fe51a7300a008d7737ab7f00ab9fecf920300af71247289b5ea91f5510544ae9",
+ "md5": "f354f6127dccd652d8235d32c955b0d7",
+ "pieces": 360,
+ "n_kit": 202,
+ "n_complement": 147,
+ "liste_blanche_pack_sha": "da84563dda2075950f6c0f37ac3f3d633cf6875472bcdd5bd453d558ee149efa",
+ "reprise_instantane_sha": "e13f30e401e5ba3ce6f5cbc51048e3ccfbe739b9c4c4d2b893e1391ead963350",
+ "preverification": {
+  "1": {
+   "commande": "python3 scripts/editionv0420/porte_generation_v0420.py",
+   "code": 0
+  },
+  "2": {
+   "commande": "python3 scripts/editionv0420/porte_generation_v0420.py --controle-negatif",
+   "code": 0
+  },
+  "3": {
+   "commande": "python3 scripts/editionv0420/porte_valeurs_v0420.py",
+   "code": 0
+  },
+  "4": {
+   "commande": "python3 scripts/vague17/provenance_tableaux.py --verifier",
+   "code": 0
+  },
+  "5": {
+   "commande": "python3 scripts/vague17/provenance_tableaux.py --controle-negatif",
+   "code": 0
+  },
+  "6": {
+   "commande": "python3 scripts/vague18/garde_prescriptif.py --scan",
+   "code": 3
+  },
+  "7": {
+   "commande": "python3 v06/sceau_I.py verifier",
+   "code": 0
+  },
+  "8": {
+   "commande": "python3 scripts/vague35/garde_release.py",
+   "code": 0
+  },
+  "9": {
+   "commande": "python3 scripts/vague35/garde_release.py --negatifs",
+   "code": 0
+  },
+  "10": {
+   "commande": "python3 kits/kit-replication/annotateur-fl/calculateur_kappa.py",
+   "code": 0
+  },
+  "bonus": {
+   "commande": "python3 scripts/vague35/garde_release.py --rejouer-v0380",
+   "code": 0
+  }
+ },
+ "autotest": {
+  "kappa": "VERT",
+  "garde": "VERTE"
+ }
+}

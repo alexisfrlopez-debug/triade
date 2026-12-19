@@ -1,0 +1,17 @@
+{
+ "lot": "LA PARTICIPATION v1.5.0 — le minting du pack au pousseur 1-clic (la commande du maître du 19/12/2026 : « la PARTICIPATION (l'INDEX-DOI) attend ta commande — le DOI est en main »)",
+ "lots": {
+  "lot-participation-v124": {
+   "fichiers": {
+    "TRIADE_participer_v1.5.0.zip": {
+     "octets": 211720482,
+     "sha256": "fe51a7300a008d7737ab7f00ab9fecf920300af71247289b5ea91f5510544ae9"
+    },
+    "zenodo-metadata-participation-v1.5.0.json": {
+     "octets": 4311,
+     "sha256": "d9ecc6716684efeb34d1afeb8e31837d418b11c1a7e025bb5c809827f46a64b4"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "lot": "LA DIVISION DU PACK DE PARTICIPATION v1.5.0 (le plafond GitHub des 100 Mo — le précédent v0.42.0)",
+ "original": {
+  "octets": 211720482,
+  "sha256": "fe51a7300a008d7737ab7f00ab9fecf920300af71247289b5ea91f5510544ae9",
+  "md5": "f354f6127dccd652d8235d32c955b0d7"
+ },
+ "parties": {
+  "TRIADE_participer_v1.5.0.zip.part1": {
+   "octets": 70573494,
+   "sha256": "646d274bb34c7bbac19ac4e202e184abf0e315a1e8d6a98e90ffd152ebb062cc"
+  },
+  "TRIADE_participer_v1.5.0.zip.part2": {
+   "octets": 70573494,
+   "sha256": "818319f59c08f5983c114d943ebf52534d174c447e0525a0496c10eafeb4c91c"
+  },
+  "TRIADE_participer_v1.5.0.zip.part3": {
+   "octets": 70573494,
+   "sha256": "7798dbe4f9f02ee7ecfcbbab11ab2b068f71f00ae9b47949cd4d1e02216b9eb0"
+  }
+ },
+ "remontage": "cat part1 part2 part3 > TRIADE_participer_v1.5.0.zip (REASSEMBLER-1CLIC.bat/.sh) — le cat rend l'octet pour octet le md5, éprouvé au bac",
+ "ou_vit_l_entier": "le coffre /livrables (dans PUSHER-PARTICIPATION-WINDOWS-V124.zip) et Zenodo au mint"
+}

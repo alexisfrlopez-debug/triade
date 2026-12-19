@@ -1,0 +1,229 @@
+RAPPORT-V150 — LES DIX COMMANDES DE L'ÉVALUATION VÉCUES AU BAC (19/12/2026, S02-Bêta)
+l'arbre : TRIADE_complet_v0.42.0.zip extrait + complement-v0420 déposé (cp -r complement-v0420/* .)
+(la pré-vérification AVANT le scellage — le précédent v1.4.0, l'Entrée 539 : jamais une commande annoncée sans preuve)
+================================================================================
+
+### 1. python3 scripts/editionv0420/porte_generation_v0420.py
+[V6] ancrage vérifié — témoin RFC 3161 v0.42.0 recoupé (l'autorité joignable au geste — freetsa injoignable, NOMMÉ au reçu ; la vérification hors ligne multi-CA, les fichiers jetons consignés au même geste que le journal)
+==============================================================================
+PORTE DE GÉNÉRATION v0.42.0 — V1..V7 + L1..L43 (le linter est la porte)
+==============================================================================
+[VERT] manuscrit      TRIADE_manuscrit_noyau_v0.42.0.pdf
+[VERT] annexes        TRIADE_annexes_v0.42.0.pdf
+[VERT] specification  Protocole_TRIADE_v0.15.23_Specification.pdf
+[VERT] livre          Livre_du_Coffre_TRIADE_CF1-CF3_v1.22.pdf
+[VERT] preuves        TRIADE_preuves_et_calculs_v0.42.0.pdf
+[VERT] presentation   TRIADE_presentation_v0420.pdf
+------------------------------------------------------------------------------
+[VERT] V1 empreintes · V2 versions · V3 ratio (noyau ∪ annexes) · V4 provenance · V5 aucun secret · V6 ancrage v0.42.0 · V7 tableau
+[VERT] L1..L43 — QUARANTE-TROIS classes, zéro résidu (C37 STATUT-DÉRIVÉ · C38 TÊTE-DE-LIGNE · C39 LECTURE-TRIPLE · C40 CLAIM-SCALE · C41 CHANGELOG-ÉGAL-DATE · C42 REGISTRE-COUVERTURE · C43 CLAIM-SECURITY reconduites TELLES QUELLES à l'édition du run RL)
+
+### 2. python3 scripts/editionv0420/porte_generation_v0420.py --controle-negatif
+==============================================================================
+CONTRÔLES NÉGATIFS — QUARANTE-DEUX MUTATIONS, QUARANTE-DEUX REFUS NOMMÉS (les 35 reconduites + les 4 de la vague 36 + les 3 de la vague 37 — aux chaînes v0.42.0 ; LA PORTE DES VALEURS porte ses deux mutations propres à son script)
+==============================================================================
+[VERT] l'inversion du changelog — la date reculée (C41) → attendu C41 : [('C41', 'manuscrit', "changelog hors ordre CHRONOLOGIQUE à l'entrée 26 (v0.41.0 après v0.40.1) — CHANGELOG-ÉGAL-DATE")]
+[VERT] la note replacée hors rang (C41) → attendu C41 : [('C41', 'manuscrit', "les notes d'édition HORS ORDRE : la note D.8 (v0.33.0) après D.7 (v0.38.5) — les versions et les numéros croissent strictement (le résidu n° 2 de l'évaluation vague 36)")]
+[VERT] la mesure métal retirée de la ligne CIB-AES-512 (C42) → attendu C42 : [('C42', 'manuscrit', 'la mesure 495,7 publiée au noyau (CIB-AES-512, la vague 32 au métal) est ABSENTE de la ligne intégrale du registre — REGISTRE-COUVERTURE (la tête doit se recomposer de la ligne)')]
+[VERT] le ratio de fenêtre absent de la ligne (C42) → attendu C42 : [('C42', 'manuscrit', "la mesure 3.93 publiée au noyau à la fenêtre de CIB-EDIT-AMORTI est ABSENTE de la ligne intégrale du registre (le registre précède la prose — le résidu n° 4 de l'évaluation vague 36) — REGISTRE-COUVERTURE")]
+[VERT] le qualificatif de sécurité banni (C43) → attendu C43 : [('C43', 'preuves', "le qualificatif de sécurité banni vit hors citation : 'inattaquable' — CLAIM-SECURITY (la vague débusquage P8)")]
+[VERT] l'audit complet sans périmètre (C43) → attendu C43 : [('C43', 'specification', "« audit complet » SANS périmètre (le complément qui nomme l'objet audité) — CLAIM-SECURITY")]
+[VERT] le compte de crashes sans couverture (C43) → attendu C43 : [('C43', 'preuves', "le compte « 0 crash » sans sa mesure de couverture — CLAIM-SECURITY (un crash d'émulation n'est pas une mort terrain)")]
+[VERT] le qualificatif banni ressuscité (C40) → attendu C40 : [('C40', 'preuves', "le qualificatif d'échelle banni vit hors citation : 'superlinéarité démontrée' — CLAIM-SCALE (la requalification D278)")]
+[VERT] « ×10 » publié (C40) → attendu C40 : [('C40', 'preuves', "« ×10 » ne se recompose d'AUCUN opérande de la courbe (l'ordre de grandeur banni) — CLAIM-SCALE")]
+[VERT] l'opérande 14,3 ressuscité hors guillemets (C40) → attendu C40 : [('C40', 'manuscrit', "l'opérande 14.3 Gio/GiB ne se recompose pas de la table consignée — CLAIM-SCALE")]
+[VERT] l'exposant muté (C40) → attendu C40 : [('C40', 'preuves', "l'exposant publié (M^0,60) ne se recompose pas (0.47 / 0.25) — CLAIM-SCALE")]
+[VERT] le DOI de l'édition muté (C37) → attendu C37 : [('C37', 'manuscrit', '« latest MINTED v0.31.0 » diverge du registre (v0.41.0) — STATUT-DÉRIVÉ')]
+[VERT] la plage D tronquée au manuscrit (C37) → attendu C37 : [('C37', 'manuscrit', 'la plage D1–D269 diverge du journal (D1–D306) — STATUT-DÉRIVÉ')]
+[VERT] la tête de CIB-HARNAIS-200 mutée à 95/235 (C38) → attendu C38 : [('C38', 'preuves', 'la tête recomposée absente ou divergente : CIB-HARNAIS-200 — TENUE · mesuré 229/235 · périmètre : 235 exécutables sur 320 p…')]
+[VERT] la médiane OPT-16 sans sa faisabilité (C39) → attendu C39 : [('C39', 'presentation', 'la médiane OPT-16 sans sa faisabilité (9/18) à la fenêtre — LECTURE-TRIPLE')]
+[VERT] le ratio 3.22 retiré de l'union noyau ∪ annexes → attendu C5 : [('C5', 'manuscrit', 'le ratio corrigé 3.22 est absent')]
+[VERT] libellé de version muté → attendu C6 : [('C6', 'presentation', '§10 Manuscrit = v0.24.0 ≠ manifeste v0.42.0')]
+[VERT] ID hors plage → attendu C7 : [('C7', 'preuves', 'ID hors plage : D399 > D306')]
+[VERT] ligne de menace non qualifiée → attendu C11 : [('C11', 'specification', 'ligne « détecté » non qualifiée : détecté — session bloquée (classe')]
+[VERT] compte de banc muté → attendu C10 : [('C10', 'presentation', "le compte recomposé 16/16 n'est pas publié")]
+[VERT] version de prose mutée (Livre) → attendu C12 : [('C12', 'livre', 'version périmée v1.9 dans le Livre')]
+[VERT] résumé trop long → attendu C14 : [('C14', 'manuscrit', 'résumé 547 mots > 250')]
+[VERT] compte de registre muté → attendu C16 : [('C16', 'presentation', 'annonce 11 entrées ≠ registre 10')]
+[VERT] compte oracle muté → attendu C17 : [('C17', 'presentation', "l'annonce ne porte pas « 95 exécutés au contexte standard »")]
+[VERT] compte de classes muté → attendu C18 : [('C18', 'preuves', 'annonce 17 classes ≠ source 43')]
+[VERT] vague de titre injectée → attendu C19 : [('C19', 'presentation', 'titre « vague 36 » ≠ édition vague 0')]
+[VERT] DOI inconnu du registre → attendu C21 : [('C21', 'manuscrit', 'DOI inconnu du registre : 10.5281/zenodo.99999999')]
+[VERT] version anglaise périmée → attendu C22 : [('C22', 'manuscrit', '« specification v0.15.2 … accompanies » ≠ v0.15.23')]
+[VERT] statut Tamarin contredit → attendu C23 : [('C23', 'presentation', 'statut Tamarin contradictoire avec le registre')]
+[VERT] opérandes inversés → attendu C24 : [('C24', 'preuves', 'opérandes inversés (19,66/63,39) — ordre canonique attendu')]
+[VERT] verdict retourné (à la ligne du registre) → attendu C25 : [('C25', 'preuves', 'CIB-ADD-COUT-4500 : mesure « 4 604 (médiane) » absente de sa ligne')]
+[VERT] statut d'ancrage contredit → attendu C20 : [('C20', 'preuves', 'statut « NON DÉPLOYÉ » alors que le journal dit DÉPLOYÉ')]
+[VERT] statut partagé contredit (C26) → attendu C26 : [('C26', 'livre', "statut d'ancrage contredit le journal (DÉPLOYÉ) : « déploiement n'est pas fait »")]
+[VERT] compte d'arbres muté (C27) → attendu C27 : [('C27', 'specification', '« verifier 13 arbres » ≠ le sceau (14 arbres)')]
+[VERT] fragment français ressuscité (C29) → attendu C29 : [('C29', 'manuscrit', 'mot français dans le corps anglais : « rejoués »')]
+[VERT] le n= retiré d'une médiane publiée (C30) → attendu C30 : [('C30', 'manuscrit', 'la médiane « median 27.5 native tokens » publiée sans son n= à la portée de la phrase')]
+[VERT] la revendication sans scope (C31) → attendu C31 : [('C31', 'manuscrit', 'la revendication « presents the first system » sans scope ni source à la fenêtre')]
+[VERT] le ratio volontairement faux (C32) → attendu C32 : [('C32', 'preuves', "le ratio vitesse committé→généralisé (13.6) recomposé des registres n'est pas publié en ses formes ['13,6 ×'] — RATIO-RECOMPOSE")]
+[VERT] la médiane de session fautive ressuscitée (C33) → attendu C33 : [('C33', 'preuves', "la médiane v2 publiée (610,5) n'est pas la médiane recomposée de la session dédiée (609.5) — GAIN-RECOMPOSE")]
+[VERT] l'unité « c/octet » ressuscitée (C34) → attendu C34 : [('C34', 'preuves', "l'unité « c/octet » sans fréquence de référence nommée — la valeur recomposée est en ns/octet (143,6/4 096) — UNIT-RECOMPOSE")]
+[VERT] le « KS » sans son genre (C35) → attendu C35 : [('C35', 'preuves', 'le « KS 0,968 » publié sans son genre À la revendication (« KS D = » ou « KS p = ») — STAT-KIND')]
+[VERT] le delta de prose fautif (C36) → attendu C36 : [('C36', 'preuves', 'le delta « à 0,4 token près » ne se recompose pas de 364,5 contre 366 — DELTA-PROSE')]
+42/42
+
+### 3. python3 scripts/editionv0420/porte_valeurs_v0420.py
+==============================================================================
+LA PORTE DES VALEURS v0.42.0 — zéro perte, zéro fabrication
+==============================================================================
+l'inventaire v0.41.0 : 660 valeurs numériques à décimale (les métadonnées dérivées exclues, le séparateur unifié)
+l'inventaire v0.42.0 : 674 valeurs numériques à décimale
+les valeurs nouvelles : 14 — authentifiées : 14
+   + 0.132        <- RAPPORT-VERIFICATION-v0420.txt § 3 — le rapport des paramètres LoRA recomptés (10 09
+   + 10.092       <- la coupe anglophone du même nombre au noyau §3.9 (« 10,092,544 » = 10 092 544 — les 
+   + 11.397       <- la coupe anglophone du même nombre au noyau/annexes §3.9 (« 11,397 » = 11 397 — l'ar
+   + 197.415      <- la coupe anglophone du même nombre au noyau §3.9 (« 197,415.8 s » = 197 415,8 — l'ar
+   + 197415.8     <- rapport-rl-v1.json — horloge_cumulee_s (les 240/240 pas vécus)
+   + 31.0         <- eval-apres.json — median_tokens_valides (la médiane d'émission des 16 validés)
+   + 33.0         <- eval-apres.json — amorti_echecs_inclus (APRÈS : l'amorti 381,0 -> 33,0)
+   + 381.0        <- eval-avant.json — amorti_echecs_inclus (AVANT : la base nue 0/18)
+   + 4.278        <- la coupe anglophone du même nombre au noyau §3.9 (« 4,278.5 » = 4 278,5 — l'artefact
+   + 4278.5       <- eval-apres.json — median_total_valides (contrat + émission, les 16 validés)
+   + 54.8         <- 197 415,8 s ÷ 3 600 (recomposé en python — l'horloge en heures, ~8 fenêtres T4)
+   + 6.000        <- la coupe anglophone du même nombre au noyau/annexes §3.9 (« 6,000 tokens » = 6 000 —
+   + 6518.7       <- LISEZMOI-REPRISE-RL.txt (l'archive du train) — l'horloge cumulée 6 518,7 s à la repr
+   + 7.708        <- la coupe anglophone du même nombre au noyau/annexes §3.9 (« 7,708 » = 7 708 — le seu
+------------------------------------------------------------------------------
+LA NOTE DE PASSAGE DES COMPTES (le résidu (a) de l'évaluation externe — la loi reconduite) :
+  la divergence des rapports d'antan EXPLIQUÉE à l'édition N=2 (le rapport
+  v0.40.0 publia « 538 » à la méthode d'antan, le rapport v0.40.1 recompta
+  le même corpus à 639 à la méthode neuve) — les comptes de la présente
+  porte suivent la méthode neuve, reconduite : métadonnées dérivées exclues
+  d'avance, séparateur unifié, la liste d'exclusion maintenue à chaque
+  consignation.
+« 15.953 », « 5.347 », « 15.955 » et « 5.396 » ANNOTÉS : les comptes de lignes des journaux cités au noyau v0.42.0 et à son rapport de contrôle (le worklog 15 953 lignes à la naissance de l'édition, 15 955 au jour du geste du minting ; le journal des décisions 5 347 à la naissance, 5 396 au geste — les métadonnées dérivées avancent à chaque consignation, le geste du minting régénère au jour) — des comptes de lignes, JAMAIS des valeurs mesurées ; la liste d'exclusion maintenue à chaque consignation (la loi posée à l'édition N=2). « 0.42 » : le fragment du numéro de version pur v0.42.0 rendu par pdftotext ; « 1.4 » : le fragment du kit v1.4.x cité verbatim au preuves §7.
+------------------------------------------------------------------------------
+[VERT] ZÉRO PERDUE — toute valeur mesurée de v0.41.0 vit à v0.42.0
+[VERT] ZÉRO FABRICATION — toute valeur nouvelle est authentifiée à sa pièce consignée (la liste blanche relit chaque source) ; LE REFUS RECONDUIT : toute non authentifiée serait REFUSÉE (exit 2)
+
+### 4. python3 scripts/vague17/provenance_tableaux.py --verifier
+====================================================================================================
+REGISTRE DE PROVENANCE — VAGUE 17 (les sources canoniques, leurs empreintes, leurs statuts)
+====================================================================================================
+tpl_v2         (c) coût d'édition — TPL-ADD-v2
+               n=18 valeur={'verts': 5, 'mediane_tokens_verts': 2959, 'mediane_tokens_toutes_taches': 3718.5}
+               statut : mesuré (VM, glm-4-plus, graines consignées, 18 tâches — ordre jamais re-tiré)
+               source : atelier-ajouter-v2-pgodgk35l/resultats_v2.jsonl sha256 6a58500bea1d2aea…
+tpl_v3_ajouter (c) coût d'édition — TPL-ADD-v3, mode ajouter
+               n=18 valeur={'verts': 6, 'mediane_tokens_verts': 3844.0, 'mediane_tokens_toutes_taches': 5545.0}
+               statut : mesuré (VM, glm-4-plus, graines consignées, 18 tâches — ordre jamais re-tiré)
+               source : atelier-ajouter-v3-5nwnwoceo/resultats_v3.jsonl sha256 4b8ab37031ae84e6…
+tpl_v3_editer  (c) coût d'édition — TPL-ADD-v3, mode éditer
+               n=18 valeur={'verts': 18, 'mediane_tokens_verts': 712.5, 'mediane_tokens_toutes_taches': 712.5}
+               statut : mesuré (VM, glm-4-plus, graines consignées, 18 tâches — ordre jamais re-tiré)
+               source : atelier-ajouter-v3-5nwnwoceo/resultats_v3.jsonl sha256 4b8ab37031ae84e6…
+tpl_v4         (c) coût d'édition — TPL-ADD-v4
+               n=18 valeur={'verts': 7, 'mediane_tokens_verts': 3990, 'mediane_tokens_toutes_taches': 5601.0}
+               statut : mesuré (VM, glm-4-plus, graines consignées, 18 tâches — ordre jamais re-tiré)
+               source : atelier-ajouter-v4-842vqyy1k/resultats_v4.jsonl sha256 5d80a55550500285…
+tpl_v5         (c) coût d'édition — TPL-ADD-v5
+               n=18 valeur={'verts': 5, 'mediane_tokens_verts': 4604, 'mediane_tokens_toutes_taches': 6462.5}
+               statut : mesuré (VM, glm-4-plus, graines consignées, 18 tâches — ordre jamais re-tiré)
+               source : atelier-ajouter-v5-yfkpml1j2/resultats_v5.jsonl sha256 16252df75c8e4703…
+gabarits       (c) coût d'édition — gabarits versionnés
+               n=108 valeur={'verts': 73}
+               statut : mesuré (VM, gabarits versionnés)
+               source : atelier-gabarits-o5apue194/resultats_gabarits.jsonl sha256 f7f8728a89ef743f…
+corpus_train   (d) sûreté et couverture — corpus v2.1, split train
+               n=127 valeur=127
+               statut : mesuré (fichiers livrés, recomptés)
+               source : depot-zenodo-corpus-v21/train.jsonl sha256 c6f416cf26669e95…
+corpus_dev     (d) sûreté et couverture — corpus v2.1, split dev
+               n=24 valeur=24
+               statut : mesuré (fichiers livrés, recomptés)
+               source : depot-zenodo-corpus-v21/dev.jsonl sha256 38da09a358cef708…
+corpus_test    (d) sûreté et couverture — corpus v2.1, split test
+               n=19 valeur=19
+               statut : mesuré (fichiers livrés, recomptés)
+               source : depot-zenodo-corpus-v21/test.jsonl sha256 9c6ce7db17be910c…
+corpus_dpo     (d) sûreté et couverture — paires DPO v2.1
+               n=48 valeur=48
+               statut : mesuré (fichier livré, recompté)
+               source : depot-zenodo-corpus-v21/dpo-paires.jsonl sha256 15ac6408a7822d09…
+aes_distance_plancher (b) performance d'exécution — distance au plancher mesuré de l'unité AES
+               n=None valeur={'plancher_c_aesenc': 0.459, 'c_bloc_plancher': 4.59, 'c_bloc_ent8_256': 4.844, 'distance_au_plancher': 1.0553376906318084}
+               statut : documenté (journal OPT-16, mesures du 15/11/2026 ; VM, pas métal nu)
+               source : docs/JOURNAL_OPTIMISATION.md sha256 5b75827b7ca87731…
+ghash_ratio    (b) performance d'exécution — ratio GHASH agrégé / scellé
+               n=None valeur={'operandes': [78888, 1606], 'ratio_non_arrondi': 49.12079701120797, 'publie_2_dec': 49.12}
+               statut : mesuré (émulation Unicorn + natif, même machine ; pas de métal nu)
+               source : atelier-ghash-agrege-h1mz2sr8s/registres/ghash-agrege.json sha256 67e13552cb304b7d…
+----------------------------------------------------------------------------------------------------
+12 lignes — aucune grandeur (a)-(d) n'est additionnée ni comparée à une autre
+CONFORME — chaque ligne se recompose depuis sa source canonique
+
+### 5. python3 scripts/vague17/provenance_tableaux.py --controle-negatif
+==============================================================================
+CONTRÔLES NÉGATIFS — QUATRE MUTATIONS, QUATRE REFUS ATTENDUS
+==============================================================================
+[VERT] mutation de classe VALEUR → refus : [('VALEUR', 'corpus_train')]
+[VERT] mutation de classe RATIO → refus : [('RATIO', 'ghash_ratio')]
+[VERT] mutation de classe COMPTE → refus : [('COMPTE', 'corpus_dpo')]
+[VERT] mutation de classe STATUT → refus : [('STATUT', 'tpl_v5')]
+------------------------------------------------------------------------------
+4/4 contrôles négatifs rendus
+
+### 6. python3 scripts/vague18/garde_prescriptif.py --scan
+[prescriptif] hors liste : README.txt — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] hors liste : SESSIONS/S02/journal-annexe-S02.md — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] hors liste : CONSIGNES/PRENEUR-DE-CH-02/C-20261211-cloture-ch02.md — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] hors liste : vague15/PLAN-6KBFRPN7K.md — 1 ligne(s) impérative(s) (contenu non imprimé)
+[prescriptif] SCAN : 4 consigne(s) active(s) hors liste — 111 sources autorisées
+
+### 7. python3 v06/sceau_I.py verifier
+[sceau-I] m0: vert (667fb5ae36e4ab3c…)
+[sceau-I] m1: vert (e0e084402b497bde…)
+[sceau-I] m2: vert (752c58a8ce37ddc5…)
+[sceau-I] m3: vert (8ac66a299e46567c…)
+[sceau-I] m4: vert (7e5c61fbce15d3ec…)
+[sceau-I] m5: vert (1869422eca104a6a…)
+[sceau-I] m6: vert (88e8c5444fa7c89a…)
+[sceau-I] m7: vert (f35a0ae948351a6d…)
+[sceau-I] m8: vert (e36141f75ebd8e61…)
+[sceau-I] tls13: vert (4255986216f8b459…)
+[sceau-I] loupe: vert (59e4871ab5b47623…)
+[sceau-I] demo: vert (96e6fd4eaccd7c3f…)
+[sceau-I] terrain: vert (754cb03c967e51d3…)
+[sceau-I] v06: vert (a8166442abe2d98f…)
+[sceau-I] verifier : 14 arbres VERTS — cle deposee reelle (ceremonie hors-ligne, D87)
+
+### 8. python3 scripts/vague35/garde_release.py
+[VERT] v0.41.0 : les trois jetons VIVANTS, vérifiés hors ligne (openssl OK), le témoin recoupe les pièces du pack
+[VERT] v0.42.0 : les trois jetons VIVANTS, vérifiés hors ligne (openssl OK), le témoin recoupe les pièces du pack
+[VERT] la liste prescriptive : mode non-régression (la cérémonie d'ère NOMMÉE — la dette vivante)
+[VERT] les sources prescrites : chaque empreinte recoupée
+==============================================================================
+LA GARDE EST VERTE — la release passe les portes fail-closed (jetons présents et vérifiés hors ligne, témoin recoupé, liste prescriptive tenue)
+
+### 9. python3 scripts/vague35/garde_release.py --negatifs
+==============================================================================
+GARDE DE RELEASE — LES CINQ CONTRÔLES NÉGATIFS (le prompt 7, tâche 1-2)
+==============================================================================
+[VERT] le jeton .tsr retiré (copie du sec) → attendu JETON-ABSENT : temoin-epoch-v0.39.0.tsr
+[VERT] le jeton .tsr muté (8 octets finaux) → attendu JETON-NON-VERIFIE : openssl refuse le jeton muté
+[VERT] la liste modifiée sans signature (copie) → attendu LISTE-NON-SIGNEE : la liste prescriptive fut MODIFIÉE sans signature (l'état consigné da84563dda207595… ≠ courant a8b1d134ffadb1bf…)
+[VERT] un fichier prescrit à l'empreinte mutée (copie) → attendu SOURCE-NON-PRESCRIPTIVE : REPRISE_PROJET.md : l'empreinte diverge
+[VERT] le dump de clé non zéroisé (un octet vivant) → attendu DUMP-NON-ZEROISÉ : le dump dump.bin porte des octets non zéroisés
+5/5
+
+### 10 (sans extraction du complet). python3 kits/kit-replication/annotateur-fl/calculateur_kappa.py
+=== L'AUTOTEST DU CALCULATEUR κ (fixtures SYNTHÉTIQUES — jamais des annotations réelles) ===
+  accord parfait      : k = +1.0000 (attendu +1,0000) po=1.000 n=8 -> OK
+  desaccord total     : k = -1.0000 (attendu < 0) po=0.000 pe=0.500 n=10 -> OK
+  accord partiel      : k = +0.4000 (attendu +0,4000) po=0.700 pe=0.500 n=10 -> OK
+  cas n=50 construit  : k = +0.6400 (attendu +0,6400) po=0.820 pe=0.500 n=50 -> OK ; règle : SUBSTANTIEL : κ = +0.6400 ≥ 0,61 sur n = 50 — l'acceptation D189 REMPLIE
+  garde de taille     : κ=0,9 à n=10 -> n = 10 < 50 — LA RÈGLE D'ACCEPTATION NE SE REND PAS … -> OK
+[autotest] VERT — le calculateur est PRÊT ; l'acceptation pré-enregistrée demeure κ ≥ 0.61 (Landis-Koch modéré/substantiel) SUR n ≥ 50 items doubles
+
+### LE TEST DE RESTAURATION (bonus) — la garde --rejouer-v0380
+LE TEST DE RESTAURATION — les jetons v0.38.0 re-vérifiés hors ligne :
+  [VERT] openssl ts -verify : OK — les jetons v0.38.0 REJOUABLES (le remède aux jetons de la vague 34 tient, une vague plus tard)
+
+
+================================================================================
+LES CODES DE SORTIE : {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 3, '7': 0, '8': 0, '9': 0, '10': 0, 'bonus': 0}
+AU MOINS UN ROUGE — VOIR CI-DESSUS

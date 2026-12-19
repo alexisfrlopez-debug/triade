@@ -1,0 +1,80 @@
+{
+ "n_kit": 202,
+ "n_prescrits": 110,
+ "temoins": {
+  "atelier-w20-sec/temoin-epoch-v0.38.0.json": {
+   "octets": 675,
+   "sha256": "f7e64268691d67bbf7862cf98a3bdec37a511763d3de7ea35af9a08c31bc9c7a"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.38.0.tsq": {
+   "octets": 69,
+   "sha256": "3810584620ff01561c7e49dab60faa10be2c3698fbbb7be92bd4f73048d7f428"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.38.0.tsr": {
+   "octets": 4643,
+   "sha256": "605d3b34d3358f58af70c68e11719646fe210f44c07defe3c94d5b66c7b8abb4"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.39.0.json": {
+   "octets": 675,
+   "sha256": "b673df6012b6bf7b71b6bdb4bbcb2d361e2f86c363ff969558304cc263efc5e0"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.39.0.tsq": {
+   "octets": 69,
+   "sha256": "870bb29d309f4e90982b8bc3e92dbab7b4e4580e89c4103c7b3a08a226f5ca99"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.39.0.tsr": {
+   "octets": 4643,
+   "sha256": "773336fbc7228c3e2c0b30129302b184418afcca19caaf74668daa0b473d36bb"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.0.json": {
+   "octets": 675,
+   "sha256": "20f36376818751cecff99b44be52e9a3590504ebd1e04a16985a0d12399c20e8"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.0.tsq": {
+   "octets": 70,
+   "sha256": "5523541092c6b464cb9369c850b9f8d5e7be50a02c5eccd1a69a7fdd5349f609"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.0.tsr": {
+   "octets": 4644,
+   "sha256": "d875135c854a84045d7745b79fe9b500ff79fee3c609c5c3ce625a47ca57f861"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.1.json": {
+   "octets": 675,
+   "sha256": "94e95b24d42937d1fdbe410e1fc526dbd7d92492a28b8419e1ceb14dab3bcb64"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.1.tsq": {
+   "octets": 69,
+   "sha256": "9570b475db6d40a20adef6975aa5eb1015cd0c55be4b5d67148f90d923f4f3a5"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.40.1.tsr": {
+   "octets": 6635,
+   "sha256": "eaaf4429a8380779170b60c1a1f00207275f4fef91cd9caa1c3744636669ed6e"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.41.0.json": {
+   "octets": 675,
+   "sha256": "71b8c033612c15af2ba0f9e995befba2120147eeb7196686239756581e936e84"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.41.0.tsq": {
+   "octets": 70,
+   "sha256": "de190f8e78acb0bd0623ebe857a81b0237a7467bb27d52f1fe8c64ce82006041"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.41.0.tsr": {
+   "octets": 6636,
+   "sha256": "42f5eaaaaa41f09c333b1ada50fa0d08208cee5165060432339c20de0e1ce924"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.42.0.json": {
+   "octets": 675,
+   "sha256": "0a5ab6e2cf5c71deb169b2fac3d5a2cb8a351cbe4fde2eb4aa2e592eb3664010"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.42.0.tsq": {
+   "octets": 70,
+   "sha256": "7b4b469f95612ae4e16c58a5645c5f0926df5165780a210636f8b122a2215f40"
+  },
+  "atelier-w20-sec/temoin-epoch-v0.42.0.tsr": {
+   "octets": 4663,
+   "sha256": "5db791214e24625080f12625dd92cd061573df6716cd4f7ee5a67072fd4ad765"
+  }
+ },
+ "liste_blanche_pack_sha": "da84563dda2075950f6c0f37ac3f3d633cf6875472bcdd5bd453d558ee149efa",
+ "reprise_instantane_sha": "e13f30e401e5ba3ce6f5cbc51048e3ccfbe739b9c4c4d2b893e1391ead963350"
+}

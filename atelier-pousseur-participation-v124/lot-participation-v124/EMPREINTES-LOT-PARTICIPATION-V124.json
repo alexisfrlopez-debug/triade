@@ -1,0 +1,11 @@
+{
+ "lot": "LA PARTICIPATION v1.5.0 — le pack unique au minting (la commande du maître du 19/12/2026 : « la PARTICIPATION (l'INDEX-DOI) attend ta commande — le DOI est en main … ok pour tout ça, go »)",
+ "recoupe": "chaque md5 et sha256 recalculé à la lecture au bac (le 19/12/2026) ; le pack éprouvé à ses propres preuves avant scellage : la pré-vérification aux DIX COMMANDES vécue à l'arbre du participant rejoué (rapport-v150.txt : porte V1..V7+L1..L43 VERT · 42/42 mutations · valeurs zéro perdue zéro fabriquée · provenance CONFORME · 4/4 · scan prescriptif · sceau-I 14 arbres · LA GARDE VERTE · 5/5 négatifs · le κ VERT · le test de restauration v0.38.0 OK) ; l'autotest du scellage re-déplie le zip et REJUE le κ ET la garde depuis le zip même",
+ "pieces": {
+  "TRIADE_participer_v1.5.0.zip": {
+   "octets": 211720482,
+   "md5": "f354f6127dccd652d8235d32c955b0d7",
+   "sha256": "fe51a7300a008d7737ab7f00ab9fecf920300af71247289b5ea91f5510544ae9"
+  }
+ }
+}

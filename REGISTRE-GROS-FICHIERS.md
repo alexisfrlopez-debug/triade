@@ -40,6 +40,8 @@
 
 | fichier | taille | modifié (UTC) | note |
 | --- | --- | --- | --- |
+| PUSHER-PARTICIPATION-WINDOWS-V124.zip | 211 798 173 o | 2026-12-19 | LE POUSSEUR 1-CLIC DU MINTING PARTICIPATION v1.5.0 (l'Entrée 613 — livré au jeton relais, recoupé VERT md5 73c95d8f…) : le pack du lot y vit ENTIER (TRIADE_participer_v1.5.0.zip 211 720 482 o, md5 f354f612… — aussi au dépôt en ses trois parties à depot-participation-v15/) |
+| TRIADE_participer_v1.5.0.zip (dans le pousseur) | 211 720 482 o | 2026-12-19 | LE PACK DE PARTICIPATION v1.5.0 (l'Entrée 613) : les cinq kits courants + la réplication v1.0.1 + le complément v0420 + l'INDEX-DOI aux DOI courants — vit ENTIER dans le zip du pousseur, EN TROIS PARTIES au dépôt, et À ZENODO au mint |
 | TRIADE_complet_v0.42.0.zip.part1 | 84 841 513 o | 2026-12-16 | LA PREMIÈRE MOITIÉ du complet v0.42.0 (LA DIVISION du 16/12 par l'automate — md5 a1262e87a20c1f67e57e171015460e82 ; le miroir de transport du dépôt depot-zenodo-v0420/, JAMAIS une nouvelle édition ; identique au dépôt)
 | TRIADE_complet_v0.42.0.zip.part2 | 84 841 513 o | 2026-12-16 | LA SECONDE MOITIÉ du complet v0.42.0 (md5 307be765a99213528431a961d762909b ; le cat part1 part2 rend l'octet pour octet l'original md5 f4ffd7c4e864360fb77fdcfe910b9e06 — recoupé au bord)
 | TRIADE_presentation_v0420.zip | 2 420 067 o | 2026-12-16 | le pack de présentation v0.42.0 (L'ÉDITION DU RUN RL) [minté au DOI 10.5281/zenodo.25308659]

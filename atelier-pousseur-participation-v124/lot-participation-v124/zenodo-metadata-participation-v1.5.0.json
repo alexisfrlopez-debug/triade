@@ -1,0 +1,24 @@
+{
+    "titre": "TRIADE Participation Pack v1.5.0: the five current kits (edition v0.42.0, developer kit v1.4.5, training pack v1.2.0), evaluation, contribution and replication",
+    "auteurs": [
+        {
+            "nom": "Lopez",
+            "prénom": "Alexis",
+            "affiliation": "Independent researcher"
+        }
+    ],
+    "description": "<p><strong>TRIADE Participation Pack v1.5.0 — the INDEX-DOI update that follows the master's minting gesture.</strong> The v1.4.0's INDEX-DOI pointed at the superseded editions (edition v0.39.0, developer kit v1.4.1, training pack v1.1.0); the present pack carries the five current kits: the complete edition v0.42.0 (the RL-run edition — 5,325 entries: the before/after evaluation 0/18 to 16/18 carried to the manuscript's section 3.9, specification v0.15.23, the Book v1.22), the presentation v0420, the submission v0.42.0, the developer kit v1.4.5 (the two startup gates D309/D310: implementation-path arbitration and vault security level), and the training pack v1.2.0 (the LoRA r16/alpha32 adapter and its before/after evaluations). THE INDEX-DOI now resolves every concept to its current version and DOI: edition v0.42.0 (10.5281/zenodo.25308659, the 26th), developer kit v1.4.5 (10.5281/zenodo.25384542 — born of the master's 18/12 minting gesture, the cause of this update), training pack v1.2.0 (10.5281/zenodo.25292918), corpus v2.1 — the five concepts verified against the public edge on 19/12/2026. The replication kit v1.0.1 (202 pieces) is carried BYTE-IDENTICAL — the erratum law: never a byte of the sealed zips touched. The complement-v0420 fills the named gap of the complete's snapshot: the RFC 3161 anchors of editions v0.38.0 through v0.42.0 (the release guard's law), the colab-51 wall series that the CLAIM-SCALE linter class recomposes, and the 110 prescribed sources at their canonical paths with the regenerated whitelist. The ten evaluation commands were lived at the bac before sealing (generation gate V1..V7 + L1..L43, 42/42 negative controls, zero values lost and zero fabricated, provenance CONFORME, prescriptive scan, the I-seal 14 trees, the release guard GREEN over v0.41.0/v0.42.0 with 5/5 negatives, the kappa calculator GREEN, the v0.38.0 restoration test); the sealing autotest re-deploys the zip and replays the kappa AND the guard from the zip itself. License: Business Source License 1.1. The DOI of this version is born of the master's minting gesture, never invented before — the project's rule.</p>",
+    "licence": "BSL-1.1 (busl-1.1 au record — la licence de la participation reconduite du parent v1.4.0)",
+    "type": "publication-other",
+    "version": "v1.5.0",
+    "fichiers": [
+        {
+            "nom": "TRIADE_participer_v1.5.0.zip",
+            "sha256": "fe51a7300a008d7737ab7f00ab9fecf920300af71247289b5ea91f5510544ae9"
+        }
+    ],
+    "record_concept": "10.5281/zenodo.24497299",
+    "record_parent": "10.5281/zenodo.24871564",
+    "doi": "À INSÉRER AU MINTING — jamais inventé avant (la règle du projet)",
+    "note_depot": "Pack PRÉPARÉ à la session S02-Bêta du 19/12/2026 (la commande du maître au chat : « la PARTICIPATION (l'INDEX-DOI) attend ta commande — le DOI est en main ; l'édition (spécification v0.15.24, annexe B à D310) et le corpus (les contrats des deux règles) à leurs commandes propres — ok pour tout ça, go » — l'étape 3 de la chaîne consensée de l'INVENTAIRE-PACKS-20261218) : la mise à jour NÉCESSAIRE — l'INDEX doit porter le DOI du kit v1.4.5 né du geste du maître du 18/12 (le précédent : la participation v1.4.0 assemblée après le minting v0.39.0, l'Entrée 539) ; le zip assemblé au bac, la PRÉ-VÉRIFICATION aux DIX COMMANDES vécue à l'arbre du participant rejoué (rapport-v150.txt), l'AUTOTEST du scellage rejugé depuis le zip même (le κ VERT, la garde VERTE) ; le minting au poste du maître AU CONCEPT 24497299 par le pousseur 1-clic v1.2.4 (atelier-pousseur-participation-v124/). Le concept résout aujourd'hui au v1.4.0 (record 24871564) : la newversion monte au v1.5.0. L'édition suivante et le corpus v2.3 demeurent À LEURS COMMANDES PROPRES — jamais une version creuse. L'API Zenodo frappée au 403 IP depuis le bac (le bloc est l'IP, pas le jeton — documenté aux pousseurs d'antan)."
+}
