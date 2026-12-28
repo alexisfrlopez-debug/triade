@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.14 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.15 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -106,6 +106,34 @@
 > checklist § 12 est réordonnée (dix étapes : l'arbitrage du chemin en 4, le niveau du
 > coffre en 5 — les huit d'antan renumérotées, aucune supprimée). La présente
 > n'invalide aucune règle d'antan : elle étend le manuel aux DEUX portes du démarrage.
+
+> v0.4.15 (28 déc. 2026, D311) : à la commande du maître au chat (« penses-tu qu'il
+> serait pertinent de recoder entièrement la base Electron via le protocole Triade, en
+> langage machine, pour les 2 versions (windows et linux), afin de l'optimiser,
+> détecter et corriger les bugs/failles éventuelles, gagner en performance et en tirer
+> tous les avantages possibles ? (sers toi de cette expérience pour améliorer Triade et
+> le mettre à jour) ») — LA PREMIÈRE APPLICATION TERRAIN de la règle § 13 (D309) sur
+> une ENVELOPPE APPLICATIVE : l'arbitrage fut écrit AVANT TOUT OCTET (la pièce
+> ARBITRAGE-TRIADE-BASE-ELECTRON au dossier /Zeta du Drive et au dépôt zeta), pesé
+> critère par critère — SÉCURITÉ : l'écosystème du moteur (Chromium/V8 : isolement de
+> site, sandbox, LE FLUX CONTINU DES CORRECTIFS CVE DE L'AMONT) est une DÉPENDANCE DE
+> SÉCURITÉ que le recodage hériterait à jamais sans son équipe de patch — l'argument
+> sécurité plaide POUR le chemin ordinaire ; PERFORMANCE : le budget d'exécution vit
+> dans le rendu, le réseau et le disque, la colle ne tient aucun chemin critique, et
+> l'instrument de mesure honnête existe déjà au chemin ordinaire (zbench : R11 SERT
+> AUSSI DEPUIS LE CHEMIN ORDINAIRE) ; OPTIMISATION : la descente mesurée à l'ISA est
+> la SEULE porte légitime, le cas mixte (§ 7.7) demeure ouvert pour un cœur chaud
+> UN JOUR mesuré ; COÛT : des dizaines de millions de lignes aux budgets § 8 — des
+> milliards de tokens, jamais amortissables. VERDICT : « DIFFÉREMMENT », les quatre
+> critères concordants — et TROIS ENSEIGNEMENTS PORTÉS AU MANUEL : (1) le critère
+> SÉCURITÉ du § 13.2 se pose AUSSI EN SENS INVERSE (D311 : L'ÉCOSYSTÈME DU MOTEUR
+> EST UNE DÉPENDANCE DE SÉCURITÉ — recoder une base vivante hérite toutes ses CVE à
+> jamais, sans son équipe de patch) ; (2) la typologie § 13.3 gagne la classe des
+> ENVELOPPES APPLICATIVES AU-DESSUS D'UN MOTEUR EXTERNE VIVANT (le chemin ordinaire y
+> domine PAR CONSTRUCTION) ; (3) la MESURE (R11) n'appartient pas à la couche machine
+> — un projet au chemin ordinaire peut vivre R11 à pleine profondeur (zbench en est
+> la preuve opérationnelle). La présente n'invalide rien : elle ALIMENTE la porte
+> d'arbitrage que D309 avait posée.
 
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
@@ -853,7 +881,11 @@ arbitrage **obligatoire, écrit et justifié avant le premier octet**.
      chiffrée, scellage des blocs, fail-closed au lancement (R10), gouvernance des
      intentions, obfuscation de la propriété intellectuelle ? Ou ses besoins (sûreté
      mémoire, isolation, vérifiabilité) sont-ils couverts par les moyens ordinaires
-     (langages sûrs, sandbox, revue) ?
+     (langages sûrs, sandbox, revue) ? **La question se pose AUSSI EN SENS INVERSE**
+     (v0.4.15, D311) : si le projet vit sur un moteur externe vivant, **l'ÉCOSYSTÈME
+     du moteur est une dépendance de sécurité** — le recoder hériterait toutes ses
+     CVE à jamais, sans l'équipe de patch de l'amont ; pour cette classe, l'argument
+     sécurité plaide POUR le chemin ordinaire.
    - **Performance** : existe-t-il des contraintes dures de latence/de débit sur des
      chemins critiques qui exigent l'absence de couche intermédiaire ? Ou le budget
      d'exécution est-il dominé par les E/S, le réseau, des services externes — rendant
@@ -869,7 +901,12 @@ arbitrage **obligatoire, écrit et justifié avant le premier octet**.
    artefacts adversariaux, couloirs cryptographiques, moteurs à chemin critique, pièces à
    longue vie exigeant le patch à chaud — le langage machine sous TRIADE domine ;
    prototypes éphémères, colle d'E/S, interfaces, logique métier à évolution rapide — un
-   chemin ordinaire domine ; et le **cas mixte** — le cœur critique en code machine, le
+   chemin ordinaire domine ; **les ENVELOPPES APPLICATIVES AU-DESSUS D'UN MOTEUR EXTERNE
+   VIVANT** (navigateur sur Chromium, IDE sur un moteur de rendu, jeu sur un moteur
+   commercial — v0.4.15, D311, le précédent vécu de l'arbitrage Electron de Zeta) — un
+   chemin ordinaire domine PAR CONSTRUCTION : le moteur est la valeur, son écosystème est
+   une dépendance de sécurité (§ 13.2), et la seule descente légitime y est le cas mixte
+   (un cœur mesuré, la frontière au § 7.7) ; et le **cas mixte** — le cœur critique en code machine, le
      reste autrement, la frontière régie par le patron d'interface externe (§ 7.7) — le
      précédent vécu du projet-fils (le cœur natif, le moteur neuronal par ABI C).
 4. **LE VERDICT EST JUSTIFIÉ, JAMAIS SOUS-ENTENDU.** La pièce d'arbitrage nomme le
