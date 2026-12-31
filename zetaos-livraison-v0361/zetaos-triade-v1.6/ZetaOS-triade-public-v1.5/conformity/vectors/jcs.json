@@ -1,0 +1,54 @@
+{
+ "cases": [
+  {
+   "canonical": "{\"literals\":[null,true,false],\"string\":\"\u20ac$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+   "input": {
+    "literals": [
+     null,
+     true,
+     false
+    ],
+    "string": "\u20ac$\u000f\nA'B\"\\\\\"/"
+   },
+   "name": "\u00e9chantillon RFC 8785 \u00a73.2.2, partie sans flottants \u00b7 the float-free part"
+  },
+  {
+   "canonical": "{\"a\":3,\"\ud834\udd1e\":2,\"\uffff\":1}",
+   "input": {
+    "a": 3,
+    "\uffff": 1,
+    "\ud834\udd1e": 2
+   },
+   "name": "tri des cl\u00e9s en unit\u00e9s de code UTF-16 : l'astrale avant U+FFFF \u00b7 UTF-16 code-unit key order: the astral before U+FFFF"
+  },
+  {
+   "canonical": "{\"\u00e9\":\"r\u00e9sum\u00e9\"}",
+   "input": {
+    "\u00e9": "r\u00e9sum\u00e9"
+   },
+   "name": "U+0080 non \u00e9chapp\u00e9 \u00b7 not escaped"
+  },
+  {
+   "input": [
+    3.14
+   ],
+   "name": "refus : nombre flottant \u00b7 refused: float",
+   "refuse": "float"
+  },
+  {
+   "input": [
+    9007199254740992
+   ],
+   "name": "refus : entier au-del\u00e0 de \u00b1(2^53\u22121) \u00b7 refused: integer beyond \u00b1(2^53\u22121)",
+   "refuse": "int"
+  },
+  {
+   "input": [
+    "\ud800"
+   ],
+   "name": "refus : substitut isol\u00e9 \u00b7 refused: lone surrogate",
+   "refuse": "surrogate"
+  }
+ ],
+ "comment": "Le JSON canonique de la RFC 8785 : cl\u00e9s tri\u00e9es par unit\u00e9s de code UTF-16, flottants et entiers hors \u00b1(2^53\u22121) et substituts isol\u00e9s refus\u00e9s. \u00b7 RFC 8785 canonical JSON: keys sorted by UTF-16 code units; floats, integers beyond \u00b1(2^53\u22121) and lone surrogates refused."
+}

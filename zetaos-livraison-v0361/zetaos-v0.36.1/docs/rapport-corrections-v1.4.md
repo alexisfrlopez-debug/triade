@@ -1,0 +1,83 @@
+# Rapport de corrections v1.4 · Corrections report v1.4
+
+*Le 29 décembre 2026 (soir) — chaque constat de l'évaluation externe du 29 décembre 2026, sa correction et sa preuve, dans l'arbre publié (`alexisfrlopez-debug/zetaos`). Version française et version anglaise ; la française prévaut. · December 29, 2026 (evening) — every finding of the external evaluation of December 29, 2026, its correction and its proof, in the published tree. Should the versions diverge, the French version prevails.*
+
+*Note de provenance (règle de la charte : la provenance se publie) : trois réponses indépendantes à l'évaluation ont été comparées épreuve par épreuve ; la présente version est la base publiée (v0.24.1) où sont fusionnées les pièces que les réponses sœurs faisaient mieux — le monde Windows et la sauvegarde éprouvés sous bubblewrap et rclone réels, le modèle de menace détaillé, le crochet d'épreuve `TRIADE_FORCE_PURE`. La comparaison elle-même est consignée au journal du projet.*
+
+# FRANÇAIS
+
+## 1. Constats et corrections
+
+| # | Constat de l'évaluation | Correction apportée | Preuve |
+|---|---|---|---|
+| 1 | **TRIADE n'est pas spécifié** : « append-only » n'est pas « inviolable » ; rotation, concurrence, confidentialité du journal IA et droit à l'effacement non traités. | Spécification **TRIADE v1** (`triade/SPEC-v1.md`, bilingue) et mise en œuvre réelle (`triade/`) : chaînage SHA-256 par enregistrement, scellement signé Ed25519 par segment, ancrage externe, sessions IA chiffrées et effaçables par destruction de clé, reprise vérifiable, export chiffré. | 45 épreuves vertes — **deux fois** : avec la bibliothèque `cryptography` **et** en Python pur sans dépendance (`TRIADE_FORCE_PURE=1`) ; vecteurs RFC 8032, 8439, 5869 ; réécriture complète détectée par la clé publique ; retour en arrière détecté par l'ancre de tête. |
+| 2 | **Droit à l'effacement** contre « ne se supprime ni ne se réécrit ». | Chaque session IA porte sa propre clé ; l'effacement détruit la clé : les entrées restent au journal, illisibles pour toujours, et la chaîne se vérifie encore. | Épreuve `triade/tests` : après effacement, la session est illisible, l'autre reste lisible, `verify` demeure bon. |
+| 3 | **Inverser la preuve** : le P0 « image + Zeta plein écran » ne prouve rien. | La phase 0 devient « TRIADE sur une base existante » ; elle est faite. | Le Zeta officiel 2.31.0 (AppImage, sha256 vérifié contre le condensat publié) vit en mode kiosk dans la session ZetaOS, sous Xvfb sur Debian 13 ; chaque geste de la session est consigné au journal. |
+| 4 | **Sécurité système absente** : pas de modèle de menace, de LUKS, de SELinux ; les `.exe` tournent sous le compte où vivent coffre et jetons. | Modèle de menace à sept adversaires (`docs/modele-de-menace-v1.0.md`, bilingue) ; LUKS par défaut sur l'Image, SELinux en vigueur ; monde Windows **confiné** (`zetaos-confine`) : bac bubblewrap à domicile factice et préfixe Wine par bouteille, un seul dossier d'échange, système en lecture seule, réseau fermé par défaut ; sans bubblewrap ni utilisateur dédié : **refus nommé**. | `zetaos-confine --probe`, **sous bubblewrap réel** : un marqueur posé dans le vrai domicile et un dans le domicile TRIADE sont invisibles du bac ; le domicile factice et l'échange seuls sont en écriture. `zetaos-doctor` mesure LUKS, SELinux/AppArmor, ntsync, la branche d'Electron, les jetons, la sauvegarde. |
+| 5 | **Sauvegarde Drive sans chiffrement client.** | `zetaos-sync` : dépôt distant `crypt` rclone — noms de fichiers, noms de dossiers et contenus chiffrés AVANT l'envoi ; deux secrets générés à la pose, 0600, hors du profil du shell, fournis par l'environnement du seul processus (jamais une ligne de commande) ; sans dépôt chiffré, la sauvegarde refuse de partir. `triade export/import` : l'archive est chiffrée côté client. | Épreuve d'aller-retour **sous rclone réel** : chez le « fournisseur », ni le contenu ni les noms de fichiers ne se lisent (le nom du dossier lui-même est chiffré) ; la restauration est identique à l'original (`cmp`) ; la configuration rclone ne contient aucun secret. |
+| 6 | **Electron 33 / Chromium 130 hors support**, aucun SLA, aucun canal rapide. | Engagement de sept jours sur les correctifs du shell (dossier v1.4 §4) ; `zetaos-doctor` mesure la branche posée contre le plancher soutenu (43) et nomme l'hors-support ; l'installateur vérifie le sha256 de l'AppImage contre le condensat publié. | `zetaos-doctor --json` rend `"electron_status"` et le diagnostic échoue nommément sur une branche hors support. |
+| 7 | **NVIDIA absent**, en contradiction avec la cible « joueur ». | Dossier v1.4 : akmods par famille de GPU sur l'Image, pilote par le canal de la distribution sur la Couche (jamais redistribué), `nvidia-drm.modeset=1` ; ntsync mesuré par le diagnostic ; le bac lie les nœuds NVIDIA et `/run/opengl-driver` quand ils existent. | `zetaos-doctor` rend `"ntsync"` et le nom du contrôle d'accès ; `zetaos-confine` porte `--dev-bind-try /dev/nvidia0` et la liaison du pilote. |
+| 8 | **« Suspendre le shell rend sa mémoire » est faux** ; pas d'intégration du bureau. | Mode jeu par **gamescope** (`zetaos-focus` : présentation directe, sans mentir sur la mémoire) ; intégrations du bureau spécifiées comme critères de la porte P1 ; échelle de compositeurs de la session. | `zetaos-focus` nomme l'absence de gamescope et lance le programme quand même, la chose dite ; la session essaie X11 puis Wayland, chaque mort consignée avec ses preuves. |
+| 9 | **Chiffres à revoir** : « 0–10 % », « ≈ 95 % » sans source, « aucune limite », biais ProtonDB, « noyau LTS ». | Surcoût « 0 à 15 % selon la charge » ; couverture matérielle non chiffrée sans source ; limites nommées ; biais de sélection écrit ; noyau = celui de l'image amont. | Dossier v1.4 chapitres 5 et 6 ; aucune occurrence des figures retirées. |
+| 10 | **Budget shell ≤ 500–600 Mo optimiste.** | Objectif retiré jusqu'à la première mesure ; budget fixé à la mesure, publié avec son protocole. | Dossier v1.4 §6. |
+| 11 | **Incohérences** : v2.14.0 / v2.32.0, « version 2 », pied de page v1.2. | Version unique **v2.32.0** avec sa source et sa date (branches `linux`/`windows` ; sorties publiées v2.31.0) ; §4 et pied de page à la v1.4. | Recherche dans le dossier : aucune occurrence de `v2.14.0`, `version 2 du`, `dossier-v1.2`. |
+| 12 | **Gouvernance** : bilinguisme, règle 3, retombées comptées, ZetaDB fragmentant. | ZetaDB fédérée à ProtonDB/AppDB (fait) ; article **six** de la charte posé : la portabilité — la Couche d'abord, l'image ensuite (les articles s'ajoutent datés, la charte ne se réécrit pas) ; les autres suggestions soumises à la direction (dossier §9.4). | `docs/regles-permanentes.md` porte l'article sixième et l'article sixth ; le journal consigne le geste. |
+| 13 | **« Fais tourner ZetaOS sur n'importe quel Linux »** (consigne de la direction). | **La Couche** : installateur sans droit administrateur (apt, dnf, pacman, zypper, apk, nix, portage, xbps, eopkg), session X11 ou Wayland, systemd ou non. | Installation utilisateur réelle sur Debian 13 sans systemd utilisateur ; 58 épreuves de la Couche passant sur la machine où elles tournent (dont les épreuves réelles bubblewrap et rclone) ; 45 épreuves du cœur, tenables sans aucune dépendance. |
+
+## 2. Vérifications menées (arbre fusionné, 29/12/2026 au soir)
+
+```
+triade : python3 -m unittest discover -s tests            Ran 45 tests ... OK
+triade : TRIADE_FORCE_PURE=1 python3 -m unittest ...       Ran 45 tests ... OK (skipped=2 : épreuves d'équivalence des deux voies)
+couche : ./tests/run-tests.sh                              58 réussites, 0 échecs, 2 sauts dits (/dev/snd absent du conteneur ;
+                                                          refus sans confinement non essayé car bubblewrap est présent)
+bash -n  couche/zetaos-{confine,sync,doctor,session,focus,triade-anchor} installer.sh   syntaxe OK
+python3 -m py_compile triade/triade/*.py                   OK
+zetaos-confine --probe (bubblewrap 0.13.1 réel)            sonde : propre — domicile et TRIADE invisibles du bac
+zetaos-sync run (rclone 1.76.1 réel)                       noms et contenus chiffrés chez le fournisseur ; restauration identique
+```
+
+*L'épreuve réelle a nommé une faute que l'épreuve simulée ne pouvait pas voir : l'option bwrap `--unshare-pids` n'existe pas (c'est `--unshare-pid`) — le faux bwrap des épreuves de la v1.0.1 laissait passer. Corrigé.*
+
+## 3. Ce qui demeure le geste de la direction
+
+La sortie v2.32.0 de Zeta ; LUKS posé sur l'image de référence ; les décisions de gouvernance du dossier §9.4 ; la publication Drive de la présente version (journal, reprise, LISEZMOI — les textes sont prêts). *(Note du même jour au soir : la montée de la branche d'Electron — hier la première retombée demandée au navigateur — est FAITE : Zeta v2.33.0 vit sur Electron 45.8.2, sorties `linux-v2.33.0` et `windows-v2.33.0` portées, le banc complet du dépôt Zeta au vert.)*
+
+# ENGLISH
+
+## 1. Findings and corrections
+
+| # | Finding of the evaluation | Correction carried out | Proof |
+|---|---|---|---|
+| 1 | **TRIADE is not specified**: "append-only" is not "tamper-proof"; rotation, concurrency, AI-journal confidentiality and the right to erasure unaddressed. | The **TRIADE v1** specification (`triade/SPEC-v1.md`, bilingual) and a real implementation (`triade/`): SHA-256 chaining per record, Ed25519-signed sealing per segment, external anchoring, AI sessions encrypted and erasable by key destruction, verifiable resume, encrypted export. | 45 green trials — **twice**: with the `cryptography` library **and** in pure dependency-free Python (`TRIADE_FORCE_PURE=1`); RFC 8032, 8439, 5869 vectors; a complete rewrite detected through the public key; a rollback detected through the head anchor. |
+| 2 | **Right to erasure** against "never deleted, never rewritten". | Every AI session carries its own key; erasure destroys the key: the entries stay in the journal, unreadable for good, and the chain still verifies. | `triade/tests` trial: after erasure, the session is unreadable, the other stays readable, `verify` remains good. |
+| 3 | **Reverse the proof**: "image + full-screen Zeta" proves nothing. | Phase 0 becomes "TRIADE on an existing base"; it is done. | The official Zeta 2.31.0 (AppImage, sha256 verified against the published digest) lives in kiosk mode inside the ZetaOS session, under Xvfb on Debian 13; every session gesture is consigned to the journal. |
+| 4 | **No system security**: no threat model, no LUKS, no SELinux; `.exe` files run under the account where the vault and tokens live. | A seven-adversary threat model (`docs/modele-de-menace-v1.0.md`, bilingual); LUKS by default on the Image, SELinux enforcing; the Windows world **confined** (`zetaos-confine`): a bubblewrap sandbox with a fake home and a Wine prefix per bottle, a single exchange folder, the system read-only, the network closed by default; without bubblewrap nor the dedicated user: a **named refusal**. | `zetaos-confine --probe`, **under real bubblewrap**: a marker laid in the real home and one in the TRIADE home are invisible from the sandbox; the fake home and the exchange alone are writable. `zetaos-doctor` measures LUKS, SELinux/AppArmor, ntsync, the Electron branch, the tokens, the backup. |
+| 5 | **Drive backup without client-side encryption.** | `zetaos-sync`: an rclone `crypt` remote — file names, directory names and contents encrypted BEFORE upload; two secrets generated at setup, 0600, off the shell profile, passed through the single process's environment (never a command line); without an encrypted remote, the backup refuses to leave. `triade export/import`: the archive is client-side encrypted. | A round-trip trial **under real rclone**: at the "provider's", neither contents nor file names are readable (the folder's own name is encrypted); the restoration is identical to the original (`cmp`); the rclone configuration holds no secret. |
+| 6 | **Electron 33 / Chromium 130 out of support**, no SLA, no fast channel. | A seven-day commitment on shell patches (v1.4 document §4); `zetaos-doctor` measures the laid branch against the supported floor (43) and names the unsupported one; the installer verifies the AppImage's sha256 against the published digest. | `zetaos-doctor --json` yields `"electron_status"`, and the diagnosis fails by name on an unsupported branch. |
+| 7 | **NVIDIA absent**, contradicting the "gamer" target. | v1.4 document: akmods per GPU family on the Image, the driver through the distribution's channel on the Layer (never redistributed), `nvidia-drm.modeset=1`; ntsync measured by the diagnosis; the sandbox binds the NVIDIA nodes and `/run/opengl-driver` where they exist. | `zetaos-doctor` yields `"ntsync"` and the access control's name; `zetaos-confine` carries `--dev-bind-try /dev/nvidia0` and the driver bind. |
+| 8 | **"Suspending the shell returns its memory" is false**; no desktop integration. | Game mode through **gamescope** (`zetaos-focus`: direct presentation, with no lie about memory); desktop integrations specified as gate-P1 criteria; the session's compositor ladder. | `zetaos-focus` names gamescope's absence and still runs the program, the fact told; the session tries X11 then Wayland, every death consigned with its evidence. |
+| 9 | **Figures to review**: "0–10 %", "≈ 95 %" without a source, "no limits", ProtonDB bias, "LTS kernel". | Overhead "0 to 15 % depending on load"; hardware coverage not quantified without a source; limits named; the selection bias written; the kernel = the upstream image's. | v1.4 document chapters 5 and 6; no occurrence of the withdrawn figures. |
+| 10 | **Shell budget ≤ 500–600 MB optimistic.** | The target withdrawn until the first measurement; the budget set at measurement, published with its protocol. | v1.4 document §6. |
+| 11 | **Inconsistencies**: v2.14.0 / v2.32.0, "version 2", v1.2 footer. | A single version, **v2.32.0**, with its source and date (`linux`/`windows` branches; published releases v2.31.0); §4 and the footer at v1.4. | Search in the document: no occurrence of `v2.14.0`, `version 2 of`, `dossier-v1.2`. |
+| 12 | **Governance**: bilingualism, article 3, spin-offs counted, ZetaDB fragmenting. | ZetaDB federated with ProtonDB/AppDB (done); the charter's **sixth** article laid: portability — the Layer first, the image after (articles are added dated, the charter is not rewritten); the other suggestions submitted to the leadership (document §9.4). | `docs/regles-permanentes.md` carries the sixth article; the journal consigns the gesture. |
+| 13 | **"Make ZetaOS run on any Linux"** (the leadership's instruction). | **The Layer**: an installer without administrator rights (apt, dnf, pacman, zypper, apk, nix, portage, xbps, eopkg), an X11 or Wayland session, systemd or not. | A real user-mode installation on Debian 13 without user systemd; 58 Layer trials passing on the machine where they run (including the real bubblewrap and rclone trials); 45 core trials, holdable with no dependency at all. |
+
+## 2. Verifications carried out (merged tree, 29/12/2026 in the evening)
+
+```
+triade: python3 -m unittest discover -s tests            Ran 45 tests ... OK
+triade: TRIADE_FORCE_PURE=1 python3 -m unittest ...       Ran 45 tests ... OK (skipped=2: the two-route equivalence trials)
+couche: ./tests/run-tests.sh                              58 passes, 0 failures, 2 told skips (no /dev/snd in the container;
+                                                          the no-confinement refusal not tried because bubblewrap is present)
+bash -n  couche/zetaos-{confine,sync,doctor,session,focus,triade-anchor} installer.sh   syntax OK
+python3 -m py_compile triade/triade/*.py                   OK
+zetaos-confine --probe (real bubblewrap 0.13.1)            probe: clean — the home and TRIADE invisible from the sandbox
+zetaos-sync run (real rclone 1.76.1)                       names and contents encrypted at the provider's; restoration identical
+```
+
+*The real trial named a fault the simulated trial could not see: the bwrap option `--unshare-pids` does not exist (it is `--unshare-pid`) — the v1.0.1 trials' fake bwrap let it through. Fixed.*
+
+## 3. What remains the leadership's move
+
+The Zeta v2.32.0 release; LUKS laid on the reference image; the governance decisions of document §9.4; the Drive publication of the present version (journal, resumption, LISEZMOI — the texts are ready). *(Note of the same evening: the Electron branch move — yesterday the first spin-off requested from the browser — is DONE: Zeta v2.33.0 lives on Electron 45.8.2, releases `linux-v2.33.0` and `windows-v2.33.0` carried, the Zeta repository's full bench green.)*

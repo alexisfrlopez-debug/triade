@@ -1,0 +1,212 @@
+#!/usr/bin/env bash
+# zetaos-session — LA SESSION DE BUREAU ZETAOS · THE ZETAOS DESKTOP SESSION
+#
+#   zetaos-session               la session entière (gestionnaire de connexion, TTY, WSL)
+#   zetaos-session --windowed    Zeta plein écran dans le bureau courant
+#   zetaos-session --app CMD     un autre programme à la place de Zeta (épreuves)
+#
+# Ce que fait la session : elle vérifie le journal TRIADE, consigne l'ouverture,
+# écrit l'ancre ; elle contrôle que le profil du shell est inscriptible par
+# l'utilisateur (la panne muette du kit v1.10) ; elle essaie l'échelle de
+# lancement — Wayland d'abord (l'isolation d'affichage), puis X11, puis sans GPU
+# — le premier mode qui survit quinze secondes reste, chaque mort est consignée ;
+# à la fermeture, elle consigne le code de sortie. Le bac à sable Chromium n'est
+# JAMAIS désactivé par l'échelle : un shell sans bac à sable rend des pages web
+# sans défense ; ce mode n'existe que derrière un fichier d'exception — jamais
+# par l'environnement —, il entre au journal et le diagnostic le nomme. Deux
+# étages, comme pour le confinement : le magasin SYSTÈME détenu par root
+# (@SYSCONF@/allow-unsandboxed-shell) ouvre le barreau ; le fichier 0600 du
+# dossier de la Couche (étage UTILISATEUR, qu'un programme du même compte peut
+# poser) ne l'ouvre qu'avec la confirmation de l'utilisateur À UN TERMINAL — la
+# session, lancée par le gestionnaire de connexion, n'en a pas : sans terminal,
+# le barreau reste fermé, et le diagnostic nomme l'étage. Le shell est
+# livré en français et en anglais (ZETAOS_LANG ou LANG).
+#
+# What the session does: it verifies the TRIADE journal, records the opening,
+# writes the anchor; it checks the shell profile is writable by the user (kit
+# v1.10's silent death); it tries the launching ladder — Wayland first (display
+# isolation), then X11, then without GPU — the first mode surviving fifteen
+# seconds stays, every death is recorded; at close, it records the exit code. The
+# Chromium sandbox is NEVER disabled by the ladder: a shell without a sandbox
+# leaves web pages defenceless; that mode exists only behind an exception file —
+# never through the environment —, it enters the journal and the diagnosis names
+# it. Two tiers, as for the confinement: the SYSTEM store held by root
+# (@SYSCONF@/allow-unsandboxed-shell) opens the rung; the Layer folder's 0600
+# file (USER tier, which a program of the same account can lay) opens it only
+# with the user's confirmation AT A TERMINAL — the session, launched by the
+# display manager, has none: without a terminal the rung stays closed, and the
+# diagnosis names the tier. The shell
+# ships in French and English.
+set -u
+PREFIX="@PREFIX@"
+DATA="$PREFIX/share/zetaos"
+STATE="$PREFIX/state/zetaos"
+BIN="$PREFIX/bin"
+APP="${ZETAOS_APP:-}"
+[ -n "$APP" ] || { [ -x "$DATA/zeta/current/app/zeta-browser" ] && APP="$DATA/zeta/current/app/zeta-browser" || APP="$DATA/zeta/current/Zeta"; }
+MODE="session"
+STANDIN=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --windowed) MODE="windowed"; shift ;;
+        --app) STANDIN="$2"; shift 2 ;;
+        --lang) ZETAOS_LANG="$2"; shift 2 ;;
+        *) echo "unknown option: $1" >&2; exit 2 ;;
+    esac
+done
+case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; *) L=fr ;; esac
+mkdir -p "$STATE"
+LOG="$STATE/session.log"
+RUNLOGS="$STATE/session"
+mkdir -p "$RUNLOGS"
+log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG"; }
+note() { printf '%s · %s\n' "$1" "$2"; }
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
+tri() { [ -x "$BIN/triade" ] && "$BIN/triade" --lang "$L" "$@"; }
+
+# ---- 1. TRIADE : vérifier, consigner, ancrer · verify, record, anchor
+if [ -x "$BIN/triade" ]; then
+    if ! tri verify >/dev/null 2>&1; then
+        say "TRIADE : le journal est altéré — lire « triade verify »" "TRIADE: the journal is altered — read \"triade verify\""
+        log "TRIADE journal altered at session start"
+    fi
+    # l'ancre vit HORS de l'arbre de la Couche · the anchor lives OUTSIDE the Layer's tree
+    ANCHOR_DIR="${ZETAOS_ANCHOR_DIR:-$HOME/ZetaOS-ancres}"
+    case "$ANCHOR_DIR/" in "$PREFIX/"*) ANCHOR_DIR="$HOME/ZetaOS-ancres" ;; esac
+    mkdir -p "$ANCHOR_DIR"; chmod 700 "$ANCHOR_DIR" 2>/dev/null || true
+    tri anchor --out "$ANCHOR_DIR/anchor.json" >/dev/null 2>&1 || true
+    SANDBOX=on; { [ -f "$DATA/allow-unsandboxed-shell" ] || [ -f "@SYSCONF@/allow-unsandboxed-shell" ]; } && SANDBOX=assumed-off
+    tri append session.start --json "{\"mode\":\"$MODE\",\"display\":\"${XDG_SESSION_TYPE:-${WAYLAND_DISPLAY:+wayland}}\",\"sandbox\":\"$SANDBOX\",\"wsl\":$(grep -qi microsoft /proc/version 2>/dev/null && echo true || echo false)}" >/dev/null 2>&1 || true
+fi
+
+# ---- 2. prévol : le profil doit appartenir à l'utilisateur · preflight: the profile must be the user's
+HOME_DIR="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
+export HOME="$HOME_DIR"
+mkdir -p "$HOME_DIR/.config" 2>/dev/null || true
+if [ ! -w "$HOME_DIR/.config" ]; then
+    say "PRÉVOL : $HOME_DIR/.config n'est pas inscriptible par $(id -un) — réparation : chown -R $(id -un) $HOME_DIR/.config" \
+        "PREFLIGHT: $HOME_DIR/.config is not writable by $(id -un) — repair: chown -R $(id -un) $HOME_DIR/.config"
+    log "PREFLIGHT death: $HOME_DIR/.config not writable"
+    exit 1
+fi
+
+# ---- 3. la cible · the target
+if [ -n "$STANDIN" ]; then
+    APP="$STANDIN"; ELECTRON=0
+else
+    ELECTRON=1
+    if [ ! -x "$APP" ]; then
+        say "Zeta n'est pas posé ($APP) — relancer installer.sh, ou lancer sans Zeta : ZETAOS_APP=<programme> zetaos-session" \
+            "Zeta is not laid ($APP) — run installer.sh again, or run without Zeta: ZETAOS_APP=<program> zetaos-session"
+        exit 1
+    fi
+fi
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export ZETA_FULLSCREEN=1
+export ELECTRON_ENABLE_LOGGING=1
+
+# ---- 4. l'échelle · the ladder
+# l'assomption explicite, posée à la main · the explicit assumption, laid by hand
+ALLOW_UNSANDBOXED_FILE="$DATA/allow-unsandboxed-shell"
+ALLOW_UNSANDBOXED_SYS="@SYSCONF@/allow-unsandboxed-shell"
+ALLOW_UNSANDBOXED=0
+ALLOW_UNSANDBOXED_TIER=none
+if [ -f "$ALLOW_UNSANDBOXED_SYS" ]; then
+    OWNER="$(stat -c %u "$ALLOW_UNSANDBOXED_SYS" 2>/dev/null || echo -1)"
+    if [ "$OWNER" = 0 ]; then
+        ALLOW_UNSANDBOXED=1; ALLOW_UNSANDBOXED_TIER=system
+    else
+        say "REFUS : $ALLOW_UNSANDBOXED_SYS n'est pas détenu par root — le barreau sans bac à sable reste fermé" \
+            "REFUSED: $ALLOW_UNSANDBOXED_SYS is not held by root — the sandbox-less rung stays closed"
+        log "system store not root-owned: rung refused"
+    fi
+elif [ -f "$ALLOW_UNSANDBOXED_FILE" ] && [ "$(stat -c %a "$ALLOW_UNSANDBOXED_FILE" 2>/dev/null)" = 600 ]; then
+    # l'étage utilisateur : la main à un terminal, chaque fois · the user tier: the hand at a terminal, every time
+    if [ -t 0 ]; then
+        say "ZetaOS : le shell peut se lancer SANS bac à sable Chromium (fichier de niveau utilisateur $ALLOW_UNSANDBOXED_FILE — un programme de votre compte peut l'avoir posé). Taper « assumer » pour confirmer, autre chose pour refuser :" \
+            "ZetaOS: the shell may launch WITHOUT the Chromium sandbox (user-tier file $ALLOW_UNSANDBOXED_FILE — a program of your account may have laid it). Type \"assume\" to confirm, anything else to refuse:"
+        IFS= read -r WORD || WORD=""
+        case "$WORD" in assumer|assume) ALLOW_UNSANDBOXED=1; ALLOW_UNSANDBOXED_TIER=user ;; *) ALLOW_UNSANDBOXED_TIER=refused ;; esac
+    else
+        ALLOW_UNSANDBOXED_TIER=refused
+        say "Le fichier $ALLOW_UNSANDBOXED_FILE est de niveau utilisateur et aucune confirmation n'est possible sans terminal : le barreau sans bac à sable reste fermé (magasin système : $ALLOW_UNSANDBOXED_SYS, détenu par root)" \
+            "The file $ALLOW_UNSANDBOXED_FILE is user-tier and no confirmation is possible without a terminal: the sandbox-less rung stays closed (system store: $ALLOW_UNSANDBOXED_SYS, held by root)"
+        log "user-tier exception without a terminal: rung refused"
+    fi
+fi
+if [ "$ALLOW_UNSANDBOXED" = 1 ]; then
+    tri append shell.unsandboxed --json '{"tier":"'"$ALLOW_UNSANDBOXED_TIER"'","assumed_by_file":"'"$([ "$ALLOW_UNSANDBOXED_TIER" = system ] && echo "$ALLOW_UNSANDBOXED_SYS" || echo "$ALLOW_UNSANDBOXED_FILE")"'"}' >/dev/null 2>&1 || true
+    say "AVERTISSEMENT : le shell peut se lancer SANS bac à sable Chromium (exception de niveau $ALLOW_UNSANDBOXED_TIER) — consigné au journal" \
+        "WARNING: the shell may launch WITHOUT the Chromium sandbox ($ALLOW_UNSANDBOXED_TIER-tier exception) — recorded in the journal"
+fi
+ALIVE_PID=""
+try_mode() {
+    local mode="$1"; shift
+    local out="$RUNLOGS/$mode.log"
+    log "trying mode $mode"
+    ( "$@" ) > "$out" 2>&1 &
+    ALIVE_PID=$!
+    local i
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+        sleep 1
+        kill -0 "$ALIVE_PID" 2>/dev/null || break
+    done
+    if kill -0 "$ALIVE_PID" 2>/dev/null; then
+        log "mode $mode ALIVE (pid $ALIVE_PID)"
+        say "ZetaOS : bureau vivant (mode $mode)" "ZetaOS: desktop alive (mode $mode)"
+        printf '%s\n' "$mode" > "$STATE/session.mode"
+        return 0
+    fi
+    wait "$ALIVE_PID" 2>/dev/null; local code=$?
+    log "mode $mode died (code $code): $(tail -n 3 "$out" 2>/dev/null | tr '\n' ' ' | cut -c1-300)"
+    ALIVE_PID=""
+    return 1
+}
+
+LAST_MODE="$(cat "$STATE/session.mode" 2>/dev/null || true)"
+KIOSK="--start-fullscreen"
+[ "$MODE" = session ] && KIOSK="--kiosk"
+if [ "$ELECTRON" = 1 ]; then
+    # Wayland d'abord : une fenêtre n'y voit ni ne saisit les autres · Wayland first: a window neither sees nor captures the others there
+    run_wayland() { [ -n "${WAYLAND_DISPLAY:-}" ] && [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$WAYLAND_DISPLAY" ] || return 1; unset DISPLAY; try_mode wayland "$APP" $KIOSK --ozone-platform=wayland; }
+    run_x11()      { unset WAYLAND_DISPLAY; export DISPLAY="${DISPLAY:-:0}"; try_mode x11 "$APP" $KIOSK --ozone-platform=x11; }
+    run_x11_nogpu() { unset WAYLAND_DISPLAY; export DISPLAY="${DISPLAY:-:0}"; try_mode x11-nogpu "$APP" $KIOSK --ozone-platform=x11 --disable-gpu; }
+    run_x11_nosandbox() { [ "$ALLOW_UNSANDBOXED" = 1 ] || return 1; unset WAYLAND_DISPLAY; export DISPLAY="${DISPLAY:-:0}"; try_mode x11-nosandbox "$APP" $KIOSK --ozone-platform=x11 --no-sandbox; }
+else
+    # le programme de remplacement et ses arguments se séparent · the stand-in program and its arguments split
+    run_wayland() { return 1; }
+    run_x11()      { unset WAYLAND_DISPLAY; export DISPLAY="${DISPLAY:-:0}"; try_mode x11 $APP; }
+    run_x11_nogpu() { return 1; }
+    run_x11_nosandbox() { return 1; }
+fi
+ORDER="run_wayland run_x11 run_x11_nogpu"
+[ "$ALLOW_UNSANDBOXED" = 1 ] && ORDER="run_wayland run_x11 run_x11_nogpu run_x11_nosandbox"
+# le mode mémorisé se rapproche en tête — sauf le mode sans bac à sable, qui ne se mémorise pas
+# the remembered mode moves to the front — except the sandbox-less mode, which is never remembered
+case "$LAST_MODE" in
+    x11-nogpu) ORDER="run_x11_nogpu run_wayland run_x11 $( [ "$ALLOW_UNSANDBOXED" = 1 ] && echo run_x11_nosandbox )" ;;
+    wayland) ORDER="run_wayland run_x11 run_x11_nogpu $( [ "$ALLOW_UNSANDBOXED" = 1 ] && echo run_x11_nosandbox )" ;;
+esac
+OK=0
+for f in $ORDER; do
+    if "$f"; then OK=1; break; fi
+done
+if [ "$OK" = 0 ]; then
+    if [ "$ELECTRON" = 1 ] && [ "$ALLOW_UNSANDBOXED" != 1 ]; then
+        # le mode sans bac à sable n'est pas tenté : la cause se nomme, le geste se dit
+        # the sandbox-less mode is not tried: the cause is named, the gesture is told
+        say "Le shell ne se lance pas sans son bac à sable Chromium : posez les espaces de noms d'utilisateur (sysctl kernel.unprivileged_userns_clone=1, user.max_user_namespaces) ou le bit setuid de chrome-sandbox ; pour assumer l'exception : chmod 600 $ALLOW_UNSANDBOXED_FILE" \
+            "The shell will not launch without its Chromium sandbox: enable user namespaces (sysctl kernel.unprivileged_userns_clone=1, user.max_user_namespaces) or chrome-sandbox's setuid bit; to assume the exception: chmod 600 $ALLOW_UNSANDBOXED_FILE"
+    fi
+    say "Aucun mode de lancement n'a survécu — les preuves sont dans $RUNLOGS/" "No launch mode survived — the evidence is in $RUNLOGS/"
+    log "SESSION FAILED: no mode survived"
+    tri append session.stop --json '{"ok":false}' >/dev/null 2>&1 || true
+    exit 1
+fi
+
+# ---- 5. la veille · waiting for the desktop to close
+CODE=0
+wait "$ALIVE_PID" 2>/dev/null || CODE=$?
+log "SESSION CLOSED (mode $(cat "$STATE/session.mode" 2>/dev/null)) code $CODE"
+tri append session.stop --json "{\"ok\":true,\"mode\":\"$(cat "$STATE/session.mode" 2>/dev/null)\",\"code\":$CODE}" >/dev/null 2>&1 || true
+exit "$CODE"

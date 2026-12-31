@@ -1,0 +1,14 @@
+{
+ "entries": null,
+ "errors": [
+  "format"
+ ],
+ "head_hash": null,
+ "head_seq": null,
+ "last_manifest_hash": null,
+ "ok": false,
+ "sealed": null,
+ "segments": null,
+ "signed": null,
+ "torn_bytes": null
+}

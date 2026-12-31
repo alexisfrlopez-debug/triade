@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+# zetaos-doctor — LA POSTURE DE LA COUCHE · THE LAYER'S POSTURE
+#
+#   zetaos-doctor [--json] [--lang fr|en] [--today AAAA-MM-JJ·YYYY-MM-DD]
+#
+# Dit, sans rien taire : distribution, init, affichage (X11 : aucune isolation
+# entre fenêtres — un défaut nommé), noyau et ntsync, chiffrement du disque
+# (LUKS), contrôle d'accès obligatoire (SELinux, AppArmor), confinement
+# disponible et espaces de noms d'utilisateur, état du bac à sable Chromium du
+# shell par mode de lancement, mode focus, journal TRIADE (vérifié ? signé ?
+# ancré ? quelle voie cryptographique ? risque de résidu à l'effacement ?),
+# version de Zeta et branche d'Electron (soutenue ? — le plancher se CALCULE
+# par la date à la table des sorties), fraîcheur des données (âge de l'ancre,
+# de la dernière sauvegarde, du dernier reçu du registre), place des jetons
+# (jamais dans le profil du shell), sauvegarde (chiffrée côté client ? clés
+# exclues ?), serveurs IA écoutant en TCP sur la boucle locale. Un défaut ne
+# se tait pas : le code de sortie vaut 1 quand un défaut est nommé.
+#
+# Tells, hiding nothing: distribution, init, display (X11: no isolation between
+# windows — a named defect), kernel and ntsync, disk encryption (LUKS), mandatory
+# access control (SELinux, AppArmor), available confinement and user namespaces,
+# the shell's Chromium sandbox state per launch mode, focus mode, TRIADE journal
+# (verified? signed? anchored? which cryptographic route? erasure residue risk?),
+# Zeta version and Electron branch (supported? — the floor is COMPUTED from the
+# date against the release table), data freshness (anchor age, last backup, last
+# log receipt), where the tokens live (never in the shell profile), backup
+# (client-side encrypted? keys excluded?), AI servers listening on TCP on the
+# loopback. A defect is not silenced: the exit code is 1 when a defect is named.
+set -u
+PREFIX="@PREFIX@"
+DATA="$PREFIX/share/zetaos"
+STATE="$PREFIX/state/zetaos"
+JSON=0
+TODAY="$(date -u +%F)"
+L=fr
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --json) JSON=1; shift ;;
+        --today) TODAY="$2"; shift 2 ;;
+        --lang) case "$2" in en*) L=en ;; *) L=fr ;; esac; shift 2 ;;
+        *) shift ;;
+    esac
+done
+g() { [ "$L" = fr ] && printf '%s' "$1" || printf '%s' "$2"; }
+OUT=""
+add() { OUT="$OUT$1"$'\n'; }
+age_h() { # âge en heures d'un fichier · a file's age in hours
+    [ -e "$1" ] || { printf -- "-"; return; }
+    printf '%s' "$(( ( $(date +%s) - $(stat -c %Y "$1" 2>/dev/null || date +%s) ) / 3600 ))"
+}
+
+OS_ID="$(grep -E '^ID=' /etc/os-release 2>/dev/null | cut -d= -f2- | tr -d '"')"
+OS_PRETTY="$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2- | tr -d '"')"
+KERNEL="$(uname -r)"
+SYSTEMD_USER=0
+command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1 && SYSTEMD_USER=1
+DISPLAY_TYPE="${XDG_SESSION_TYPE:-}"; [ -z "$DISPLAY_TYPE" ] && { [ -n "${WAYLAND_DISPLAY:-}" ] && DISPLAY_TYPE=wayland || DISPLAY_TYPE="${DISPLAY:+x11}"; }
+DEFECTS=0
+
+# chiffrement du disque · disk encryption
+LUKS="unknown"
+if command -v lsblk >/dev/null 2>&1; then
+    if lsblk -o TYPE 2>/dev/null | grep -q '^crypt'; then LUKS="yes"; else LUKS="no"; fi
+elif [ -d /sys/class/block ]; then
+    for d in /sys/class/block/dm-*; do
+        [ -r "$d/dm/uuid" ] || continue
+        grep -q '^CRYPT-LUKS' "$d/dm/uuid" 2>/dev/null && LUKS="yes" && break
+    done
+    [ "$LUKS" = unknown ] && LUKS="no"
+fi
+# contrôle d'accès obligatoire · mandatory access control
+MAC="none"
+if command -v getenforce >/dev/null 2>&1; then MAC="selinux:$(getenforce 2>/dev/null)"; fi
+if [ "$MAC" = none ] && [ -d /sys/kernel/security/apparmor ]; then MAC="apparmor"; fi
+NTSYNC=0; [ -e /dev/ntsync ] && NTSYNC=1
+HAS_BWRAP=0; command -v bwrap >/dev/null 2>&1 && HAS_BWRAP=1
+HAS_GAMESCOPE=0; command -v gamescope >/dev/null 2>&1 && HAS_GAMESCOPE=1
+WIN_USER=0; id zetaos-win >/dev/null 2>&1 && WIN_USER=1
+
+# espaces de noms d'utilisateur : le bac à sable Chromium et bubblewrap en vivent ·
+# user namespaces: the Chromium sandbox and bubblewrap live on them
+USERNS="unknown"
+if [ -r /proc/sys/kernel/unprivileged_userns_clone ]; then
+    [ "$(cat /proc/sys/kernel/unprivileged_userns_clone 2>/dev/null)" = 1 ] && USERNS=yes || USERNS=no
+elif [ -r /proc/sys/user/max_user_namespaces ]; then
+    [ "$(cat /proc/sys/user/max_user_namespaces 2>/dev/null)" -gt 0 ] 2>/dev/null && USERNS=yes || USERNS=no
+fi
+# le bac à sable Chromium du shell, par mode de lancement · the shell's Chromium sandbox, per launch mode
+SHELL_SANDBOX="unknown"
+LAST_SHELL_MODE="$(cat "$STATE/session.mode" 2>/dev/null || true)"
+if [ -f "$DATA/allow-unsandboxed-shell" ]; then SHELL_SANDBOX="assumed-off"; DEFECTS=$((DEFECTS + 1));
+elif [ "$LAST_SHELL_MODE" = x11-nosandbox ]; then SHELL_SANDBOX="off"; DEFECTS=$((DEFECTS + 1));
+elif [ -n "$LAST_SHELL_MODE" ]; then SHELL_SANDBOX="on";
+else SHELL_SANDBOX="not-launched"; fi
+case "$LAST_SHELL_MODE" in x11-nosandbox) LAST_SHELL_MODE="$LAST_SHELL_MODE" ;; esac
+# le magasin des exceptions : quel étage, et qui peut le poser · the exception store: which tier, and who can lay it
+#   système = détenu par root (/etc/zetaos) : le compte ne le pose ni ne le forge · system = held by root: the account neither lays nor forges it
+#   utilisateur = fichier du dossier de la Couche : un programme du MÊME compte peut le poser — détecté, non prévenu · user = Layer folder file: a program of the SAME account can lay it — detected, not prevented
+SYSCONF="@SYSCONF@"
+EXC_SYS_U="$(stat -c %u "$SYSCONF/confine.allow-unconfined" 2>/dev/null || echo -)"
+EXC_SYS_OK=0; [ "$EXC_SYS_U" = 0 ] && EXC_SYS_OK=1
+EXCEPTION_STORE="none"
+if [ -f "$SYSCONF/confine.allow-unconfined" ] || [ -f "$SYSCONF/allow-unsandboxed-shell" ]; then
+    EXCEPTION_STORE="system$([ "$EXC_SYS_OK" = 1 ] || echo "(NOT-root)")"
+    [ "$EXC_SYS_OK" = 1 ] || DEFECTS=$((DEFECTS + 1))
+fi
+if [ -f "$DATA/confine.allow-unconfined" ] || [ -f "$DATA/allow-unsandboxed-shell" ]; then
+    EXCEPTION_STORE="$EXCEPTION_STORE+user"; DEFECTS=$((DEFECTS + 1))
+fi
+
+# TRIADE
+TRIADE="absent"
+SIGNED="-"; ANCHOR_AGE="-"; TRIADE_OK="-"; TRIADE_BACKEND="-"; RESIDUE="-"; RECEIPTS=0; RESIDUE_WARNING=""
+if [ -x "$PREFIX/bin/triade" ] && [ -d "$DATA/triade/journal" ]; then
+    if "$PREFIX/bin/triade" verify > /dev/null 2>&1; then TRIADE_OK="yes"; TRIADE="verified"; else TRIADE_OK="no"; TRIADE="altered"; DEFECTS=$((DEFECTS + 1)); fi
+    [ -f "$DATA/triade/keys/identity.seed" ] && SIGNED="yes"
+    TD="$("$PREFIX/bin/triade" doctor 2>/dev/null)"
+    TRIADE_BACKEND="$(printf '%s' "$TD" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("backend","-"))' 2>/dev/null || echo -)"
+    RESIDUE="$(printf '%s' "$TD" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("key_erasure",{}).get("residue","-"))' 2>/dev/null || echo -)"
+    [ "$TRIADE_BACKEND" = python ] && RESIDUE_WARNING="$(g "voie Python pur : ni Ed25519 ni Poly1305 à temps constant" "pure-Python route: neither Ed25519 nor Poly1305 constant-time")"
+    RECEIPTS="$(ls "$DATA/triade/anchors/rekor" 2>/dev/null | wc -l | tr -d ' ')"
+fi
+# l'ancre : hors de l'arbre de la Couche, son âge · the anchor: outside the Layer's tree, its age
+ANCHOR_DIR="${ZETAOS_ANCHOR_DIR:-$HOME/ZetaOS-ancres}"
+case "$ANCHOR_DIR/" in "$PREFIX/"*) ANCHOR_DIR="$HOME/ZetaOS-ancres" ;; esac
+ANCHOR_LOC="none"; ANCHOR_LOC_DEFECT=0
+if [ -f "$ANCHOR_DIR/anchor.json" ]; then ANCHOR_LOC="outside-layer"; ANCHOR_AGE="$(age_h "$ANCHOR_DIR/anchor.json")"; fi
+[ "$RECEIPTS" -gt 0 ] && { ANCHOR_LOC="$ANCHOR_LOC+log"; ANCHOR_AGE="$(( ( $(date +%s) - $(stat -c %Y "$(ls -t "$DATA/triade/anchors/rekor"/* | head -n1)" 2>/dev/null || date +%s) ) / 3600 ))"; }
+if [ "$RECEIPTS" = 0 ]; then
+    # une ancre locale seule ne protège pas de qui possède la machine
+    # a local anchor alone protects from no one holding the machine
+    case "$ANCHOR_LOC" in none) ANCHOR_LOC_DEFECT=1; DEFECTS=$((DEFECTS + 1));; *) ANCHOR_LOC_DEFECT=1;; esac
+fi
+
+# Zeta et Electron : le plancher se calcule par la date · Zeta and Electron: the floor is computed from the date
+ZETA_VERSION="$(cat "$DATA/zeta/current/version" 2>/dev/null || echo none)"
+ELECTRON="$(cat "$DATA/zeta/electron-version" 2>/dev/null || echo unknown)"
+ELECTRON_MAJOR="$(printf '%s' "$ELECTRON" | cut -d. -f1)"
+TABLE="$DATA/zeta/electron-releases.tsv"
+ELECTRON_FLOOR="$(awk -F'\t' -v today="$TODAY" '!/^#/ && NF==2 && $2 <= today {print $1}' "$TABLE" 2>/dev/null | tail -n 3 | head -n 1)"
+[ -z "$ELECTRON_FLOOR" ] && ELECTRON_FLOOR="unknown"
+ELECTRON_STATUS="unknown"
+case "$ELECTRON_MAJOR" in ''|*[!0-9]*) ;; *)
+    case "$ELECTRON_FLOOR" in ''|*[!0-9]*) ;; *)
+        if [ "$ELECTRON_MAJOR" -ge "$ELECTRON_FLOOR" ]; then ELECTRON_STATUS="supported"; else ELECTRON_STATUS="unsupported"; DEFECTS=$((DEFECTS + 1)); fi ;;
+    esac ;;
+esac
+# l'affichage : X11 n'isole rien · the display: X11 isolates nothing
+DISPLAY_ISSUE="no"
+case "$DISPLAY_TYPE" in x11) DISPLAY_ISSUE="yes"; DEFECTS=$((DEFECTS + 1));; esac
+# jetons dans le profil du shell ? · tokens inside the shell profile?
+TOKENS_IN_PROFILE="no"
+if [ -d "$HOME/.config/Zeta" ]; then
+    # -I : les fichiers binaires sont ignorés (une bibliothèque peut porter la chaîne d'un en-tête de clé)
+        # -I: binary files are ignored (a library may carry a key-header string)
+    if grep -r -l -I -E 'ya29\.|refresh_token|token_git|-----BEGIN [A-Z ]*PRIVATE KEY' "$HOME/.config/Zeta" >/dev/null 2>&1; then TOKENS_IN_PROFILE="yes"; DEFECTS=$((DEFECTS + 1)); fi
+fi
+# la sauvegarde : chiffrée côté client, clés exclues, dite absente · the backup: client-side encrypted, keys excluded, or said absent
+BACKUP="none"; KEYS_IN_BACKUP="n/a"; SYNC_AGE="-"
+if [ -f "$DATA/sync/sync.json" ]; then
+    if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("crypt") else 1)' "$DATA/sync/sync.json" 2>/dev/null; then
+        BACKUP="crypt"
+    else
+        BACKUP="plain"; DEFECTS=$((DEFECTS + 1))
+    fi
+    KEYS_IN_BACKUP="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("never" if d.get("keys_excluded") else "unknown")' "$DATA/sync/sync.json" 2>/dev/null || echo unknown)"
+    [ "$KEYS_IN_BACKUP" = unknown ] && DEFECTS=$((DEFECTS + 1))
+    SYNC_AGE="$(python3 -c 'import json,sys,datetime; d=json.load(open(sys.argv[1])); t=d.get("last_run"); print("-") if not t else print(int((datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(t)).total_seconds()//3600))' "$DATA/sync/sync.json" 2>/dev/null || echo -)"
+fi
+# les serveurs IA : jamais en TCP, même sur la boucle locale (CSRF, rebinding DNS)
+# the AI servers: never on TCP, not even the loopback (CSRF, DNS rebinding)
+AI_SERVERS="unknown"
+if command -v ss >/dev/null 2>&1; then
+    AI_SERVERS="none"
+    if ss -ltnp 2>/dev/null | grep -E '127\.0\.0\.1|\[::1\]' | grep -i -E 'llama|ollama|llama-server|text-generation|kompute|localai' >/dev/null 2>&1; then AI_SERVERS="tcp-loopback"; DEFECTS=$((DEFECTS + 1)); fi
+fi
+
+add "$(g "ZetaOS — la Couche · diagnostic" "ZetaOS — the Layer · diagnosis")"
+add "  $(g "Distribution" "Distribution"): ${OS_PRETTY:-${OS_ID:-unknown}} ($OS_ID) · $(g "noyau" "kernel") $KERNEL"
+add "  $(g "Init" "Init"): $([ "$SYSTEMD_USER" = 1 ] && echo "systemd (session utilisateur·user session)" || echo "$(g "sans systemd utilisateur" "no user systemd")") · $(g "Affichage" "Display"): ${DISPLAY_TYPE:-none}$([ "$DISPLAY_ISSUE" = yes ] && printf ' — %s' "$(g "X11 : aucune isolation entre fenêtres (frappes, captures possibles d'une application confinée) ; Wayland recommandé" "X11: no isolation between windows (keystrokes, captures possible from a confined app); Wayland recommended")")"
+add "  $(g "Chiffrement du disque (LUKS)" "Disk encryption (LUKS)"): $LUKS$([ "$LUKS" != yes ] && printf ' — %s' "$(g "le disque n'est pas chiffré : les secrets du domicile se lisent sur le support" "the disk is not encrypted: the home's secrets are readable on the medium")")"
+add "  $(g "Contrôle d'accès obligatoire" "Mandatory access control"): $MAC$([ "$MAC" = none ] && printf ' — %s' "$(g "ni SELinux ni AppArmor" "neither SELinux nor AppArmor")")"
+add "  ntsync: $([ "$NTSYNC" = 1 ] && echo "$(g "présent (/dev/ntsync)" "present (/dev/ntsync)")" || echo "$(g "absent (noyau < 6.14 ou module non chargé)" "absent (kernel < 6.14 or module not loaded)")")"
+add "  $(g "Espaces de noms d'utilisateur" "User namespaces"): $USERNS$([ "$USERNS" = no ] && printf ' — %s' "$(g "sans eux, le bac à sable Chromium et bubblewrap se replient ou refusent" "without them, the Chromium sandbox and bubblewrap fall back or refuse")")"
+add "  $(g "Bac à sable Chromium du shell" "Shell's Chromium sandbox"): $SHELL_SANDBOX$([ -n "$LAST_SHELL_MODE" ] && printf ' (%s)' "$LAST_SHELL_MODE")$([ "$SHELL_SANDBOX" = off ] || [ "$SHELL_SANDBOX" = assumed-off ] && printf ' — %s' "$(g "DÉFAUT : le shell rend des pages web sans bac à sable ; retirez $DATA/allow-unsandboxed-shell" "DEFECT: the shell renders web pages without a sandbox; remove $DATA/allow-unsandboxed-shell")")"
+add "  $(g "Confinement du monde Windows" "Windows world confinement"): $([ "$HAS_BWRAP" = 1 ] && echo bubblewrap || { [ "$WIN_USER" = 1 ] && echo "$(g "utilisateur dédié zetaos-win" "dedicated user zetaos-win")" || echo "$(g "AUCUN — posez bubblewrap (recommandé) ; les programmes Windows seront refusés" "NONE — lay bubblewrap (recommended); Windows programs will be refused")"; })$([ "$DISPLAY_ISSUE" = yes ] && printf ' — %s' "$(g "la socket X11 ne passe au bac qu'à la demande (--allow-x11), consigné" "the X11 socket reaches the sandbox only on request (--allow-x11), recorded")")"
+add "  $(g "Magasin des exceptions" "Exception store"): $EXCEPTION_STORE$([ -f "$DATA/confine.allow-unconfined" ] || [ -f "$DATA/allow-unsandboxed-shell" ] && printf ' — %s' "$(g "DÉFAUT : un fichier d'exception de niveau utilisateur est posé — un programme de votre compte a pu le poser ; il n'ouvre l'exception qu'avec votre confirmation à un terminal (détecté, non prévenu) ; retirez-le ou posez le magasin système : sudo install -d -m 755 $SYSCONF && sudo install -m 644 /dev/null $SYSCONF/confine.allow-unconfined" "DEFECT: a user-tier exception file is laid — a program of your account may have laid it; it opens the exception only with your confirmation at a terminal (detected, not prevented); remove it or lay the system store: sudo install -d -m 755 $SYSCONF && sudo install -m 644 /dev/null $SYSCONF/confine.allow-unconfined")")$([ -f "$SYSCONF/confine.allow-unconfined" ] && [ "$EXC_SYS_OK" = 0 ] && printf ' — %s' "$(g "DÉFAUT : le fichier du magasin système n'appartient pas à root — refusé par le lanceur" "DEFECT: the system store's file is not root-owned — refused by the launcher")")"
+add "  $(g "Mode focus" "Focus mode"): $([ "$HAS_GAMESCOPE" = 1 ] && echo gamescope || echo "$(g "sans gamescope (compositeur dédié absent)" "without gamescope (no dedicated compositor)")")"
+add "  TRIADE: $TRIADE · $(g "signé" "signed"): $SIGNED · $(g "voie" "route"): $TRIADE_BACKEND$([ -n "$RESIDUE_WARNING" ] && printf ' — %s' "$RESIDUE_WARNING") · $(g "effacement" "erasure"): $([ "$RESIDUE" = none ] && echo "$(g "sans résidu" "no residue")" || echo "$(g "résidu possible" "possible residue") ($RESIDUE)")"
+add "  $(g "Ancre" "Anchor"): $ANCHOR_LOC · $(g "âge" "age"): ${ANCHOR_AGE}h · $(g "reçus du registre" "log receipts"): $RECEIPTS$([ "$ANCHOR_LOC_DEFECT" = 1 ] && [ "$RECEIPTS" = 0 ] && printf ' — %s' "$(g "aucun tiers : une ancre locale seule ne détecte pas une réécriture par qui possède la machine (triade anchor --rekor)" "no third party: a local anchor alone does not detect a rewrite by whoever holds the machine (triade anchor --rekor)")")"
+add "  Zeta: $ZETA_VERSION · Electron $ELECTRON → $ELECTRON_STATUS$([ "$ELECTRON_STATUS" = unsupported ] && printf ' (%s %s, %s %s)' "$(g "plancher calculé à la date du" "floor computed at")" "$TODAY" "$(g "soit" "namely")" "$ELECTRON_FLOOR")"
+add "  $(g "Jetons dans le profil du shell" "Tokens inside the shell profile"): $TOKENS_IN_PROFILE"
+add "  $(g "Sauvegarde" "Backup"): $([ "$BACKUP" = crypt ] && echo "$(g "chiffrée côté client (zetaos-sync)" "client-side encrypted (zetaos-sync)")" || { [ "$BACKUP" = plain ] && echo "$(g "NON chiffrée — la sauvegarde ne doit pas partir en clair" "NOT encrypted — the backup must not leave in the clear")" || echo "$(g "aucune configurée (zetaos-sync setup)" "none configured (zetaos-sync setup)")"; }) · $(g "clés TRIADE dans la sauvegarde" "TRIADE keys in the backup"): $KEYS_IN_BACKUP · $(g "dernière exécution" "last run"): ${SYNC_AGE}h"
+# la console d'audit : optionnelle, en lecture seule, sans clé — absente, le cœur, la CLI et le MCP vont pareil · the audit console: optional, read-only, keyless — absent, the core, the CLI and the MCP run alike
+CONSOLE="absent"; [ -x "$PREFIX/bin/zeta-console" ] && CONSOLE="present"
+CONTINUITY="$( [ -x "$PREFIX/bin/triade" ] && "$PREFIX/bin/triade" identity status 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); c=d.get("continuity") or {}; u=d.get("durability") or {}; print("%s/%s" % (c.get("verdict","-"), "durable" if u.get("durable") else "ephemeral"))' 2>/dev/null || echo "-/-")"
+add "  $(g "Console d'audit" "Audit console"): $([ "$CONSOLE" = present ] && echo "$(g "posée — optionnelle, lecture seule, sans clé, aucune autorité" "present — optional, read-only, keyless, no authority")" || echo "$(g "absente — le cœur, la CLI et le MCP s'en passent" "absent — the core, the CLI and the MCP do without it")")"
+add "  $(g "Continuité d'identité / domicile" "Identity continuity / home"): $CONTINUITY"
+add "  $(g "Serveurs IA en TCP sur la boucle locale" "AI servers on TCP on the loopback"): $AI_SERVERS$([ "$AI_SERVERS" = tcp-loopback ] && printf ' — %s' "$(g "DÉFAUT : une page web peut les atteindre (CSRF, rebinding DNS) ; socket Unix et jeton" "DEFECT: a web page can reach them (CSRF, DNS rebinding); Unix socket and token")")$([ "$AI_SERVERS" = unknown ] && printf ' (%s)' "$(g "ss absent" "ss absent")")"
+
+if [ "$JSON" = 1 ]; then
+    printf '{"os":"%s","kernel":"%s","systemd_user":%s,"display":"%s","display_isolation_defect":"%s","luks":"%s","mac":"%s","ntsync":%s,"userns":"%s","shell_sandbox":"%s","shell_mode":"%s","console":"%s","identity_continuity":"%s","exception_store":"%s","bwrap":%s,"gamescope":%s,"win_user":%s,"triade":"%s","triade_signed":"%s","triade_backend":"%s","erasure_residue":"%s","anchor_location":"%s","anchor_age_h":"%s","log_receipts":%s,"zeta":"%s","electron":"%s","electron_floor":"%s","electron_floor_date":"%s","electron_status":"%s","tokens_in_shell_profile":"%s","backup":"%s","keys_in_backup":"%s","sync_age_h":"%s","ai_servers":"%s","defects":%s}\n' \
+        "${OS_ID:-unknown}" "$KERNEL" "$SYSTEMD_USER" "${DISPLAY_TYPE:-none}" "$DISPLAY_ISSUE" "$LUKS" "$MAC" "$NTSYNC" "$USERNS" "$SHELL_SANDBOX" "${LAST_SHELL_MODE:-none}" "$CONSOLE" "$CONTINUITY" "$EXCEPTION_STORE" "$HAS_BWRAP" "$HAS_GAMESCOPE" "$WIN_USER" "$TRIADE" "$SIGNED" "$TRIADE_BACKEND" "$RESIDUE" "$ANCHOR_LOC" "$ANCHOR_AGE" "$RECEIPTS" "$ZETA_VERSION" "$ELECTRON" "$ELECTRON_FLOOR" "$TODAY" "$ELECTRON_STATUS" "$TOKENS_IN_PROFILE" "$BACKUP" "$KEYS_IN_BACKUP" "$SYNC_AGE" "$AI_SERVERS" "$DEFECTS"
+else
+    printf '%s' "$OUT"
+fi
+[ "$DEFECTS" = 0 ]

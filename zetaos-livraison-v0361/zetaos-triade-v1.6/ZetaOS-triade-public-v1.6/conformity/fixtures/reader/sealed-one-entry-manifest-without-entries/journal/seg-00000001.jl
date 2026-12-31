@@ -1,0 +1,1 @@
+{"hash":"d5bd3444a274ef77a4f8c53ff7dbb61af5fc2e5678702a5a11d9fdcecd9743d9","payload":{"query":"reader trial 0","result_count":0,"tool":"web.search"},"prev":"0000000000000000000000000000000000000000000000000000000000000000","seq":1,"stream":"system","ts":"2026-12-30T14:23:21.352595Z","type":"act"}

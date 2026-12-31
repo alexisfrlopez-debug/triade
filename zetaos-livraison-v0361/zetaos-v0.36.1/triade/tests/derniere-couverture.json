@@ -1,0 +1,24 @@
+{
+ "_rule": "a reader returns a verdict or raises the NAMED error; never a reader fault",
+ "_seed": 5904288,
+ "triade/triade/journal.py": {
+  "lines": 684,
+  "percent": 50.1,
+  "read": 343
+ },
+ "triade/triade/journal.py (canonical_json)": {
+  "lines": 62,
+  "percent": 66.1,
+  "read": 41
+ },
+ "triade/triade/merkle.py": {
+  "lines": 76,
+  "percent": 39.5,
+  "read": 30
+ },
+ "triade/triade/tsp.py": {
+  "lines": 352,
+  "percent": 50.6,
+  "read": 178
+ }
+}

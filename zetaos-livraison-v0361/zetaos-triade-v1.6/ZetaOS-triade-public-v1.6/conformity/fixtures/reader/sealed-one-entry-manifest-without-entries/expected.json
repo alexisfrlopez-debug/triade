@@ -1,0 +1,15 @@
+{
+ "entries": 1,
+ "errors": [
+  "bounds mismatch",
+  "hash mismatch"
+ ],
+ "head_hash": "d5bd3444a274ef77a4f8c53ff7dbb61af5fc2e5678702a5a11d9fdcecd9743d9",
+ "head_seq": 1,
+ "last_manifest_hash": "4d8bc4c6ea63fc700f3b2039ff2119b53ed863c9d104af26bbd8eab814c09260",
+ "ok": false,
+ "sealed": 1,
+ "segments": 2,
+ "signed": true,
+ "torn_bytes": 0
+}

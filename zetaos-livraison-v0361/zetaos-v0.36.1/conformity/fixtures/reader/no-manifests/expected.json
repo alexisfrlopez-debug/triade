@@ -1,0 +1,15 @@
+{
+ "entries": 16,
+ "errors": [
+  "unsealed",
+  "unsealed"
+ ],
+ "head_hash": "44d4f231525875c1682e0de8289c2e980471e86a080d42652b7d264a6fffec66",
+ "head_seq": 16,
+ "last_manifest_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "ok": false,
+ "sealed": 0,
+ "segments": 3,
+ "signed": false,
+ "torn_bytes": 0
+}

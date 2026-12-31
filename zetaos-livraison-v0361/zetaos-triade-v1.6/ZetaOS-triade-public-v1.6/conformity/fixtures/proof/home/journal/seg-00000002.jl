@@ -1,0 +1,2 @@
+{"hash":"6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9","payload":{"lang":"fr","text":"note 3"},"prev":"df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d","seq":4,"stream":"system","ts":"2026-12-30T14:34:24.146154Z","type":"note"}
+{"hash":"16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853","payload":{"query":"proof trial 4","result_count":4,"tool":"web.search"},"prev":"6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9","seq":5,"stream":"system","ts":"2026-12-30T14:34:24.146242Z","type":"act"}

@@ -1,0 +1,127 @@
+# coherence.yml — la porte de cohérence des documents · the documents' consistency gate
+# FR — À chaque poussée et chaque demande de fusion : le vérificateur lit les sources, puis le texte
+# rendu des PDF (la compilation comprise) — un seul compte hors manifeste, une seule référence
+# périmée, et la porte se ferme. Le rapport structuré et les PDF sont des artefacts de la passe.
+# EN — At every push and pull request: the checker reads the sources, then the rendered text of the
+# PDFs (the compilation included) — one count off the manifest, one stale reference, and the gate
+# closes. The structured report and the PDFs are artifacts of the run.
+
+name: coherence
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coherence:
+    # ubuntu-24.04 : l'exécutant « latest » passa à 26.04, pour lequel le moteur de rendu épinglé n'a pas de construction
+    # (29/12/2026, première passe) · ubuntu-24.04: the "latest" runner moved to 26.04, for which the pinned rendering engine has no build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Lay Python, the cryptographic library, Rust and the browsers' engine
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc poppler-utils fonts-liberation
+          python3 -m pip install --quiet cryptography
+          rustup toolchain install stable --profile minimal
+          node --version
+          # le moteur de rendu lit playwright et pdf-lib à la racine globale npm · the rendering engine reads playwright and pdf-lib at npm's global root
+          sudo npm install -g --quiet playwright@1.57.0 pdf-lib
+          # le navigateur se pose dans le cache de l'utilisateur du job, pas dans celui de root · the browser lands in the job user's cache, not root's
+          npx --yes playwright@1.57.0 install --with-deps chromium
+
+      - name: Build the Rust core (the crossed trials and the conformity suite need it)
+        run: |
+          set -euo pipefail
+          cd triade-rs && cargo build --release
+
+      - name: The harnesses on this machine — zero failure, zero error (their counts here are this machine's, not the pieces')
+        run: |
+          set -euo pipefail
+          # les épreuves doivent tenir ICI ; leurs comptes sur cette machine ne sont pas ceux des pièces —
+          # celles-ci se vérifient contre le manifeste commis, né à l'atelier (l'étape suivante)
+          # the trials must hold HERE; their counts on this machine are not the pieces' — the pieces are checked
+          # against the committed manifest, born at the workshop (the next step)
+          python3 tools/manifeste-epreuves.py --out /tmp/manifeste-ci.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/manifeste-ci.json"))
+          bad = [(k, v.get("failed", 0), v.get("errors", 0)) for k, v in d["triade"].items() if isinstance(v, dict) and (v.get("failed") or v.get("errors"))]
+          if d["couche"]["failed"]:
+              bad.append(("couche", d["couche"]["failed"], 0))
+          if bad:
+              raise SystemExit("épreuves en échec sur cette machine · failing trials on this machine: %s" % bad)
+          print("épreuves tenues ici · trials held here:", d["figures"])
+          PY
+
+      - name: Keep the harness outputs (a failing gate names its cause)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harness-outputs
+          path: |
+            /tmp/triade-run-*.json
+            /tmp/triade-run-*.log
+            /tmp/manifeste-ci.json
+          if-no-files-found: warn
+      - name: The checker on the sources — any divergence closes the gate
+        run: |
+          set -euo pipefail
+          python3 tools/verif-coherence-docs.py --report docs/rapport-coherence-docs.json
+
+      - name: The core's SBOM carries no web engine nor the audit console — read from the produced SBOM
+        run: |
+          set -euo pipefail
+          python3 tools/sbom.py --out /tmp/sbom-ci.json
+          python3 -I tools/sbom.py --check --out /tmp/sbom-ci.json
+
+      - name: The published anchors, verified online — the log receipt re-read at Rekor, the time receipt and the rotation statement proven
+        run: |
+          set -euo pipefail
+          cd triade
+          python3 -m triade --home /tmp/anchor-home init --kek file --lang en --allow-ephemeral >/dev/null
+          python3 -m triade --home /tmp/anchor-home verify --lang en --against-log ../docs/ancres-projet/rekor-20261230-4.json
+          python3 -m triade --home /tmp/anchor-home verify --lang en --against-tsa ../docs/ancres-projet/tsa-20261230-4.json --tsa-root ../docs/ancres-projet/tsa/freetsa-racine-2026-12-29.pem
+          python3 -m triade --lang en identity verify ../docs/ancres-projet/declaration-rotation-20261230.json \
+            --expect-from 1e33ef9e30fc1a9fb9d93970e9ee5e7d0f71f52d0d75d84f686b289f2e5f6a9b \
+            --rekor https://rekor.sigstore.dev --receipt ../docs/ancres-projet/rotation-rekor-20261230.json \
+            --tsa-receipt ../docs/ancres-projet/rotation-tsa-20261230.json --tsa-root ../docs/ancres-projet/tsa/freetsa-racine-2026-12-29.pem
+
+      - name: The checker must fail, not decorate — nine mutations of a real count, each must be caught
+        run: |
+          set -euo pipefail
+          python3 -I tools/test-verif-coherence.py
+
+      - name: Render the documents (the engine of the print browser)
+        run: |
+          set -euo pipefail
+          node scripts/render_native.js --all --out build/pdf
+
+      - name: The checker on the RENDERED compilation — the gate the third evaluation asked for
+        run: |
+          set -euo pipefail
+          python3 tools/verif-coherence-docs.py --report docs/rapport-coherence-docs.json \
+            --text build/pdf/ZetaOS-dossier-complet-v1.2.pdf \
+            --text build/pdf/ZetaOS-dossier-de-conception-v1.10.pdf \
+            --text build/pdf/ZetaOS-guide-de-presentation-v1.10.pdf \
+            --text build/pdf/ZetaOS-modele-de-menace-v1.4.pdf \
+            --text build/pdf/ZetaOS-triade-specification-v2.3.0.pdf
+
+      - name: Publish the report and the rendered documents as artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coherence-${{ github.sha }}
+          path: |
+            docs/rapport-coherence-docs.json
+            build/pdf/*.pdf
+          if-no-files-found: warn

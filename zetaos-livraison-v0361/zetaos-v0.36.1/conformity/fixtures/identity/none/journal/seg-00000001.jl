@@ -1,0 +1,2 @@
+{"hash":"2203cbfc3af8230f36c3b3ee88a218b134acdcd217deaef8242d1d001d983842","payload":{"query":"TRIADE journal","result_count":7,"tool":"web.search"},"prev":"0000000000000000000000000000000000000000000000000000000000000000","seq":1,"stream":"system","ts":"2026-12-30T11:55:00.633752Z","type":"act"}
+{"hash":"e41e66cfa902334c5fcf842a2562b8ee4ec3c63b45391a3091d1dcdae5419572","payload":{"lang":"fr","text":"trois sources résumées"},"prev":"2203cbfc3af8230f36c3b3ee88a218b134acdcd217deaef8242d1d001d983842","seq":2,"stream":"system","ts":"2026-12-30T11:55:00.633921Z","type":"note"}

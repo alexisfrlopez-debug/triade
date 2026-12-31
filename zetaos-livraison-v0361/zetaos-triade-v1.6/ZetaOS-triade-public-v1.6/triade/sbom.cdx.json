@@ -1,0 +1,300 @@
+{
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "pkg:generic/triade",
+   "description": "Le cœur TRIADE · the TRIADE core (format 2)",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "triade",
+   "purl": "pkg:generic/triade@2.1.0",
+   "scope": "required",
+   "type": "application",
+   "version": "2.1.0"
+  },
+  {
+   "bom-ref": "pkg:generic/zetaos-couche",
+   "description": "La Couche portable · the portable Layer",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "zetaos-couche",
+   "purl": "pkg:generic/zetaos-couche@1.3.0",
+   "scope": "required",
+   "type": "application",
+   "version": "1.3.0"
+  },
+  {
+   "bom-ref": "pkg:pypi/cryptography",
+   "description": "Voie rapide du cœur ; la voie Python pur n'en a pas besoin · the core's fast route; the pure-Python route needs it not",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "name": "cryptography",
+   "purl": "pkg:generic/cryptography@44.0.3",
+   "scope": "optional",
+   "type": "library",
+   "version": "44.0.3"
+  },
+  {
+   "bom-ref": "pkg:cargo/triade-rs",
+   "description": "Le cœur TRIADE en Rust — la seconde lecture du format 2 · the TRIADE core in Rust — format 2's second reading",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "triade-rs",
+   "purl": "pkg:generic/triade-rs@0.2.1",
+   "scope": "required",
+   "type": "application",
+   "version": "0.2.1"
+  },
+  {
+   "bom-ref": "pkg:cargo/ed25519-dalek",
+   "description": "Signatures Ed25519 et Ed25519ph · Ed25519 and Ed25519ph signatures",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "name": "ed25519-dalek",
+   "purl": "pkg:generic/ed25519-dalek@2.2.0",
+   "scope": "required",
+   "type": "library",
+   "version": "2.2.0"
+  },
+  {
+   "bom-ref": "pkg:cargo/chacha20poly1305",
+   "description": "Chiffrement authentifié · authenticated encryption",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "chacha20poly1305",
+   "purl": "pkg:generic/chacha20poly1305@0.10.1",
+   "scope": "required",
+   "type": "library",
+   "version": "0.10.1"
+  },
+  {
+   "bom-ref": "pkg:cargo/hkdf",
+   "description": "Dérivation de clés HKDF-SHA-256 · HKDF-SHA-256 key derivation",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "hkdf",
+   "purl": "pkg:generic/hkdf@0.12.4",
+   "scope": "required",
+   "type": "library",
+   "version": "0.12.4"
+  },
+  {
+   "bom-ref": "pkg:cargo/sha2",
+   "description": "SHA-256 et SHA-512 · SHA-256 and SHA-512",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "sha2",
+   "purl": "pkg:generic/sha2@0.10.9",
+   "scope": "required",
+   "type": "library",
+   "version": "0.10.9"
+  },
+  {
+   "bom-ref": "pkg:cargo/hex",
+   "description": "Encodage hexadécimal · hexadecimal encoding",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "hex",
+   "purl": "pkg:generic/hex@0.4.3",
+   "scope": "required",
+   "type": "library",
+   "version": "0.4.3"
+  },
+  {
+   "bom-ref": "pkg:cargo/ureq",
+   "description": "Le client HTTP du registre de transparence, TLS rustls · the transparency log's HTTP client, rustls TLS",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    },
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "ureq",
+   "purl": "pkg:generic/ureq@3.6.1",
+   "scope": "required",
+   "type": "library",
+   "version": "3.6.1"
+  },
+  {
+   "bom-ref": "pkg:cargo/p256",
+   "description": "ECDSA P-256-SHA256 — la signature du point de contrôle du registre · ECDSA P-256-SHA256 — the log checkpoint's signature",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "p256",
+   "purl": "pkg:generic/p256@0.13.2",
+   "scope": "required",
+   "type": "library",
+   "version": "0.13.2"
+  },
+  {
+   "bom-ref": "pkg:cargo/base64",
+   "description": "Encodage base64 des reçus · the receipts' base64 encoding",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    },
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "base64",
+   "purl": "pkg:generic/base64@0.22.1",
+   "scope": "required",
+   "type": "library",
+   "version": "0.22.1"
+  },
+  {
+   "bom-ref": "pkg:generic/rustc",
+   "description": "La chaîne Rust, quand elle est posée · the Rust toolchain, when laid",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "name": "rustc",
+   "purl": "pkg:generic/rustc@1.101.0",
+   "scope": "optional",
+   "type": "platform",
+   "version": "1.101.0"
+  },
+  {
+   "bom-ref": "pkg:generic/python",
+   "description": "",
+   "licenses": [
+    {
+     "license": {
+      "id": "PSF-2.0"
+     }
+    }
+   ],
+   "name": "python",
+   "purl": "pkg:generic/python@3.12.16",
+   "scope": "required",
+   "type": "platform",
+   "version": "3.12.16"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "pkg:generic/zetaos",
+   "description": "ZetaOS — la Couche, le cœur TRIADE, les documents · the Layer, the TRIADE core, the documents",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "zetaos",
+   "type": "application",
+   "version": "0.31.0"
+  },
+  "properties": [
+   {
+    "name": "zetaos:distribution",
+    "value": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+   }
+  ],
+  "timestamp": "2026-12-30T03:00:16Z"
+ },
+ "serialNumber": "urn:uuid:1697c5ab-472a-5aba-8ff5-a7ecc0b7c4fa",
+ "specVersion": "1.5",
+ "version": 1
+}

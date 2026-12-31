@@ -1,0 +1,502 @@
+{
+ "_lisez-moi": {
+  "fr": "Entiers autorisés nommément, par pièce, avec leur raison et leur contexte : un entier n'est autorisé que là où son contexte (avant, après) est celui de sa raison. Tout autre entier qui n'est ni un compte du manifeste, ni d'une classe nommée (date, version, RFC, taille avec unité, année, heure, numéro de section ou d'article) fait échouer le vérificateur. La proposition de départ s'écrit par tools/verif-coherence-docs.py --propose ; chaque entrée est ensuite relue et justifiée à la main.",
+  "en": "Integers allowed by name, per piece, with their reason and context: an integer is allowed only where its context (before, after) is that of its reason. Any other integer that is neither a manifest count nor of a named class (date, version, RFC, size with a unit, year, time, section or article number) fails the checker. The starting proposal is written by tools/verif-coherence-docs.py --propose; every entry is then read again and justified by hand."
+ },
+ "triade/SPEC-v2.md": {
+  "1": [
+   {
+    "raison": {
+     "fr": "le numéro de séquence commence à 1 — premier élément de la séquence, non un compte",
+     "en": "the sequence number starts at 1 — first element of the sequence, not a count"
+    },
+    "avant": "à partir de",
+    "après": ", sans trou"
+   },
+   {
+    "raison": {
+     "fr": "le numéro de séquence commence à 1",
+     "en": "the sequence number starts at 1"
+    },
+    "avant": "increasing from",
+    "après": ", without a gap"
+   }
+  ],
+  "2": [
+   {
+    "raison": {
+     "fr": "version du format du manifeste de segment (v = 2 : format 2)",
+     "en": "segment manifest's format version (v = 2: format 2)"
+    },
+    "avant": "v (= ",
+    "après": "), seg"
+   }
+  ],
+  "8913": [
+   {
+    "raison": {
+     "fr": "chiffre de mesure (entrées par seconde, fsync à chaque écriture) lu à docs/bench-triade.json — la table porte l'unité en tête de ligne",
+     "en": "measurement figure (entries per second, fsync on every write) read from docs/bench-triade.json — the table carries the unit in the row header"
+    },
+    "avant": "chaque écriture |",
+    "après": "|"
+   },
+   {
+    "raison": {
+     "fr": "chiffre de mesure (entrées par seconde)",
+     "en": "measurement figure (entries per second)"
+    },
+    "avant": "every write |",
+    "après": "|"
+   }
+  ],
+  "519": [
+   {
+    "raison": {
+     "fr": "octets par entrée, mesure de docs/bench-triade.json",
+     "en": "bytes per entry, measured in docs/bench-triade.json"
+    },
+    "avant": "(geste type) |",
+    "après": "|"
+   },
+   {
+    "raison": {
+     "fr": "octets par entrée, mesure",
+     "en": "bytes per entry, measurement"
+    },
+    "avant": "(typical gesture) |",
+    "après": "|"
+   }
+  ],
+  "82": [
+   {
+    "raison": {
+     "fr": "tours de session chiffrés par seconde, mesure de docs/bench-triade.json",
+     "en": "encrypted session turns per second, measured in docs/bench-triade.json"
+    },
+    "avant": "(2 Kio, fsync ) |",
+    "après": "par seconde |"
+   },
+   {
+    "raison": {
+     "fr": "tours chiffrés par seconde, mesure",
+     "en": "encrypted turns per second, measurement"
+    },
+    "avant": "(2 KiB, fsync ) |",
+    "après": "per second |"
+   }
+  ],
+  "101018": [
+   {
+    "raison": {
+     "fr": "chiffre du banc de la voie d'écriture Rust, même protocole et même disque que la référence (30/12/2026)",
+     "en": "a figure of the Rust write path's bench, same protocol and disk as the reference (30/12/2026)"
+    },
+    "avant": "même disque | ",
+    "après": " |"
+   },
+   {
+    "raison": {
+     "fr": "chiffre du banc de la voie d'écriture Rust, même protocole et même disque que la référence (30/12/2026)",
+     "en": "a figure of the Rust write path's bench, same protocol and disk as the reference (30/12/2026)"
+    },
+    "avant": "same disk | ",
+    "après": " |"
+   }
+  ]
+ },
+ "triade/MCP.md": {
+  "100": [
+   {
+    "raison": {
+     "fr": "taille de page par défaut de journal_read (100 entrées), dite entre parenthèses",
+     "en": "journal_read's default page size (100 entries), stated in parentheses"
+    },
+    "avant": "journal_read (",
+    "après": "par défaut"
+   },
+   {
+    "raison": {
+     "fr": "taille de page par défaut de journal_read (100 entrées), dite entre parenthèses",
+     "en": "journal_read's default page size (100 entries), stated in parentheses"
+    },
+    "avant": "journal_read call (",
+    "après": "by default"
+   }
+  ]
+ },
+ "triade-rs/README.md": {
+  "409": [
+   {
+    "raison": {
+     "fr": "code HTTP 409 Conflict rendu par le registre pour un manifeste déjà déposé",
+     "en": "the log's HTTP 409 Conflict answer to an already-laid manifest"
+    },
+    "avant": "répond au conflit ",
+    "après": " et relit"
+   },
+   {
+    "raison": {
+     "fr": "code HTTP 409 Conflict rendu par le registre pour un manifeste déjà déposé",
+     "en": "the log's HTTP 409 Conflict answer to an already-laid manifest"
+    },
+    "avant": "the log's ",
+    "après": " carries"
+   }
+  ]
+ },
+ "docs/dossier-de-conception-v1.10.md": {
+  "24": [
+   {
+    "raison": {
+     "fr": "nombre de vecteurs adversariaux — égal à la figure conformity_adversarial du manifeste, écrit dans l'en-tête de version",
+     "en": "number of adversarial vectors — equal to the manifest figure conformity_adversarial, written in the version header"
+    },
+    "avant": "suite gelée (",
+    "après": "vecteurs :"
+   },
+   {
+    "raison": {
+     "fr": "nombre de vecteurs adversariaux — égal à la figure conformity_adversarial du manifeste",
+     "en": "number of adversarial vectors — equal to the manifest figure conformity_adversarial"
+    },
+    "avant": "frozen suite (",
+    "après": "vectors:"
+   }
+  ],
+  "100": [
+   {
+    "raison": {
+     "fr": "taille de page par défaut de journal_read (100 entrées)",
+     "en": "journal_read's default page size (100 entries)"
+    },
+    "avant": "par appel (",
+    "après": "par défaut"
+   },
+   {
+    "raison": {
+     "fr": "taille de page par défaut de journal_read (100 entrées)",
+     "en": "journal_read's default page size (100 entries)"
+    },
+    "avant": "entries per call (",
+    "après": "by default"
+   }
+  ],
+  "45": [
+   {
+    "raison": {
+     "fr": "numéro de branche d'Electron (45) — non un compte",
+     "en": "Electron branch number (45) — not a count"
+    },
+    "avant": "refusé par la ",
+    "après": "), corrigée"
+   },
+   {
+    "raison": {
+     "fr": "numéro de branche d'Electron (45)",
+     "en": "Electron branch number (45)"
+    },
+    "avant": "refused by ",
+    "après": "), fixed"
+   },
+   {
+    "raison": {
+     "fr": "numéro de la branche d'Electron courante (45)",
+     "en": "current Electron branch number (45)"
+    },
+    "avant": "la branche courante est la ",
+    "après": "(Chromium"
+   },
+   {
+    "raison": {
+     "fr": "numéro de la branche d'Electron courante (45)",
+     "en": "current Electron branch number (45)"
+    },
+    "avant": "the current branch is ",
+    "après": "(Chromium"
+   }
+  ],
+  "43": [
+   {
+    "raison": {
+     "fr": "lignes du fichier couche/electron-releases.tsv à la date dite (43) — non un compte du manifeste",
+     "en": "rows of the file couche/electron-releases.tsv at the stated date (43) — not a manifest count"
+    },
+    "avant": "electron-releases.tsv : ",
+    "après": "au 29/12/2026"
+   },
+   {
+    "raison": {
+     "fr": "lignes du fichier couche/electron-releases.tsv à la date dite (43)",
+     "en": "rows of the file couche/electron-releases.tsv at the stated date (43)"
+    },
+    "avant": "electron-releases.tsv : ",
+    "après": "on 29/12/2026"
+   },
+   {
+    "raison": {
+     "fr": "bornes des numéros de branche d'Electron supportées (43–45)",
+     "en": "bounds of the supported Electron branch numbers (43–45)"
+    },
+    "avant": "branche d'Electron supportée (",
+    "après": "–45 ;"
+   },
+   {
+    "raison": {
+     "fr": "bornes des numéros de branche d'Electron supportées (43–45)",
+     "en": "bounds of the supported Electron branch numbers (43–45)"
+    },
+    "avant": "supported Electron branch (",
+    "après": "–45;"
+   }
+  ],
+  "0": [
+   {
+    "raison": {
+     "fr": "figure retirée, citée entre guillemets comme exemple d'une promesse sans protocole (« 0 à 10 % »)",
+     "en": "withdrawn figure, quoted as an instance of a promise without a protocol (0 to 10 %)"
+    },
+    "avant": "annonçait « ",
+    "après": "à 10 %"
+   },
+   {
+    "raison": {
+     "fr": "figure retirée, citée entre guillemets",
+     "en": "withdrawn figure, quoted"
+    },
+    "avant": "announced \"",
+    "après": "to 10 %"
+   }
+  ],
+  "5": [
+   {
+    "raison": {
+     "fr": "nombre de logiciels de référence d'une mesure de performance (5) — non un compte du manifeste",
+     "en": "number of reference programs of a performance measure (5) — not a manifest count"
+    },
+    "avant": "comparison on ",
+    "après": "reference programs"
+   }
+  ],
+  "6": [
+   {
+    "raison": {
+     "fr": "durée (6 mois) d'une phase de la feuille de route",
+     "en": "duration (6 months) of a roadmap phase"
+    },
+    "avant": "Public beta, ",
+    "après": "months |"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "— 390 attrapés, 7 survivants,",
+    "après": "en délai, 32 inviables — 98.2"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ted — 390 caught, 7 survivors,",
+    "après": "timed out, 32 unviable — 98.2"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "90 attrapés, 7 survivants, 32 inviables,",
+    "après": "en délai — 98.2 %), le manifeste des épr"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": " — 390 caught, 7 survivors, 32 unviable,",
+    "après": "timed out — 98.2 %), the trial manifest "
+   }
+  ],
+  "1000": [
+   {
+    "raison": {
+     "fr": "taille maximale d'une page de journal_read (1 000 entrées), dite au protocole du serveur",
+     "en": "journal_read's largest page (1,000 entries), stated in the server's protocol"
+    },
+    "avant": "au plus ",
+    "après": "entrées par appel"
+   }
+  ],
+  "435": [
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ue redémarrage de l'atelier) :",
+    "après": "mutants, tous testés — 390 att"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "each restart of the workshop):",
+    "après": "mutants, every one tested — 39"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": " Rust achevée et lue mutant par mutant (",
+    "après": "mutants, tous testés — 390 attrapés, 7 s"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ss completed and read mutant by mutant (",
+    "après": "mutants, every one tested — 390 caught, "
+   }
+  ],
+  "390": [
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": ") : 435 mutants, tous testés —",
+    "après": "attrapés, 7 survivants, 6 en d"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "35 mutants, every one tested —",
+    "après": "caught, 7 survivors, 6 timed o"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "t par mutant (435 mutants, tous testés —",
+    "après": "attrapés, 7 survivants, 32 inviables, 6 "
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": " mutant (435 mutants, every one tested —",
+    "après": "caught, 7 survivors, 32 unviable, 6 time"
+   }
+  ],
+  "7": [
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "s, tous testés — 390 attrapés,",
+    "après": "survivants, 6 en délai, 32 inv"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "every one tested — 390 caught,",
+    "après": "survivors, 6 timed out, 32 unv"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "435 mutants, tous testés — 390 attrapés,",
+    "après": "survivants, 32 inviables, 6 en délai — 9"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": " mutants, every one tested — 390 caught,",
+    "après": "survivors, 32 unviable, 6 timed out — 98"
+   }
+  ],
+  "32": [
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "pés, 7 survivants, 6 en délai,",
+    "après": "inviables — 98.2 % , le relevé"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ght, 7 survivors, 6 timed out,",
+    "après": "unviable — 98.2 % , the record"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ous testés — 390 attrapés, 7 survivants,",
+    "après": "inviables, 6 en délai — 98.2 %), le mani"
+   },
+   {
+    "raison": {
+     "fr": "passe de mutation du crate Rust sur l'arbre de df2a063, lue au relevé docs/mutation-triade-rs.json (complet) — non un compte du manifeste",
+     "en": "the Rust crate's mutation pass on the tree of df2a063, read from the record docs/mutation-triade-rs.json (complete) — not a manifest count"
+    },
+    "avant": "ry one tested — 390 caught, 7 survivors,",
+    "après": "unviable, 6 timed out — 98.2 %), the tri"
+   }
+  ]
+ },
+ "docs/modele-de-menace-v1.4.md": {
+  "1000": [
+   {
+    "raison": {
+     "fr": "taille maximale d'une page de journal_read (1 000 entrées)",
+     "en": "journal_read's largest page (1,000 entries)"
+    },
+    "avant": "call, ",
+    "après": "entries per call"
+   }
+  ],
+  "8785": [
+   {
+    "raison": {
+     "fr": "numéro d'une RFC dans une liste (RFC 8785, JSON canonique)",
+     "en": "an RFC number in a list (RFC 8785, canonical JSON)"
+    },
+    "avant": "5869, ",
+    "après": ")"
+   }
+  ],
+  "2": [
+   {
+    "raison": {
+     "fr": "le numéro du format (format 2) dans une cellule de tableau repliée au rendu",
+     "en": "the format's number (format 2) in a table cell wrapped at rendering"
+    },
+    "avant": "format ",
+    "après": ":"
+   }
+  ]
+ }
+}

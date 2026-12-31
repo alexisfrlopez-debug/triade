@@ -1,0 +1,88 @@
+{
+ "_lisez_moi": {
+  "fr": "Le score de mutation du cœur Rust (triade-rs), lu aux sorties de cargo-mutants — jamais saisi. Six modules du cœur (JSON canonique, Merkle, chaînage, primitives, identité, journal) ; toute la suite (les épreuves d'identité et de lecture comprises) sauf la seule épreuve lente (scrypt, ~80 s, qui ne tue aucun mutant logique). La passe court par morceaux (un morceau : les mutants d'un groupe de positions dans un même fichier) ; les dossiers se fusionnent, chaque mutant compté une fois, et pour un mutant rejoué (ses épreuves ayant changé), le dossier le plus récent l'emporte. « survived » (missed.txt de l'outil) : le mutant ne change aucun verdict des épreuves — un trou de test, nommé par fonction. « complete » dit si la passe a achevé (tout mutant trouvé a été testé). Un module peut avoir été rejoué sur un arbre final, sous un jeu d'épreuves élargi (des épreuves nouvelles) : les modules sans survivant sous le jeu antérieur gardent leur résultat — un jeu plus large ne peut tuer davantage ; le dossier de conception dit ce qui fut rejoué.",
+  "en": "The Rust core's mutation score (triade-rs), read from cargo-mutants' outputs — never typed. Six core modules (canonical JSON, Merkle, chaining, primitives, identity, journal); the whole suite (identity and reader trials included) but the one slow trial (scrypt, ~80 s, which kills no logic mutant). The pass runs in chunks (a chunk: the mutants of one group of positions in one file); the folders merge, each mutant counted once, and for a mutant re-run (its trials having changed), the newest folder wins. 'survived' (the tool's missed.txt): the mutant changes no trial's verdict — a test gap, named by function. 'complete' tells whether the run finished (every mutant found was tested). A module may have been re-run on a final tree, under a wider trial set (new trials): the modules without a survivor under the earlier set keep their result — a wider set can only kill more; the design document tells what was re-run."
+ },
+ "complete": true,
+ "generated_at": "2026-12-30T17:19:29Z",
+ "environment": {
+  "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "cargo-mutants": "cargo-mutants 26.0.0",
+  "cores": 2,
+  "chunks": 18,
+  "command": "cd triade-rs && cargo mutants --in-place -F '^src/(json|merkle|chain|primitives|identity|journal)\\.rs:' <filter of the chunk's positions> --output <dir> --timeout 600 --build-timeout 600 -- --lib --test conformity --test identity --test reader --test mcp_tsa --test write -- --skip a_passphrase_envelope   (one run per chunk · un passage par morceau)"
+ },
+ "mutants_found": 435,
+ "mutants_tested": 435,
+ "caught": 390,
+ "survived": 7,
+ "unviable": 32,
+ "timeout": 6,
+ "viable": 397,
+ "score_pct": 98.2,
+ "per_file": {
+  "src/chain.rs": {
+   "caught": 11,
+   "survived": 0,
+   "unviable": 2,
+   "timeout": 0,
+   "viable": 11,
+   "score_pct": 100.0
+  },
+  "src/identity.rs": {
+   "caught": 52,
+   "survived": 0,
+   "unviable": 5,
+   "timeout": 0,
+   "viable": 52,
+   "score_pct": 100.0
+  },
+  "src/journal.rs": {
+   "caught": 110,
+   "survived": 6,
+   "unviable": 8,
+   "timeout": 0,
+   "viable": 116,
+   "score_pct": 94.8
+  },
+  "src/json.rs": {
+   "caught": 139,
+   "survived": 0,
+   "unviable": 14,
+   "timeout": 2,
+   "viable": 139,
+   "score_pct": 100.0
+  },
+  "src/merkle.rs": {
+   "caught": 38,
+   "survived": 1,
+   "unviable": 2,
+   "timeout": 4,
+   "viable": 39,
+   "score_pct": 97.4
+  },
+  "src/primitives.rs": {
+   "caught": 40,
+   "survived": 0,
+   "unviable": 1,
+   "timeout": 0,
+   "viable": 40,
+   "score_pct": 100.0
+  }
+ },
+ "survivors_by_function": {
+  "all_lines": 2,
+  "verify_home_with": 2,
+  "truncate64": 2,
+  "inclusion_proof": 1
+ },
+ "survivors": [
+  "src/journal.rs:122:27: replace && with || in all_lines",
+  "src/journal.rs:124:22: replace < with <= in all_lines",
+  "src/journal.rs:205:28: delete field head_hash from struct Report expression in verify_home_with",
+  "src/journal.rs:305:49: delete - in verify_home_with",
+  "src/journal.rs:581:5: replace truncate64 -> String with \"xyzzy\".into()",
+  "src/journal.rs:581:5: replace truncate64 -> String with String::new()",
+  "src/merkle.rs:92:39: replace > with >= in inclusion_proof"
+ ]
+}

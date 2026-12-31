@@ -1,0 +1,9 @@
+{
+ "head_hash": "c08969dacc1f7d303fc7313cc5e6e9ea30fae7f42ade77f12fb009b3240bebdf",
+ "head_seq": 5,
+ "last_manifest_hash": "97e43d6de752a73be7be43e2579e7d791acef07e108c5cf07dbe96a853d14c2b",
+ "manifests": 1,
+ "public_key": "bf9fb55d651d529852063bc6e8a8b7ebebf94c66d5ea04973429c3e1f5fc21c9",
+ "v": 2,
+ "verified_ok": true
+}

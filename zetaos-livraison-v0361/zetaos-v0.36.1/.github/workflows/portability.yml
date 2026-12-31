@@ -1,0 +1,119 @@
+# portability.yml — la matrice de portabilité de la Couche · the Layer's portability matrix
+# FR — La Couche se dit « sur toute distribution » ; cette matrice l'éprouve : le harnais de la
+# Couche court dans un conteneur par distribution (Debian, Ubuntu, Fedora, Arch, Alpine, NixOS),
+# sans systemd (le conteneur) et sous X11 factice (Xvfb) où la distribution le porte. Chaque
+# passe publie son verdict ; la matrice published se lit à la dernière passe réussie. Une
+# distribution qui échoue nomme ses épreuves en échec — l'affirmation « toute distribution
+# testée » vaut ce que la matrice dit, jamais plus.
+# EN — The Layer claims "any distribution"; this matrix proves it: the Layer's harness runs in
+# one container per distribution (Debian, Ubuntu, Fedora, Arch, Alpine, NixOS), without systemd
+# (the container) and under a virtual X11 (Xvfb) where the distribution carries it. Every run
+# publishes its verdict; the published matrix is read at the latest successful run. A failing
+# distribution names its failing trials — the claim "any tested distribution" holds for what the
+# matrix says, never more.
+
+name: portability
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"   # chaque lundi · every Monday
+  push:
+    branches: [ main ]
+    paths: [ "couche/**", ".github/workflows/portability.yml" ]
+
+permissions:
+  contents: read
+
+jobs:
+  layer:
+    name: ${{ matrix.distro.name }} (X11 factice · virtual X11, sans systemd · no systemd)
+    runs-on: ubuntu-24.04   # Playwright 1.57 ne pose pas son navigateur sur une image plus récente · Playwright 1.57 cannot lay its browser on a newer image
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+          - { name: "Debian 13",        image: "debian:13",                        install: 'apt-get update -qq; apt-get install -y -qq bash python3 python3-cryptography coreutils util-linux procps xvfb bubblewrap curl ca-certificates; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python3 -m zipfile -e /tmp/r.zip /tmp/rc && mkdir -p /usr/local/bin && cp /tmp/rc/rclone-*/rclone /usr/local/bin/ && chmod 755 /usr/local/bin/rclone' }
+          - { name: "Ubuntu 24.04",     image: "ubuntu:24.04",                     install: 'apt-get update -qq; apt-get install -y -qq bash python3 python3-cryptography coreutils util-linux procps xvfb bubblewrap curl ca-certificates; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python3 -m zipfile -e /tmp/r.zip /tmp/rc && mkdir -p /usr/local/bin && cp /tmp/rc/rclone-*/rclone /usr/local/bin/ && chmod 755 /usr/local/bin/rclone' }
+          - { name: "Fedora 41",        image: "registry.fedoraproject.org/fedora:41", install: 'dnf install -y -q bash python3 python3-cryptography coreutils util-linux procps xorg-x11-server-Xvfb bubblewrap curl ca-certificates diffutils; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python3 -m zipfile -e /tmp/r.zip /tmp/rc && mkdir -p /usr/local/bin && cp /tmp/rc/rclone-*/rclone /usr/local/bin/ && chmod 755 /usr/local/bin/rclone' }
+          - { name: "Arch Linux",       image: "archlinux:latest",                 install: 'pacman -Sy --noconfirm --needed --quiet bash python python-cryptography coreutils util-linux procps xorg-server-xvfb bubblewrap curl ca-certificates diffutils; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python -m zipfile -e /tmp/r.zip /tmp/rc && cp /tmp/rc/rclone-*/rclone /usr/local/bin/ && chmod 755 /usr/local/bin/rclone' }
+          - { name: "Alpine 3.21",      image: "alpine:3.21",                      install: 'apk add --no-cache bash python3 py3-cryptography coreutils util-linux procps xvfb-run bubblewrap curl ca-certificates; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python3 -m zipfile -e /tmp/r.zip /tmp/rc && mkdir -p /usr/local/bin && cp /tmp/rc/rclone-*/rclone /usr/local/bin/ && chmod 755 /usr/local/bin/rclone' }
+          - { name: "NixOS 24.11",      image: "nixos/nix:latest",                  install: 'nix-channel --add https://nixos.org/channels/nixos-24.11 nixpkgs; nix-channel --update; nix-env -iA nixpkgs.bash nixpkgs.python3 nixpkgs.python3Packages.cryptography nixpkgs.coreutils nixpkgs.gnused nixpkgs.gnugrep nixpkgs.gawk nixpkgs.diffutils nixpkgs.findutils nixpkgs.util-linux nixpkgs.procps nixpkgs.git nixpkgs.curl nixpkgs.xvfb-run nixpkgs.bubblewrap nixpkgs.which nixpkgs.findutils nixpkgs.gnugrep nixpkgs.gnused nixpkgs.diffutils; export PATH=/tmp/.nix-profile/bin:$PATH; curl -sSL -o /tmp/r.zip https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip && python3 -m zipfile -e /tmp/r.zip /tmp/rc && mkdir -p /tmp/.nix-profile/bin && cp /tmp/rc/rclone-*/rclone /tmp/.nix-profile/bin/ && chmod 755 /tmp/.nix-profile/bin/rclone' }
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # chaque distribution court dans SON conteneur, appelé depuis l'hôte : Alpine (sans bash) et NixOS ne peuvent
+      # pas recevoir les actions chez eux — le conteneur n'a besoin que de sh · each distribution runs in ITS OWN
+      # container, called from the host: Alpine (no bash) and NixOS cannot host the actions themselves — the container needs only sh
+      - name: The Layer's harness inside ${{ matrix.distro.name }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          rm -rf /tmp/ci && mkdir -p /tmp/ci && cp -r "$GITHUB_WORKSPACE" /tmp/ci/repo
+          # UN SEUL appel par distribution : l'installation et le harnais courent dans le même conteneur (un conteneur
+          # jeté entre les deux emporterait l'installation) ; les journaux s'écrivent dans le dossier monté
+          # ONE call per distribution: installation and harness run in the same container (a container thrown away
+          # between them would take the installation along); the logs are written into the mounted folder
+          # le code attrapé sous -e ne tait pas les étapes suivantes · the code caught under -e does not silence the next steps
+          rc=0; docker run --rm -v /tmp/ci/repo:/w -w /w -e HOME=/tmp -e CI=1 "${{ matrix.distro.image }}" sh -c '
+            ( ${{ matrix.distro.install }} ) > /w/install.log 2>&1; echo "install exit=$?" >> /w/install.log
+            cd /w
+            # NixOS : les paquets poses par nix-env vivent au profil utilisateur, hors PATH du shell nu · NixOS: the packages nix-env lays live in the user profile, outside the bare shell PATH
+            if command -v nix-env >/dev/null 2>&1; then PATH="$HOME/.nix-profile/bin:$PATH"; export PATH; fi
+            if command -v xvfb-run >/dev/null 2>&1; then xvfb-run -a bash couche/tests/run-tests.sh; else bash couche/tests/run-tests.sh; fi > /w/couche.log 2>&1; echo "harness exit=$?" >> /w/couche.log' || rc=$?
+          echo "container exit=$rc"
+          cat /tmp/ci/repo/install.log | tail -n 3
+          cp /tmp/ci/repo/couche.log /tmp/couche.log
+          tail -n 3 /tmp/couche.log
+          grep "^\[KO \]" /tmp/couche.log | head -n 12 || true
+          echo "exit=$(grep -c "^\[KO \]" /tmp/couche.log) failures, $(grep -c "^\[OK \]" /tmp/couche.log) passes, $(grep -c "^\[SAUT\]" /tmp/couche.log) skips"
+          # zéro échec ET le harnais a couru jusqu'au bout · zero failures AND the harness ran to its end
+          test "$(grep -c "^\[KO \]" /tmp/couche.log)" = 0 && grep -q "harness exit=0" /tmp/couche.log
+
+      - name: The verdict of this distribution
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "| ${{ matrix.distro.name }} | $(grep -c '^\[OK \]' /tmp/couche.log || echo 0) | $(grep -c '^\[KO \]' /tmp/couche.log || echo 0) | $(grep -c '^\[SAUT\]' /tmp/couche.log || echo 0) | $(command -v bwrap >/dev/null 2>&1 && echo bubblewrap || echo sans · none) | $(command -v xvfb-run >/dev/null 2>&1 && echo Xvfb || echo sans · none) | $(uname -r) |"
+          } > /tmp/verdict.md
+          cat /tmp/verdict.md
+
+      - name: Publish the verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portability-${{ matrix.distro.name }}
+          path: |
+            /tmp/verdict.md
+            /tmp/couche.log
+            /tmp/ci/repo/install.log
+          if-no-files-found: warn
+
+  matrix:
+    name: La matrice publiée · the published matrix
+    needs: layer
+    if: always()
+    runs-on: ubuntu-24.04   # Playwright 1.57 ne pose pas son navigateur sur une image plus récente · Playwright 1.57 cannot lay its browser on a newer image
+    steps:
+      - name: Gather the verdicts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: portability-*
+          path: verdicts
+      - name: Write the matrix
+        run: |
+          {
+            echo "# La matrice de portabilité de la Couche — passe ${{ github.run_number }} · The Layer's portability matrix — run ${{ github.run_number }}"
+            echo
+            echo "| Distribution | Réussies · passes | Échecs · failures | Sautées · skips | Confinement | Affichage | Noyau · kernel |"
+            echo "|---|---:|---:|---:|---|---|---|"
+            cat verdicts/*/verdict.md
+          } > matrice-portabilite.md
+          cat matrice-portabilite.md
+      - name: Publish the matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrice-portabilite
+          path: matrice-portabilite.md

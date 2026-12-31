@@ -1,0 +1,70 @@
+# Les ancres publiques du projet · The project's public anchors
+
+**FR —** Le dossier §9 affirme que « le journal du projet suit la discipline que TRIADE formalise » ; depuis le 29/12/2026, c'est littéral. **La première ancre du journal du projet fut déposée au registre public de transparence (Sigstore Rekor) le 29/12/2026 (16:52 UTC, au premier reçu)** — décision de la direction du projet. Le registre ne reçoit **aucun contenu** : un hachage, une signature Ed25519ph, la clé publique. La sortie est publique, à ajout seul, signée ; ce qui y entre n'en sort plus.
+
+Le dépôt utilise la variante **Ed25519ph** (RFC 8032 §5.1, préhachée sur SHA-512) — l'exigence du registre pour les clés Ed25519 ; le scellé du journal lui-même demeure en Pure Ed25519, et c'est le même hachage de manifeste que l'un et l'autre attestent.
+
+**La discipline, désormais** : chaque scellement qui clôt une session de travail et chaque sortie portent leur ancre au registre ; le reçu est éprouvé par `triade verify --against-log` (preuve d'inclusion recalculée, point de contrôle signé, estampille signée — la clé du registre épinglée ci-dessous). **Le second tiers est tenu depuis la quatrième ancre** : chaque scellement porte aussi son empreinte chez une autorité de temps RFC 3161 (`triade anchor --tsa`, la racine de confiance épinglée par empreinte dans ce dossier, jamais présumée), et le reçu s'éprouve par `triade verify --against-tsa` — un registre dit « ceci fut déposé », l'autorité de temps dit « ceci existait à cet instant » ; ensemble, une vue unique d'un registre devient détectable.
+
+**La quatrième ancre — le 29/12/2026 (21:12 UTC), quatrième session — et la rotation d'identité.** L'atelier qui tenait le domicile TRIADE du projet (les segments 1 à 3, la graine d'identité `bf9fb55d…`) et la clef GPG de signature fut recyclé ; par conception, aucune clef privée ne quitte l'atelier, et **l'identité du projet est perdue avec lui** — dit sans détour. Ce qui demeure prouvable : les trois reçus du registre (les hachages de manifeste `97e43d6d…`, `1ff765b7…`, `d64df7db…` et leurs preuves d'inclusion), les clefs publiques ci-dessous, le journal documentaire (le `journal-zetaos.md` du dossier Drive, ininterrompu). Ce qui est rouvert : **un domicile neuf sous une identité nouvelle** (`cle-publique-20261230-id2.*`), dont le segment 1 — la rotation elle-même, les décisions de la session, la réponse à la troisième évaluation externe — est scellé (tête 6, hachage de manifeste `12b3f6a94d6008570aa955cddaa27707b7d8e4005629c7cba8f7b7e56b12e4fd`) et **ancré au registre (indice 4635804665) et à l'autorité de temps** (jeton de 21:12:21 UTC, racine épinglée). La leçon est inscrite au registre des pièges : le domicile durable du projet et la garde de ses clefs sont une décision de la direction, non un fait de l'atelier.
+
+**La troisième ancre — le 29/12/2026 (19:44 UTC), troisième session** : segment 3 du domicile TRIADE du projet — la livraison de v0.29.0, l'achèvement de la chaîne Rust (le client du registre, le serveur du protocole de contexte en Rust, les deux langues, le banc de mesures), le moteur de rendu recodé et le dossier complet en un seul document, la signature des étiquettes et les attestations de provenance — et le geste d'ancrage lui-même ; tête 15, hachage de manifeste `d64df7db9b0ac1c4a6d8c885c1fb9903af66249392a1e07ead80fec8e0a92df`, indice au registre **4634328131**. **L'ancre est déposée par le binaire Rust du cœur même** (le geste du porteur, `triade-rs anchor`) ; le reçu est éprouvé de bout en bout — hors ligne par ses propres preuves, en ligne par relecture au registre, et par la voie Python en croisé.
+
+**La seconde ancre — le 29/12/2026 (17:56 UTC), seconde session** : segment 2 du domicile TRIADE du projet — les deux premiers gestes de la phase 1 (le serveur `triade-mcp` v0.1 en lecture seule, le cœur `triade-rs` 0.1 tenant la suite gelée, leur croisement, les documents v1.8) et le geste d'ancrage lui-même ; tête 10, hachage de manifeste `1ff765b7629d58dc26e161c6c2705e8b3dc13e524472af44a2b9858b6106127f`, indice au registre **4632706814** ; reçu éprouvé de bout en bout — par `triade verify --against-log`, par l'outil `verify_log_receipt` du serveur, et le même hachage de manifeste lu par le vérificateur Rust.
+
+**La première ancre** : segment 1 du domicile TRIADE du projet — les trois décisions de la direction du 29/12/2026 (16:52 UTC), la suite de conformité extraite, le gel du format 2, et le geste d'ancrage lui-même ; tête 5, hachage de manifeste `97e43d6de752a73be7be43e2579e7d791acef07e108c5cf07dbe96a853d14c2b`, indice au registre **4631855685**, UUID `3f28651b144fe93ca26e92ad06e4039a80227d8ea5975d2dcdb2db2806a1e6bc9bbf7aac555f84d4`. **Le domicile durable vit sur la machine de référence** ; les gestes consignés ici sont publics, la suite du journal y continue.
+
+**EN —** The design document §9 states that "the project journal follows the discipline TRIADE formalises"; since 29/12/2026, that is literal. **The first anchor of the project's journal was laid at the public transparency log (Sigstore Rekor) on 29/12/2026 (16:52 UTC, at the first receipt)** — a decision of the project leadership. The log receives **no content**: a hash, an Ed25519ph signature, the public key. It is public, append-only, signed; what enters never leaves.
+
+The submission uses the **Ed25519ph** variant (RFC 8032 §5.1, prehashed over SHA-512) — the log's requirement for Ed25519 keys; the journal's own seal remains Pure Ed25519, and it is the same manifest hash that both attest.
+
+**The discipline, from now on**: every seal closing a work session and every release carry their anchor to the log; the receipt is proven by `triade verify --against-log` (inclusion proof recomputed, signed checkpoint, signed timestamp — the log's key pinned below). **The second tier has been held since the fourth anchor**: every seal also carries its imprint at an RFC 3161 time authority (`triade anchor --tsa`, the trusted root pinned by fingerprint in this folder, never presumed), and the receipt is proven by `triade verify --against-tsa` — a log says "this was laid", the time authority says "this existed at that instant"; together, a split view of a log becomes detectable.
+
+**The fourth anchor — 29/12/2026 (21:12 UTC), fourth session — and the identity rotation.** The workshop that held the project's TRIADE home (segments 1 to 3, the identity seed `bf9fb55d…`) and the GPG signing key was recycled; by design no private key leaves the workshop, and **the project's identity is lost with it** — said plainly. What remains provable: the three receipts at the log (the manifest hashes `97e43d6d…`, `1ff765b7…`, `d64df7db…` and their inclusion proofs), the public keys below, the documentary journal (the `journal-zetaos.md` of the Drive folder, unbroken). What is reopened: **a fresh home under a new identity** (`cle-publique-20261230-id2.*`), whose segment 1 — the rotation itself, the session's decisions, the answer to the third external evaluation — is sealed (head 6, manifest hash `12b3f6a94d6008570aa955cddaa27707b7d8e4005629c7cba8f7b7e56b12e4fd`) and **anchored at the log (index 4635804665) and at the time authority** (token of 21:12:21 UTC, root pinned). The lesson is entered in the trap register: the project's durable home and the custody of its keys are a decision of the leadership, not a fact of the workshop.
+
+**The third anchor — 29/12/2026 (19:44 UTC), third session**: segment 3 of the project's TRIADE home — the v0.29.0 delivery, the completed Rust chain (the log client, the context-protocol server in Rust, both languages, the measurement bench), the recoded rendering engine and the complete document in one document, the tag signing and the provenance attestations — and the anchoring gesture itself; head 15, manifest hash `d64df7db9b0ac1c4a6d8c885c1fb9903af66249392a1e07ead80fec8e0a92df`, log index **4634328131**. **The anchor is laid by the core's very Rust binary** (the holder's gesture, `triade-rs anchor`); the receipt is proven end to end — offline by its own proofs, online by re-reading the log, and by the Python route crossed.
+
+**The second anchor — 29/12/2026 (17:56 UTC), second session**: segment 2 of the project's TRIADE home — the first two gestures of phase 1 (the `triade-mcp` v0.1 server read-only, the `triade-rs` 0.1 core holding the frozen suite, their crossing, the v1.8 documents) and the anchoring gesture itself; head 10, manifest hash `1ff765b7629d58dc26e161c6c2705e8b3dc13e524472af44a2b9858b6106127f`, log index **4632706814**; receipt proven end to end — by `triade verify --against-log`, by the server's `verify_log_receipt` tool, and the same manifest hash read by the Rust verifier.
+
+**The first anchor**: segment 1 of the project's TRIADE home — the leadership's three decisions of 29/12/2026 (16:52 UTC), the conformity suite extracted, format 2's freeze, and the anchoring gesture itself; head 5, manifest hash `97e43d6de752a73be7be43e2579e7d791acef07e108c5cf07dbe96a853d14c2b`, log index **4631855685**, UUID `3f28651b144fe93ca26e92ad06e4039a80227d8ea5975d2dcdb2db2806a1e6bc9bbf7aac555f84d4`. **The durable home lives on the reference machine**; the gestures recorded here are public, the journal continues there.
+
+## Les fichiers · The files
+
+| Fichier · File | Ce qu'il porte · What it carries |
+|---|---|
+| `ancre-20261230.json` | L'ancre : tête (numéro, hachage), hachage du dernier manifeste, clé publique |
+| `rekor-20261230-seg1.json` | Le reçu du registre : indice, temps intégré, preuve d'inclusion, point de contrôle, estampille signée |
+| `ancre-20261230-2.json` / `rekor-20261230-seg2.json` | L'ancre et le reçu du segment 2 (la seconde ancre) · the anchor and receipt of segment 2 (the second anchor) |
+| `ancre-20261230-4.json` / `rekor-20261230-4.json` / `tsa-20261230-4.json` | La quatrième ancre : l'ancre, son reçu au registre et son reçu d'horodatage (RFC 3161) — le premier segment du domicile sous l'identité nouvelle · the fourth anchor: the anchor, its receipt at the log and its time-stamp receipt (RFC 3161) — the first segment of the home under the new identity |
+| `cle-publique-20261230.hex` / `.pem` | La clé publique Ed25519 de la **première identité** du projet (segments 1 à 3) — publique par design, aucune clé privée ne vit ici ; la graine est perdue avec l'atelier · the project's **first identity** public Ed25519 key (segments 1 to 3) — public by design, no private key lives here; the seed is lost with the workshop |
+| `cle-publique-20261230-id2.hex` / `.pem` | La clé publique Ed25519 de la **seconde identité** (domicile rouvert le 29/12/2026) · the **second identity** public Ed25519 key (home reopened on 29/12/2026) |
+| `tsa/freetsa-racine-2026-12-29.pem` | La racine de confiance de l'autorité de temps, **épinglée par empreinte** (SHA-256 `a6379e7c…18aabc`) — jamais présumée · the time authority's trusted root, **pinned by fingerprint** (SHA-256 `a6379e7c…18aabc`) — never presumed |
+| `rekor-cle-20261230.pem` | La clé publique du registre, épinglée au premier dépôt · the log's public key, pinned at the first submission |
+| `declaration-rotation-20261230.json` / `rotation-rekor-20261230.json` / `rotation-tsa-20261230.json` | **La déclaration de rotation pré-signée** par la seconde identité (type `triale-rotation-statement/v1` : aucune clef ne la remplace sans une déclaration qu'elle signe et ancre), son reçu au registre (**indice 4638315781**) et son jeton de l'autorité de temps (**29/12/2026 23:59:09 UTC**) — la continuité d'identité, qu'un tiers vérifie sans secret · **The pre-signed rotation statement** of the second identity, its log receipt (**index 4638315781**) and its time token (**29/12/2026 23:59:09 UTC**) — identity continuity, verified by a third party with no secret. La graine, elle, est **séquestrée hors machine** en trois morceaux (deux suffisent), remis à la direction du projet — aucun morceau ne vit dans ce dépôt · The seed itself is **escrowed off-machine** in three shares (two suffice), handed to the project's leadership — no share lives in this repository. |
+
+## Éprouver la déclaration de rotation, en tiers · Proving the rotation statement as a third party
+
+```bash
+cd triade
+python3 -m triade identity verify ../docs/ancres-projet/declaration-rotation-20261230.json \
+  --expect-from 1e33ef9e30fc1a9fb9d93970e9ee5e7d0f71f52d0d75d84f686b289f2e5f6a9b \
+  --rekor https://rekor.sigstore.dev --receipt ../docs/ancres-projet/rotation-rekor-20261230.json \
+  --tsa-receipt ../docs/ancres-projet/rotation-tsa-20261230.json --tsa-root ../docs/ancres-projet/tsa/freetsa-racine-2026-12-29.pem
+```
+
+L'intégration continue refait ces trois vérifications (le reçu du registre de la quatrième ancre, son reçu de l'autorité de temps, la déclaration de rotation) à chaque poussée. · Continuous integration runs these three verifications again (the fourth anchor's log receipt, its time receipt, the rotation statement) at every push.
+
+## Éprouver le reçu · Proving the receipt
+
+```bash
+# depuis la racine du dépôt · from the repository root
+PYTHONPATH=triade python3 -m triade verify --against-log docs/ancres-projet/rekor-20261230-seg1.json --rekor https://rekor.sigstore.dev
+PYTHONPATH=triade python3 -m triade verify --against-log docs/ancres-projet/rekor-20261230-seg2.json --rekor https://rekor.sigstore.dev
+PYTHONPATH=triade python3 -m triade verify --against-log docs/ancres-projet/rekor-20261230-4.json --rekor https://rekor.sigstore.dev
+# le second tiers · the second tier
+PYTHONPATH=triade python3 -m triade verify --against-tsa docs/ancres-projet/tsa-20261230-4.json --tsa-root docs/ancres-projet/tsa/freetsa-racine-2026-12-29.pem
+```
+
+Le reçu est aussi vérifiable par quiconque, hors du projet, avec les outils publics de Sigstore (`rekor-cli get --uuid <uuid>`), contre la clé publique ci-dessus et la clé publique du registre.
+
+*Les fichiers `*.pem` de ce dossier sont des clés publiques — l'exception motivée au garde du dépôt la dit ; toute clé privée demeure refusée. · The `*.pem` files in this folder are public keys — the repository guard's reasoned exception says so; any private key remains refused.*

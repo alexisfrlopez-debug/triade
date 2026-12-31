@@ -1,0 +1,68 @@
+{
+ "cases": [
+  {
+   "leaves": [
+    "372d40259860c5ea5d11a811cda1b53b713cfc50dbe5660a66724eda22f406ec"
+   ],
+   "name": "une feuille · one leaf",
+   "proof": {
+    "index": 0,
+    "path": []
+   },
+   "root": "9befe7da13e7ca813a829d57dba5e11210dddb7020bd899d698f0817dfb8ce96"
+  },
+  {
+   "leaves": [
+    "372d40259860c5ea5d11a811cda1b53b713cfc50dbe5660a66724eda22f406ec",
+    "8a5f7bc647154f6cec23e5d64c93c43bdaab17b7c78f20fa46178c8f58ddbee3",
+    "97522b3fabe16704194373156dc6695d7478eb564d9b0331f26a470fa9920dad"
+   ],
+   "name": "trois feuilles — dédoublement du dernier nœud · three leaves — the last node doubled",
+   "proof": {
+    "index": 2,
+    "path": [
+     {
+      "hash": "30a622bfade2e4862b299c076107fb344c1447d23ff285fcc90da800a0d3ec2d",
+      "side": "R"
+     },
+     {
+      "hash": "99d66680c3434c1590318c337b0a7cc0e8521c35893e1b7817dcbd8b21ed2dd0",
+      "side": "L"
+     }
+    ]
+   },
+   "root": "4d261512cf4e70787df9cca41578e993e97b76e44e194f974085ede9fc0a6375"
+  },
+  {
+   "leaves": [
+    "372d40259860c5ea5d11a811cda1b53b713cfc50dbe5660a66724eda22f406ec",
+    "8a5f7bc647154f6cec23e5d64c93c43bdaab17b7c78f20fa46178c8f58ddbee3",
+    "97522b3fabe16704194373156dc6695d7478eb564d9b0331f26a470fa9920dad",
+    "cf6aac3ef8fd622c2b23541f53ea92cdeef95bf06cb5cea347c61e19dfc35008",
+    "9f47dd400ac24b7f0c2f79c56203a362ec09245c4fe8fed2bdacc7066b797553",
+    "48676345c3b4ec7dd1357f2dd30c69bfcac0ffc6a5e54645f7ef5128ae9dc060",
+    "45c1bc9633c941d3a2464daa708f6d82a2716bd975f6d1973f15f43eaaf976a8"
+   ],
+   "name": "sept feuilles · seven leaves",
+   "proof": {
+    "index": 5,
+    "path": [
+     {
+      "hash": "8d40bf4fe2902aac2433683a962014ed81a9877efeb13656a806207c0d5c5a3b",
+      "side": "L"
+     },
+     {
+      "hash": "40dcfacae96850de15045d413ed169ab85443802881d9e25d99cbb7d05fcc14b",
+      "side": "R"
+     },
+     {
+      "hash": "a6569930ce0f548893bd5625b1adfbe569a198bab95d1532b07497a56d3ffeae",
+      "side": "L"
+     }
+    ]
+   },
+   "root": "d9e42740807e4d16a7aad65aeb04afdf8d48b104b279f0ebc1e55d4282ccfada"
+  }
+ ],
+ "comment": "Racine et preuve d'inclusion ; un niveau impair double son dernier nœud. · Root and inclusion proof; an odd level doubles its last node."
+}

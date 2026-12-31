@@ -1,0 +1,8 @@
+# zetaos-triade.service — vérifie le journal TRIADE et écrit l'ancre (session systemd utilisateur)
+# zetaos-triade.service — verifies the TRIADE journal and writes the anchor (user systemd session)
+[Unit]
+Description=ZetaOS TRIADE : vérification et ancre / verification and anchor
+
+[Service]
+Type=oneshot
+ExecStart=@BIN@/zetaos-triade-anchor

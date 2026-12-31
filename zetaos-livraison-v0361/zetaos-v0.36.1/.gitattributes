@@ -1,0 +1,6 @@
+# .gitattributes — ZetaOS : fins de ligne par famille de fichier · per-file-family line endings
+# Un .bat doit s'exécuter en CRLF, un .sh doit rester en LF sous tout checkout.
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

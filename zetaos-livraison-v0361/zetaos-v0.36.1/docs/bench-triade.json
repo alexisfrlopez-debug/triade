@@ -1,0 +1,27 @@
+{
+ "bytes_per_entry": 518.9,
+ "encrypted_turns_per_second_2kib": 82,
+ "entries_per_second_fsync": 8913,
+ "entries_per_second_nofsync": 8989,
+ "environment": {
+  "backend": "cryptography",
+  "distribution": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "root_filesystem": "overlay"
+ },
+ "one_year_one_gesture_per_minute": {
+  "bytes": 272729372,
+  "entries": 525600,
+  "segments": 3
+ },
+ "protocol": {
+  "entries_per_pass": 2000,
+  "fsync": "always (default) / never",
+  "passes": 3,
+  "payload_bytes_approx": 200,
+  "statistic": "median",
+  "turn_bytes": 2048,
+  "turns": 200
+ },
+ "verify_entries_per_second": 21953
+}

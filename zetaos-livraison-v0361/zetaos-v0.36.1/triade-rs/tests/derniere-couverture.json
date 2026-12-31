@@ -1,0 +1,80 @@
+{
+  "mesuree": true,
+  "mesured": true,
+  "date": "2026-12-30",
+  "outil": "cargo-llvm-cov 0.9.4, llvm-tools (rustc 1.101.0)",
+  "commande_fuzzing": "cd triade-rs && cargo llvm-cov --test write --json --summary-only -- the_readers_never_panic_on_seeded_hostile_input",
+  "commande_suite_entiere": "cd triade-rs && cargo llvm-cov --json --summary-only",
+  "sous_essai_fuzzing_seul": {
+    "src/json.rs": {
+      "lignes_couvertes": 153,
+      "lignes": 231,
+      "pourcentage": 66.23
+    },
+    "src/merkle.rs": {
+      "lignes_couvertes": 35,
+      "lignes": 83,
+      "pourcentage": 42.17
+    }
+  },
+  "under_fuzzing_trial_alone": {
+    "src/json.rs": {
+      "covered_lines": 153,
+      "lines": 231,
+      "percentage": 66.23
+    },
+    "src/merkle.rs": {
+      "covered_lines": 35,
+      "lines": 83,
+      "percentage": 42.17
+    }
+  },
+  "sous_suite_entiere": {
+    "src/json.rs": {
+      "lignes_couvertes": 230,
+      "lignes": 248,
+      "pourcentage": 92.74
+    },
+    "src/merkle.rs": {
+      "lignes_couvertes": 68,
+      "lignes": 83,
+      "pourcentage": 81.93
+    },
+    "crate_entier": {
+      "lignes_couvertes": 3160,
+      "lignes": 6271,
+      "pourcentage": 50.39
+    }
+  },
+  "under_whole_suite": {
+    "src/json.rs": {
+      "covered_lines": 230,
+      "lines": 248,
+      "percentage": 92.74
+    },
+    "src/merkle.rs": {
+      "covered_lines": 68,
+      "lines": 83,
+      "percentage": 81.93
+    },
+    "whole_crate": {
+      "covered_lines": 3160,
+      "lines": 6271,
+      "percentage": 50.39
+    }
+  },
+  "dit": "la couverture se mesure sur les analyseurs faufillés (JSON canonique, chemins de Merkle) ; le reste du crate ne l'est pas par le faufilage seul",
+  "stated": "coverage is measured on the fuzzed parsers (canonical JSON, Merkle paths); the rest of the crate is not covered by the fuzzing alone",
+  "epreuves_fuzzing_deterministe": {
+    "jcs_entrees_hostiles": 20000,
+    "chemin_merkle_pas_hostiles": 20000,
+    "paniques": 0,
+    "graine": "0x12345678, LCG 64 bits explicite"
+  },
+  "deterministic_fuzzing_trials": {
+    "jcs_hostile_inputs": 20000,
+    "merkle_hostile_steps": 20000,
+    "panics": 0,
+    "seed": "0x12345678, explicit 64-bit LCG"
+  }
+}

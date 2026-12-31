@@ -1,0 +1,12 @@
+{
+ "entries": 5,
+ "errors": [],
+ "head_hash": "23ed1e77c50fe81ef877d515a0145c2c72cd3c7284cadcfb4678c98779d655a2",
+ "head_seq": 5,
+ "last_manifest_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "ok": true,
+ "sealed": 0,
+ "segments": 1,
+ "signed": false,
+ "torn_bytes": 0
+}

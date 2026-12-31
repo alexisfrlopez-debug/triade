@@ -1,0 +1,15 @@
+{
+ "entries": 17,
+ "errors": [
+  "prev_manifest mismatch",
+  "seq"
+ ],
+ "head_hash": "44d4f231525875c1682e0de8289c2e980471e86a080d42652b7d264a6fffec66",
+ "head_seq": 16,
+ "last_manifest_hash": "1135a4ccc93709b573517e40f7288ee997d36fcdfaec24153c1fc3f3d1891114",
+ "ok": false,
+ "sealed": 2,
+ "segments": 3,
+ "signed": true,
+ "torn_bytes": 0
+}

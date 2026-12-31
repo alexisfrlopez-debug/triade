@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# zetaos-sync — LA SAUVEGARDE CHIFFRÉE CÔTÉ CLIENT · THE CLIENT-SIDE ENCRYPTED BACKUP
+#
+#   zetaos-sync setup                     pose la configuration et deux secrets neufs
+#   zetaos-sync authorize                 le geste humain unique : autoriser l'accès Drive
+#   zetaos-sync run [--dry-run] [src…]    synchronise (défaut : le domicile TRIADE)
+#   zetaos-sync status                    dit l'état, sans rien taire
+#
+# rclone fait le transport vers Google Drive ; un dépôt distant de type `crypt`
+# chiffre noms de fichiers, noms de dossiers et contenus AVANT l'envoi. Les deux
+# secrets sont générés à la pose, conservés sur la machine (fichier 0600, jamais
+# le profil du shell) et fournis à l'exécution par l'ENVIRONNEMENT du seul
+# processus rclone — jamais par sa ligne de commande. Le fournisseur — et
+# quiconque obtient le jeton Drive — ne voit que du chiffré. Sans dépôt chiffré
+# configuré, la sauvegarde REFUSE de partir.
+#
+# LE MAGASIN DE CLÉS NE PART JAMAIS : `triade/keys/**` est exclu par construction
+# (la graine de signature, l'enveloppe, les clés de session voilées). Une sauvegarde
+# qui porterait les clés rendrait une session effacée lisible à la restauration
+# d'une copie antérieure à l'effacement ; le droit à l'effacement se ferme par
+# cette exclusion, que l'épreuve vérifie. Les ancres (`triade/anchors/**`, reçus
+# du registre de transparence) partent, elles : leur lieu de confiance est ailleurs.
+#
+# rclone does the transport to Google Drive; a `crypt` remote encrypts file
+# names, directory names and contents BEFORE upload. The two secrets are
+# generated at setup, kept on the machine (a 0600 file, never the shell profile)
+# and passed at run time through the single rclone process's ENVIRONMENT —
+# never through its command line. The provider — and anyone holding the Drive
+# token — sees ciphertext only. Without a crypt remote configured, the backup
+# REFUSES to leave.
+#
+# THE KEY STORE NEVER LEAVES: `triade/keys/**` is excluded by construction (the
+# signing seed, the envelope, the wrapped session keys). A backup carrying keys
+# would make an erased session readable again when restoring a copy older than
+# the erasure; the right to erasure closes through this exclusion, which the
+# trial verifies. The anchors (`triade/anchors/**`, receipts from the
+# transparency log) do leave: their place of trust is elsewhere.
+set -u
+PREFIX="@PREFIX@"
+DATA="${ZETAOS_SYNC_DATA:-$PREFIX/share/zetaos}"
+SYNC="$DATA/sync"
+CONF="$SYNC/rclone.conf"
+KEY="${ZETAOS_SYNC_KEY_FILE:-$SYNC/crypt.key}"
+STATE="$SYNC/sync.json"
+DRIVE=zetaos-drive
+CRYPT=zetaos-crypt
+L=fr; case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; esac
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1" >&2; else printf '%s\n' "$2" >&2; fi; }
+CMD="${1:-status}"; [ $# -gt 0 ] && shift
+
+hex32() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+
+cmd_setup() {
+    command -v rclone >/dev/null 2>&1 || { say "REFUS : rclone absent — posez le paquet de votre distribution (recommandé) avant de configurer la sauvegarde" \
+        "REFUSED: rclone missing — lay your distribution's package (recommended) before configuring the backup"; exit 3; }
+    mkdir -p "$SYNC"; chmod 700 "$SYNC"
+    PW="$(hex32)"; SALT="$(hex32)"
+    printf '{"password": "%s",\n "salt": "%s",\n "created": "%s"}\n' "$PW" "$SALT" "$(now)" > "$KEY"
+    chmod 600 "$KEY"
+    # aucun secret n'est écrit dans la configuration rclone : ils viennent de
+    # l'environnement, du trousseau, du fichier de clés — jamais d'ici
+    # no secret is written into the rclone configuration
+    cat > "$CONF" <<EOF
+[$DRIVE]
+type = drive
+scope = drive
+
+[$CRYPT]
+type = crypt
+remote = $DRIVE:ZetaOS-sauvegarde
+filename_encryption = standard
+directory_name_encryption = true
+EOF
+    chmod 600 "$CONF"
+    printf '{"crypt": true,\n "remote": "%s:",\n "sources": ["triade"],\n "keys_excluded": true,\n "created": "%s"}\n' "$CRYPT" "$(now)" > "$STATE"
+    say "configuration posée : dépôt Drive + dépôt crypt par-dessus ; deux secrets neufs à $KEY (0600, hors du profil du shell)" \
+        "configuration laid: a Drive remote + a crypt remote on top; two fresh secrets at $KEY (0600, off the shell profile)"
+    say "le geste humain unique reste à faire : zetaos-sync authorize" "the single human gesture remains: zetaos-sync authorize"
+}
+
+cmd_authorize() {
+    command -v rclone >/dev/null 2>&1 || { say "REFUS : rclone absent" "REFUSED: rclone missing"; exit 3; }
+    [ -f "$CONF" ] || { say "REFUS : aucune configuration — zetaos-sync setup d'abord" "REFUSED: no configuration — zetaos-sync setup first"; exit 3; }
+    rclone config reconnect "$DRIVE:" --config "$CONF" --auto-confirm
+    python3 - "$STATE" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p)); d["drive_authorized"] = True
+json.dump(d, open(p, "w"), indent=1, sort_keys=True); open(p, "a").write("\n")
+PY
+}
+
+secrets_env() {
+    # les secrets voyagent par l'environnement du seul processus rclone
+    # the secrets travel through the single rclone process's environment
+    [ -f "$KEY" ] || { say "REFUS : le fichier de clés est absent ($KEY) — zetaos-sync setup" "REFUSED: the key file is absent ($KEY) — zetaos-sync setup"; exit 3; }
+    PW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["password"])' "$KEY")"
+    SALT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["salt"])' "$KEY")"
+    export RCLONE_CRYPT_PASSWORD="$(rclone obscure "$PW")"
+    export RCLONE_CRYPT_PASSWORD2="$(rclone obscure "$SALT")"
+}
+
+cmd_run() {
+    command -v rclone >/dev/null 2>&1 || { say "REFUS : rclone absent — posez le paquet de votre distribution" "REFUSED: rclone missing — lay your distribution's package"; exit 3; }
+    [ -f "$STATE" ] || { say "REFUS : aucune sauvegarde configurée — zetaos-sync setup d'abord ; rien ne part en clair par défaut" \
+        "REFUSED: no backup configured — zetaos-sync setup first; nothing leaves in the clear by default"; exit 3; }
+    CRYPT_OK="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("crypt"))' "$STATE")"
+    [ "$CRYPT_OK" = True ] || { say "REFUS : le dépôt distant n'est pas chiffré — la sauvegarde ne part pas ; zetaos-sync setup pose un dépôt crypt" \
+        "REFUSED: the remote is not encrypted — the backup does not leave; zetaos-sync setup lays a crypt remote"; exit 3; }
+    DRY=""
+    if [ "${1:-}" = "--dry-run" ]; then DRY=--dry-run; shift; fi
+    SRC_LIST="${*:-triade}"
+    secrets_env
+    RC=0
+    for SRC in $SRC_LIST; do
+        DIR="$DATA/$SRC"
+        [ -d "$DIR" ] || { say "source absente : $DIR (ignorée, dit)" "source absent: $DIR (ignored, said)"; continue; }
+        say "synchronise $SRC vers $CRYPT:$SRC (chiffré côté client ; le magasin de clés ne part jamais)" "syncing $SRC to $CRYPT:$SRC (client-side encrypted; the key store never leaves)"
+        # l'exclusion de keys/ ne se discute pas : aucune source ne la contourne
+        # the keys/ exclusion is not negotiable: no source goes around it
+        rclone sync "$DIR" "$CRYPT:$SRC" --config "$CONF" $DRY --exclude "keys/**" --exclude "keys" --exclude "journal.lock" --exclude ".lock" --exclude "HEAD.tmp" --exclude "*.tmp" || RC=1
+    done
+    python3 - "$STATE" <<'PY'
+import json, sys, datetime
+p = sys.argv[1]
+d = json.load(open(p)); d["last_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+json.dump(d, open(p, "w"), indent=1, sort_keys=True); open(p, "a").write("\n")
+PY
+    exit $RC
+}
+
+cmd_status() {
+    say "zetaos-sync — l'état de la sauvegarde" "zetaos-sync — the backup's state"
+    if [ -f "$STATE" ]; then
+        CRYPT_OK="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("crypt"))' "$STATE")"
+        LAST="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("last_run","-"))' "$STATE")"
+        say "  dépôt chiffré côté client : $([ "$CRYPT_OK" = True ] && echo oui || echo NON) · dernière exécution : $LAST" \
+            "  client-side encrypted remote: $([ "$CRYPT_OK" = True ] && echo yes || echo NO) · last run: $LAST"
+    else
+        say "  aucune sauvegarde configurée (zetaos-sync setup)" "  no backup configured (zetaos-sync setup)"
+    fi
+    [ -f "$KEY" ] && say "  clés : $KEY (0600)" "  keys: $KEY (0600)" || say "  clés : absentes" "  keys: absent"
+    say "  magasin de clés TRIADE : JAMAIS sauvegardé (keys/** exclu par construction)" "  TRIADE key store: NEVER backed up (keys/** excluded by construction)"
+    command -v rclone >/dev/null 2>&1 && say "  rclone : $(rclone version | head -n1)" "  rclone: $(rclone version | head -n1)" \
+        || say "  rclone : ABSENT — posez le paquet de votre distribution" "  rclone: MISSING — lay your distribution's package"
+}
+
+case "$CMD" in
+    setup) cmd_setup ;;
+    authorize) cmd_authorize ;;
+    run) cmd_run "$@" ;;
+    status|"") cmd_status ;;
+    *) say "usage : zetaos-sync {setup|authorize|run [--dry-run] [sources]|status}" "usage: zetaos-sync {setup|authorize|run [--dry-run] [sources]|status}"; exit 2 ;;
+esac

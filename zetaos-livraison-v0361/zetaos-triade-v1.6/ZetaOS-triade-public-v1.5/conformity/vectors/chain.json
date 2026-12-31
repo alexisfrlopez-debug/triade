@@ -1,0 +1,96 @@
+{
+ "comment": "Le corps d'entrée {seq, ts, type, stream, payload} et son hachage H_dom(\"entry\", prev ‖ corps_canonique) ; chaque prev enchaîne le hachage précédent. · The entry body {seq, ts, type, stream, payload} and its hash H_dom(\"entry\", prev ‖ canonical body); each prev chains the previous hash.",
+ "entries": [
+  {
+   "body": {
+    "payload": {
+     "gel": true,
+     "langues": [
+      "fr",
+      "en"
+     ],
+     "rang": 1
+    },
+    "seq": 1,
+    "stream": "system",
+    "ts": "2026-12-30T00:00:01.000000Z",
+    "type": "conformity.chain"
+   },
+   "hash": "c5d87cefdb129086a2fa4ac84f5a6913d1222d89aec0f89ada96eb188181f6bf",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "body": {
+    "payload": {
+     "gel": true,
+     "langues": [
+      "fr",
+      "en"
+     ],
+     "rang": 2
+    },
+    "seq": 2,
+    "stream": "system",
+    "ts": "2026-12-30T00:00:02.000000Z",
+    "type": "conformity.chain"
+   },
+   "hash": "76b33cecfdba9476a4d642a840f37858d00bdf6fd57944d5afcac06eeca17d81",
+   "prev": "c5d87cefdb129086a2fa4ac84f5a6913d1222d89aec0f89ada96eb188181f6bf"
+  },
+  {
+   "body": {
+    "payload": {
+     "gel": true,
+     "langues": [
+      "fr",
+      "en"
+     ],
+     "rang": 3
+    },
+    "seq": 3,
+    "stream": "system",
+    "ts": "2026-12-30T00:00:03.000000Z",
+    "type": "conformity.chain"
+   },
+   "hash": "8eac462700dad73e6dbdc5b6af1bc73523a90619bba7ac01b3c6ef44c2e9afe4",
+   "prev": "76b33cecfdba9476a4d642a840f37858d00bdf6fd57944d5afcac06eeca17d81"
+  },
+  {
+   "body": {
+    "payload": {
+     "gel": true,
+     "langues": [
+      "fr",
+      "en"
+     ],
+     "rang": 4
+    },
+    "seq": 4,
+    "stream": "system",
+    "ts": "2026-12-30T00:00:04.000000Z",
+    "type": "conformity.chain"
+   },
+   "hash": "6a6610ce9b705537810ec38d5e7197d3c08f2dd8be1432a4fee346640f415110",
+   "prev": "8eac462700dad73e6dbdc5b6af1bc73523a90619bba7ac01b3c6ef44c2e9afe4"
+  },
+  {
+   "body": {
+    "payload": {
+     "gel": true,
+     "langues": [
+      "fr",
+      "en"
+     ],
+     "rang": 5
+    },
+    "seq": 5,
+    "stream": "system",
+    "ts": "2026-12-30T00:00:05.000000Z",
+    "type": "conformity.chain"
+   },
+   "hash": "b65186a67d6f223b99c16bb950e2526623a99b5098903ecf3c91d534f34435b1",
+   "prev": "6a6610ce9b705537810ec38d5e7197d3c08f2dd8be1432a4fee346640f415110"
+  }
+ ],
+ "genesis_prev": "0000000000000000000000000000000000000000000000000000000000000000"
+}

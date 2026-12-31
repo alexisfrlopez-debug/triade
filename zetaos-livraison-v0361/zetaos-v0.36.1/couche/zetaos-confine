@@ -1,0 +1,310 @@
+#!/usr/bin/env bash
+# zetaos-confine — LE CONFINEMENT DU MONDE WINDOWS · THE WINDOWS WORLD'S CONFINEMENT
+#
+#   zetaos-confine [--data DIR] [--bottle NOM] [--exchange DIR] [--share-net] [--allow-x11] -- <programme·program> [args]
+#   zetaos-confine --probe        l'épreuve : dans le bac, le vrai domicile est invisible
+#
+# Un programme Windows (Wine, Bottles, un .exe) tourne sous un compte dédié ou
+# dans un bac à sable, et ne voit JAMAIS : le profil du shell (~/.config/Zeta),
+# le domicile TRIADE et ses clés (~/.local/share/zetaos), les jetons, ~/.ssh,
+# ~/.gnupg. Il voit : le système en lecture seule, son propre dossier de
+# données (un domicile factice et un préfixe Wine PAR BOUTEILLE), le GPU et le
+# son, un seul dossier d'échange avec l'utilisateur — et, à la demande, le
+# réseau. --probe le prouve : un marqueur posé dans le vrai domicile doit être
+# invisible du bac, le domicile factice et l'échange doivent être en écriture.
+#
+# L'ISOLATION DE L'AFFICHAGE : sous Wayland, le bac ne reçoit que la socket
+# Wayland de la session — jamais la socket X11, ni la socket de session D-Bus,
+# ni le bus d'accessibilité AT-SPI : sous X11, tout client peut enregistrer les
+# frappes et capturer l'écran des autres fenêtres. Un programme du monde Windows
+# n'atteint donc l'écran X11 que si l'utilisateur le demande (--allow-x11),
+# l'exception entre au journal et le diagnostic la nomme.
+#
+# AUCUN réglage de sécurité ne vient de l'environnement. L'assomption d'un
+# lancement non confiné exige le drapeau --allow-unconfined ET un fichier
+# d'exception — à DEUX étages, dits pour ce qu'ils sont :
+#   · étage SYSTÈME : /etc/zetaos/confine.allow-unconfined, détenu par root —
+#     un programme du compte ne peut ni le poser ni le forger (un fichier qui
+#     n'appartient pas à root y est refusé nommément) ; il ouvre l'exception ;
+#   · étage UTILISATEUR : le fichier 0600 du dossier de la Couche — un
+#     programme du MÊME compte peut le poser ; il n'ouvre l'exception qu'avec
+#     la confirmation de l'utilisateur À UN TERMINAL, à chaque lancement (le
+#     mot « assumer » · « assume ») ; sans terminal, refus.
+# Le lanceur ne s'abaisse donc pas à l'insu — mais il n'est pas une frontière :
+# un programme du compte qui le contourne court par lui-même, sans confinement ;
+# la frontière est le bac (bubblewrap) ou l'utilisateur dédié.
+#
+# Voies, par ordre : bubblewrap (si posé) ; utilisateur dédié zetaos-win (si
+# créé) ; sinon refus nommé — jamais un lancement non confiné par défaut.
+#
+# A Windows program (Wine, Bottles, a .exe) runs under a dedicated account or in a
+# sandbox and NEVER sees: the shell profile, the TRIADE home and its keys, the
+# tokens, ~/.ssh, ~/.gnupg. It sees: the system read-only, its own data folder
+# (a fake home and a Wine prefix PER BOTTLE), the GPU and the sound, a single
+# exchange folder with the user — and, on request, the network. --probe proves
+# it: a marker laid in the real home must be invisible from the sandbox, the
+# fake home and the exchange folder must be writable.
+#
+# DISPLAY ISOLATION: under Wayland, the sandbox receives only the session's
+# Wayland socket — never the X11 socket, nor the D-Bus session socket, nor the
+# AT-SPI accessibility bus: under X11, any client can log keystrokes and capture
+# the screen of other windows. A Windows-world program therefore reaches the X11
+# screen only when the user asks for it (--allow-x11); the exception enters the
+# journal and the diagnosis names it.
+#
+# NO security setting comes from the environment. The assumption of an unconfined
+# launch requires the --allow-unconfined flag AND an exception file — at TWO
+# tiers, stated for what they are:
+#   · SYSTEM tier: /etc/zetaos/confine.allow-unconfined, held by root — a program
+#     of the account can neither lay nor forge it (a file not owned by root is
+#     refused by name); it opens the exception;
+#   · USER tier: the 0600 file in the Layer's folder — a program of the SAME
+#     account can lay it; it opens the exception only with the user's
+#     confirmation AT A TERMINAL, at every launch (the word "assumer" · "assume");
+#     without a terminal, refusal.
+# The launcher therefore does not lower the posture behind the user's back — but
+# it is not a boundary: a program of the account that bypasses it runs by
+# itself, unconfined; the boundary is the sandbox (bubblewrap) or the dedicated user.
+#
+# Routes, in order: bubblewrap (if laid); the dedicated zetaos-win user (if
+# created); otherwise a named refusal — never an unconfined launch by default.
+set -u
+PREFIX="@PREFIX@"
+DATA="${ZETAOS_WINDOWS_DATA:-$PREFIX/share/zetaos/windows}"
+BOTTLE="${ZETAOS_WINDOWS_BOTTLE:-default}"
+EXCHANGE="${ZETAOS_WINDOWS_EXCHANGE:-$HOME/Echanges-Windows}"
+SHARE_NET=""
+ALLOW_X11=0
+ALLOW_UNCONFINED_FLAG=0
+WIN_USER="zetaos-win"
+ALLOW_UNCONFINED_FILE="$PREFIX/share/zetaos/confine.allow-unconfined"
+SYSCONF="@SYSCONF@"
+ALLOW_UNCONFINED_SYS="$SYSCONF/confine.allow-unconfined"
+L=fr; case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; esac
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1" >&2; else printf '%s\n' "$2" >&2; fi; }
+tri() { [ -x "$PREFIX/bin/triade" ] && "$PREFIX/bin/triade" --lang "$L" "$@"; }
+
+# l'exception assumée — TROIS exceptions, une seule porte : le drapeau ET un fichier d'exception, deux étages ·
+# the assumed exception — THREE exceptions, one gate: the flag AND an exception file, two tiers
+exception_tier() {
+    # système : détenu par root, ni le groupe ni les autres n'y écrivent — un programme du compte ne le forge pas ·
+    # system: held by root, neither group nor others write it — a program of the account does not forge it
+    TIER=none
+    if [ -f "$ALLOW_UNCONFINED_SYS" ]; then
+        OWNER="$(stat -c %u "$ALLOW_UNCONFINED_SYS" 2>/dev/null || echo -1)"; MODE="$(stat -c %a "$ALLOW_UNCONFINED_SYS" 2>/dev/null || echo 777)"
+        GW="$(printf '%s' "$MODE" | tail -c 2 | head -c 1)"; OW="$(printf '%s' "$MODE" | tail -c 1)"
+        if [ "$OWNER" = 0 ] && ! printf '%s' "$GW$OW" | grep -q '[2367]'; then
+            TIER=system
+        else
+            say "REFUS : le fichier $ALLOW_UNCONFINED_SYS n'est pas détenu par root (propriétaire $OWNER, mode $MODE) — un programme du compte ne forge pas le magasin système : sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS" \
+                "REFUSED: $ALLOW_UNCONFINED_SYS is not held by root (owner $OWNER, mode $MODE) — a program of the account does not forge the system store: sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS"
+            exit 3
+        fi
+    elif [ -f "$ALLOW_UNCONFINED_FILE" ] && [ "$(stat -c %a "$ALLOW_UNCONFINED_FILE" 2>/dev/null)" = 600 ]; then
+        TIER=user
+    fi
+}
+assume_exception() {
+    # $1 : le nom de l'exception au journal (unconfined, x11) ; $2 : ce qui est assumé, en clair ; ASSUMED_PROGRAM : le programme ·
+    # $1: the exception's name in the journal (unconfined, x11); $2: what is assumed, in words; ASSUMED_PROGRAM: the program
+    exception_tier
+    if [ "$TIER" = system ]; then
+        tri append confine.assumed --json "{\"kind\":\"$1\",\"program\":\"$ASSUMED_PROGRAM\",\"tier\":\"system\",\"assumed_by_file\":\"$ALLOW_UNCONFINED_SYS\"}" >/dev/null 2>&1 || true
+        say "AVERTISSEMENT : $2 assumé — fichier $ALLOW_UNCONFINED_SYS détenu par root — consigné au journal" \
+            "WARNING: $2 assumed — file $ALLOW_UNCONFINED_SYS held by root — recorded in the journal"
+        return 0
+    fi
+    if [ "$TIER" = user ]; then
+        # l'étage utilisateur : la main de l'utilisateur, à un terminal, à chaque fois · the user tier: the user's hand, at a terminal, every time
+        if [ ! -t 0 ]; then
+            tri append confine.assumed.refused --json "{\"kind\":\"$1\",\"program\":\"$ASSUMED_PROGRAM\",\"tier\":\"user\",\"reason\":\"no terminal\"}" >/dev/null 2>&1 || true
+            say "REFUS : le fichier $ALLOW_UNCONFINED_FILE est de niveau UTILISATEUR — un programme du même compte peut le poser ; il n'ouvre l'exception qu'avec votre confirmation à un terminal. Sans terminal, seul le magasin système détenu par root ouvre l'exception : sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS — consigné au journal" \
+                "REFUSED: $ALLOW_UNCONFINED_FILE is a USER-tier file — a program of the same account can lay it; it opens the exception only with your confirmation at a terminal. Without a terminal, only the system store held by root opens the exception: sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS — recorded in the journal"
+            exit 3
+        fi
+        say "ZetaOS : $2 ? Le fichier d'exception est de niveau utilisateur (un programme de votre compte peut l'avoir posé). Taper « assumer » pour confirmer, autre chose pour refuser :" \
+            "ZetaOS: $2? The exception file is user-tier (a program of your account may have laid it). Type \"assume\" to confirm, anything else to refuse:"
+        IFS= read -r WORD || WORD=""
+        case "$WORD" in
+            assumer|assume)
+                tri append confine.assumed --json "{\"kind\":\"$1\",\"program\":\"$ASSUMED_PROGRAM\",\"tier\":\"user\",\"assumed_by_file\":\"$ALLOW_UNCONFINED_FILE\",\"confirmed_at_terminal\":true}" >/dev/null 2>&1 || true
+                say "AVERTISSEMENT : $2 assumé (fichier $ALLOW_UNCONFINED_FILE + confirmation au terminal) — consigné au journal" \
+                    "WARNING: $2 assumed (file $ALLOW_UNCONFINED_FILE + confirmation at terminal) — recorded in the journal"
+                return 0 ;;
+            *)
+                tri append confine.assumed.refused --json "{\"kind\":\"$1\",\"program\":\"$ASSUMED_PROGRAM\",\"tier\":\"user\",\"reason\":\"not confirmed\"}" >/dev/null 2>&1 || true
+                say "REFUS : non confirmé — $2 n'a pas lieu" "REFUSED: not confirmed — $2 does not take place"
+                exit 3 ;;
+        esac
+    fi
+    say "REFUS : $2 exige un fichier d'exception — le magasin système détenu par root ($ALLOW_UNCONFINED_SYS, recommandé : sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS) ou le fichier 0600 $ALLOW_UNCONFINED_FILE posé à la main (confirmé à chaque lancement à un terminal) — une exception ne s'assume pas par un simple drapeau" \
+        "REFUSED: $2 requires an exception file — the system store held by root ($ALLOW_UNCONFINED_SYS, recommended: sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS) or the 0600 file $ALLOW_UNCONFINED_FILE laid by hand (confirmed at every launch at a terminal) — an exception is not assumed by a mere flag"
+    exit 3
+}
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --data) DATA="$2"; shift 2 ;;
+        --bottle) BOTTLE="$2"; shift 2 ;;
+        --exchange) EXCHANGE="$2"; shift 2 ;;
+        --share-net) SHARE_NET=1; shift ;;
+        --allow-x11) ALLOW_X11=1; shift ;;
+        --allow-unconfined) ALLOW_UNCONFINED_FLAG=1; shift ;;
+        --probe) PROBE=1; shift ;;
+        --lang) ZETAOS_LANG="$2"; shift 2; L=fr; case "$2" in en*) L=en ;; esac ;;
+        --) shift; break ;;
+        -*) say "option inconnue : $1 (usage : zetaos-confine [--data DIR] [--bottle NOM] [--exchange DIR] [--share-net] [--allow-x11] [--probe] -- <programme> [args])" \
+             "unknown option: $1 (usage: zetaos-confine [--data DIR] [--bottle NAME] [--exchange DIR] [--share-net] [--allow-x11] [--probe] -- <program> [args])"; exit 2 ;;
+        *) break ;;
+    esac
+done
+if [ "$ALLOW_X11" = 1 ]; then
+    # l'écran X11, à la demande : la porte des deux étages tranche AVANT toute voie de lancement — un drapeau seul ne l'ouvre plus ·
+    # the X11 screen, on request: the two-tier gate decides BEFORE any launch path — a flag alone no longer opens it
+    ASSUMED_PROGRAM="$1" assume_exception x11 "l'ÉCRAN X11 · the X11 SCREEN"
+fi
+
+# le monde : un domicile factice et un préfixe par bouteille · the world: a fake home and a prefix per bottle
+HOME_DIR="$DATA/home/$BOTTLE"
+PREFIX_DIR="$DATA/prefix/$BOTTLE"
+if [ -d "$DATA/home" ] && [ ! -e "$DATA/home/$BOTTLE" ] && [ "$BOTTLE" = default ] && [ -n "$(ls -A "$DATA/home" 2>/dev/null)" ]; then
+    # migration honnête : le domicile unique de v1.0 devient la bouteille « default »
+    # an honest migration: the v1.0 single home becomes the "default" bottle
+    mkdir -p "$DATA/home.v10"
+    mv "$DATA/home" "$DATA/home.v10/old" 2>/dev/null || true
+    mkdir -p "$DATA/home"
+    mv "$DATA/home.v10/old" "$DATA/home/$BOTTLE" 2>/dev/null || true
+    rmdir "$DATA/home.v10" 2>/dev/null || true
+    say "migration : l'ancien domicile unique devient la bouteille « default » ($DATA/home/$BOTTLE)" \
+        "migration: the former single home becomes the \"default\" bottle ($DATA/home/$BOTTLE)"
+fi
+mkdir -p "$HOME_DIR" "$PREFIX_DIR" "$DATA/tmp" "$EXCHANGE"
+chmod 700 "$DATA" "$HOME_DIR" "$PREFIX_DIR" 2>/dev/null || true
+
+# l'affichage : la socket Wayland seule, jamais X11, D-Bus ni AT-SPI · the display: the Wayland socket only, never X11, D-Bus nor AT-SPI
+DISPLAY_ARGS=()
+DISPLAY_MODE="none"
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -S "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" ]; then
+    DISPLAY_ARGS=(--ro-bind-try "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" --setenv WAYLAND_DISPLAY "$WAYLAND_DISPLAY" --setenv XDG_RUNTIME_DIR "$XDG_RUNTIME_DIR")
+    DISPLAY_MODE="wayland"
+fi
+if [ "$ALLOW_X11" = 1 ]; then
+    # l'écran X11, à la demande (la porte des deux étages est passée plus haut) : aucune isolation entre fenêtres — dit au journal
+    # the X11 screen, on request (the two-tier gate was passed above): no isolation between windows — told to the journal
+    DISPLAY_ARGS+=(--ro-bind-try /tmp/.X11-unix /tmp/.X11-unix --setenv DISPLAY "${DISPLAY:-:0}")
+    unset WAYLAND_DISPLAY
+    DISPLAY_MODE="x11"
+    tri append confine.x11 --json "{\"program\":\"$1\",\"note\":\"X11: no display isolation between windows\"}" >/dev/null 2>&1 || true
+fi
+
+# le bac bubblewrap, en deux modes : plein (/proc, /dev), puis minimal si l'hôte
+# interdit les montages (conteneur, WSL restreint) — le mode pris est dit.
+# the bubblewrap sandbox, in two modes: full (/proc, /dev), then minimal when the
+# host forbids mounts (container, restricted WSL) — the mode taken is said.
+bwrap_cmd() {  # $1 = full|minimal ; le reste : le programme et ses arguments · the rest: the program and its args
+    MODE="$1"; shift
+    NET=(--unshare-net); [ -n "$SHARE_NET" ] && NET=()
+    # --unshare-pid (jamais « --unshare-pids », qui n'existe pas) : l'épreuve
+    # sous bubblewrap réel l'a nommé — le faux bwrap ne pouvait pas le voir
+    # --unshare-pid (never "--unshare-pids", which does not exist): the trial
+    # under real bubblewrap named it — the fake bwrap could not see it
+    ARGS=(--die-with-parent --new-session --unshare-pid --unshare-uts --unshare-cgroup "${NET[@]}"
+        --ro-bind /usr /usr
+        --ro-bind-try /bin /bin --ro-bind-try /sbin /sbin --ro-bind-try /lib /lib --ro-bind-try /lib64 /lib64
+        --ro-bind /etc /etc
+        --ro-bind-try /run/opengl-driver /run/opengl-driver)
+    if [ "$MODE" = full ]; then
+        ARGS+=(--proc /proc --dev /dev)
+        # le GPU et le son : un jeu doit tourner ; absents de la machine, ils ne bloquent pas le bac
+        # the GPU and the sound: a game must run; absent from the machine, they do not block the sandbox
+        for node in /dev/dri /dev/snd /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-modeset; do
+            [ -e "$node" ] && ARGS+=(--dev-bind-try "$node" "$node")
+        done
+    fi
+    ARGS+=(--tmpfs /tmp
+        --bind "$DATA" "$DATA"
+        --bind "$EXCHANGE" "$HOME_DIR/Echanges"
+        --setenv HOME "$HOME_DIR" --setenv WINEPREFIX "$PREFIX_DIR"
+        --setenv XDG_DATA_HOME "$HOME_DIR/.local/share" --setenv XDG_CONFIG_HOME "$HOME_DIR/.config"
+        --setenv XDG_CACHE_HOME "$HOME_DIR/.cache" --setenv TMPDIR "$DATA/tmp" --setenv ZETAOS_SANDBOX 1
+        --unsetenv DISPLAY --unsetenv DBUS_SESSION_BUS_ADDRESS --unsetenv AT_SPI_BUS_ADDRESS
+        "${DISPLAY_ARGS[@]}"
+        --chdir "$HOME_DIR")
+    exec bwrap "${ARGS[@]}" "$@"
+}
+
+if [ "${PROBE:-0}" = 1 ]; then
+    # l'épreuve du bac : un marqueur dans le vrai domicile et un dans le domicile
+    # TRIADE doivent être invisibles du bac ; le domicile factice et l'échange
+    # doivent être en écriture ; les sockets X11, D-Bus et AT-SPI de l'hôte aussi.
+    # Chaque verdict se nomme.
+    # the sandbox's trial: a marker in the real home and one in the TRIADE home
+    # must be invisible from the sandbox; the fake home and the exchange folder
+    # must be writable; the host's X11, D-Bus and AT-SPI sockets too. Every verdict is named.
+    command -v bwrap >/dev/null 2>&1 || { say "sonde impossible : bubblewrap absent · probe impossible: bubblewrap missing"; exit 3; }
+    M1="$(mktemp "$HOME/.zetaos-confine-probe.XXXXXX")"; echo profil > "$M1"
+    TRIADE_HOME_DIR="${ZETAOS_TRIADE_HOME:-$PREFIX/share/zetaos/triade}"
+    M2=""; [ -d "$TRIADE_HOME_DIR" ] && { M2="$(mktemp "$TRIADE_HOME_DIR/probe.XXXXXX" 2>/dev/null)"; echo triade > "$M2" 2>/dev/null; }
+    # les marqueurs EXISTENT pendant l'épreuve : les voir du bac, c'est la fuite
+    # the markers EXIST during the trial: seeing them from the sandbox is the leak
+    SCRIPT="test -e '$M1' && echo MARKER_HOME_VISIBLE; test -n '${M2}' && test -e '$M2' && echo MARKER_TRIADE_VISIBLE; \
+test -w '$HOME_DIR' && echo HOME_OK; test -w '$HOME_DIR/Echanges' && echo EXCHANGE_OK; \
+test -e /tmp/.X11-unix && echo SOCKET_X11_VISIBLE; test -n \"\${DBUS_SESSION_BUS_ADDRESS:-}\" && echo DBUS_ENV_SET; \
+test -e '${XDG_RUNTIME_DIR:-/run/user/0}/bus' && echo SOCKET_DBUS_VISIBLE; exit 0"
+    OUT="$(bwrap_cmd full /bin/sh -c "$SCRIPT" 2>&1)"; RC=$?
+    if [ $RC -ne 0 ]; then
+        OUT="$(bwrap_cmd minimal /bin/sh -c "$SCRIPT" 2>&1)"; RC=$?
+        if [ $RC -ne 0 ]; then
+            # le bac ne démarre pas (espaces de noms refusés par un conteneur, montages interdits) : dit, code 3 — l'épreuve se saute, elle ne se perd pas
+            # the sandbox does not start (namespaces refused by a container, mounts forbidden): said, code 3 — the trial skips, it is not lost
+            rm -f "$M1"; [ -n "$M2" ] && rm -f "$M2"
+            say "sonde impossible : bubblewrap est posé mais impropre sur cet hôte ($(echo "$OUT" | head -n 1)) · probe impossible: bubblewrap is laid but unusable on this host ($(echo "$OUT" | head -n 1))"
+            exit 3
+        fi
+        say "mode minimal (cet hôte interdit les montages /proc ou /dev : l'épreuve se tient sans eux)" \
+            "minimal mode (this host forbids /proc or /dev mounts: the trial is held without them)"
+    fi
+    rm -f "$M1"; [ -n "$M2" ] && rm -f "$M2"
+    LEAK=0
+    echo "$OUT" | grep -q "MARKER_HOME_VISIBLE" && { say "FUITE : le bac voit un marqueur du vrai domicile · LEAK: the sandbox sees a marker from the real home"; LEAK=1; }
+    echo "$OUT" | grep -q "MARKER_TRIADE_VISIBLE" && { say "FUITE : le bac voit un marqueur du domicile TRIADE · LEAK: the sandbox sees a marker from the TRIADE home"; LEAK=1; }
+    echo "$OUT" | grep -q "SOCKET_X11_VISIBLE" && { say "FUITE : la socket X11 est visible du bac · LEAK: the X11 socket is visible from the sandbox"; LEAK=1; }
+    echo "$OUT" | grep -q "SOCKET_DBUS_VISIBLE" && { say "FUITE : la socket de session D-Bus est visible du bac · LEAK: the D-Bus session socket is visible from the sandbox"; LEAK=1; }
+    echo "$OUT" | grep -q "DBUS_ENV_SET" && { say "FUITE : l'adresse D-Bus de l'hôte passe au bac · LEAK: the host's D-Bus address reaches the sandbox"; LEAK=1; }
+    echo "$OUT" | grep -q "HOME_OK" || { say "le domicile factice n'est pas en écriture · the fake home is not writable"; LEAK=1; }
+    echo "$OUT" | grep -q "EXCHANGE_OK" || { say "le dossier d'échange n'est pas en écriture · the exchange folder is not writable"; LEAK=1; }
+    [ "$LEAK" = 0 ] || exit 1
+    say "sonde : propre — le vrai domicile et le domicile TRIADE sont invisibles du bac ; le domicile factice et l'échange sont en écriture ; ni X11, ni D-Bus, ni AT-SPI ne passent ; affichage : $DISPLAY_MODE" \
+        "probe: clean — the real home and the TRIADE home are invisible from the sandbox; the fake home and the exchange are writable; neither X11, nor D-Bus, nor AT-SPI pass; display: $DISPLAY_MODE"
+    exit 0
+fi
+
+[ $# -gt 0 ] || { say "usage : zetaos-confine [--data DIR] [--bottle NOM] [--exchange DIR] [--share-net] [--allow-x11] [--probe] -- <programme> [args]" \
+    "usage: zetaos-confine [--data DIR] [--bottle NAME] [--exchange DIR] [--share-net] [--allow-x11] [--probe] -- <program> [args]"; exit 2; }
+
+if command -v bwrap >/dev/null 2>&1; then
+    # bubblewrap : le système en lecture seule, le dossier de données du monde Windows
+    # seul lié en écriture, le GPU et le son, un /tmp éphémère, l'échange ; HOME est
+    # remappé — le profil du shell et le domicile TRIADE n'apparaissent nulle part.
+    # essai en mode plein ; si l'hôte interdit les montages, mode minimal — dit.
+    # bubblewrap: the system read-only, the Windows world's data folder as the only
+    # write-bound place, the GPU and the sound, an ephemeral /tmp, the exchange;
+    # HOME is remapped. Full-mode try; when the host forbids mounts, minimal — said.
+    if ! bwrap --ro-bind /usr /usr --ro-bind-try /bin /bin --proc /proc /bin/true >/dev/null 2>&1; then
+        say "mode minimal (cet hôte interdit les montages /proc ou /dev)" "minimal mode (this host forbids /proc or /dev mounts)"
+        bwrap_cmd minimal "$@"
+    else
+        bwrap_cmd full "$@"
+    fi
+fi
+if id "$WIN_USER" >/dev/null 2>&1; then
+    say "confinement par l'utilisateur dédié $WIN_USER" "confinement by the dedicated user $WIN_USER"
+    exec sudo -u "$WIN_USER" env HOME="$HOME_DIR" WINEPREFIX="$PREFIX_DIR" XDG_DATA_HOME="$HOME_DIR/.local/share" TMPDIR="$DATA/tmp" "$@"
+fi
+if [ "$ALLOW_UNCONFINED_FLAG" = 1 ]; then
+    # --allow-unconfined : l'exception assumée passe la porte des deux étages, puis lance · the assumed exception passes the two-tier gate, then launches
+    ASSUMED_PROGRAM="$1" assume_exception unconfined "lancement NON CONFINÉ · UNCONFINED launch"
+    exec env WINEPREFIX="${WINEPREFIX:-$PREFIX_DIR}" "$@"
+fi
+say "REFUS : ni bubblewrap ni utilisateur dédié $WIN_USER — le programme Windows ne se lance pas non confiné. Posez bubblewrap (recommandé) ou créez l'utilisateur : sudo useradd -m -s /usr/sbin/nologin $WIN_USER ; pour assumer l'exception : le magasin système détenu par root (sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS), ou le fichier 0600 $ALLOW_UNCONFINED_FILE posé à la main et confirmé à un terminal à chaque lancement, puis --allow-unconfined" \
+    "REFUSED: neither bubblewrap nor the dedicated user $WIN_USER — the Windows program will not run unconfined. Lay bubblewrap (recommended) or create the user: sudo useradd -m -s /usr/sbin/nologin $WIN_USER; to assume the exception: the system store held by root (sudo install -d -m 755 $(dirname "$ALLOW_UNCONFINED_SYS") && sudo install -m 644 /dev/null $ALLOW_UNCONFINED_SYS), or the 0600 file $ALLOW_UNCONFINED_FILE laid by hand and confirmed at a terminal at every launch, then --allow-unconfined"
+exit 3

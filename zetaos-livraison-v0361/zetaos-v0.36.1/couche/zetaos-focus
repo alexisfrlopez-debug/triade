@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# zetaos-focus — LE MODE FOCUS JEU · THE GAME FOCUS MODE
+#
+#   zetaos-focus [--] <programme·program> [args]
+#
+# Le jeu tourne dans son propre compositeur imbriqué (gamescope, celui du
+# Steam Deck) : le shell reste en mémoire — le suspendre ne rend rien, le
+# dire autrement serait faux — mais il n'est plus sur le chemin d'affichage ;
+# le gain est celui du compositeur (latence, synchronisation adaptative,
+# cadence), pas celui de la mémoire. Sans gamescope, le programme se lance tel
+# quel et la chose est dite.
+#
+# The game runs in its own nested compositor (gamescope, the Steam Deck's):
+# the shell stays in memory — suspending it returns nothing, saying otherwise
+# would be false — but it leaves the display path; the gain is the compositor's
+# (latency, adaptive sync, frame rate), not memory's. Without gamescope, the
+# program runs as is and the fact is told.
+set -u
+PREFIX="@PREFIX@"
+L=fr; case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; esac
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1" >&2; else printf '%s\n' "$2" >&2; fi; }
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --) shift; break ;;
+        --lang) case "$2" in en*) L=en ;; *) L=fr ;; esac; shift 2 ;;
+        -*) say "option inconnue : $1" "unknown option: $1"; exit 2 ;;
+        *) break ;;
+    esac
+done
+[ $# -gt 0 ] || { say "usage : zetaos-focus [--] <programme> [args]" "usage: zetaos-focus [--] <program> [args]"; exit 2; }
+if ! command -v gamescope >/dev/null 2>&1; then
+    say "gamescope est absent : le programme se lance sans compositeur dédié (posez le paquet gamescope pour le mode focus)" \
+        "gamescope is absent: the program runs without a dedicated compositor (lay the gamescope package for the focus mode)"
+    exec "$@"
+fi
+W="${GAMESCOPE_WIDTH:-1920}" H="${GAMESCOPE_HEIGHT:-1080}" R="${GAMESCOPE_REFRESH:-60}"
+EXTRA=()
+[ -n "${GAMESCOPE_ADAPTIVE_SYNC:-}" ] && EXTRA+=(--adaptive-sync)
+log_dir="$PREFIX/state/zetaos"; mkdir -p "$log_dir"
+say "mode focus : gamescope ${W}x${H}@${R} (le shell demeure en mémoire, hors du chemin d'affichage)" \
+    "focus mode: gamescope ${W}x${H}@${R} (the shell stays in memory, off the display path)"
+exec gamescope -W "$W" -H "$H" -r "$R" "${EXTRA[@]}" --exe "$@" 2>>"$log_dir/focus.log"

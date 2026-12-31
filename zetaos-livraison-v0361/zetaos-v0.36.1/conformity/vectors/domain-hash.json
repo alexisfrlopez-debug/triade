@@ -1,0 +1,30 @@
+{
+ "cases": [
+  {
+   "data_utf8": "conformité",
+   "sha256_hex": "b4b8a6ee9fdc76bf9cface7b97ac4acc245d2b5b3661c06bbc23e0ae1e319ec3",
+   "tag": "entry"
+  },
+  {
+   "data_utf8": "format-deux",
+   "sha256_hex": "eadea7d83695c2ab8d5726da9d3ca59703427c528d9283d39e443f711054a6c1",
+   "tag": "manifest"
+  },
+  {
+   "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "sha256_hex": "7016db7ae104c7665bf921c8f654b7e7e3dcd0b8df31ba9b405e0a5eee7e85d6",
+   "tag": "merkle/leaf"
+  },
+  {
+   "data_hex": "11111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222",
+   "sha256_hex": "4595b18b0dd33abdff2a0834e8eeb4ee29178085e48c389a88fed59f6c83d166",
+   "tag": "merkle/node"
+  },
+  {
+   "data_utf8": "TRIADE-v2/session/abc/meta",
+   "sha256_hex": "dc4e75577c2054f8f1f80a13248783887e0f99ed74758c9ef73f0d74dae015fb",
+   "tag": "session"
+  }
+ ],
+ "prefix": "SHA-256(\"TRIADE-v2/\" ‖ tag ‖ 0x00 ‖ data)"
+}

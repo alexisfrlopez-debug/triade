@@ -1,0 +1,31 @@
+{
+ "bytes_per_entry": 519,
+ "encrypted_turns_per_second_2kib": 240,
+ "entries_per_second_fsync": 101018,
+ "entries_per_second_nofsync": 103124,
+ "environment": {
+  "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "disk_filesystem": "overlay",
+  "distribution": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "host": "x86_64",
+  "processor": "Intel(R) Xeon(R) Processor",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "triade_rs": "0.2.1"
+ },
+ "implementation": "triade-rs",
+ "one_year_one_gesture_per_minute": {
+  "bytes": 272786400,
+  "entries": 525600,
+  "segments": 3
+ },
+ "protocol": {
+  "entries_per_pass": 2000,
+  "fsync": "always (default) / never",
+  "passes": 3,
+  "payload_bytes_approx": 200,
+  "statistic": "median",
+  "turn_bytes": 2048,
+  "turns": 200
+ },
+ "verify_entries_per_second": 155050
+}

@@ -1,4 +1,4 @@
-# PROTOCOLE TRIADE v0.4.15 — MANUEL DE L'AGENT IA
+# PROTOCOLE TRIADE v0.4.16 — MANUEL DE L'AGENT IA
 
 > Mode d'emploi : ce fichier enseigne le protocole TRIADE à un agent IA. Il s'utilise au
 > démarrage de tout nouveau projet de développement logiciel selon TRIADE. Lis-le
@@ -134,6 +134,40 @@
 > — un projet au chemin ordinaire peut vivre R11 à pleine profondeur (zbench en est
 > la preuve opérationnelle). La présente n'invalide rien : elle ALIMENTE la porte
 > d'arbitrage que D309 avait posée.
+
+> v0.4.16 (31 déc. 2026, D312–D318) : à la commande du maître au chat, en marge de la
+> livraison de ZetaOS (« Concernant les enseignements, il faut prendre dans le protocole tout ce
+> qui est éprouvé. Copie le cœur triade, le serveur mcp et tout ce qui a été produit de nouveau
+> et éprouvé ») — LE TERRAIN ZETAOS RENDU AU MANUEL : le projet fils (né le 27/12/2026 de
+> « base Linux + Zeta en shell + Wine + cœur TRIADE », le terrain d'épreuve commun de Zeta et de
+> Triade) a vécu le protocole à l'échelle d'un système d'exploitation ; chacun de ses gestes
+> porta au journal sa ligne « Pour Triade », et **LE § 15 NEUF** en prend TOUT CE QUI EST
+> ÉPROUVÉ — **D312 — LA PREUVE D'ÉTAT APRÈS LE GESTE** (« démarré » n'est pas « vivant »,
+> « vivant » n'est pas « toujours là » : l'état se prouve APRÈS le geste, une fois la pièce
+> partie ; un code de retour non lu est une panne sans nom) ; **D313 — L'ATELIER REPRODUIT
+> L'ÉTAT DE LA CIBLE, À DEUX RÔLES, ET L'ÉPREUVE SE FAIT SUR LE MINIMUM** (qui possède quoi :
+> l'installateur root et l'utilisateur de session sont deux uid à l'épreuve ; le verdict
+> « reste à éprouver sur la machine réelle » se consigne tel quel et se ferme à la passe
+> réelle, datée) ; **D314 — LE CORRECTIF SE PROUVE EN REPRODUISANT D'ABORD LA MORT QU'IL
+> PRÉTEND RÉPARER, ET LA CHAÎNE SE PROUVE AVANT LA MODIFICATION** (la garde se lit sur
+> l'arbre commis, l'état se capture avant d'être remplacé, l'empreinte se recompte du
+> fichier réel avant toute publication) ; **D315 — LES ÉTATS APPARIÉS** (la pièce publiée à
+> la source scellée, le statut éprouvé au statut déclaré : un jeton s'éprouve à l'API avant
+> de se propager, chaque magasin se compare à l'empreinte avant d'être réécrit EN PLACE) ;
+> **D316 — LES REGISTRES AUTO-GARDÉS, APPEND-ONLY, VÉRIFIÉS AU FIL RÉEL** (la règle portée par
+> l'instrument de consignation lui-même ; l'archive appendée jamais réécrite ; la preuve au
+> fil réel avant le verdict ; l'auto-configuration vérifiée ; le format d'entrée bilingue) ;
+> **D317 — LES COMPTES ÉCRITS PAR UN OUTIL ET VÉRIFIÉS SUR LE RENDU, LA PORTE DE COHÉRENCE
+> QUI ÉCHOUE, LA PASSE DE MUTATION LUE MUTANT PAR MUTANT** ; **D318 — LE CŒUR TRIADE v2, LE
+> JOURNAL AUDITABLE DU PROTOCOLE ÉPROUVÉ ET GELÉ, ET LE SERVEUR `triade-mcp`** (le format 2
+> gelé par une suite de conformité, le cœur Rust en parité, l'ancrage au registre public et à
+> l'autorité de temps, la continuité d'identité ; l'exposition du journal aux agents IA en
+> lecture seule et sans clé ; la voie d'écriture gouvernée — un agent propose, le porteur
+> contresigne — seule forme d'écriture admise à un agent). La checklist § 12 gagne l'étape 11,
+> le § 11 son bullet des jetons et registres éprouvés, le § 6 son lead de la preuve d'état ;
+> la décision D311 (v0.4.15), qui n'avait pas atteint le journal `docs/DECISIONS.md`, y est
+> portée. La présente n'invalide aucune règle d'antan : elle étend le manuel aux leçons vécues
+> du terrain.
 
 > v0.4.9 (15 déc. 2026, D302) : à la commande réitérée du maître (« n'oublie pas de te
 > servir des retours d'expérience des recodages pour corriger, améliorer et optimiser
@@ -415,6 +449,12 @@ Autres obligations : **empreintes par build** (variante unique par livraison et 
 binaire vérifie ses checksums avant sa boucle principale) ; **gestion des clés** (phrase
 maîtresse → Argon2id ≥ 64 Mio, ≥ 3 itérations → HKDF par fragment ; sauvegardes 3-2-1
 chiffrées ; escrow deux-sur-trois possible).
+
+**La preuve d'état après le geste** (D312–D314, v0.4.16 — le terrain ZetaOS) : une vérification
+qui lit le seul code de retour ne prouve rien ; l'état se lit APRÈS le geste (le service est-il
+vivant, la version en place est-elle celle livrée, la pièce survit-elle à son lanceur) ; un
+correctif se prouve en reproduisant d'abord la mort qu'il prétend réparer, sur l'état exact de la
+cible — deux rôles à l'épreuve (l'installateur root, l'utilisateur de session). Le détail au § 15.
 
 **Gouvernance v0.4.0 — les normes opérationnelles** (détail : spécification § 2, § 9–§ 16) :
 
@@ -834,6 +874,12 @@ sur GitHub privé. Exigences qui te sont propres :
   `Reprise/TABLEAU-DE-BORD.md` avant tout chantier ; les consignes entre sessions vivent
   au `Reprise/CONSIGNES/` ; une seule session par chantier, la fusion du worklog à la
   clôture sous verrou.
+- **Les jetons et les registres éprouvés (v0.4.16, D315/D316)** : un jeton s'éprouve à l'API
+  avant de se propager et chaque magasin se compare à l'empreinte avant d'être réécrit EN PLACE
+  (même identifiant, nouvelle révision) — le statut ÉPROUVÉ se consigne contre le statut
+  déclaré, jamais ne le tait ; la règle d'archivage est portée par l'instrument de consignation
+  lui-même (le registre auto-gardé), l'archive s'append et ne se réécrit pas ; aucune valeur de
+  jeton ne s'affiche — seuls les md5 et les codes HTTP se consignent.
 
 ## 12. Checklist de démarrage d'un nouveau projet
 
@@ -861,6 +907,13 @@ sur GitHub privé. Exigences qui te sont propres :
 9. Exécuter le jalon M0 en premier — toujours, sur le profil primaire. Ne pas anticiper
    M1 avant que M0 ne soit franchi avec ses critères de sortie mesurés.
 10. Sauvegarder à chaque modification (§ 11).
+11. **LA PREUVE D'ÉTAT APRÈS LE GESTE (v0.4.16, § 15)** : à chaque geste livré — un service,
+    un kit, une mise à jour — l'état se prouve APRÈS le geste, une fois la pièce partie (D312) ;
+    l'atelier éprouve à deux rôles et sur le minimum de la cible (D313) ; un correctif se prouve
+    en reproduisant d'abord la mort qu'il prétend réparer (D314) ; un jeton s'éprouve à l'API et
+    se compare à l'empreinte avant toute réécriture (D315) ; tout compte d'une documentation se lit
+    d'un manifeste et se vérifie sur le rendu (D317) ; le journal peut être tenu sur le cœur
+    TRIADE v2 et exposé aux agents par `triade-mcp` en lecture seule (D318).
 
 ## 13. L'arbitrage du chemin d'implémentation — langage machine ou autre (v0.4.14, D309)
 
@@ -959,5 +1012,155 @@ d'autres ; les niveaux agissent sur des leviers qui EXISTENT déjà dans le prot
    re-signature), le niveau peut être revisité — même gate : suggestion écrite de
    l'agent, décision du développeur, consignation. Un projet qui change de nature (montée
    en criticité, exposition nouvelle) doit y passer.
+
+## 15. La preuve d'état et les enseignements éprouvés du terrain ZetaOS (v0.4.16, D312–D318)
+
+ZetaOS — le projet fils né le 27/12/2026 de « base Linux + Zeta en shell + Wine + cœur TRIADE »,
+terrain d'épreuve commun de Zeta et de Triade — a vécu le protocole à l'échelle d'un système
+d'exploitation : un bac à sable WSL2, un kit installé en zéro clic sur une machine de référence,
+un cœur de journal gelé puis implanté en deux langages, six évaluations externes répondues. Chacun
+de ses gestes porta au journal du fils sa ligne « Pour Triade ». Le maître a ordonné le 31/12/2026
+de prendre au protocole **tout ce qui est éprouvé** : les sept règles ci-dessous sont chacune née
+d'une panne ou d'une preuve VÉCUE, nommée à chaque fois. Elles étendent le manuel ; elles
+n'invalident rien.
+
+### 15.1 D312 — La preuve d'état après le geste
+
+Un geste n'est prouvé que par l'ÉTAT observé après lui, une fois la pièce partie — jamais par son
+lancement, son code de retour seul ou son propre récit. « Démarré » n'est pas « vivant » ;
+« vivant » n'est pas « toujours là ».
+
+1. **L'état se lit APRÈS le geste, par une preuve différée.** L'unité « démarrée » n'est pas la
+   GUI vivante : l'état se vérifie après coup (`is-active`, puis le journal) — la preuve différée
+   de douze secondes nomma ce que la seconde de départ taisait.
+2. **« Toujours là » s'éprouve une fois la pièce partie.** Un bureau qui vit sous WSL meurt quinze
+   secondes après la dernière session `wsl.exe` (`instanceIdleTimeout`) : la GUI démarra puis se
+   referma avec la distro — la cure est le VEILLEUR (un lanceur détaché qui tient la cible éveillée
+   tant que l'unité vit, et s'efface quand elle s'arrête) et la TRACE DURABLE de fermeture (mode,
+   code, dernières lignes) relue par la passe suivante. Une distro n'est pas un serveur : son temps
+   de survie se décide.
+3. **Un code de retour non lu est une panne sans nom.** Toute chaîne lit et nomme chacun de ses
+   arrêts ; un bilan qui dit « fait » sans avoir lu le verdict du maillon ment — le kit v1.8 ne
+   parvint jamais à la machine, et son bilan disait la version installée sans un mot d'échec.
+4. **Une passe « démarrée » n'est pas un correctif « appliqué ».** La version en place et
+   l'enveloppe en place se vérifient après le geste, à l'état exact de la cible.
+
+### 15.2 D313 — L'atelier reproduit l'état de la cible, à deux rôles ; l'épreuve se fait sur le minimum
+
+1. **L'atelier reproduit l'ÉTAT de la machine — qui possède quoi — pas seulement ses binaires.**
+   L'installateur en root et l'utilisateur de session sont deux rôles, deux uid distincts à
+   l'épreuve : un dossier `.config` créé par root (mode 755) tua la GUI du kit v1.7 au v1.9 sous
+   un `CHECK` muet, invisible à l'atelier où installateur et enveloppe partageaient le même uid.
+   Toute épreuve d'installation tient les DEUX rôles.
+2. **L'épreuve sur le minimum.** Le registre des épreuves tient l'écart entre l'atelier et la
+   cible en le niant : l'atelier éprouve sur le PATH réduit de la cible (l'image minimale ne porte
+   pas `awk`), sur son écran absent, sur ses outils manquants — chaque script nommant ses besoins
+   au prévol.
+3. **Le verdict « reste à éprouver sur la machine réelle » se consigne tel quel** et se ferme par
+   la passe réelle, datée ; l'écart entre l'épreuve en atelier et l'épreuve réelle ne se tait
+   jamais.
+4. **Le harnais aux scénarios voyage avec la pièce** : le maillon éprouvé hors de la machine de
+   référence livre ses scénarios et son verdict avec elle.
+
+### 15.3 D314 — Le correctif se prouve en reproduisant d'abord la mort qu'il prétend réparer ; la chaîne se prouve avant la modification
+
+1. **La mort d'abord, la guérison ensuite, sur le MÊME état.** `.config` non inscriptible → morte
+   en une seconde, signal 5, sans un mot ; inscriptible → vivante : la preuve se lit sur l'état
+   exact, à l'appel système près (`strace` nomma `mkdir(".config/Zeta") = EACCES`).
+2. **La chaîne se prouve AVANT la modification.** La pièce inchangée, reconstruite, reproduit la
+   pièce officielle (aux métadonnées près) avant qu'un octet ne change ; alors seulement la
+   modification se mesure contre elle.
+3. **La garde se lit sur l'arbre COMMIS.** Un fichier de travail porteur d'une clé faillit entrer
+   au commit par un `git add -A` ; le contrôle des motifs se fait sur ce qui est commis, pas sur
+   ce qui est dans le bac.
+4. **On ne remplace rien qu'on n'ait d'abord capturé.** L'état déployé d'un service est capturé
+   avant tout geste de mise à jour ; la capture est la preuve d'état du registre.
+5. **L'empreinte se recompte du fichier réel avant toute publication** — jamais copiée d'un
+   registre, jamais publiée sans recompte.
+
+### 15.4 D315 — Les états appariés : la pièce à la source, le statut éprouvé au statut déclaré
+
+1. **La pièce publiée et la source scellée sont appariées au registre** : l'empreinte de la pièce
+   réfère à l'empreinte de la source (un zip publié portait une valeur cassée que le dépôt avait
+   corrigée — l'écart fut nommé puis levé).
+2. **Une pièce embarquée se resscelle avec sa source.** Tout exécutable qui embarque des scripts
+   redépose les siens à chaque passe : une correction des scripts ne touche jamais la cible tant
+   que la pièce n'est pas reconstruite ; ce qu'un binaire embarque se lit à l'octet avant de
+   croire sa version.
+3. **Un jeton s'éprouve à l'API avant de se propager ; chaque magasin se compare à l'empreinte
+   avant d'être réécrit, EN PLACE** (même identifiant, nouvelle révision). Le magasin mort se
+   nomme avant la réparation : l'écart entre le statut consigné (« à vérifier ») et le statut
+   éprouvé (`invalid_grant`) se consigne tel quel, jamais ne se tait. Aucune valeur ne s'affiche —
+   seuls les md5 et les codes HTTP se consignent.
+
+### 15.5 D316 — Les registres auto-gardés, append-only, vérifiés au fil réel
+
+1. **La règle est portée par l'instrument de consignation lui-même.** L'archivage automatique des
+   versions s'applique à chaque dépôt par la passerelle qui consigne, et un balayage périodique
+   étend la loi aux écritures de toute autre main : le registre se garde seul, il ne dépend pas de
+   la mémoire d'une session.
+2. **L'archive s'append, elle ne se réécrit pas.** Le miroir des états passés vit à côté du
+   journal, chaque pièce archivée portant l'horodatage devant son nom, l'index append-only ; une
+   pièce archivée ne se supprime ni ne se réécrit.
+3. **La preuve au fil réel avant le verdict.** Un état consigné ne dit « échec » que devant une
+   preuve, jamais devant un code muet : la réponse d'un service se lit à son protocole exact (le
+   corps ne se ré-envoie jamais après le premier saut, la réponse se lit au GET de la
+   redirection).
+4. **L'auto-configuration se vérifie.** La configuration naît d'une commande de la pièce elle-même,
+   puis l'épreuve l'atteste sur-le-champ.
+5. **Le format d'entrée bilingue est une forme éprouvée du journal** : un journal passe au
+   bilingue sans perte d'historique ; chaque section française dit les comptes de sa jumelle, la
+   parité se vérifie ligne à ligne (§ 15.6).
+
+### 15.6 D317 — Les comptes écrits par un outil et vérifiés sur le rendu ; la porte de cohérence qui échoue ; la passe de mutation lue
+
+1. **Tout compte cité dans une documentation — épreuves, contrôles, mutations, couverture,
+   bench, version d'une autre pièce — est ÉCRIT par un outil depuis un manifeste et VÉRIFIÉ sur le
+   rendu final**, jamais retapé à la main : une synchronisation réécrivit « quatre » en 194 ; un
+   pourcentage de couverture resta à l'état d'un code plus ancien ; dix-sept renvois menaient à
+   une version périmée d'une autre pièce.
+2. **La porte de cohérence ÉCHOUE.** Elle lit chaque nombre par sa famille et son relevé, lie la
+   version d'une pièce à la plus haute version de son fichier (hors récit historique), compare
+   les notes datées par paires de lignes, et rejoue ses propres mutations en intégration
+   continue — la porte nomme ses propres phrases avant de les suivre.
+3. **La passe de mutation se lit mutant par mutant.** Les survivants se lisent : équivalents
+   démontrés, texte seul, boucle sans fin ; les trous qu'elle nomme se ferment par des épreuves
+   (435 mutants testés, 390 attrapés, 7 survivants lus — 98,2 %).
+4. **Les formats de rapport du terrain** (champs, volumes, bilinguisme — le rapport HCL, le crible
+   des jeux) sont les premières entrées éprouvées du cahier des charges du journal système.
+
+### 15.7 D318 — Le cœur TRIADE v2 : le journal auditable du protocole, éprouvé et gelé ; le serveur `triade-mcp`
+
+La tenue de journal du protocole — append-only, chaîné, scellé, signé (§ 4.4, les cérémonies) —
+désormais dispose d'une implantation ÉPROUVÉE, GELÉE et SPECIFIÉE publiquement, née sur le terrain
+ZetaOS : **le cœur TRIADE v2**.
+
+1. **Le format 2 est gelé** : séparation de domaine des hachages, JSON canonique (RFC 8785), arbre
+   de Merkle et preuve d'inclusion vérifiable par un tiers, titres de session scellés, certificat
+   d'effacement, clés hors des exports et des sauvegardes, reçus du journal de transparence
+   vérifiables. Une suite de conformité fige les vecteurs (77 contrôles) : toute évolution donne
+   le format 3, jamais une réécriture du format 2. La spécification courante est la v2.3.0.
+2. **Deux implantations en parité** : la référence Python (sans dépendance, tenantable en Python
+   pur) et le cœur Rust (`triade-rs`) — ce que l'une écrit, l'autre le vérifie au byte près ; le
+   compte des épreuves se lit au manifeste (214 à la v0.36.1 et sa branche suivante : 195 sur la
+   voie Python pur).
+3. **L'ancrage externe est réel et nommé** : le registre public de transparence (sigstore Rekor)
+   pour les reçus vérifiables par quiconque, l'autorité de temps (RFC 3161, racine épinglée) pour
+   le second tiers ; la continuité d'identité (déclaration de rotation pré-signée et ancrée,
+   graine séquestrée en morceaux, deux suffisant). Le journal d'un projet Triade PEUT être tenu sur
+   ce cœur ; son ancrage et sa cadence suivent le niveau du coffre (§ 14 — l'ancrage de
+   transparence D267 au niveau RENFORCÉ).
+4. **Le serveur `triade-mcp` expose le journal aux agents IA EN LECTURE SEULE ET SANS CLÉ** :
+   jamais la graine de signature, jamais l'enveloppe des sessions ; aucun fichier écrit ; les deux
+   ères du Model Context Protocol ; neuf outils. **La voie d'écriture gouvernée** — fermée par
+   défaut, ouverte seulement au lancement par le porteur ; un agent inscrit propose de SA clé, la
+   proposition entre dans une file HORS du journal sous les contrôles du modèle de menace, le
+   porteur seul contresigne — est la SEULE forme d'écriture admise à un agent : une proposition
+   contresignée par le porteur, jamais une écriture directe (l'agent propose, le développeur
+   tranche — la règle du § 13.5 portée au journal).
+5. **Les pièces vivent au coffre et au dépôt public** : la carte `OU-TROUVER-LES-LIVRABLES.md`
+   (section « Le projet ZetaOS ») et le dossier `zetaos-livraison-v0361/` du dépôt Triade
+   (les sources aux étiquettes de sortie, les pièces, leurs empreintes) ; le dépôt public
+   `alexisfrlopez-debug/zetaos-triade` (licence Apache-2.0).
 
 Le protocole est maintenant à toi. Ce que tu écris est ce qui s'exécute — et rien d'autre.

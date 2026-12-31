@@ -1,0 +1,91 @@
+# Containerfile — ZetaOS Phase 0: the minimal derived image
+# Base : le membre jeu de la famille Universal Blue (noyau, Mesa, drivers, Proton préconfigurés —
+# le travail lourd fait en amont, conformément au dossier de conception). ZetaOS ajoute ses couches :
+# Zeta (dépôt résolu à sa dernière version par la CI, cloné hors image), l'autostart plein écran du
+# shell (session Wayland dédiée + unité), et les instruments du crible.
+#
+# Build context: ./zeta (the browser's repository at its latest tag, cloned by the workflow
+# BEFORE the build, so no token ever enters the image or its layers).
+
+FROM ghcr.io/ublue-os/bazzite:stable
+
+LABEL org.opencontainers.image.title="ZetaOS" \
+      org.opencontainers.image.description="ZetaOS minimal derived image — phase 0" \
+      org.opencontainers.image.vendor="ZetaOS project" \
+      org.zetaos.phase="0"
+
+# ---- Zeta, the shell (browser) -----------------------------------------------
+COPY zeta/ /opt/zeta/
+RUN chmod -R a+rX /opt/zeta && \
+    if [ -f /opt/zeta/*.AppImage ]; then chmod +x /opt/zeta/*.AppImage; fi
+
+# ---- the session user ----------------------------------------------------------
+RUN useradd -m -G wheel zeta 2>/dev/null || true
+
+# ---- the full-screen shell session (Wayland, KWin) ------------------------------
+RUN <<'EOF'
+set -e
+mkdir -p /usr/share/wayland-sessions
+cat > /usr/share/wayland-sessions/zeta-shell.desktop <<'DESK'
+[Desktop Entry]
+Name=ZetaOS Phase 0 (Zeta shell)
+Exec=/usr/local/bin/zeta-shell-session
+Type=Application
+DesktopNames=KDE
+DESK
+
+cat > /usr/local/bin/zeta-shell-session <<'SESSION'
+#!/usr/bin/sh
+# zeta-shell-session — the full-screen shell session: KWin as the Wayland compositor, Zeta as the desktop.
+export XDG_SESSION_TYPE=wayland
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+kwin_wayland --drm --no-lockscreen &
+KWIN_PID=$!
+sleep 2
+/usr/local/bin/zeta-shell
+SHELL_RC=$?
+kill "$KWIN_PID" 2>/dev/null || true
+exit $SHELL_RC
+SESSION
+
+cat > /usr/local/bin/zeta-shell <<'SHELL'
+#!/usr/bin/sh
+# zeta-shell — launches the Zeta browser full-screen on the active Wayland session.
+LAUNCH=""
+if ls /opt/zeta/*.AppImage >/dev/null 2>&1; then
+    APPIMAGE="$(ls /opt/zeta/*.AppImage | sort -V | tail -n1)"; chmod +x "$APPIMAGE"; LAUNCH="$APPIMAGE"
+elif [ -f /opt/zeta/package.json ]; then
+    cd /opt/zeta && LAUNCH="npx electron ."
+fi
+if [ -n "$ZETA_LAUNCH_CMD" ]; then LAUNCH="$ZETA_LAUNCH_CMD"; fi
+[ -z "$LAUNCH" ] && { echo "no launch command found in /opt/zeta"; exit 1; }
+exec sh -c "$LAUNCH -- --fullscreen --ozone-platform=wayland"
+SHELL
+
+chmod +x /usr/local/bin/zeta-shell-session /usr/local/bin/zeta-shell
+EOF
+
+# ---- autologin into the shell session (SDDM, as carried by the base) -------------
+RUN <<'EOF'
+set -e
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/zz-zetaos-autologin.conf <<'CONF'
+[Autologin]
+User=zeta
+Session=zeta-shell
+CONF
+EOF
+
+# ---- the screening instruments ---------------------------------------------------
+RUN <<'EOF'
+set -e
+# Electron/Zeta runtime dependencies (the base already carries KDE, Mesa and Proton)
+dnf -y install python3-pip || true
+pip3 install --break-system-packages umu-launcher 2>/dev/null || pip3 install umu-launcher || true
+# The phase 0 instruments (HCL and screening harness) travel with the image
+mkdir -p /opt/zetaos/instruments
+EOF
+
+COPY sandbox/games-list.conf sandbox/games-screening.sh sandbox/hcl-inventory.sh /opt/zetaos/instruments/
+RUN chmod +x /opt/zetaos/instruments/*.sh

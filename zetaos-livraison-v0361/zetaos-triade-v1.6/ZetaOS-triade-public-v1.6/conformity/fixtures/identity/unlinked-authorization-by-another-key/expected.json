@@ -1,0 +1,39 @@
+{
+ "errors": [
+  "seq 3: authorization: signed by another key than the current identity · signée par une autre clef que l'identité courante"
+ ],
+ "identity": "29acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7",
+ "journal_verified": true,
+ "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+ "trail": [
+  {
+   "faults": [],
+   "key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+   "seq": 1,
+   "type": "identity.genesis"
+  },
+  {
+   "faults": [],
+   "key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+   "seq": 2,
+   "type": "identity.authorization"
+  },
+  {
+   "faults": [
+    "authorization: signed by another key than the current identity · signée par une autre clef que l'identité courante"
+   ],
+   "key": "2543b92ff1095511476adc8369db6ddc933665a11978dda1404ee1066ca9559d",
+   "seq": 3,
+   "type": "identity.authorization"
+  },
+  {
+   "authorization": "4461a25a07023a5944be5677e17bb2e0c22cf0eeae71d26fbb64df14ccad2d23",
+   "faults": [],
+   "key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+   "new_key": "29acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7",
+   "seq": 4,
+   "type": "identity.rotation"
+  }
+ ],
+ "verdict": "unlinked"
+}

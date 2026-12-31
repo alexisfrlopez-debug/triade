@@ -1,0 +1,15 @@
+{
+ "_type": "triale-rotation-statement/v1",
+ "from": "1e33ef9e30fc1a9fb9d93970e9ee5e7d0f71f52d0d75d84f686b289f2e5f6a9b",
+ "issued": "2026-12-29T23:58:57Z",
+ "project": "zetaos",
+ "rule": "une clef n'est remplac\u00e9e que par une clef nomm\u00e9e dans une d\u00e9claration sign\u00e9e par elle et ancr\u00e9e chez un tiers",
+ "rule_en": "a key is replaced only by a key named in a statement it signed and anchored at a third party",
+ "signature": {
+  "algorithm": "Ed25519",
+  "domain": "triale-rotation-v1",
+  "public_key": "1e33ef9e30fc1a9fb9d93970e9ee5e7d0f71f52d0d75d84f686b289f2e5f6a9b",
+  "value": "bc66cf763622fc031a86289ba7732f96adc0729f0c5f04fb78cfaf034b812fad2f9b20a2581aefa425f1fa436b26c1590771b8b4ce032b819a434cab451d990f"
+ },
+ "to": null
+}

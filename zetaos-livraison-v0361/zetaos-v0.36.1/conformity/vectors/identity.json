@@ -1,0 +1,27 @@
+{
+ "comment": "FR — Les domaines d'identité du format 2, GELÉS octet pour octet : `triale-rotation-v1` et `triale-identity-entry-v1` portent une orthographe historique (triale, non triade) ; ils sont signés dans la déclaration de rotation ancrée au registre (indice 4638315781) et chez l'autorité de temps — les corriger casserait cette signature et diviserait les implantations. Toute implantation doit reproduire ces sorties et REFUSER la vérification sous la forme « corrigée » (triade-). Graine : le vecteur RFC 8032 n° 1 (public). · EN — Format 2's identity domains, FROZEN byte for byte: `triale-rotation-v1` and `triale-identity-entry-v1` carry a historical spelling (triale, not triade); they are signed in the rotation statement anchored at the log (index 4638315781) and at the time authority — correcting them would break that signature and split the implementations. Any implementation must reproduce these outputs and REFUSE verification under the 'corrected' form (triade-). Seed: RFC 8032 test vector 1 (public).",
+ "entry": {
+  "issued": "2026-12-30T00:00:00Z",
+  "rule": "the sealing key signs the manifests; the identity key signs the identity entries; at genesis they are one key",
+  "schema": 1,
+  "seal_pub": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "signed_by": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+ },
+ "entry_domain_hex": "747269616c652d6964656e746974792d656e7472792d763100",
+ "entry_hash_hex": "d3b137bb5e213422dae84fa2960c7da8284d96400c8de1a4930da85868dca746",
+ "entry_sig_hex": "180f4931751a7a6a9f33439a528ea87cefb3ea8c56bddb4f0775ee0f7b6543d23aa19c26cfd27d8128b4f20e5027617801bbe3bbca7fe4bc552f469f73386f02",
+ "seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+ "statement": {
+  "_type": "triale-rotation-statement/v1",
+  "from": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "issued": "2026-12-30T00:00:00Z",
+  "project": "conformite-format-2",
+  "rule": "une clef n'est remplacée que par une clef nommée dans une déclaration signée par elle et ancrée chez un tiers",
+  "rule_en": "a key is replaced only by a key named in a statement it signed and anchored at a third party",
+  "to": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+ },
+ "statement_domain_hex": "747269616c652d726f746174696f6e2d763100",
+ "statement_hash_hex": "9787b0f65f62e53927f642374b58204adccef39ce193e6ba1bae3a235231702c",
+ "statement_sig_hex": "1ed3c8efb6d2882328a3042b7a6b51d222b1d6d613d1f2181bdd8a7f34bcac83d3a3563fcf7ba0c4fbe5822d5c3a09d1ea17c6be45a62d542f9330744d190f08",
+ "statement_type": "triale-rotation-statement/v1"
+}

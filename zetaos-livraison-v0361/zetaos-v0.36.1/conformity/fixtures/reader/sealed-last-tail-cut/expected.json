@@ -1,0 +1,17 @@
+{
+ "entries": 0,
+ "errors": [
+  "Merkle root",
+  "bounds mismatch",
+  "digest mismatch",
+  "malformed line"
+ ],
+ "head_hash": "7ea117e11e49f01418dc3ad26a2ec009e4fceac46568d8acb8f689993866d0e2",
+ "head_seq": 6,
+ "last_manifest_hash": "2c526421247b6594f4107fa03fed259e45c92320fa8190d2da6b865e41c2556a",
+ "ok": false,
+ "sealed": 1,
+ "segments": 2,
+ "signed": true,
+ "torn_bytes": 0
+}

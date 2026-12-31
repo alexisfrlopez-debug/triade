@@ -1,0 +1,61 @@
+{
+ "all_identical": true,
+ "commands": {
+  "couche_kit": "python3 -I tools/build-kit.py",
+  "pdfs": "node scripts/render_native.js --all --out <dossier · folder>",
+  "public_core": "python3 -I tools/build-public.py",
+  "rust": "CARGO_INCREMENTAL=0 RUSTFLAGS=\"--remap-path-prefix=<CARGO_HOME>=/cargo-home --remap-path-prefix=<dossier cible · target folder>=/target --remap-path-prefix=<dépôt · repository>=.\" cargo build --release --locked (deux dossiers cibles · two target folders)"
+ },
+ "commit": "6930944",
+ "couche_kit": {
+  "a": "dcb62b163650e2c596e076c900a1cb9c4936d4682a2f99328fb37743c2c06f11",
+  "b": "dcb62b163650e2c596e076c900a1cb9c4936d4682a2f99328fb37743c2c06f11",
+  "identical": true
+ },
+ "environment": {
+  "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "distribution": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "node": "v24.24.0",
+  "processor": "Intel(R) Xeon(R) Processor",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "rustc_verbose": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+ },
+ "pdfs": {
+  "ZetaOS-dossier-complet-v1.2.pdf": {
+   "a": "8fe15862805de9454e32c6897da6c1ea64b1e1e5de48d408042c050c2eea4544",
+   "b": "8fe15862805de9454e32c6897da6c1ea64b1e1e5de48d408042c050c2eea4544",
+   "identical": true
+  },
+  "ZetaOS-dossier-de-conception-v1.10.pdf": {
+   "a": "83e4372365b867a14ddd2c9dc98d6e4c365f5b04ca8aaffa824bec623d379595",
+   "b": "83e4372365b867a14ddd2c9dc98d6e4c365f5b04ca8aaffa824bec623d379595",
+   "identical": true
+  },
+  "ZetaOS-guide-de-presentation-v1.10.pdf": {
+   "a": "5835aa54cbd08c28dcc3f24728a15161ab730a9d4ea7617b8c313b7e59ff457d",
+   "b": "5835aa54cbd08c28dcc3f24728a15161ab730a9d4ea7617b8c313b7e59ff457d",
+   "identical": true
+  },
+  "ZetaOS-modele-de-menace-v1.4.pdf": {
+   "a": "f6142baf24aa45eab7c55092b1404e32b12749b869f69673747a101f9e56536a",
+   "b": "f6142baf24aa45eab7c55092b1404e32b12749b869f69673747a101f9e56536a",
+   "identical": true
+  },
+  "ZetaOS-triade-specification-v2.3.0.pdf": {
+   "a": "6bd40c719b812f6394720786d370e420697504b2492ab71a02b3c9eb3ee74ee4",
+   "b": "6bd40c719b812f6394720786d370e420697504b2492ab71a02b3c9eb3ee74ee4",
+   "identical": true
+  }
+ },
+ "public_core": {
+  "a": "1342b5e9f82ee1390550ae799a8b51a77831c9e97b9ecbebc971fe635b9c734c",
+  "b": "1342b5e9f82ee1390550ae799a8b51a77831c9e97b9ecbebc971fe635b9c734c",
+  "identical": true
+ },
+ "rust_binary": {
+  "a": "64c93f7af7bd4356bd6baaa00ebf858ad8e37e58ab910c5dd1e526c1a140094e",
+  "b": "64c93f7af7bd4356bd6baaa00ebf858ad8e37e58ab910c5dd1e526c1a140094e",
+  "identical": true
+ },
+ "source_date_epoch": 1798601076
+}

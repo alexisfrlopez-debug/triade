@@ -1,0 +1,94 @@
+# build-image.yml — ZetaOS Phase 0: CI of the minimal derived image
+# Construit l'image OCI (base Universal Blue + couches ZetaOS) et la pousse au registre du projet.
+# Zeta est résolu à sa dernière version publiée AVANT la construction : le jeton n'entre jamais
+# dans l'image ni dans ses couches. The token never enters the image or any of its layers.
+
+name: build-image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ "ci/**", "sandbox/**" ]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/zetaos
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install podman
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq podman
+
+      - name: Resolve the latest published tag of Zeta
+        env:
+          ZETA_REPO_URL: ${{ secrets.ZETA_REPO_URL }}
+          ZETA_TOKEN: ${{ secrets.ZETA_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -n "$ZETA_REPO_URL" ] || { echo "ZETA_REPO_URL secret is not set"; exit 1; }
+          helper="$(mktemp)"
+          printf '#!/bin/sh\ncat <<'"'"'EOF'"'"'\n%s\nEOF\n' "${ZETA_TOKEN}" > "$helper"; chmod 700 "$helper"
+          TAGS="$(GIT_ASKPASS="$helper" git ls-remote --tags --refs "$ZETA_REPO_URL" \
+                  | awk '{print $2}' | sed 's|refs/tags/||' \
+                  | grep -E '^v?[0-9]+(\.[0-9]+)+$' | sed 's/^v//' | sort -V)"
+          rm -f "$helper"
+          LATEST="$(echo "$TAGS" | tail -n1)"
+          [ -n "$LATEST" ] || { echo "no version tag found on $ZETA_REPO_URL"; exit 1; }
+          echo "LATEST=$LATEST" >> "$GITHUB_ENV"
+          echo "Zeta resolved to v$LATEST"
+
+      - name: Clone Zeta at its latest tag (outside the image, token never persists)
+        env:
+          ZETA_REPO_URL: ${{ secrets.ZETA_REPO_URL }}
+          ZETA_TOKEN: ${{ secrets.ZETA_TOKEN }}
+        run: |
+          set -euo pipefail
+          helper="$(mktemp)"
+          printf '#!/bin/sh\ncat <<'"'"'EOF'"'"'\n%s\nEOF\n' "${ZETA_TOKEN}" > "$helper"; chmod 700 "$helper"
+          GIT_ASKPASS="$helper" git clone --depth 1 --branch "v$LATEST" \
+            "${ZETA_REPO_URL}" zeta 2>/dev/null \
+            || GIT_ASKPASS="$helper" git clone --depth 1 --branch "$LATEST" "${ZETA_REPO_URL}" zeta
+          rm -f "$helper"
+          rm -rf zeta/.git   # history stays out of the image
+
+      - name: Build the derived image
+        run: |
+          set -euo pipefail
+          STAMP="$(date -u +%Y%m%d)"
+          podman build \
+            --file ci/Containerfile \
+            --tag "$IMAGE:latest" \
+            --tag "$IMAGE:zeta-v${LATEST}" \
+            --tag "$IMAGE:$STAMP" \
+            .
+
+      - name: Push to the project registry
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
+          podman push "$IMAGE:latest"
+          podman push "$IMAGE:zeta-v${LATEST}"
+          podman push "$IMAGE:$(date -u +%Y%m%d)"
+
+      - name: Digest for the journal (md5/sha256, as the project records fingerprints)
+        run: |
+          set -euo pipefail
+          podman pull "$IMAGE:latest" >/dev/null 2>&1 || true
+          DIGEST="$(podman inspect --format '{{.Digest}}' "$IMAGE:latest" 2>/dev/null || echo unavailable)"
+          {
+            echo "image: $IMAGE:latest"
+            echo "zeta: v$LATEST"
+            echo "digest: $DIGEST"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_STEP_SUMMARY"

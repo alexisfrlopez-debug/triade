@@ -1,0 +1,102 @@
+{
+ "couche": {
+  "exit_code": 0,
+  "failed": 0,
+  "failed_ids": [],
+  "passed": 103,
+  "skipped": 3,
+  "skipped_reasons": [
+   "/dev/snd absent de cette machine : le son n'est pas éprouvé · /dev/snd absent from this machine: sound is not tried",
+   "bubblewrap absent : le bac n'est pas éprouvé sur cette machine · bubblewrap absent: the sandbox is not tried on this machine",
+   "rclone absent : l'aller-retour chiffré n'est pas éprouvé sur cette machine · rclone absent: the encrypted round trip is not tried on this machine"
+  ],
+  "version": "1.3.0"
+ },
+ "environment": {
+  "bubblewrap": "absent · missing",
+  "commit": "df2a063",
+  "cryptography": "44.0.3",
+  "date": "2026-12-30T17:31:24Z",
+  "distribution": "Debian GNU/Linux 13 (trixie)",
+  "kernel": "5.10.134-013.16.2.kangaroo.al8.x86_64",
+  "processor": "Intel(R) Xeon(R) Processor",
+  "python": "3.12.16",
+  "rclone": "absent · missing",
+  "root_filesystem": "overlay",
+  "rustc": "1.85.1"
+ },
+ "figures": {
+  "adversaries_reference": 4,
+  "adversaries_total": 8,
+  "couche_failed": 0,
+  "couche_passed": 103,
+  "couche_skipped": 3,
+  "crossed_trials": 14,
+  "risks_named": 24,
+  "triade_passed_fast": 194,
+  "triade_passed_pure": 175,
+  "triade_skipped_pure": 19,
+  "triade_trials": 194
+ },
+ "generated_at": "2026-12-30T17:31:24Z",
+ "triade": {
+  "fast": {
+   "backend": "cryptography",
+   "duration_s": 18.445,
+   "errors": 0,
+   "exit_code": 0,
+   "failed": 0,
+   "passed": 194,
+   "run": 194,
+   "skipped": 0,
+   "skipped_ids": []
+  },
+  "format": 2,
+  "pure": {
+   "backend": "cryptography",
+   "duration_s": 30.538,
+   "errors": 0,
+   "exit_code": 0,
+   "failed": 0,
+   "passed": 175,
+   "run": 194,
+   "skipped": 19,
+   "skipped_ids": [
+    "test_crypto.TestEd25519.test_both_routes_agree",
+    "test_tsp.TspTrials.test_01_the_request_carries_the_imprint_and_a_nonce",
+    "test_tsp.TspTrials.test_02_a_token_from_the_authority_proves_end_to_end",
+    "test_tsp.TspTrials.test_03_another_imprint_is_refused_by_name",
+    "test_tsp.TspTrials.test_04_a_replayed_token_is_refused_by_name",
+    "test_tsp.TspTrials.test_05_a_foreign_root_is_refused_by_name",
+    "test_tsp.TspTrials.test_06_a_false_pin_is_refused_by_name",
+    "test_tsp.TspTrials.test_07_without_a_pinned_root_nothing_is_presumed",
+    "test_tsp.TspTrials.test_08_a_forged_signature_is_refused_when_the_library_is_there",
+    "test_tsp.TspTrials.test_09_a_refused_status_is_named_and_gives_no_token",
+    "test_tsp.TspTrials.test_10_a_truncated_token_is_refused_not_crashed",
+    "test_tsp.TspTrials.test_11_only_https_or_the_loopback_is_accepted",
+    "test_tsp.TspTrials.test_12_the_submission_lays_a_receipt_that_proves",
+    "test_tsp.TspTrials.test_13_a_receipt_for_another_manifest_is_refused",
+    "test_tsp.TspTrials.test_14_an_unpinned_submission_is_recorded_not_trusted",
+    "test_tsp.TspTrials.test_15_a_refused_authority_raises_a_named_error",
+    "test_tsp.TspTrials.test_16_the_cli_lays_and_proves_a_receipt",
+    "test_tsp.TspTrials.test_17_the_request_has_the_wire_shape_the_rfc_and_a_real_authority_demand",
+    "test_tsp.TspTrials.test_18_a_real_public_authoritys_token_parses_and_its_signature_holds"
+   ]
+  },
+  "version": "2.1.0"
+ },
+ "triade_rs": {
+  "conformity": {
+   "adversarial": 24,
+   "exit_code": 0,
+   "frozen": 42,
+   "held": 77,
+   "identity": 11,
+   "ok": true,
+   "total": 77
+  },
+  "present": true,
+  "version": "0.2.1"
+ },
+ "v": 1
+}

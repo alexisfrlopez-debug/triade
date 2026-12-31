@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# zeta-console — LA CONSOLE D'AUDIT DE ZETAOS : LECTURE SEULE, SANS CLÉ, AUCUNE AUTORITÉ · THE ZETAOS AUDIT CONSOLE: READ-ONLY, KEYLESS, NO AUTHORITY
+#
+#   zeta-console [--home DOMICILE] [--lang fr|en] [--out FICHIER] [--no-open]
+#
+# Un paquet SÉPARÉ et OPTIONNEL. Elle consomme le chemin de lecture du cœur (triade-rs : vérification,
+# preuve d'inclusion, identité) et la posture du diagnostic ; elle n'ouvre jamais la graine d'identité, la
+# clé de scellement, l'enveloppe ni les clés voilées ; elle n'écrit rien au domicile, ne signe pas, ne
+# scelle pas, n'efface pas, ne met pas à jour. Le contenu rendu est une ENTRÉE NON SÛRE : la page ne
+# l'affiche que comme texte. Sans elle, le cœur, la CLI et le MCP vont à l'identique.
+#
+# A SEPARATE, OPTIONAL package. It consumes the core's read path (triade-rs: verification, inclusion
+# proof, identity) and the diagnosis's posture; it never opens the identity seed, the sealing key, the
+# envelope or the veiled keys; it writes nothing in the home, signs, seals, erases and updates nothing.
+# The rendered content is UNTRUSTED INPUT: the page shows it as text only. Without it, the core, the
+# CLI and the MCP run alike.
+set -u
+PREFIX="@PREFIX@"
+HOME_DIR="${ZETAOS_TRIADE_HOME:-$PREFIX/share/zetaos/triade}"
+L=fr; case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; esac
+OUT=""; OPEN=1
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --home) HOME_DIR="$2"; shift 2 ;;
+        --lang) L="$2"; shift 2 ;;
+        --out) OUT="$2"; shift 2 ;;
+        --no-open) OPEN=0; shift ;;
+        -*) echo "zeta-console: option inconnue · unknown option: $1" >&2; exit 2 ;;
+        *) break ;;
+    esac
+done
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1" >&2; else printf '%s\n' "$2" >&2; fi; }
+[ -d "$HOME_DIR/journal" ] || { say "domicile TRIADE absent : $HOME_DIR/journal" "TRIADE home missing: $HOME_DIR/journal"; exit 3; }
+RS="$PREFIX/lib/zetaos/triade-rs"; [ -x "$RS" ] || RS="$PREFIX/bin/triade-rs"
+if [ -x "$RS" ]; then READ_PATH="triade-rs"; else READ_PATH="triade (Python core, read path)"; fi
+DATA_DIR="$PREFIX/share/zetaos/console"; [ -d "$DATA_DIR" ] || DATA_DIR="$(dirname "$0")/console"
+# la lecture seule : chaque commande est une commande de LECTURE du cœur · read-only: every command is a READ command of the core
+if [ "$READ_PATH" = "triade-rs" ]; then
+    VERIFY="$("$RS" verify --home "$HOME_DIR" 2>/dev/null || true)"
+    HEAD="$("$RS" proof --home "$HOME_DIR" --seq 1 2>/dev/null || true)"
+else
+    # sans le cœur Rust posé, le chemin de lecture du cœur Python — dit dans les données · without the Rust core laid, the Python core's read path — told in the data
+    VERIFY="$("$PREFIX/bin/triade" --home "$HOME_DIR" verify 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({"ok": d.get("ok"), "entries": d.get("entries"), "sealed": d.get("sealed"), "head_seq": d.get("head_seq"), "errors": d.get("errors")}))' 2>/dev/null || true)"
+    HEAD="$("$PREFIX/bin/triade" --home "$HOME_DIR" proof 1 2>/dev/null || true)"
+fi
+STATUS="$("$PREFIX/bin/triade" --home "$HOME_DIR" identity status 2>/dev/null || true)"
+DOCTOR="$("$PREFIX/bin/zetaos-doctor" --json 2>/dev/null || true)"
+ENTRIES="$(python3 - "$HOME_DIR" <<'PY'
+import json, os, sys
+home = sys.argv[1]; out = {"entries": [], "erasure_certificates": [], "receipts": {}}
+try:
+    for name in sorted(os.listdir(os.path.join(home, "journal"))):
+        if name.startswith("seg-") and name.endswith(".jl"):
+            with open(os.path.join(home, "journal", name), "rb") as fh:
+                for raw in fh.read().split(b"\n"):
+                    if not raw: continue
+                    e = json.loads(raw)
+                    out["entries"].append({"seq": e.get("seq"), "type": e.get("type"), "stream": e.get("stream"), "ts": e.get("ts")})
+                    if e.get("type") == "session.key.destroyed":
+                        out["erasure_certificates"].append(e.get("payload"))
+    for kind in ("rekor", "tsa"):
+        d = os.path.join(home, "anchors", kind)
+        if os.path.isdir(d):
+            out["receipts"][kind] = [{"file": f, "logIndex": (json.load(open(os.path.join(d, f))).get("logIndex")), "gen_time": json.load(open(os.path.join(d, f))).get("gen_time")} for f in sorted(os.listdir(d)) if f.endswith(".json")]
+except Exception as exc:  # noqa: BLE001
+    out["error"] = str(exc)
+print(json.dumps(out))
+PY
+)"
+TARGET="${OUT:-$DATA_DIR/console-data.js}"
+case "$TARGET" in "$HOME_DIR"|"$HOME_DIR"/*) say "refus : le fichier de données reste hors du domicile · refused: the data file stays outside the home"; exit 3 ;; esac
+umask 077
+python3 - "$TARGET" "$VERIFY" "$HEAD" "$STATUS" "$DOCTOR" "$ENTRIES" "$L" "$READ_PATH" <<'PY'
+import json, sys
+target, verify, head, status, doctor, entries, lang, READ_PATH = sys.argv[1:9]
+def j(text, default):
+    try: return json.loads(text)
+    except Exception:  # noqa: BLE001
+        return default
+data = {"lang": lang, "read_path": READ_PATH, "banner": {"fr": "LECTURE SEULE · SANS CLÉ · AUCUNE AUTORITÉ", "en": "READ-ONLY · KEYLESS · NO AUTHORITY"},
+        "verify": j(verify, {"ok": None, "said": "the core's verdict could not be read · le verdict du cœur n'a pu être lu"}),
+        "inclusion_proof_of_entry_1": j(head, {}), "identity": j(status, {}), "doctor": j(doctor, {}), "journal": j(entries, {"entries": [], "erasure_certificates": [], "receipts": {}}),
+        "said": {"fr": "Le contenu affiché est une entrée non sûre, rendue comme texte. La console ne lit ni n'écrit aucune clé.", "en": "The displayed content is untrusted input, rendered as text. The console reads and writes no key."}}
+with open(target, "w", encoding="utf-8") as fh:
+    fh.write("window.ZETA_CONSOLE_DATA = " + json.dumps(data, ensure_ascii=False, sort_keys=True) + ";\n")
+print(target)
+PY
+say "console d'audit : $TARGET — lecture seule, sans clé, aucune autorité" "audit console: $TARGET — read-only, keyless, no authority"
+if [ "$OPEN" = 1 ]; then
+    PAGE="$DATA_DIR/index.html"
+    if command -v "$PREFIX/bin/zetaos-session" >/dev/null 2>&1 && [ -x "$PREFIX/bin/zetaos-session" ]; then "$PREFIX/bin/zetaos-session" --windowed "file://$PAGE" >/dev/null 2>&1 &
+    elif command -v xdg-open >/dev/null 2>&1; then xdg-open "file://$PAGE" >/dev/null 2>&1 &
+    else say "ouvrez $PAGE dans Zeta · open $PAGE in Zeta"; fi
+fi

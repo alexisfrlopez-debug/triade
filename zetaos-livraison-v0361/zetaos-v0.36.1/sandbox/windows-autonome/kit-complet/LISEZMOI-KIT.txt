@@ -1,0 +1,160 @@
+ZETAOS PHASE 0 - KIT COMPLET v1.11 / ALL-IN-ONE KIT v1.11
+=======================================================
+
+QUOI / WHAT
+  Un seul dossier, un seul geste. Ce kit installe et met a jour le bac a sable
+  WSL2 (Fedora 44, distro ZetaOS-P0), installe le navigateur Zeta a sa derniere
+  version publiee, le lance plein ecran sous WSLg, ecrit les rapports (HCL de la
+  machine, crible des dix jeux) et les consigne au dossier Drive du projet.
+  One folder, one gesture. This kit installs and updates the WSL2 sandbox
+  (Fedora 44, distro ZetaOS-P0), installs the Zeta browser at its latest
+  published version, launches it full-screen under WSLg, writes the reports
+  (machine HCL, ten-games screening) and consigns them to the project's Drive
+  folder.
+
+COMMENT / HOW
+  1. Decompressez le kit EN ENTIER dans un seul dossier (les fichiers restent ensemble).
+     Extract the WHOLE kit into a single folder (keep the files together).
+  2. Double-cliquez sur LANCER-ZetaOS.bat. C'est tout.
+     Double-click LANCER-ZetaOS.bat. That is all.
+  3. Laissez la fenetre ouverte jusqu'au BILAN / SUMMARY (fermeture auto apres 15 s).
+     Leave the window open until BILAN / SUMMARY (auto-closing after 15 s).
+
+  La premiere passe peut durer de 10 a 30 minutes (paquets Fedora, puis le telechargement
+  de la version Linux officielle de Zeta, environ 180 Mo).
+  The first run may take 10 to 30 minutes (Fedora packages, then the download of Zeta's
+  official Linux version, about 180 MB).
+  NOTE (v1.7) : le depot Zeta tient desormais des branches par plateforme (windows, linux,
+  android) et un versionnage par plateforme (linux-vX.Y.Z) ; le kit resout l'etiquette de
+  SA plateforme (ZETA_PLATFORM=linux dans sandbox.env) et prend l'AppImage a la release qui
+  la porte. L'arbre extrait est rendu traversable (la panne "Permission denied" reparee) et
+  l'enveloppe regle HOME.
+  NOTE (v1.7): the Zeta repository now carries per-platform branches (windows, linux,
+  android) and per-platform versioning (linux-vX.Y.Z); the kit resolves ITS platform's tag
+  (ZETA_PLATFORM=linux in sandbox.env) and takes the AppImage from the release carrying it.
+  The extracted tree is made traversable (the "Permission denied" failure repaired) and the
+  wrapper sets HOME.
+
+  (empreinte verifiee) ; si elle echoue encore, le journal de la passe consigne les
+  40 dernieres lignes de l'unite zeta-shell - la cause y sera nommee.
+  NOTE (v1.6): the GUI installs from the Zeta repository's OFFICIAL Linux AppImage
+  (fingerprint verified); should it fail again, the run's log consigns the zeta-shell
+  unit's last 40 lines - the cause will be named there.
+
+  NOTE (v1.11) : LA GUI RESTE OUVERTE. WSL eteint une distro quinze secondes apres la fin
+  de sa derniere session wsl.exe (reglage instanceIdleTimeout de WSL, 15 000 ms par defaut),
+  services systemd compris : le kit v1.10 lancait bien la GUI, puis la piece finissait sa
+  chaine et fermait sa fenetre - la distro s'eteignait, et la GUI avec elle. Desormais,
+  quand l'unite zeta-shell est vivante, la piece pose un veilleur discret (un processus
+  wsl.exe cache) qui tient la distro eveillee tant que l'unite vit et s'efface des
+  qu'elle s'arrete : fermer la fenetre de Zeta eteint le bureau. La fenetre de la piece
+  peut se fermer normalement, la GUI reste. Option : pour que la distro ne s'eteigne
+  jamais d'elle-meme (toutes distros), reglez instanceIdleTimeout=-1 dans la section
+  [general] de %UserProfile%\.wslconfig, puis wsl --shutdown.
+  NOTE (v1.11): THE GUI STAYS OPEN. WSL shuts a distro down fifteen seconds after its
+  last wsl.exe session ends (WSL's instanceIdleTimeout setting, 15,000 ms by default),
+  systemd services included: kit v1.10 did launch the GUI, then the piece ended its
+  chain and closed its window - the distro went down, and the GUI with it. From now
+  on, while the zeta-shell unit is alive, the piece lays a discreet keeper (a hidden
+  wsl.exe process) that keeps the distro awake as long as the unit lives and steps
+  aside as soon as it stops: closing Zeta's window turns the desktop off. The piece's
+  window may close normally, the GUI stays. Option: to keep the distro from ever
+  shutting down by itself (all distros), set instanceIdleTimeout=-1 in the [general]
+  section of %UserProfile%\.wslconfig, then run wsl --shutdown.
+  Si la GUI vient encore a se refermer, la passe suivante consigne sa trace de fermeture
+  (code, dernieres lignes) dans journal-execution.log.
+  Should the GUI close again, the next run consigns its closure trace (code, last
+  lines) in journal-execution.log.
+
+  NOTE (v1.10) : LA CAUSE DE LA GUI TROUVEE ET REPAREE. Les deux passes du kit v1.9 ont
+  apporte la preuve : tous les modes de lancement mouraient parce que le navigateur ne
+  pouvait pas creer son profil - le dossier .config de l'utilisateur de session
+  (zeta) appartenait a root, l'installateur ne donnait que son sous-dossier systemd.
+  Desormais l'installateur rend .config a l'utilisateur de session A CHAQUE passe
+  (votre bac a sable deja installe se repare tout seul au lancement suivant) et le
+  verifie ; l'enveloppe nomme la mort en une ligne si cela revenait. La GUI demarre
+  en X11 sous WSLg (le mode eprouve).
+  NOTE (v1.10): THE GUI'S CAUSE FOUND AND REPAIRED. Kit v1.9's two runs brought the
+  proof: every launch mode died because the browser could not create its profile -
+  the session user's (zeta) .config directory belonged to root, the installer gave
+  only its systemd sub-directory away. From now on the installer gives .config back
+  to the session user at EVERY run (your already installed sandbox repairs itself at
+  the next launch) and verifies it; the wrapper names the death in one line should
+  it ever come back. The GUI starts under X11 through WSLg (the proven mode).
+
+  NOTE (v1.9) : LA CAUSE DES ECHECS PRECEDENTS TROUVEE. Le kit v1.8 n'est jamais
+  arrive sur la machine : son installateur s'arretait en silence a la mise a jour
+  (l'etiquette de plateforme linux-vX.Y.Z n'etait jamais cherchee), avant de poser
+  l'AppImage et la nouvelle enveloppe - la machine tournait encore avec celle du
+  v1.7, qui mourait. Desormais l'installateur cherche l'etiquette de plateforme
+  d'abord et nomme chacun de ses arrets ; la piece consigne un echec de mise a jour
+  au lieu de le taire. L'enveloppe essaie plusieurs modes de lancement (X11 d'abord,
+  puis sans GPU, sans sandbox, sans GTK, Wayland en dernier recours) : le premier
+  qui survit reste et se memorise ; chaque mort consigne sa preuve (dernieres lignes
+  de l'application, trace Chromium, appels systeme par strace). La passe peut
+  attendre jusqu'a sept minutes le verdict de la GUI.
+  NOTE (v1.9): THE CAUSE OF THE EARLIER FAILURES FOUND. Kit v1.8 never reached the
+  machine: its installer stopped silently at the update (the linux-vX.Y.Z platform
+  tag was never looked for), before laying the AppImage and the new wrapper - the
+  machine still ran the v1.7 one, which died. From now on the installer looks for the
+  platform tag first and names each of its stops; the piece consigns an update
+  failure instead of silencing it. The wrapper tries several launch modes (X11 first,
+  then without GPU, without sandbox, without GTK, Wayland as a last resort): the first
+  that survives stays and is remembered; every death consigns its evidence (the
+  application's last lines, Chromium's trail, the syscalls through strace). The run
+  may wait up to seven minutes for the GUI's verdict.
+  The first run may take 10 to 30 minutes (Fedora packages, Zeta, Electron).
+  Les passes suivantes sont plus courtes (mise a jour).
+  The following runs are shorter (update only).
+  Windows peut demander d'autoriser wsl.exe ou l'acces reseau : repondez oui.
+  Windows may ask to allow wsl.exe or network access: answer yes.
+
+LES FICHIERS / THE FILES
+  LANCER-ZetaOS.bat           le lancement 0 clic / the zero-click launcher
+  zetaos-phase0-autonome.exe  la piece autonome v1.11 (les scripts du kit v1.11 sont embarques)
+                              the v1.11 autonomous piece (the kit v1.11 scripts are embedded)
+  sandbox.env                 adresses des depots et reglages (meme valeurs embarquee par defaut)
+                              repositories and settings (same values embedded as default)
+  token_git.txt               SCELLE / SEALED - le jeton GitHub du projet (depot Zeta prive) ;
+                              il se pose dans la distro a chaque passe, tout seul.
+                              the project's GitHub token (private Zeta repository); it is laid
+                              inside the distro at every run, by itself.
+  passerelle.txt              SCELLE / SEALED - la cle de la passerelle Drive (ligne 2). Si la
+                              ligne 1 est encore un modele a coller, la piece reprend toute seule
+                              le passerelle.txt d'un kit precedent deja present sur la machine.
+                              the Drive gateway's key (line 2). Should line 1 still be a template,
+                              the piece reuses by itself an earlier kit's passerelle.txt already
+                              present on the machine.
+  LISEZMOI-KIT.txt            ce fichier / this file
+  md5sums.txt                 les empreintes des pieces non scellees / the non-sealed pieces' fingerprints
+
+CE QUE LA PASSE DIT / WHAT THE RUN SAYS
+  Les sept etapes s'affichent une a une ; le BILAN final resume le tout :
+  distro, Zeta, GUI, HCL, crible, consignation.
+  The seven steps are displayed one by one; the final SUMMARY tells it all:
+  distro, Zeta, GUI, HCL, screening, consignment.
+  Rapports locaux : <dossier du kit>\Documents\ZetaOS-P0\rapports\<date-heure>\
+  (journal-execution.log est le journal complet de la passe).
+  Local reports: <kit folder>\Documents\ZetaOS-P0\rapports\<date-time>\
+  (journal-execution.log is the run's full log).
+  Rapports consignes : dossier Drive /ZetaOS/rapports/<date-heure>.
+  Consigned reports: Drive folder /ZetaOS/rapports/<date-time>.
+
+LE CRIBLE DES DIX JEUX / THE TEN-GAMES SCREENING
+  Il cherche les jeux dans la bibliotheque Steam de Windows (STEAM_LIBRARY_W dans sandbox.env).
+  Un jeu absent y est note "non installe dans la bibliotheque" : un verdict honnete, pas une panne.
+  It looks for the games in the Windows Steam library (STEAM_LIBRARY_W in sandbox.env).
+  A missing game is recorded as "not installed in the library": an honest verdict, not a failure.
+  La duree d'observation par jeu se regle avec OBSERVE_SECONDS (300 par defaut).
+  The per-game observation time is set through OBSERVE_SECONDS (300 by default).
+
+OPTIONS (dans une fenetre de commandes / in a command window)
+  LANCER-ZetaOS.bat --sans-crible        sans le crible des dix jeux / without the screening
+  LANCER-ZetaOS.bat --sans-gui           sans lancer Zeta / without launching Zeta
+  zetaos-phase0-autonome.exe --self-test autotest (wsl, distro, passerelle) / self-test
+
+PIECE SCELLEE / SEALED PIECE
+  Ce kit porte un jeton et une cle : il ne se partage pas, ne se commite pas,
+  ne se publie pas en release du depot.
+  This kit carries a token and a key: it is not shared, not committed, not published
+  as a repository release.

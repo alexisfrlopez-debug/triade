@@ -1,0 +1,360 @@
+{
+ "comment": "Adversarial vectors written independently of the reference implementation on 30/12/2026, after the third external evaluation (the frozen vectors were produced by the reference and are their own oracle). They complement the frozen suite without touching it: every implementation must verify what is marked verify and refuse what is marked refuse, without crashing. \u00b7 Vecteurs adversariaux \u00e9crits ind\u00e9pendamment de l'implantation de r\u00e9f\u00e9rence le 30/12/2026, apr\u00e8s la troisi\u00e8me \u00e9valuation externe (les vecteurs gel\u00e9s furent produits par la r\u00e9f\u00e9rence, oracle d'elle-m\u00eame). Ils compl\u00e8tent la suite gel\u00e9e sans la toucher : toute implantation doit v\u00e9rifier ce qui est marqu\u00e9 verify et refuser ce qui est marqu\u00e9 refuse, sans se briser.",
+ "jcs": [
+  {
+   "name": "UTF-16 order against code points \u00b7 ordre UTF-16 contre points de code",
+   "input": {
+    "\ud83d\ude00": 1,
+    "\uff01": 1
+   },
+   "canonical": "{\"\ud83d\ude00\":1,\"\uff01\":1}"
+  },
+  {
+   "name": "paired surrogates travel as the character \u00b7 les substituts appari\u00e9s voyagent comme le caract\u00e8re",
+   "input": {
+    "k": "\ud83d\ude00"
+   },
+   "canonical": "{\"k\":\"\ud83d\ude00\"}"
+  },
+  {
+   "name": "integers at the bound held \u00b7 entiers \u00e0 la borne tenus",
+   "input": {
+    "max": 9007199254740991,
+    "min": -9007199254740991
+   },
+   "canonical": "{\"max\":9007199254740991,\"min\":-9007199254740991}"
+  },
+  {
+   "name": "refus : entier au-del\u00e0 de la borne \u00b7 refused: integer beyond the bound",
+   "input": {
+    "n": 9007199254740992
+   },
+   "refuse": "int"
+  },
+  {
+   "name": "refus : flottant (politique du format : aucun flottant) \u00b7 refused: float (the format's policy: no float)",
+   "input": {
+    "a": -0.0
+   },
+   "refuse": "float"
+  },
+  {
+   "name": "refus : substitut isol\u00e9 \u00b7 refused: lone surrogate",
+   "input": [
+    "\udfff"
+   ],
+   "refuse": "surrogate"
+  },
+  {
+   "name": "escapes: solidus unescaped, control as \\u000f, quotes and backslash escaped \u00b7 \u00e9chappements : barre oblique nue, contr\u00f4le en \\u000f, guillemets et barre invers\u00e9e \u00e9chapp\u00e9s",
+   "input": {
+    "s": "a/b\u000f\nA\u00e9\u20ac\"'\\"
+   },
+   "canonical": "{\"s\":\"a/b\\u000f\\nA\u00e9\u20ac\\\"'\\\\\"}"
+  },
+  {
+   "name": "empty containers and nesting \u00b7 conteneurs vides et imbrication",
+   "input": {
+    "": [
+     {},
+     "",
+     [],
+     {}
+    ],
+    "z": {
+     "a": []
+    }
+   },
+   "canonical": "{\"\":[{},\"\",[],{}],\"z\":{\"a\":[]}}"
+  },
+  {
+   "name": "booleans and null in lowercase \u00b7 bool\u00e9ens et nul en minuscules",
+   "input": {
+    "a": true,
+    "b": null,
+    "c": false
+   },
+   "canonical": "{\"a\":true,\"b\":null,\"c\":false}"
+  },
+  {
+   "name": "keys by UTF-16 units, never by locale \u00b7 cl\u00e9s par unit\u00e9s UTF-16, jamais par locale",
+   "input": {
+    "\u00e9": 1,
+    "z": 1,
+    "a": 1,
+    "Z": 1,
+    "\u00e9 ": 1
+   },
+   "canonical": "{\"Z\":1,\"a\":1,\"z\":1,\"\u00e9\":1,\"\u00e9 \":1}"
+  },
+  {
+   "name": "refus : entier n\u00e9gatif au-del\u00e0 de la borne \u00b7 refused: negative integer beyond the bound",
+   "input": {
+    "n": -9007199254740992
+   },
+   "refuse": "int"
+  }
+ ],
+ "merkle": [
+  {
+   "name": "valid proof for index 1 \u00b7 preuve juste pour l'indice 1",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "verify"
+  },
+  {
+   "name": "refus : proof of index 1 presented for leaf 0 \u00b7 preuve de l'indice 1 pr\u00e9sent\u00e9e pour la feuille 0",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : every sibling side swapped \u00b7 chaque c\u00f4t\u00e9 de fr\u00e8re invers\u00e9",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "R",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "L",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : a valid proof against another tree's root \u00b7 une preuve juste contre la racine d'un autre arbre",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    }
+   ],
+   "root": "f5eeb367dc022c1dc042b07a499d0172dd911e8da963a5b14f1973e49b9f27cc",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : truncated path (last step dropped) \u00b7 chemin tronqu\u00e9 (dernier pas \u00f4t\u00e9)",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : extended path (a forged step appended) \u00b7 chemin \u00e9tendu (un pas forg\u00e9 ajout\u00e9)",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    },
+    {
+     "side": "R",
+     "hash": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : a step hash of 63 hexadecimal characters \u00b7 un hachage de fr\u00e8re \u00e0 63 caract\u00e8res",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : a node hash passed as a leaf \u00b7 un hachage de n\u0153ud pass\u00e9 pour une feuille",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "e55abe396e56447519b3796963b72b70c76300f712feaec605247d071d388437",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "14666c0651403b45ba3cf9559280482438d33e1734436fb1009f9431a5d4c6a6"
+    }
+   ],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "duplicate leaves: the proof of index 0 verifies \u00b7 feuilles doubles : la preuve de l'indice 0 se v\u00e9rifie",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+   ],
+   "leaf": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+   "path": [
+    {
+     "side": "R",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "5ea5322fd334d6da2bb095874dba6e7a5c32e454ae7b0a0c3a7b4b4d1b91f8b0"
+    }
+   ],
+   "root": "90d01e1a0f426f0fc89512edb0e752c8984f95835b407390614a09fdab9d9f52",
+   "expect": "verify"
+  },
+  {
+   "name": "duplicate leaves: the proof of index 1 verifies for the SAME leaf \u2014 an auditor cannot tell which twin was proven \u00b7 feuilles doubles : la preuve de l'indice 1 vaut pour la M\u00caME feuille \u2014 l'auditeur ne sait quelle jumelle fut prouv\u00e9e",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+   ],
+   "leaf": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+   "path": [
+    {
+     "side": "L",
+     "hash": "727cc49f7b4d31357346dadc14fcfa3db384b03e72d4e8b907993ef8634c7d7c"
+    },
+    {
+     "side": "R",
+     "hash": "5ea5322fd334d6da2bb095874dba6e7a5c32e454ae7b0a0c3a7b4b4d1b91f8b0"
+    }
+   ],
+   "root": "90d01e1a0f426f0fc89512edb0e752c8984f95835b407390614a09fdab9d9f52",
+   "expect": "verify"
+  },
+  {
+   "name": "odd level: the doubled node as sibling \u00b7 niveau impair : le n\u0153ud doubl\u00e9 pour fr\u00e8re",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+   ],
+   "leaf": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+   "path": [
+    {
+     "side": "R",
+     "hash": "e78be975cc82f9fe64fca9d76048f29a359273ea04253498f3e59c323c23edcf"
+    },
+    {
+     "side": "L",
+     "hash": "e55abe396e56447519b3796963b72b70c76300f712feaec605247d071d388437"
+    }
+   ],
+   "root": "e8a23a711f468710693b9ec22487d5e857b108ae1786ab7dc6b935c9181f60e8",
+   "expect": "verify"
+  },
+  {
+   "name": "refus : empty path against a non-empty root \u00b7 chemin vide contre une racine non vide",
+   "leaves": [
+    "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5",
+    "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+   ],
+   "leaf": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+   "path": [],
+   "root": "b3f2d3d1c1a1214ffcbf013b329c8105434c8b2e0e7f9a9cfae97b9e08f97e47",
+   "expect": "refuse"
+  },
+  {
+   "name": "refus : the empty root offered for a leaf \u00b7 la racine vide offerte pour une feuille",
+   "leaves": [],
+   "leaf": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+   "path": [],
+   "root": "8bfad8fdaa4575e0473c7a82e55613637e57dfcb01b385c96764354fbf42d3da",
+   "expect": "refuse"
+  }
+ ]
+}

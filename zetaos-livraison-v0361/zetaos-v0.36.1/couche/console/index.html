@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'">
+<title>ZetaOS — Console d'audit · Audit console</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 1.2rem; max-width: 70rem; }
+  .banner { position: sticky; top: 0; background: #7a1f1f; color: #fff; padding: .6rem .9rem; border-radius: .4rem; font-weight: 600; letter-spacing: .04em; }
+  .said { margin: .8rem 0; opacity: .85; }
+  h1 { font-size: 1.25rem; margin: 1rem 0 .4rem; }
+  h2 { font-size: 1.05rem; margin: 1.1rem 0 .4rem; border-top: 1px solid #8884; padding-top: .6rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid #8884; vertical-align: top; font-variant-numeric: tabular-nums; }
+  td.num { text-align: right; }
+  .ok { color: #1c6b2d; font-weight: 600; } .ko { color: #9b1c1c; font-weight: 600; } .none { opacity: .7; }
+  code { font: .88em ui-monospace, monospace; word-break: break-all; }
+  .empty { opacity: .7; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">LECTURE SEULE · SANS CLÉ · AUCUNE AUTORITÉ</div>
+<p class="said" id="said"></p>
+<h1 id="title">Console d'audit ZetaOS</h1>
+
+<h2 id="t-verify">Verdict d'intégrité · Integrity verdict</h2>
+<table id="verify"><tbody></tbody></table>
+
+<h2 id="t-proof">Chemin d'inclusion (entrée 1) · Inclusion path (entry 1)</h2>
+<pre id="proof" class="empty"></pre>
+
+<h2 id="t-identity">Continuité d'identité · Identity continuity</h2>
+<table id="identity"><tbody></tbody></table>
+
+<h2 id="t-receipts">Reçus · Receipts</h2>
+<table id="receipts"><thead><tr><th>Type</th><th>Fichier · File</th><th>Indice · Index</th><th>Horodatage · Time</th></tr></thead><tbody></tbody></table>
+
+<h2 id="t-doctor">Posture du diagnostic · Diagnosis posture</h2>
+<table id="doctor"><tbody></tbody></table>
+
+<h2 id="t-erasure">Certificats d'effacement · Erasure certificates</h2>
+<table id="erasure"><thead><tr><th>#</th><th class="num">Octets · Bytes</th><th>Méthode · Method</th><th>Résidu · Residue</th><th>Date</th></tr></thead><tbody></tbody></table>
+
+<h2 id="t-entries">Entrées du journal (types, horodatages — jamais de charge utile en clair) · Journal entries (types, timestamps — never a payload in the clear)</h2>
+<table id="entries"><thead><tr><th class="num">N°</th><th>Type</th><th>Flux · Stream</th><th>Horodatage · Time</th></tr></thead><tbody></tbody></table>
+
+<script src="console-data.js"></script>
+<script>
+(function () {
+  // Tout contenu du journal est une ENTRÉE NON SÛRE : rendu par textContent, jamais par innerHTML ·
+  // Every journal content is UNTRUSTED INPUT: rendered through textContent, never innerHTML
+  var d = window.ZETA_CONSOLE_DATA || {};
+  var lang = (d.lang === "en") ? "en" : "fr";
+  document.documentElement.lang = lang;
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = String(text); if (cls) e.className = cls; return e; }
+  function row(table, cells) { var tr = document.createElement("tr"); cells.forEach(function (c) { tr.appendChild(c); }); table.appendChild(tr); }
+  function verdict(v) { if (v === true) return el("td", "ok", "ok"); if (v === false) return el("td", "KO", "ko"); return el("td", "—", "none"); }
+  document.getElementById("banner").textContent = (d.banner || {})[lang] || "";
+  document.getElementById("said").textContent = (d.said || {})[lang] || "";
+  document.getElementById("title").textContent = lang === "en" ? "ZetaOS audit console" : "Console d'audit ZetaOS";
+  var T = { "t-verify": ["Verdict d'intégrité · Integrity verdict", "Integrity verdict"], "t-proof": ["Chemin d'inclusion (entrée 1) · Inclusion path (entry 1)", "Inclusion path (entry 1)"],
+            "t-identity": ["Continuité d'identité · Identity continuity", "Identity continuity"], "t-receipts": ["Reçus · Receipts", "Receipts"], "t-doctor": ["Posture du diagnostic · Diagnosis posture", "Diagnosis posture"],
+            "t-erasure": ["Certificats d'effacement · Erasure certificates", "Erasure certificates"], "t-entries": ["Entrées du journal (types, horodatages — jamais de charge utile en clair) · Journal entries (types, timestamps — never a payload in the clear)", "Journal entries (types, timestamps — never a payload in the clear)"] };
+  Object.keys(T).forEach(function (id) { document.getElementById(id).textContent = T[id][lang === "en" ? 1 : 0]; });
+  var v = d.verify || {};
+  var tv = document.getElementById("verify").tBodies[0];
+  row(tv, [el("td", lang === "en" ? "Whole journal verified" : "Journal entier vérifié"), verdict(v.ok === true ? true : v.ok === false ? false : null)]);
+  ["entries", "sealed", "head_seq", "duration_s"].forEach(function (k) { if (v[k] !== undefined) row(tv, [el("td", k), el("td", v[k], "num")]); });
+  (v.errors || []).forEach(function (e) { row(tv, [el("td", "erreur · error"), el("td", e, "ko")]); });
+  var p = d.inclusion_proof_of_entry_1 || {};
+  document.getElementById("proof").textContent = (p && (p.path || p.merkle_path || p.proof)) ? JSON.stringify(p.path || p.merkle_path || p.proof, null, 1) : (lang === "en" ? "no proof returned · the segment holds no sealed entry yet" : "aucune preuve rendue · le segment ne tient pas encore d'entrée scellée");
+  var i = d.identity || {}, c = i.continuity || {}, ti = document.getElementById("identity").tBodies[0];
+  row(ti, [el("td", lang === "en" ? "Continuity verdict" : "Verdict de continuité"), verdict(c.verdict === "linked" ? true : c.verdict === "unlinked" ? false : null)]);
+  if (c.verdict) ti.lastChild.firstChild.nextSibling.textContent = c.verdict;
+  row(ti, [el("td", lang === "en" ? "Identity key" : "Clef d'identité"), el("td", (i.public_key || "—"), "num")]);
+  row(ti, [el("td", lang === "en" ? "Signing key in the home" : "Graine de signature au domicile"), el("td", i.signing_key_present === true ? (lang === "en" ? "present (never opened by the console)" : "présente (jamais ouverte par la console)") : "—")]);
+  var u = i.durability || {};
+  row(ti, [el("td", lang === "en" ? "Home durability" : "Durabilité du domicile"), el("td", (u.durable === true ? (lang === "en" ? "durable — " : "durable — ") : (lang === "en" ? "EPHEMERAL — " : "ÉPHÉMÈRE — ")) + (u.why || ""))]);
+  var j = d.journal || {}, tr = document.getElementById("receipts").tBodies[0];
+  Object.keys(j.receipts || {}).forEach(function (kind) { (j.receipts[kind] || []).forEach(function (r) { row(tr, [el("td", kind), el("td", r.file), el("td", r.logIndex === undefined || r.logIndex === null ? "—" : r.logIndex, "num"), el("td", r.gen_time || "—")]); }); });
+  var td = document.getElementById("doctor").tBodies[0];
+  Object.keys(d.doctor || {}).sort().forEach(function (k) { var val = d.doctor[k]; row(td, [el("td", k), el("td", typeof val === "object" ? JSON.stringify(val) : val)]); });
+  var te = document.getElementById("erasure").tBodies[0], certs = j.erasure_certificates || [];
+  certs.forEach(function (ce, n) { row(te, [el("td", n + 1), el("td", ce.bytes === undefined ? "—" : ce.bytes, "num"), el("td", ce.method || "—"), el("td", ce.residue || ce.residue_risk || "—"), el("td", ce.destroyed_at || "—")]); });
+  if (!certs.length) row(te, [el("td", lang === "en" ? "none" : "aucun", "empty"), el("td"), el("td"), el("td"), el("td")]);
+  var tn = document.getElementById("entries").tBodies[0], entries = (j.entries || []).slice(-500);
+  entries.forEach(function (e) { row(tn, [el("td", e.seq, "num"), el("td", e.type), el("td", e.stream), el("td", e.ts)]); });
+  if (d.journal && d.journal.error) row(tn, [el("td", d.journal.error, "ko")]);
+})();
+</script>
+</body>
+</html>

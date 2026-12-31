@@ -1,0 +1,49 @@
+# ZetaOS — garde du dépôt
+# AUCUN jeton ne se commite : la garde court avant chaque commit.
+
+# Jetons et secrets (par nom et par motif)
+token_git.txt
+token_*.txt
+oauth_token_*.json
+*token*.json
+*token*.txt
+*.pem
+# exception motivee : les cles PUBLIQUES d'ancrage font partie de la preuve — aucune
+# cle privee ne vit la ; le garde refuse tout autre .pem · reasoned exception: the PUBLIC
+# anchoring keys are part of the proof — no private key lives there; every other .pem stays refused
+!docs/ancres-projet/*.pem
+*.key
+secrets/
+.env
+.env.*
+
+# Les gîtes de travail du bac (jamais dans l'arbre)
+upload/
+download/
+triade-docs/
+zeta-analysis/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Electron (le shell viendra de son dépôt à lui)
+node_modules/
+dist/
+out/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Rust (le cœur de la branche agents · the agents branch core)
+triade-rs/target/
+
+# Les sorties de rendu (build/pdf) ne vivent pas dans l'arbre · render outputs never enter the tree
+build/
+
+# Les certificats PUBLICS épinglés (racine de l'autorité de temps) se committent : ce ne sont pas des secrets · The PINNED PUBLIC certificates (the time authority's root) are committed: they are no secrets
+!docs/ancres-projet/tsa/*.pem
+!triade/tests/vectors/*.pem
+docs/entiers-autorises.proposition.json

@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# zetaos-mcp — LE SERVEUR triade-mcp SOUS BAC À SABLE · THE triade-mcp SERVER UNDER A SANDBOX
+#
+#   zetaos-mcp [--home DOMICILE] [--] [args du serveur · server arguments]
+#
+# Le serveur triade-mcp est lecture seule et sans clé PAR LUI-MÊME (une garde posée
+# pour sa vie refuse tout ouvert en écriture) ; mais une garde DANS le processus
+# n'arrête pas un processus compromis. Ce lanceur ajoute la garantie du système
+# d'exploitation quand bubblewrap est posé : le serveur tourne sous bwrap, le
+# domicile TRIADE lié EN LECTURE SEULE, /usr et /etc en lecture seule, aucun
+# réseau, /tmp éphémère, un /proc à lui seul — la graine de signature, l'enveloppe
+# des sessions et les clés voilées sont INVISIBLES du bac (seuls le journal, la
+# clé publique et les reçus d'ancrage y sont liés). Sans bubblewrap, le serveur
+# se lance avec sa seule garde, et le lanceur le DIT.
+#
+# The triade-mcp server is read-only and keyless BY ITSELF (a guard laid for its
+# life refuses every write open); but a guard INSIDE the process does not stop a
+# compromised process. This launcher adds the operating system's guarantee when
+# bubblewrap is laid: the server runs under bwrap, the TRIADE home bound READ-ONLY,
+# /usr and /etc read-only, no network, an ephemeral /tmp, a /proc of its own — the
+# signing seed, the sessions' envelope and the veiled keys are INVISIBLE from the
+# sandbox (only the journal, the public key and the anchoring receipts are bound
+# there). Without bubblewrap, the server runs with its own guard alone, and the
+# launcher SAYS so.
+set -u
+PREFIX="@PREFIX@"
+HOME_DIR="${ZETAOS_TRIADE_HOME:-$PREFIX/share/zetaos/triade}"
+L=fr; case "${ZETAOS_LANG:-${LANG:-fr_FR}}" in en*) L=en ;; esac
+say() { if [ "$L" = fr ]; then printf '%s\n' "$1" >&2; else printf '%s\n' "$2" >&2; fi; }
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --home) HOME_DIR="$2"; shift 2 ;;
+        --lang) ZETAOS_LANG="$2"; shift 2; L=fr; case "$ZETAOS_LANG" in en*) L=en ;; esac ;;
+        --) shift; break ;;
+        -*) say "option inconnue : $1 (usage : zetaos-mcp [--home DIR] [-- args])" "unknown option: $1 (usage: zetaos-mcp [--home DIR] [-- args])"; exit 2 ;;
+        *) break ;;
+    esac
+done
+# la voie cryptographique choisie sur la ligne de commande est l'argument de l'ADVERSAIRE : `--backend python`
+# retire la bibliothèque constante en temps — un repli qui ne s'assume pas par un simple drapeau. La porte des deux
+# étages (magasin système détenu par root, ou fichier 0600 de l'utilisateur confirmé À UN TERMINAL) tranche, comme
+# pour le non-confinement ; le refus et l'exception assumée entrent au journal.
+# The cryptographic route chosen on the command line is the ADVERSARY's argument: `--backend python` withdraws the
+# constant-time library — a fallback no mere flag assumes. The two-tier gate (a root-held system store, or the user's
+# 0600 file confirmed AT A TERMINAL) decides, as for the unconfined case; the refusal and the assumed exception enter the journal.
+SYSF="@SYSCONF@/confine.allow-unconfined"; USRF="@PREFIX@/share/zetaos/confine.allow-unconfined"
+tri() { [ -x "@PREFIX@/bin/triade" ] && "@PREFIX@/bin/triade" --home "$HOME_DIR" "$@"; }
+jrn() { tri append "$1" --json "$2" >/dev/null 2>&1 || true; }
+backend_gate() {
+    TIER=none
+    if [ -f "$SYSF" ]; then
+        OWNER="$(stat -c %u "$SYSF" 2>/dev/null || echo -1)"; MODE="$(stat -c %a "$SYSF" 2>/dev/null || echo 777)"
+        GW="$(printf '%s' "$MODE" | tail -c 2 | head -c 1)"; OW="$(printf '%s' "$MODE" | tail -c 1)"
+        if [ "$OWNER" = 0 ] && ! printf '%s' "$GW$OW" | grep -q '[2367]'; then TIER=system; else
+            say "REFUS : le fichier $SYSF n'est pas détenu par root (propriétaire $OWNER, mode $MODE) — un programme du compte ne forge pas le magasin système" \
+                "REFUSED: $SYSF is not held by root (owner $OWNER, mode $MODE) — a program of the account does not forge the system store"
+            exit 3; fi
+    elif [ -f "$USRF" ] && [ "$(stat -c %a "$USRF" 2>/dev/null)" = 600 ]; then TIER=user; fi
+    if [ "$TIER" = system ]; then
+        jrn confine.assumed "{\"kind\":\"backend-python\",\"tier\":\"system\",\"assumed_by_file\":\"$SYSF\"}"
+        say "AVERTISSEMENT : voie cryptographique Python pur demandée (--backend python) — magasin système détenu par root, exception assumée et consignée" \
+            "WARNING: pure-Python cryptographic route asked (--backend python) — system store held by root, exception assumed and recorded"
+        return 0
+    fi
+    if [ "$TIER" = user ]; then
+        if [ ! -t 0 ]; then
+            jrn confine.assumed.refused "{\"kind\":\"backend-python\",\"tier\":\"user\",\"reason\":\"no terminal\"}"
+            say "REFUS : --backend python avec un fichier d'exception de niveau UTILISATEUR exige votre confirmation à un terminal — sans terminal, seul le magasin système détenu par root ouvre l'exception" \
+                "REFUSED: --backend python with a USER-tier exception file requires your confirmation at a terminal — without a terminal, only the root-held system store opens the exception"
+            exit 3
+        fi
+        say "ZetaOS : lancer triade-mcp sur la voie Python pur (--backend python, sans bibliothèque constante en temps) ? Taper « assumer » pour confirmer, autre chose pour refuser :" \
+            "ZetaOS: run triade-mcp on the pure-Python route (--backend python, without the constant-time library)? Type \"assume\" to confirm, anything else to refuse:"
+        IFS= read -r WORD || WORD=""
+        case "$WORD" in
+            assumer|assume) jrn confine.assumed "{\"kind\":\"backend-python\",\"tier\":\"user\",\"confirmed_at_terminal\":true}"; return 0 ;;
+            *) jrn confine.assumed.refused "{\"kind\":\"backend-python\",\"tier\":\"user\",\"reason\":\"not confirmed\"}"; say "REFUS : non confirmé — la voie Python pur n'a pas lieu" "REFUSED: not confirmed — the pure-Python route does not take place"; exit 3 ;;
+        esac
+    fi
+    jrn confine.assumed.refused "{\"kind\":\"backend-python\",\"tier\":\"none\"}"
+    say "REFUS : --backend python exige un fichier d'exception — le magasin système détenu par root ($SYSF) ou le fichier 0600 $USRF confirmé à un terminal ; l'argument de la ligne de commande ne choisit pas seul la voie cryptographique" \
+        "REFUSED: --backend python requires an exception file — the root-held system store ($SYSF) or the 0600 file $USRF confirmed at a terminal; the command line's argument does not choose the cryptographic route alone"
+    exit 3
+}
+prev=""; for a in "$@"; do
+    { [ "$prev" = "--backend" ] && [ "$a" = python ] || [ "$a" = "--backend=python" ]; } && backend_gate
+    prev="$a"
+done
+[ -d "$HOME_DIR/journal" ] || { say "domicile TRIADE absent : $HOME_DIR/journal (triade init)" "TRIADE home missing: $HOME_DIR/journal (triade init)"; exit 3; }
+SERVER="$PREFIX/bin/triade-mcp"
+[ -x "$SERVER" ] || SERVER="${PREFIX}/bin/triade"
+run_plain() {
+    say "AVERTISSEMENT : bubblewrap absent — le serveur triade-mcp tourne sous sa seule garde (lecture seule par lui-même, sans clé) ; posez bubblewrap pour la garantie du système" \
+        "WARNING: bubblewrap absent — the triade-mcp server runs under its own guard alone (read-only by itself, keyless); lay bubblewrap for the operating system's guarantee"
+    exec "$SERVER" --home "$HOME_DIR" "$@"
+}
+command -v bwrap >/dev/null 2>&1 || run_plain
+# le bac : le domicile lié en lecture seule, rien d'autre en écriture, réseau fermé · the sandbox: the home bound read-only, nothing else writable, network closed
+ARGS=(--die-with-parent --new-session --unshare-pid --unshare-uts --unshare-cgroup --unshare-net
+      --ro-bind /usr /usr --ro-bind-try /bin /bin --ro-bind-try /sbin /sbin --ro-bind-try /lib /lib --ro-bind-try /lib64 /lib64
+      --ro-bind /etc /etc --tmpfs /tmp --ro-bind "$HOME_DIR" "$HOME_DIR"
+      --setenv HOME /tmp --chdir /tmp)
+# le /tmp éphémère se monte AVANT le domicile : un domicile qui vit sous /tmp resterait sinon masqué
+# the ephemeral /tmp mounts BEFORE the home: a home living under /tmp would otherwise stay hidden
+# la sonde essaie les jeux d'options RÉELS de haut en bas : un conteneur peut refuser tel ou tel espace de noms
+# (cgroup, pid, session) quand il accepte un bac nu — la sonde nue d'antan laissait croire le bac possible, et
+# le serveur mourait sans mot · the probe tries the REAL flag sets from the top: a container may refuse one
+# namespace or another (cgroup, pid, session) while accepting a bare sandbox — the former bare probe suggested
+# the sandbox possible, and the server died without a word
+drop() { local a keep=(); for a in "${ARGS[@]}"; do [ -n "$a" ] && keep+=("$a"); done; ARGS=("${keep[@]}"); }
+if bwrap --die-with-parent --new-session --unshare-pid --unshare-uts --unshare-cgroup --unshare-net --ro-bind /usr /usr --proc /proc --dev /dev /bin/true >/dev/null 2>&1; then
+    ARGS+=(--proc /proc --dev /dev); MODE=full
+elif bwrap --die-with-parent --new-session --unshare-pid --unshare-uts --unshare-net --ro-bind /usr /usr --proc /proc --dev /dev /bin/true >/dev/null 2>&1; then
+    ARGS=("${ARGS[@]/--unshare-cgroup}"); drop; ARGS+=(--proc /proc --dev /dev); MODE=full-without-cgroup
+elif bwrap --die-with-parent --unshare-net --ro-bind /usr /usr --ro-bind-try /tmp /tmp /bin/true >/dev/null 2>&1; then
+    for f in --new-session --unshare-pid --unshare-uts --unshare-cgroup; do ARGS=("${ARGS[@]/$f}"); done; drop; MODE=minimal
+elif bwrap --ro-bind /usr /usr /bin/true >/dev/null 2>&1; then
+    for f in --new-session --unshare-pid --unshare-uts --unshare-cgroup --unshare-net; do ARGS=("${ARGS[@]/$f}"); done; drop; MODE=guard-only
+else
+    say "WARNING: bubblewrap est posé mais impropre sur cet hôte (espaces de noms refusés) — le serveur triade-mcp court sous sa propre garde seule (lecture seule par lui-même, sans clé)" \
+        "WARNING: bubblewrap is laid but unusable on this host (namespaces refused) — the triade-mcp server runs under its own guard alone (read-only by itself, keyless)"
+    exec "$SERVER" --home "$HOME_DIR" "$@"
+fi
+say "triade-mcp sous bubblewrap (mode $MODE) : le domicile est lié en lecture seule, réseau fermé" \
+    "triade-mcp under bubblewrap ($MODE mode): the home is bound read-only, network closed"
+# dans le bac : le paquet Python du cœur, l'interpréteur et sa bibliothèque standard, liés en lecture seule — rien d'autre du compte
+# inside the sandbox: the core's Python package, the interpreter and its standard library, bound read-only — nothing else of the account
+PY="$(readlink -f "$(command -v python3)")"; PYDIR="$(dirname "$PY")"
+STDLIB="$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"] if False else sysconfig.get_paths()["stdlib"])' 2>/dev/null)"
+for d in "$PYDIR" "$STDLIB"; do
+    [ -n "$d" ] && case "$d" in /usr/*) ;; *) ARGS+=(--ro-bind-try "$d" "$d") ;; esac
+done
+exec bwrap "${ARGS[@]}" --ro-bind "@TRIADE_PKG@" "@TRIADE_PKG@" --setenv PYTHONPATH "@TRIADE_PKG@" --setenv PATH /usr/bin:/bin "$PY" -m triade.mcp --home "$HOME_DIR" "$@"

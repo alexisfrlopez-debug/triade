@@ -1,0 +1,1155 @@
+{
+ "_lisez_moi": {
+  "en": "The inclusion proof's frozen vectors, written once by the Python reference (`tools/gen-proof-fixtures.py`, public trial seed, seed removed): `proofs` — the proof of each of the five entries of the home `home`'s sealed segments; `refused` — the reference's refusal for an entry outside a sealed segment; `cases` — retouched proofs and the kind of their faults (`kinds`, the differential harness' classifier), under the said key (`key`: \"home\" — `pubkey`, the home's; \"other\" — `other_pubkey`, a key that is not the right one). Both implementations produce these proofs and return these kinds.",
+  "fr": "Les vecteurs gelés de la preuve d'inclusion, écrits une fois par la référence Python (`tools/gen-proof-fixtures.py`, graine d'essai publique, graine retirée) : `proofs` — la preuve de chacune des cinq entrées des segments scellés du domicile `home` ; `refused` — le refus de la référence pour une entrée hors segment scellé ; `cases` — des preuves retouchées et le genre de leurs fautes (`kinds`, le classifieur du harnais différentiel), sous la clef dite (`key` : « home » — `pubkey`, celle du domicile ; « other » — `other_pubkey`, une clef qui n'est pas la bonne). Les deux implantations produisent ces preuves et rendent ces genres."
+ },
+ "cases": [
+  {
+   "key": "home",
+   "kinds": [],
+   "name": "valid-1",
+   "proof": {
+    "entry": {
+     "hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "payload": {
+      "query": "proof trial 0",
+      "result_count": 0,
+      "tool": "web.search"
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "seq": 1,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.144912Z",
+     "type": "act"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "a8cd88937fb5219ed7e2cd3d62b8fdcbe4e405aef1230bedad4841b567225bc0",
+      "side": "R"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 1,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [],
+   "name": "valid-2",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [],
+   "name": "valid-3",
+   "proof": {
+    "entry": {
+     "hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "payload": {
+      "query": "proof trial 2",
+      "result_count": 2,
+      "tool": "web.search"
+     },
+     "prev": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "seq": 3,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145166Z",
+     "type": "act"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "bded8aa334e41b1ad79ad0da1e42818f5b18aae4780b49b4cc9e118fbd7317fd",
+      "side": "R"
+     },
+     {
+      "hash": "2dcee64fded1a6a0921208d4fb1ecbfcd3b9d3169fcbd5c4879d44e836306e01",
+      "side": "L"
+     }
+    ],
+    "seg": 1,
+    "seq": 3,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [],
+   "name": "valid-4",
+   "proof": {
+    "entry": {
+     "hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+     "payload": {
+      "lang": "fr",
+      "text": "note 3"
+     },
+     "prev": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "seq": 4,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.146154Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 562,
+     "entries": 2,
+     "first_hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+     "first_seq": 4,
+     "hash": "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79",
+     "last_hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+     "last_seq": 5,
+     "merkle_root": "2fb17680f12fc5f5c5bfa4e5d88b1fa83819bf58d08ecfaa2a45ea69d9b65c9c",
+     "prev_manifest": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.146347Z",
+     "seg": 2,
+     "sha256": "4047ca21a27e3fc58075dee2be6fc51a97524725b3def22c366717fdaccc7ce7",
+     "sig": "88098a3c1352751e12aa8233ef99fc9d5296a15516cbea94655608383380a4ef42ee5a1a2673125ae4c70a0100d6b21b47129b7ace5059d3fb16cc995f704a09",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "66be0a9887cd36848ef35476464391fc10d3f189dc677964b1c2c03aa9e3e13a",
+      "side": "R"
+     }
+    ],
+    "seg": 2,
+    "seq": 4,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [],
+   "name": "valid-5",
+   "proof": {
+    "entry": {
+     "hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+     "payload": {
+      "query": "proof trial 4",
+      "result_count": 4,
+      "tool": "web.search"
+     },
+     "prev": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+     "seq": 5,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.146242Z",
+     "type": "act"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 562,
+     "entries": 2,
+     "first_hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+     "first_seq": 4,
+     "hash": "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79",
+     "last_hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+     "last_seq": 5,
+     "merkle_root": "2fb17680f12fc5f5c5bfa4e5d88b1fa83819bf58d08ecfaa2a45ea69d9b65c9c",
+     "prev_manifest": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.146347Z",
+     "seg": 2,
+     "sha256": "4047ca21a27e3fc58075dee2be6fc51a97524725b3def22c366717fdaccc7ce7",
+     "sig": "88098a3c1352751e12aa8233ef99fc9d5296a15516cbea94655608383380a4ef42ee5a1a2673125ae4c70a0100d6b21b47129b7ace5059d3fb16cc995f704a09",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "e0d825567ad9f5c509c7582e1d5816487376dfda865558d37da6febf630b1c4a",
+      "side": "L"
+     }
+    ],
+    "seg": 2,
+    "seq": 5,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "hash mismatch"
+   ],
+   "name": "payload-retouched",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "retouched"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "other",
+   "kinds": [
+    "signature invalid"
+   ],
+   "name": "wrong-key",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "unsigned"
+   ],
+   "name": "sig-removed",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "unsigned"
+   ],
+   "name": "sig-not-a-string",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": 123,
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "signature invalid"
+   ],
+   "name": "sig-not-hex",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "zz",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "hash mismatch",
+    "signature invalid"
+   ],
+   "name": "manifest-hash-retouched",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c0b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "Merkle root"
+   ],
+   "name": "path-step-retouched",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5611952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "Merkle root"
+   ],
+   "name": "path-absent",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "absent"
+   ],
+   "name": "manifest-absent",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "hash mismatch"
+   ],
+   "name": "prev-manifest-absent",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "payload": {
+      "lang": "fr",
+      "text": "note 1"
+     },
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "entry missing"
+   ],
+   "name": "entry-absent",
+   "proof": {
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  },
+  {
+   "key": "home",
+   "kinds": [
+    "malformed"
+   ],
+   "name": "entry-field-absent",
+   "proof": {
+    "entry": {
+     "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+     "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "seq": 2,
+     "stream": "system",
+     "ts": "2026-12-30T14:34:24.145088Z",
+     "type": "note"
+    },
+    "manifest": {
+     "algo": "ed25519",
+     "bytes": 859,
+     "entries": 3,
+     "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+     "first_seq": 1,
+     "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+     "last_seq": 3,
+     "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+     "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+     "reason": "manual",
+     "sealed_at": "2026-12-30T14:34:24.145303Z",
+     "seg": 1,
+     "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+     "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+     "v": 2
+    },
+    "manifest_chain": [
+     "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+     "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+    ],
+    "merkle_path": [
+     {
+      "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+      "side": "L"
+     },
+     {
+      "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+      "side": "R"
+     }
+    ],
+    "seg": 1,
+    "seq": 2,
+    "v": 2
+   }
+  }
+ ],
+ "other_pubkey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+ "plan": [
+  3,
+  2,
+  2
+ ],
+ "proofs": {
+  "1": {
+   "entry": {
+    "hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+    "payload": {
+     "query": "proof trial 0",
+     "result_count": 0,
+     "tool": "web.search"
+    },
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "seq": 1,
+    "stream": "system",
+    "ts": "2026-12-30T14:34:24.144912Z",
+    "type": "act"
+   },
+   "manifest": {
+    "algo": "ed25519",
+    "bytes": 859,
+    "entries": 3,
+    "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+    "first_seq": 1,
+    "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+    "last_seq": 3,
+    "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+    "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reason": "manual",
+    "sealed_at": "2026-12-30T14:34:24.145303Z",
+    "seg": 1,
+    "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+    "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+    "v": 2
+   },
+   "manifest_chain": [
+    "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+   ],
+   "merkle_path": [
+    {
+     "hash": "a8cd88937fb5219ed7e2cd3d62b8fdcbe4e405aef1230bedad4841b567225bc0",
+     "side": "R"
+    },
+    {
+     "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+     "side": "R"
+    }
+   ],
+   "seg": 1,
+   "seq": 1,
+   "v": 2
+  },
+  "2": {
+   "entry": {
+    "hash": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+    "payload": {
+     "lang": "fr",
+     "text": "note 1"
+    },
+    "prev": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+    "seq": 2,
+    "stream": "system",
+    "ts": "2026-12-30T14:34:24.145088Z",
+    "type": "note"
+   },
+   "manifest": {
+    "algo": "ed25519",
+    "bytes": 859,
+    "entries": 3,
+    "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+    "first_seq": 1,
+    "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+    "last_seq": 3,
+    "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+    "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reason": "manual",
+    "sealed_at": "2026-12-30T14:34:24.145303Z",
+    "seg": 1,
+    "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+    "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+    "v": 2
+   },
+   "manifest_chain": [
+    "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+   ],
+   "merkle_path": [
+    {
+     "hash": "4b03665667caee404380ad397a43c5610952984549a3e343e11f6b813f2c9405",
+     "side": "L"
+    },
+    {
+     "hash": "0840f464a10efb51f21e5d90f7bf022bb0379516ff2c10f2813e161c044049d4",
+     "side": "R"
+    }
+   ],
+   "seg": 1,
+   "seq": 2,
+   "v": 2
+  },
+  "3": {
+   "entry": {
+    "hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+    "payload": {
+     "query": "proof trial 2",
+     "result_count": 2,
+     "tool": "web.search"
+    },
+    "prev": "e4f6cc993d9b1a90f7469d7d82bc975d1095d1dc81e9f58ccb3acd5f0212e6b0",
+    "seq": 3,
+    "stream": "system",
+    "ts": "2026-12-30T14:34:24.145166Z",
+    "type": "act"
+   },
+   "manifest": {
+    "algo": "ed25519",
+    "bytes": 859,
+    "entries": 3,
+    "first_hash": "137310b906244cba11cfcec37dc09094d52f1549b666853dfca10fda47cdf379",
+    "first_seq": 1,
+    "hash": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "last_hash": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+    "last_seq": 3,
+    "merkle_root": "c77c761198c0cdec887b616b5e5dcc2919e5581650f331931fd53ffe1fd78d94",
+    "prev_manifest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reason": "manual",
+    "sealed_at": "2026-12-30T14:34:24.145303Z",
+    "seg": 1,
+    "sha256": "ece3fe9fe9829491cf22b3204688a104c847c4c0e4634389e3d5da6a77c8d71b",
+    "sig": "5644e8427e37a2e968112aeaa65d3e73565e8cf890ab4c7ee35db279ff44b85d326d7e864c16ddb1b841d1d21dd18155938523e500302effb5ca2d3493962608",
+    "v": 2
+   },
+   "manifest_chain": [
+    "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+   ],
+   "merkle_path": [
+    {
+     "hash": "bded8aa334e41b1ad79ad0da1e42818f5b18aae4780b49b4cc9e118fbd7317fd",
+     "side": "R"
+    },
+    {
+     "hash": "2dcee64fded1a6a0921208d4fb1ecbfcd3b9d3169fcbd5c4879d44e836306e01",
+     "side": "L"
+    }
+   ],
+   "seg": 1,
+   "seq": 3,
+   "v": 2
+  },
+  "4": {
+   "entry": {
+    "hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+    "payload": {
+     "lang": "fr",
+     "text": "note 3"
+    },
+    "prev": "df2a4da9c0d3c33554573c2eb173f1ba8ec09e9991a43cd2b7ac39c9e98e356d",
+    "seq": 4,
+    "stream": "system",
+    "ts": "2026-12-30T14:34:24.146154Z",
+    "type": "note"
+   },
+   "manifest": {
+    "algo": "ed25519",
+    "bytes": 562,
+    "entries": 2,
+    "first_hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+    "first_seq": 4,
+    "hash": "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79",
+    "last_hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+    "last_seq": 5,
+    "merkle_root": "2fb17680f12fc5f5c5bfa4e5d88b1fa83819bf58d08ecfaa2a45ea69d9b65c9c",
+    "prev_manifest": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "reason": "manual",
+    "sealed_at": "2026-12-30T14:34:24.146347Z",
+    "seg": 2,
+    "sha256": "4047ca21a27e3fc58075dee2be6fc51a97524725b3def22c366717fdaccc7ce7",
+    "sig": "88098a3c1352751e12aa8233ef99fc9d5296a15516cbea94655608383380a4ef42ee5a1a2673125ae4c70a0100d6b21b47129b7ace5059d3fb16cc995f704a09",
+    "v": 2
+   },
+   "manifest_chain": [
+    "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+   ],
+   "merkle_path": [
+    {
+     "hash": "66be0a9887cd36848ef35476464391fc10d3f189dc677964b1c2c03aa9e3e13a",
+     "side": "R"
+    }
+   ],
+   "seg": 2,
+   "seq": 4,
+   "v": 2
+  },
+  "5": {
+   "entry": {
+    "hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+    "payload": {
+     "query": "proof trial 4",
+     "result_count": 4,
+     "tool": "web.search"
+    },
+    "prev": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+    "seq": 5,
+    "stream": "system",
+    "ts": "2026-12-30T14:34:24.146242Z",
+    "type": "act"
+   },
+   "manifest": {
+    "algo": "ed25519",
+    "bytes": 562,
+    "entries": 2,
+    "first_hash": "6acfba448cf1dc0a0fb1ba03f97ce06bf660e93efa4780105012e541d0f89cd9",
+    "first_seq": 4,
+    "hash": "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79",
+    "last_hash": "16ca4b1594d795387ebff88f3ce486b4d60e99bcb1805cf6a688a3cc73436853",
+    "last_seq": 5,
+    "merkle_root": "2fb17680f12fc5f5c5bfa4e5d88b1fa83819bf58d08ecfaa2a45ea69d9b65c9c",
+    "prev_manifest": "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "reason": "manual",
+    "sealed_at": "2026-12-30T14:34:24.146347Z",
+    "seg": 2,
+    "sha256": "4047ca21a27e3fc58075dee2be6fc51a97524725b3def22c366717fdaccc7ce7",
+    "sig": "88098a3c1352751e12aa8233ef99fc9d5296a15516cbea94655608383380a4ef42ee5a1a2673125ae4c70a0100d6b21b47129b7ace5059d3fb16cc995f704a09",
+    "v": 2
+   },
+   "manifest_chain": [
+    "edf07836299b118e423751a76dde370c8b5e3700988e00da6371bc00ff559a69",
+    "d8881637ead1e10435541ba915e04ca7a31d7ab27f3f7c2c2a1c6545cfcc9e79"
+   ],
+   "merkle_path": [
+    {
+     "hash": "e0d825567ad9f5c509c7582e1d5816487376dfda865558d37da6febf630b1c4a",
+     "side": "L"
+    }
+   ],
+   "seg": 2,
+   "seq": 5,
+   "v": 2
+  }
+ },
+ "pubkey": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+ "refused": {
+  "0": "entry 0 is not in a sealed segment — seal it first ('triade seal')",
+  "14": "entry 14 is not in a sealed segment — seal it first ('triade seal')",
+  "6": "entry 6 is not in a sealed segment — seal it first ('triade seal')",
+  "7": "entry 7 is not in a sealed segment — seal it first ('triade seal')"
+ }
+}

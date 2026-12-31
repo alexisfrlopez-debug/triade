@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# zetaos-triade-anchor — vérifie le journal, écrit l'ancre HORS de l'arbre de la
+# Couche, consigne un éventuel défaut. Une ancre gardée auprès du journal ne
+# protège de rien : qui possède la machine la réécrit avec lui. Le lieu par
+# défaut : ~/ZetaOS-ancres (un dossier visible, à recopier ailleurs — clé USB,
+# autre machine), et le registre de transparence
+# quand `triade anchor --rekor` fut lancé (les reçus vivent au domicile TRIADE et
+# partent à la sauvegarde chiffrée : leur lieu de confiance est le registre).
+# zetaos-triade-anchor — verifies the journal, writes the anchor OUTSIDE the
+# Layer's own tree, records a possible defect. An anchor kept beside the journal
+# protects nothing: whoever holds the machine rewrites it with the journal. The
+# default place: ~/ZetaOS-ancres (a visible folder, to copy elsewhere — USB key,
+# another machine), and the transparency log once
+# `triade anchor --rekor` was run (the receipts live in the TRIADE home and leave
+# with the encrypted backup: their place of trust is the log).
+set -u
+PREFIX="@PREFIX@"
+STATE="$PREFIX/state/zetaos"
+DATA="$PREFIX/share/zetaos"
+ANCHOR_DIR="${ZETAOS_ANCHOR_DIR:-$HOME/ZetaOS-ancres}"
+case "$ANCHOR_DIR/" in "$PREFIX/"*) ANCHOR_DIR="$HOME/ZetaOS-ancres" ;; esac
+mkdir -p "$STATE" "$ANCHOR_DIR"
+chmod 700 "$ANCHOR_DIR" 2>/dev/null || true
+if ! "$PREFIX/bin/triade" verify > "$STATE/verify.json" 2>&1; then
+    printf '%s TRIADE journal altered\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$STATE/triade.log"
+    exit 1
+fi
+# l'ancre écrite par l'outil du cœur, qui refuse un lieu intérieur au domicile
+# the anchor written by the core's tool, which refuses a place inside the home
+"$PREFIX/bin/triade" anchor --out "$ANCHOR_DIR/anchor.json" >/dev/null 2>&1 || exit 1
+printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$STATE/anchor.written"

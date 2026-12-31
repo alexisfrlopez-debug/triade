@@ -1,0 +1,64 @@
+name: reproducibility
+
+# La seconde machine : tout est reconstruit deux fois sur un autre ordinateur, les empreintes se comparent entre elles et,
+# pour le binaire Rust, à celle publiée par l'atelier · The second machine: everything is built twice on another computer,
+# the fingerprints are compared with each other and, for the Rust binary, with the one the workshop published.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  second-machine:
+    runs-on: ubuntu-24.04   # Playwright 1.57 ne pose pas son navigateur sur une image plus récente · Playwright 1.57 cannot lay its browser on a newer image
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Lay the toolchain recorded by the workshop (same rustc, same target)
+        run: |
+          set -euo pipefail
+          VER=$(python3 -c "import json; d=json.load(open('docs/reproductibilite.json')); print(d['environment']['rustc'].split()[1])")
+          echo "rustc recorded: $VER"
+          rustup toolchain install "$VER" --profile minimal
+          rustup default "$VER"
+          rustc --version
+      - name: The Rust binary, built in the pinned Debian 13 container (the workshop's own distribution)
+        run: |
+          set -euo pipefail
+          VER=$(python3 -c "import json; d=json.load(open('docs/reproductibilite.json')); print(d['environment']['rustc'].split()[1])")
+          docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w -e HOME=/tmp debian:13 sh -c '
+            apt-get update -qq && apt-get install -y -qq build-essential curl ca-certificates >/dev/null
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain '"$VER"' >/dev/null 2>&1
+            export PATH=/tmp/.cargo/bin:$PATH
+            rustc --version; gcc --version | head -n 1
+            cd triade-rs && rm -rf /tmp/target && CARGO_INCREMENTAL=0 CARGO_TARGET_DIR=/tmp/target RUSTFLAGS="--remap-path-prefix=/tmp/.cargo=/cargo-home --remap-path-prefix=/tmp/target=/target --remap-path-prefix=/w=." cargo build --release --locked 2>&1 | tail -n 2
+            sha256sum /tmp/target/release/triade-rs | cut -d" " -f1' | tee /tmp/built-here.txt
+          tail -n 1 /tmp/built-here.txt > /tmp/built-here-sha.txt
+      - name: The container's binary against the workshop's published fingerprint
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open("docs/reproductibilite.json"))
+          published = d["rust_binary"]["a"]
+          here = open("/tmp/built-here-sha.txt").read().strip()
+          verdict = {"published_by_the_workshop": published, "built_in_debian_13_container": here, "identical": published == here,
+                     "workshop": d["environment"]["distribution"], "workshop_rustc": d["environment"]["rustc"]}
+          print(json.dumps(verdict, indent=1))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("## The Rust binary on a second machine (Debian 13 container)\n\n| Built | SHA-256 | Identical |\n|---|---|---|\n")
+              fh.write("| workshop (%s) | `%s` | — |\n" % (verdict["workshop"], published))
+              fh.write("| Debian 13 container | `%s` | %s |\n" % (here, "yes · oui" if verdict["identical"] else "NO · NON"))
+          open("second-machine.json", "w").write(json.dumps(verdict, indent=1))
+          if not verdict["identical"]:
+              raise SystemExit("le binaire diffère entre l'atelier et l'image Debian 13 · the binary differs between the workshop and the Debian 13 image")
+          PY
+      - name: Keep the record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reproducibility-${{ github.sha }}
+          path: |
+            docs/reproductibilite.json
+            second-machine.json

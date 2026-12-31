@@ -1,0 +1,20 @@
+{
+ "journey_with_console": {
+  "commands": 1,
+  "exit": 0,
+  "seconds": 0.872
+ },
+ "journey_without_console": {
+  "commands": 4,
+  "seconds": 0.493
+ },
+ "parity": {
+  "banner_present": true,
+  "continuity_verdict": true,
+  "doctor_posture_present": true,
+  "inclusion_path_present": true,
+  "integrity_verdict": true,
+  "no_key_material_in_data": true
+ },
+ "stated": "l'acceptation chez le parent Zeta n'est pas mesurée ici · acceptance at the Zeta parent is not measured here"
+}

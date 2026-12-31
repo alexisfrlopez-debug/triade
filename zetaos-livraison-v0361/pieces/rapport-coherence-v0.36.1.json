@@ -1,0 +1,97 @@
+{
+ "allowed_integers": {
+  "docs/dossier-de-conception-v1.10.md": 12,
+  "docs/modele-de-menace-v1.4.md": 3,
+  "triade-rs/README.md": 1,
+  "triade/MCP.md": 1,
+  "triade/SPEC-v2.md": 6
+ },
+ "checked": [
+  "README.md",
+  "triade/README.md",
+  "triade/SPEC-v2.md",
+  "triade/MCP.md",
+  "couche/README.md",
+  "docs/regles-permanentes.md",
+  "triade-rs/README.md",
+  "conformity/README.md",
+  "ci/PROVENANCE.md",
+  "docs/dossier-de-conception-v1.10.md",
+  "docs/guide-de-presentation-v1.10.md",
+  "docs/modele-de-menace-v1.4.md",
+  "/home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-dossier-complet-v1.2.pdf",
+  "/home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-dossier-de-conception-v1.10.pdf",
+  "/home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-guide-de-presentation-v1.10.pdf",
+  "/home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-modele-de-menace-v1.4.pdf",
+  "/home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-triade-specification-v2.3.0.pdf"
+ ],
+ "contents": [
+  {
+   "entries": 112,
+   "text": "(rendu · rendered) /home/z/projects/ZetaOS/work/drive-pdf-v0361/ZetaOS-dossier-complet-v1.2.pdf"
+  }
+ ],
+ "figures": {
+  "adversaries_reference": 4,
+  "adversaries_total": 8,
+  "conformity_adversarial": 24,
+  "conformity_frozen": 42,
+  "conformity_identity": 11,
+  "conformity_total": 77,
+  "couche_failed": 0,
+  "couche_passed": 103,
+  "couche_skipped": 3,
+  "crossed_trials": 14,
+  "propositions": 4,
+  "risks_named": 24,
+  "triade_passed_fast": 194,
+  "triade_passed_pure": 175,
+  "triade_skipped_pure": 19,
+  "triade_trials": 194
+ },
+ "generated_at": "2026-12-30T18:25:13Z",
+ "parity": [
+  {
+   "counts": 0,
+   "equal": true,
+   "piece": "triade/SPEC-v2.md"
+  },
+  {
+   "counts": 2,
+   "equal": true,
+   "piece": "triade/MCP.md"
+  },
+  {
+   "counts": 0,
+   "equal": true,
+   "piece": "docs/regles-permanentes.md"
+  },
+  {
+   "counts": 5,
+   "equal": true,
+   "piece": "triade-rs/README.md"
+  },
+  {
+   "counts": 0,
+   "equal": true,
+   "piece": "ci/PROVENANCE.md"
+  },
+  {
+   "counts": 26,
+   "equal": true,
+   "piece": "docs/dossier-de-conception-v1.10.md"
+  },
+  {
+   "counts": 16,
+   "equal": true,
+   "piece": "docs/guide-de-presentation-v1.10.md"
+  },
+  {
+   "counts": 3,
+   "equal": true,
+   "piece": "docs/modele-de-menace-v1.4.md"
+  }
+ ],
+ "problems": [],
+ "synced": []
+}

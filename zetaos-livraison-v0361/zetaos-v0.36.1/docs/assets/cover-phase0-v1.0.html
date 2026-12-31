@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- Polices hébergées localement (le CDN raccrochait — piège nommé du projet : héberger localement). -->
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  :root {
+    --c-bg: #f7f6f4;
+    --c-accent: #8c7325;
+    --c-text: #22211f;
+    --c-muted: #8f8d86;
+    --c-mid: #504934;
+    --c-surface: #efeeec;
+  }
+  html, body { margin: 0; padding: 0; width: 794px; height: 1123px; background: var(--c-bg); font-family: 'Liberation Sans', 'Noto Sans SC', sans-serif; }
+  @media screen {
+    html { height: auto; display: flex; justify-content: center; min-height: 100vh; background: var(--c-bg); }
+    body { transform-origin: top center; scale: min(1, calc(100vw / 794), calc(100vh / 1123)); margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,0.12); }
+  }
+  .cover { width: 794px; height: 1123px; position: relative; border: none; outline: none; box-shadow: none; }
+
+  /* Layer 1 — background grid, clipped */
+  .layer1 { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(80,73,52,0.05) 0.5px, transparent 0.5px),
+      linear-gradient(to bottom, rgba(80,73,52,0.05) 0.5px, transparent 0.5px);
+    background-size: 50px 50px;
+  }
+
+  /* Layer 2 — the thick left anchor line */
+  .layer2 { position: absolute; inset: 0; z-index: 2; }
+  .anchor-line { position: absolute; left: 95px; top: 112px; bottom: 112px; width: 8px; background: var(--c-mid); }
+
+  /* Layer 3 — content (absolute px anchors, flat structure) */
+  .layer3 { position: absolute; inset: 0; z-index: 3; }
+  .kicker {
+    position: absolute; left: 145px; top: 168px; max-width: 550px;
+    font-size: 12px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--c-accent); opacity: 0.85;
+  }
+  .hero {
+    position: absolute; left: 145px; top: 300px; max-width: 580px;
+    font-size: 64px; font-weight: 700; line-height: 1.15; color: var(--c-text); letter-spacing: -0.5px;
+  }
+  .subtitle {
+    position: absolute; left: 145px; top: 400px; max-width: 540px;
+    font-size: 19px; font-weight: 300; line-height: 1.4; color: var(--c-mid);
+  }
+  .summary {
+    position: absolute; left: 145px; top: 555px; max-width: 520px;
+    font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--c-text); opacity: 0.85;
+  }
+  .meta {
+    position: absolute; left: 145px; top: 865px; max-width: 520px;
+    font-size: 13px; line-height: 1.7; color: var(--c-mid);
+  }
+  .meta .role { font-weight: 600; color: var(--c-text); }
+  .date {
+    position: absolute; left: 145px; top: 995px; max-width: 550px;
+    font-size: 11px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--c-muted);
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="layer1"><div class="grid"></div></div>
+    <div class="layer2"><div class="anchor-line"></div></div>
+    <div class="layer3">
+      <div class="kicker">Phase 0 — Plan d'exécution · Execution plan · Version 1.0</div>
+      <div class="hero">ZetaOS</div>
+      <div class="subtitle">Le bac à sable WSL2 et les trois gestes du premier pas<br>The WSL2 sandbox and the three moves of the first step</div>
+      <div class="summary">
+        Les tests de bac à sable de la phase 0 se font sous WSL2, la GUI étant Zeta lancé depuis WSL2 :
+        Fedora à l'image de la cible, Zeta et Triade à leurs dernières versions, le crible des dix jeux par Proton —
+        la preuve décisionnelle demeurant la session de jeu sur la machine réelle.<br><br>
+        Phase 0's sandbox tests run under WSL2, the GUI being Zeta launched from WSL2: Fedora faithful to
+        the target, Zeta and Triade at their latest versions, the ten games screened through Proton — the
+        decision-making proof remaining the gaming session on the real reference machine.
+      </div>
+      <div class="meta">
+        <span class="role">Projet ZetaOS</span> — terrain d'épreuve commun de Zeta et Triade<br>
+        the common proving ground of Zeta and Triade<br>
+        Pièce de cadrage de la phase 0 · Phase 0 framing piece
+      </div>
+      <div class="date">27 décembre 2026 · December 27, 2026 · Version 1.0 — Bilingue</div>
+    </div>
+  </div>
+</body>
+</html>

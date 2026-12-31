@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triade"
+version = "2.0.0"
+description = "TRIADE v2 — journal chaîné, scellé et signé, sessions IA à effacement par destruction de clé · chained, sealed, signed journal with crypto-shredded AI sessions"
+requires-python = ">=3.8"
+license = {text = "Apache-2.0"}
+
+[project.scripts]
+triade = "triade.cli:main"
+
+[tool.setuptools.packages.find]
+where = [".."]
+include = ["triade*"]
